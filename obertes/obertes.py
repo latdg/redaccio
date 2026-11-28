@@ -8,6 +8,9 @@
 #   ramaderia  Registre d'explotacions ramaderes (7bpt-5azk)
 #   residus  Estadística de residus municipals (69zu-w48s), anual
 #   escoles  Alumnes matriculats per centre (xvme-26kg) i preinscripció (99md-r3rq)
+#   catala   Inscripcions als cursos de català del CPNL per municipi de residència
+#            (q9ct-fkjt, anual des del 2011), amb la població del registre d'ens
+#            locals (6nei-4b44) per fer la taxa per 1.000 habitants (29.11.2026)
 # Cada apartat es baixa per separat: si un falla, els altres es desen igualment
 # (i del que falla es manté el de la revisió anterior).
 # =============================================================================
@@ -273,10 +276,103 @@ def escoles():
             "centresCursos": centres_cursos, "preinscripcioCursos": dict(sorted(preins_cursos.items()))}
 
 
+# --- Cursos de català del CPNL (29.11.2026) ------------------------------------
+# Inscripcions anuals per municipi de residència. La taxa per 1.000 habitants es
+# fa amb la població del registre d'ens locals (la xifra que hi hagi, normalment
+# la de l'any anterior): és la mateixa manera de comptar de Terra (xiuxiuejar.com).
+# Els municipis petits ballen molt d'un any a l'altre: per a la classificació de
+# Catalunya es donen dues llistes, tots i només els de 5.000 habitants o més.
+ORIGENS_CPNL = [("inscripcions_segons_origen", "Nascuts a Catalunya"),
+                ("inscripcions_segons_origen_1", "Nascuts a la resta de l'Estat"),
+                ("inscripcions_segons_origen_2", "Nascuts a l'estranger"),
+                ("inscripcions_segons_origen_3", "Sense dades")]
+REGIONS_CPNL = [("inscripcions_segons_origen_4", "Unió Europea"),
+                ("inscripcions_segons_origen_5", "Resta d'Europa"),
+                ("inscripcions_segons_origen_6", "Nord d'Àfrica"),
+                ("inscripcions_segons_origen_7", "Resta d'Àfrica"),
+                ("inscripcions_segons_origen_8", "Amèrica del Sud i Central"),
+                ("inscripcions_segons_origen_9", "Àsia"),
+                ("inscripcions_segons_origen_10", "Resta del món")]
+NIVELLS_CPNL = [("inscripcions_segons_nivell", "Inicials i bàsic 1"),
+                ("inscripcions_segons_nivell_1", "Bàsics 2 i 3 i elementals"),
+                ("inscripcions_segons_nivell_2", "Intermedis i suficiència")]
+
+
+def catala():
+    files = baixa("q9ct-fkjt")
+    ens = baixa("6nei-4b44", "coditipus='2'", select="codi_municipi,municipi,comarca,cens,any_cens")
+    pob, comarca_de, any_cens = {}, {}, None
+    for e in ens:
+        c6 = str(e.get("codi_municipi") or "")[:6]
+        if len(c6) == 6 and num(e.get("cens")):
+            pob[c6] = num(e.get("cens"))
+            comarca_de[c6] = net_nom(e.get("comarca"))
+            any_cens = any_cens or e.get("any_cens")
+    per_mun = defaultdict(dict)       # c6 -> any -> fila
+    for x in files:
+        c6, a = str(x.get("codi_municipi") or ""), num(x.get("any"))
+        if len(c6) != 6 or not a:
+            continue
+        per_mun[c6][a] = x
+    anys = sorted({a for m in per_mun.values() for a in m})
+    if not anys:
+        raise RuntimeError("q9ct-fkjt: no hi ha cap any")
+    darrer = anys[-1]
+    comarca = comarca_de.get(CODI6["17022"], "Baix Empordà")
+    tot_cat, tot_com = Counter(), Counter()
+    for c6, m in per_mun.items():
+        for a, x in m.items():
+            n = num(x.get("inscripcions_totals")) or 0
+            tot_cat[a] += n
+            if comarca_de.get(c6) == comarca:
+                tot_com[a] += n
+
+    def taxa(c6, a):
+        x = per_mun.get(c6, {}).get(a)
+        return round((num(x.get("inscripcions_totals")) or 0) * 1000 / pob[c6], 1) if x and pob.get(c6) else None
+
+    # Classificació del darrer any (taxa per 1.000 habitants)
+    llista = sorted(((taxa(c6, darrer), c6) for c6 in per_mun if taxa(c6, darrer) is not None), reverse=True)
+    llista5 = [z for z in llista if pob.get(z[1], 0) >= 5000]
+    llista_com = [z for z in llista if comarca_de.get(z[1]) == comarca]
+    lloc = lambda ll, c6: next((i + 1 for i, z in enumerate(ll) if z[1] == c6), None)
+    nom6 = {c6: next(iter(m.values())).get("municipi_origen_inscrits") for c6, m in per_mun.items()}
+    capdavant = lambda ll: [{"nom": nom6.get(c6), "taxa": t, "poblacio": pob.get(c6)} for t, c6 in ll[:10]]
+
+    municipis = {}
+    for c, c6 in CODI6.items():
+        m = per_mun.get(c6, {})
+        serie = []
+        for a in sorted(m):
+            x = m[a]
+            serie.append({"any": a, "total": num(x.get("inscripcions_totals")) or 0,
+                          "origen": {k: num(x.get(camp)) for camp, k in ORIGENS_CPNL if num(x.get(camp))},
+                          "nivell": {k: num(x.get(camp)) for camp, k in NIVELLS_CPNL if num(x.get(camp))}})
+        u = m.get(darrer)
+        municipis[c] = {"serie": serie, "poblacio": pob.get(c6), "taxa": taxa(c6, darrer),
+                        "llocCatalunya": lloc(llista, c6), "llocCatalunya5000": lloc(llista5, c6),
+                        "llocComarca": lloc(llista_com, c6),
+                        "regions": ({k: num(u.get(camp)) for camp, k in REGIONS_CPNL if num(u.get(camp))} if u else {})}
+    pob_cat = sum(pob.values())
+    pob_com = sum(v for k, v in pob.items() if comarca_de.get(k) == comarca)
+    return {"actualitzat": actualitzat("q9ct-fkjt"), "darrerAny": darrer, "anyPoblacio": any_cens,
+            "municipisAmbDades": len(llista), "municipis5000": len(llista5), "municipisComarca": len(llista_com),
+            "comarca": {"nom": comarca, "serie": [[a, tot_com[a]] for a in anys],
+                        "taxa": round(tot_com[darrer] * 1000 / pob_com, 1) if pob_com else None},
+            "catalunya": {"serie": [[a, tot_cat[a]] for a in anys],
+                          "taxa": round(tot_cat[darrer] * 1000 / pob_cat, 1) if pob_cat else None},
+            "capdavant": capdavant(llista), "capdavant5000": capdavant(llista5),
+            "municipis": municipis}
+
+
+def net_nom(t):
+    return re.sub(r"\s+", " ", str(t or "")).strip()
+
+
 def main():
     anterior = json.loads(SORTIDA.read_text(encoding="utf-8")) if SORTIDA.exists() else {}
     sortida = {"generat": datetime.now(timezone.utc).isoformat(timespec="seconds"), "municipis": MUNICIPIS}
-    for nom, funcio in [("renda", renda), ("habitatge", habitatge), ("ramaderia", ramaderia), ("residus", residus), ("escoles", escoles)]:
+    for nom, funcio in [("renda", renda), ("habitatge", habitatge), ("ramaderia", ramaderia), ("residus", residus), ("escoles", escoles), ("catala", catala)]:
         try:
             sortida[nom] = funcio()
             print(nom, "fet")

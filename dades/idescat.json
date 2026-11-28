@@ -1,0 +1,132 @@
+{
+ "generat": "2026-11-28T23:23:01.337Z",
+ "font": "Idescat, El municipi en xifres (EMEX)",
+ "municipis": [
+  {
+   "id": "170221",
+   "nom": "La Bisbal d'Empordà"
+  },
+  {
+   "id": "170577",
+   "nom": "Corçà"
+  },
+  {
+   "id": "179026",
+   "nom": "Forallac"
+  },
+  {
+   "id": "179011",
+   "nom": "Cruïlles, Monells i Sant Sadurní de l'Heura"
+  },
+  {
+   "id": "172057",
+   "nom": "Ullastret"
+  }
+ ],
+ "fitxa": [],
+ "mesosAfiliacioTraspassats": 3,
+ "afiliacio": {
+  "capcalera": [
+   "Any",
+   "Mes",
+   "Afiliats (total) — La Bisbal d'Empordà",
+   "Afiliats (total) — Corçà",
+   "Afiliats (total) — Cruïlles, Monells i Sant Sadurní de l'Heura",
+   "Afiliats (total) — Forallac",
+   "Afiliats homes — La Bisbal d'Empordà",
+   "Afiliats homes — Corçà",
+   "Afiliats homes — Cruïlles, Monells i Sant Sadurní de l'Heura",
+   "Afiliats homes — Forallac",
+   "Afiliats dones — La Bisbal d'Empordà",
+   "Afiliats dones — Corçà",
+   "Afiliats dones — Cruïlles, Monells i Sant Sadurní de l'Heura",
+   "Afiliats dones — Forallac",
+   "Afiliacions (total) — La Bisbal d'Empordà",
+   "Afiliacions (total) — Corçà",
+   "Afiliacions (total) — Cruïlles, Monells i Sant Sadurní de l'Heura",
+   "Afiliacions (total) — Forallac",
+   "Període de les dades (Idescat)",
+   "Afiliats (total) — Ullastret",
+   "Afiliats homes — Ullastret",
+   "Afiliats dones — Ullastret",
+   "Afiliacions (total) — Ullastret"
+  ],
+  "files": [
+   [
+    2026,
+    8,
+    5470,
+    580,
+    625,
+    800,
+    3050,
+    300,
+    345,
+    425,
+    2420,
+    280,
+    280,
+    375,
+    5670,
+    610,
+    655,
+    835,
+    "08/2026",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    2026,
+    9,
+    5290,
+    565,
+    610,
+    780,
+    2925,
+    290,
+    335,
+    420,
+    2360,
+    275,
+    275,
+    360,
+    5495,
+    595,
+    640,
+    810,
+    "09/2026 (p)",
+    130,
+    80,
+    50,
+    135
+   ],
+   [
+    2026,
+    10,
+    5250,
+    570,
+    615,
+    780,
+    2930,
+    295,
+    335,
+    420,
+    2320,
+    275,
+    280,
+    360,
+    5465,
+    600,
+    650,
+    815,
+    "10/2026 (p)",
+    130,
+    80,
+    50,
+    140
+   ]
+  ]
+ }
+}

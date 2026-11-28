@@ -1,5 +1,5 @@
 {
- "generat": "2026-11-23T17:58:12+00:00",
+ "generat": "2026-11-28T23:06:09+00:00",
  "municipis": {
   "17022": "la Bisbal d'Empordà",
   "17057": "Corçà",
@@ -10554,6 +10554,1108 @@
      "assignacions_1a_peticio": 0
     }
    ]
+  }
+ },
+ "catala": {
+  "actualitzat": "2024-07-15T05:58:09+00:00",
+  "darrerAny": 2023,
+  "anyPoblacio": "2025",
+  "municipisAmbDades": 656,
+  "municipis5000": 217,
+  "municipisComarca": 27,
+  "comarca": {
+   "nom": "Baix Empordà",
+   "serie": [
+    [
+     2011,
+     2420
+    ],
+    [
+     2012,
+     2142
+    ],
+    [
+     2013,
+     1845
+    ],
+    [
+     2014,
+     1608
+    ],
+    [
+     2015,
+     1382
+    ],
+    [
+     2016,
+     1424
+    ],
+    [
+     2017,
+     1524
+    ],
+    [
+     2018,
+     1522
+    ],
+    [
+     2019,
+     1916
+    ],
+    [
+     2020,
+     1186
+    ],
+    [
+     2021,
+     1171
+    ],
+    [
+     2022,
+     1614
+    ],
+    [
+     2023,
+     1901
+    ]
+   ],
+   "taxa": 13.1
+  },
+  "catalunya": {
+   "serie": [
+    [
+     2011,
+     100374
+    ],
+    [
+     2012,
+     94386
+    ],
+    [
+     2013,
+     74064
+    ],
+    [
+     2014,
+     62077
+    ],
+    [
+     2015,
+     64788
+    ],
+    [
+     2016,
+     67973
+    ],
+    [
+     2017,
+     70591
+    ],
+    [
+     2018,
+     74832
+    ],
+    [
+     2019,
+     84756
+    ],
+    [
+     2020,
+     51161
+    ],
+    [
+     2021,
+     67998
+    ],
+    [
+     2022,
+     78818
+    ],
+    [
+     2023,
+     93214
+    ]
+   ],
+   "taxa": 11.4
+  },
+  "capdavant": [
+   {
+    "nom": "Sant Feliu de Pallerols",
+    "taxa": 352.4,
+    "poblacio": 1700
+   },
+   {
+    "nom": "Ullastret",
+    "taxa": 180.7,
+    "poblacio": 249
+   },
+   {
+    "nom": "Fontanilles",
+    "taxa": 122.8,
+    "poblacio": 171
+   },
+   {
+    "nom": "Gallifa",
+    "taxa": 122.8,
+    "poblacio": 171
+   },
+   {
+    "nom": "Perafita",
+    "taxa": 87.8,
+    "poblacio": 433
+   },
+   {
+    "nom": "Fogars de Montclús",
+    "taxa": 81.0,
+    "poblacio": 494
+   },
+   {
+    "nom": "Marganell",
+    "taxa": 77.7,
+    "poblacio": 309
+   },
+   {
+    "nom": "La Palma d'Ebre",
+    "taxa": 66.1,
+    "poblacio": 333
+   },
+   {
+    "nom": "Avinyó",
+    "taxa": 63.3,
+    "poblacio": 2322
+   },
+   {
+    "nom": "Foixà",
+    "taxa": 53.7,
+    "poblacio": 298
+   }
+  ],
+  "capdavant5000": [
+   {
+    "nom": "La Bisbal d'Empordà",
+    "taxa": 46.0,
+    "poblacio": 11757
+   },
+   {
+    "nom": "Santa Coloma de Farners",
+    "taxa": 36.9,
+    "poblacio": 13993
+   },
+   {
+    "nom": "Vic",
+    "taxa": 35.4,
+    "poblacio": 50796
+   },
+   {
+    "nom": "Arbúcies",
+    "taxa": 29.3,
+    "poblacio": 6665
+   },
+   {
+    "nom": "Tortosa",
+    "taxa": 28.1,
+    "poblacio": 35997
+   },
+   {
+    "nom": "Constantí",
+    "taxa": 27.2,
+    "poblacio": 7108
+   },
+   {
+    "nom": "Figueres",
+    "taxa": 23.0,
+    "poblacio": 49689
+   },
+   {
+    "nom": "Torroella de Montgrí",
+    "taxa": 22.7,
+    "poblacio": 12570
+   },
+   {
+    "nom": "Girona",
+    "taxa": 21.4,
+    "poblacio": 108666
+   },
+   {
+    "nom": "Cervera",
+    "taxa": 21.3,
+    "poblacio": 9603
+   }
+  ],
+  "municipis": {
+   "17022": {
+    "serie": [
+     {
+      "any": 2011,
+      "total": 390,
+      "origen": {
+       "Nascuts a Catalunya": 42,
+       "Nascuts a la resta de l'Estat": 20,
+       "Nascuts a l'estranger": 317,
+       "Sense dades": 11
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 102,
+       "Bàsics 2 i 3 i elementals": 211,
+       "Intermedis i suficiència": 77
+      }
+     },
+     {
+      "any": 2012,
+      "total": 324,
+      "origen": {
+       "Nascuts a Catalunya": 29,
+       "Nascuts a la resta de l'Estat": 24,
+       "Nascuts a l'estranger": 267,
+       "Sense dades": 4
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 114,
+       "Bàsics 2 i 3 i elementals": 169,
+       "Intermedis i suficiència": 41
+      }
+     },
+     {
+      "any": 2013,
+      "total": 299,
+      "origen": {
+       "Nascuts a Catalunya": 32,
+       "Nascuts a la resta de l'Estat": 14,
+       "Nascuts a l'estranger": 253
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 92,
+       "Bàsics 2 i 3 i elementals": 149,
+       "Intermedis i suficiència": 58
+      }
+     },
+     {
+      "any": 2014,
+      "total": 240,
+      "origen": {
+       "Nascuts a Catalunya": 15,
+       "Nascuts a la resta de l'Estat": 9,
+       "Nascuts a l'estranger": 216
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 82,
+       "Bàsics 2 i 3 i elementals": 111,
+       "Intermedis i suficiència": 47
+      }
+     },
+     {
+      "any": 2015,
+      "total": 197,
+      "origen": {
+       "Nascuts a Catalunya": 7,
+       "Nascuts a la resta de l'Estat": 10,
+       "Nascuts a l'estranger": 180
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 99,
+       "Bàsics 2 i 3 i elementals": 86,
+       "Intermedis i suficiència": 12
+      }
+     },
+     {
+      "any": 2016,
+      "total": 202,
+      "origen": {
+       "Nascuts a Catalunya": 8,
+       "Nascuts a la resta de l'Estat": 8,
+       "Nascuts a l'estranger": 186
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 92,
+       "Bàsics 2 i 3 i elementals": 97,
+       "Intermedis i suficiència": 13
+      }
+     },
+     {
+      "any": 2017,
+      "total": 210,
+      "origen": {
+       "Nascuts a Catalunya": 13,
+       "Nascuts a la resta de l'Estat": 13,
+       "Nascuts a l'estranger": 180,
+       "Sense dades": 4
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 96,
+       "Bàsics 2 i 3 i elementals": 86,
+       "Intermedis i suficiència": 28
+      }
+     },
+     {
+      "any": 2018,
+      "total": 216,
+      "origen": {
+       "Nascuts a Catalunya": 4,
+       "Nascuts a la resta de l'Estat": 8,
+       "Nascuts a l'estranger": 204
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 104,
+       "Bàsics 2 i 3 i elementals": 105,
+       "Intermedis i suficiència": 7
+      }
+     },
+     {
+      "any": 2019,
+      "total": 299,
+      "origen": {
+       "Nascuts a Catalunya": 9,
+       "Nascuts a la resta de l'Estat": 13,
+       "Nascuts a l'estranger": 277
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 118,
+       "Bàsics 2 i 3 i elementals": 159,
+       "Intermedis i suficiència": 22
+      }
+     },
+     {
+      "any": 2020,
+      "total": 191,
+      "origen": {
+       "Nascuts a Catalunya": 9,
+       "Nascuts a la resta de l'Estat": 7,
+       "Nascuts a l'estranger": 174,
+       "Sense dades": 1
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 77,
+       "Bàsics 2 i 3 i elementals": 92,
+       "Intermedis i suficiència": 22
+      }
+     },
+     {
+      "any": 2021,
+      "total": 230,
+      "origen": {
+       "Nascuts a Catalunya": 19,
+       "Nascuts a la resta de l'Estat": 11,
+       "Nascuts a l'estranger": 177,
+       "Sense dades": 23
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 92,
+       "Bàsics 2 i 3 i elementals": 90,
+       "Intermedis i suficiència": 48
+      }
+     },
+     {
+      "any": 2022,
+      "total": 395,
+      "origen": {
+       "Nascuts a Catalunya": 11,
+       "Nascuts a la resta de l'Estat": 11,
+       "Nascuts a l'estranger": 373,
+       "Sense dades": 21
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 260,
+       "Bàsics 2 i 3 i elementals": 103,
+       "Intermedis i suficiència": 32
+      }
+     },
+     {
+      "any": 2023,
+      "total": 541,
+      "origen": {
+       "Nascuts a Catalunya": 9,
+       "Nascuts a la resta de l'Estat": 12,
+       "Nascuts a l'estranger": 520,
+       "Sense dades": 6
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 320,
+       "Bàsics 2 i 3 i elementals": 201,
+       "Intermedis i suficiència": 20
+      }
+     }
+    ],
+    "poblacio": 11757,
+    "taxa": 46.0,
+    "llocCatalunya": 13,
+    "llocCatalunya5000": 1,
+    "llocComarca": 4,
+    "regions": {
+     "Unió Europea": 12,
+     "Resta d'Europa": 56,
+     "Nord d'Àfrica": 168,
+     "Resta d'Àfrica": 33,
+     "Amèrica del Sud i Central": 233,
+     "Àsia": 12
+    }
+   },
+   "17057": {
+    "serie": [
+     {
+      "any": 2011,
+      "total": 8,
+      "origen": {
+       "Nascuts a Catalunya": 2,
+       "Nascuts a la resta de l'Estat": 1,
+       "Nascuts a l'estranger": 5
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 5
+      }
+     },
+     {
+      "any": 2012,
+      "total": 3,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 2
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 1,
+       "Intermedis i suficiència": 2
+      }
+     },
+     {
+      "any": 2013,
+      "total": 4,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2014,
+      "total": 7,
+      "origen": {
+       "Nascuts a l'estranger": 7
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3,
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2015,
+      "total": 3,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 2
+      },
+      "nivell": {
+       "Intermedis i suficiència": 3
+      }
+     },
+     {
+      "any": 2016,
+      "total": 4,
+      "origen": {
+       "Nascuts a Catalunya": 3,
+       "Nascuts a l'estranger": 1
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Intermedis i suficiència": 3
+      }
+     },
+     {
+      "any": 2017,
+      "total": 6,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 5
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 4,
+       "Bàsics 2 i 3 i elementals": 1,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2018,
+      "total": 4,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2019,
+      "total": 0,
+      "origen": {},
+      "nivell": {}
+     },
+     {
+      "any": 2020,
+      "total": 3,
+      "origen": {
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3
+      }
+     },
+     {
+      "any": 2021,
+      "total": 36,
+      "origen": {
+       "Nascuts a l'estranger": 6,
+       "Sense dades": 30
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 27,
+       "Bàsics 2 i 3 i elementals": 5,
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2022,
+      "total": 4,
+      "origen": {
+       "Nascuts a l'estranger": 4,
+       "Sense dades": 4
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2023,
+      "total": 4,
+      "origen": {
+       "Nascuts a Catalunya": 2,
+       "Nascuts a l'estranger": 2
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Bàsics 2 i 3 i elementals": 1,
+       "Intermedis i suficiència": 2
+      }
+     }
+    ],
+    "poblacio": 1283,
+    "taxa": 3.1,
+    "llocCatalunya": 463,
+    "llocCatalunya5000": null,
+    "llocComarca": 23,
+    "regions": {
+     "Amèrica del Sud i Central": 2
+    }
+   },
+   "17902": {
+    "serie": [
+     {
+      "any": 2011,
+      "total": 15,
+      "origen": {
+       "Nascuts a Catalunya": 3,
+       "Nascuts a l'estranger": 10,
+       "Sense dades": 2
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3,
+       "Bàsics 2 i 3 i elementals": 6,
+       "Intermedis i suficiència": 6
+      }
+     },
+     {
+      "any": 2012,
+      "total": 10,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 9
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3,
+       "Bàsics 2 i 3 i elementals": 6,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2013,
+      "total": 12,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a la resta de l'Estat": 1,
+       "Nascuts a l'estranger": 10
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 4,
+       "Bàsics 2 i 3 i elementals": 6,
+       "Intermedis i suficiència": 2
+      }
+     },
+     {
+      "any": 2014,
+      "total": 11,
+      "origen": {
+       "Nascuts a Catalunya": 3,
+       "Nascuts a la resta de l'Estat": 2,
+       "Nascuts a l'estranger": 6
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3,
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 5
+      }
+     },
+     {
+      "any": 2015,
+      "total": 7,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a la resta de l'Estat": 2,
+       "Nascuts a l'estranger": 4
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 2,
+       "Bàsics 2 i 3 i elementals": 2,
+       "Intermedis i suficiència": 3
+      }
+     },
+     {
+      "any": 2016,
+      "total": 12,
+      "origen": {
+       "Nascuts a Catalunya": 2,
+       "Nascuts a la resta de l'Estat": 1,
+       "Nascuts a l'estranger": 9
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 5,
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2017,
+      "total": 10,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 9
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 5,
+       "Bàsics 2 i 3 i elementals": 1,
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2018,
+      "total": 12,
+      "origen": {
+       "Nascuts a l'estranger": 12
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 5,
+       "Bàsics 2 i 3 i elementals": 7
+      }
+     },
+     {
+      "any": 2019,
+      "total": 14,
+      "origen": {
+       "Nascuts a l'estranger": 14
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 4,
+       "Bàsics 2 i 3 i elementals": 10
+      }
+     },
+     {
+      "any": 2020,
+      "total": 7,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a l'estranger": 6
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3,
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2021,
+      "total": 13,
+      "origen": {
+       "Nascuts a Catalunya": 3,
+       "Nascuts a l'estranger": 7,
+       "Sense dades": 3
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 2,
+       "Bàsics 2 i 3 i elementals": 6,
+       "Intermedis i suficiència": 5
+      }
+     },
+     {
+      "any": 2022,
+      "total": 4,
+      "origen": {
+       "Nascuts a l'estranger": 4,
+       "Sense dades": 2
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 2,
+       "Bàsics 2 i 3 i elementals": 2
+      }
+     },
+     {
+      "any": 2023,
+      "total": 5,
+      "origen": {
+       "Nascuts a l'estranger": 5
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 5
+      }
+     }
+    ],
+    "poblacio": 1790,
+    "taxa": 2.8,
+    "llocCatalunya": 481,
+    "llocCatalunya5000": null,
+    "llocComarca": 25,
+    "regions": {
+     "Unió Europea": 1,
+     "Amèrica del Sud i Central": 4
+    }
+   },
+   "17901": {
+    "serie": [
+     {
+      "any": 2011,
+      "total": 15,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 5,
+       "Nascuts a l'estranger": 10
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Bàsics 2 i 3 i elementals": 11,
+       "Intermedis i suficiència": 3
+      }
+     },
+     {
+      "any": 2012,
+      "total": 12,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 4,
+       "Nascuts a l'estranger": 8
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 2,
+       "Bàsics 2 i 3 i elementals": 6,
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2013,
+      "total": 10,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a la resta de l'Estat": 2,
+       "Nascuts a l'estranger": 7
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Bàsics 2 i 3 i elementals": 4,
+       "Intermedis i suficiència": 5
+      }
+     },
+     {
+      "any": 2014,
+      "total": 2,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a la resta de l'Estat": 1
+      },
+      "nivell": {
+       "Intermedis i suficiència": 2
+      }
+     },
+     {
+      "any": 2015,
+      "total": 2,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 1,
+       "Nascuts a l'estranger": 1
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Bàsics 2 i 3 i elementals": 1
+      }
+     },
+     {
+      "any": 2016,
+      "total": 5,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 2,
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 4,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2017,
+      "total": 3,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 1,
+       "Nascuts a l'estranger": 2
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 2,
+       "Bàsics 2 i 3 i elementals": 1
+      }
+     },
+     {
+      "any": 2018,
+      "total": 4,
+      "origen": {
+       "Nascuts a l'estranger": 4
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 3,
+       "Bàsics 2 i 3 i elementals": 1
+      }
+     },
+     {
+      "any": 2019,
+      "total": 5,
+      "origen": {
+       "Nascuts a l'estranger": 5
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 4,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2020,
+      "total": 3,
+      "origen": {
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 3
+      }
+     },
+     {
+      "any": 2021,
+      "total": 18,
+      "origen": {
+       "Nascuts a l'estranger": 3,
+       "Sense dades": 15
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 13,
+       "Bàsics 2 i 3 i elementals": 2,
+       "Intermedis i suficiència": 3
+      }
+     },
+     {
+      "any": 2022,
+      "total": 50,
+      "origen": {
+       "Nascuts a l'estranger": 50,
+       "Sense dades": 50
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 29,
+       "Bàsics 2 i 3 i elementals": 19,
+       "Intermedis i suficiència": 2
+      }
+     },
+     {
+      "any": 2023,
+      "total": 21,
+      "origen": {
+       "Nascuts a Catalunya": 1,
+       "Nascuts a la resta de l'Estat": 2,
+       "Nascuts a l'estranger": 18,
+       "Sense dades": 16
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 2,
+       "Bàsics 2 i 3 i elementals": 13,
+       "Intermedis i suficiència": 6
+      }
+     }
+    ],
+    "poblacio": 1350,
+    "taxa": 15.6,
+    "llocCatalunya": 81,
+    "llocCatalunya5000": null,
+    "llocComarca": 8,
+    "regions": {
+     "Nord d'Àfrica": 1,
+     "Àsia": 1
+    }
+   },
+   "17205": {
+    "serie": [
+     {
+      "any": 2011,
+      "total": 6,
+      "origen": {
+       "Nascuts a l'estranger": 6
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Bàsics 2 i 3 i elementals": 5
+      }
+     },
+     {
+      "any": 2012,
+      "total": 4,
+      "origen": {
+       "Nascuts a l'estranger": 4
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2013,
+      "total": 0,
+      "origen": {},
+      "nivell": {}
+     },
+     {
+      "any": 2014,
+      "total": 1,
+      "origen": {
+       "Nascuts a l'estranger": 1
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1
+      }
+     },
+     {
+      "any": 2015,
+      "total": 1,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 1
+      },
+      "nivell": {
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2016,
+      "total": 1,
+      "origen": {
+       "Nascuts a la resta de l'Estat": 1
+      },
+      "nivell": {
+       "Intermedis i suficiència": 1
+      }
+     },
+     {
+      "any": 2017,
+      "total": 3,
+      "origen": {
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 1,
+       "Bàsics 2 i 3 i elementals": 2
+      }
+     },
+     {
+      "any": 2018,
+      "total": 4,
+      "origen": {
+       "Nascuts a l'estranger": 4
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 4
+      }
+     },
+     {
+      "any": 2019,
+      "total": 3,
+      "origen": {
+       "Nascuts a l'estranger": 3
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 3
+      }
+     },
+     {
+      "any": 2020,
+      "total": 3,
+      "origen": {
+       "Nascuts a Catalunya": 2,
+       "Nascuts a l'estranger": 1
+      },
+      "nivell": {
+       "Bàsics 2 i 3 i elementals": 1,
+       "Intermedis i suficiència": 2
+      }
+     },
+     {
+      "any": 2021,
+      "total": 18,
+      "origen": {
+       "Nascuts a l'estranger": 4,
+       "Sense dades": 14
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 11,
+       "Bàsics 2 i 3 i elementals": 3,
+       "Intermedis i suficiència": 4
+      }
+     },
+     {
+      "any": 2022,
+      "total": 178,
+      "origen": {
+       "Nascuts a l'estranger": 178,
+       "Sense dades": 167
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 80,
+       "Bàsics 2 i 3 i elementals": 80,
+       "Intermedis i suficiència": 18
+      }
+     },
+     {
+      "any": 2023,
+      "total": 45,
+      "origen": {
+       "Nascuts a Catalunya": 3,
+       "Nascuts a l'estranger": 42,
+       "Sense dades": 36
+      },
+      "nivell": {
+       "Inicials i bàsic 1": 4,
+       "Bàsics 2 i 3 i elementals": 34,
+       "Intermedis i suficiència": 7
+      }
+     }
+    ],
+    "poblacio": 249,
+    "taxa": 180.7,
+    "llocCatalunya": 2,
+    "llocCatalunya5000": null,
+    "llocComarca": 1,
+    "regions": {
+     "Amèrica del Sud i Central": 6
+    }
+   }
   }
  }
 }

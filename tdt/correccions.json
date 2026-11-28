@@ -1,6 +1,9 @@
 {
  "radio": {},
  "tv": {
+  "*categoria|La Bisbal": {
+   "k": "ulabisbal"
+  },
   "International|TVE Internacional Asia y Pacífico": {
    "ambit": "Generalistas"
   },

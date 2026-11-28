@@ -67,6 +67,7 @@ tr.marcada td{background:#fbeee9;transition:background .3s}
 .estat29{background:#fbeee9;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:.9rem}
 footer{color:var(--suau);font-size:.85rem;padding-bottom:24px}
 </style>
+<link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
 <body>
 <header>
@@ -356,7 +357,7 @@ function pintaDirecteBloc() {
     "Congrés dels Diputats · Resultats provisionals del Ministeri de l'Interior";
   $("dEstat").innerHTML = hiHa ? "" : `<div class="estat29">Encara no hi ha dades. El dia de les eleccions hi sortiran sols els avanços de participació i, a partir de les 20.00 h, l'escrutini, que s'actualitza cada minut. ` +
     `No hi ha enquestes amb resultats per a aquests municipis: les que es publiquen són per a tot l'Estat o per circumscripció.</div>`;
-  $("dMapa").style.display = hiHa ? "" : "none";
+  if ($("dMapa")) $("dMapa").style.display = hiHa ? "" : "none";   // si el mapa no s'ha pogut carregar, ja no hi és
   $("dVista").style.display = hiHa ? "" : "none";
   if (hiHa) {
     omplenaVistes("d", e);

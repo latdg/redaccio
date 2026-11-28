@@ -304,6 +304,7 @@ header{padding-bottom:0}
 
 <main>
   <div id="resum" hidden>
+    <section id="idescat"><h2>📊 El municipi en xifres (Idescat)</h2><p class="buit">Carregant…</p></section>
     <section id="aigua"><h2>💧 Aigua potable</h2><p class="buit">Carregant…</p></section>
     <section id="dades-municipals"><h2>🏦 Dades municipals</h2><p class="buit">Carregant…</p></section>
     <section id="hut"><h2>🏠 Habitatges d'ús turístic</h2><p class="buit">Carregant…</p></section>
@@ -1391,6 +1392,7 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 // Blocs propis. Els del resum que no són de La TdG dades (incidències, agenda) no hi surten.
 const AMAGATS_DADES = [...BLOCS_AMAGATS, /^ATUR/i];
 const BLOCS_PROPIS = [
+  { id: "idescat", nom: "Municipi en xifres", titol: "EL MUNICIPI EN XIFRES (IDESCAT)" },
   { id: "dades-municipals", nom: "Dades municipals", titol: "DADES MUNICIPALS (ENDEUTAMENT, PRESSUPOST I LIQUIDACIÓ)" },
   { id: "renda", nom: "Renda garantida", titol: "RENDA GARANTIDA DE CIUTADANIA" },
   { id: "hut", nom: "Habitatges turístics", titol: "HABITATGES D'ÚS TURÍSTIC I ALTRES ALLOTJAMENTS" },
@@ -1411,6 +1413,8 @@ const BLOCS_PROPIS = [
 // ORDRE PER ÀMBITS (31.10.2026). Els resultats electorals sempre al final. Un bloc
 // nou que no sigui aquí surt igualment, abans de les eleccions.
 const ORDRE = [
+  // 29.11.2026: la fitxa de l'Idescat (de tot una mica), la primera.
+  "idescat",
   // Diners públics: dades municipals, contractació, subvencions, obres (PUOSC); rendes.
   "dades-municipals", "contractacio", "subvencions", "puosc", "renda",
   // Treball; habitatge (edat dels edificis).
@@ -2245,6 +2249,45 @@ function cosEscoles(codi) {
 }
 const majuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 
+// -----------------------------------------------------------------------------
+// EL MUNICIPI EN XIFRES, IDESCAT (29.11.2026). Abans era un Google Sheet: ara
+// el vigilant de l'Idescat (projecte Correu, que corre a latdg/bots) desa cada
+// dia dades/idescat.json (la fitxa i l'afiliació) i dades/idescat-historic.json.
+// -----------------------------------------------------------------------------
+const IDS6 = { "17022": "170221", "17057": "170577", "17902": "179026", "17901": "179011", "17205": "172057" };
+let IDE = null;
+// L'Idescat escriu «1157,87» (coma decimal, sense punts de milers).
+const valIde = v => {
+  const t = String(v == null ? "" : v).trim();
+  const m = t.match(/^(-?)(\d+)(,\d+)?$/);
+  return !t ? "—" : m ? m[1] + m[2].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (m[3] || "") : t;
+};
+function cosIdescat(codi) {
+  const c6 = IDS6[codi], fitxa = (IDE.fitxa || []).filter(x => x.valors && x.valors[c6] !== undefined);
+  if (!fitxa.length) return '<p class="buit">L\'Idescat no dona dades d\'aquest municipi.</p>';
+  const temes = [];
+  fitxa.forEach(x => { let t = temes.find(z => z.nom === x.tema); if (!t) temes.push(t = { nom: x.tema, taules: [] });
+    let tb = t.taules.find(z => z.id === x.taulaid); if (!tb) t.taules.push(tb = { id: x.taulaid, nom: x.taula, files: [] }); tb.files.push(x); });
+  return `<p class="pob">${nCa(fitxa.length)} indicadors · <a href="https://www.idescat.cat/emex/?id=${c6}" target="_blank" rel="noopener">fitxa a l'Idescat</a></p>` +
+    temes.map(t => `<details class="fitxa"><summary><b>${esc(t.nom)}</b> <span class="det">(${t.taules.length} ${t.taules.length === 1 ? "taula" : "taules"})</span></summary>` +
+      t.taules.map(tb => `<h4>${esc(tb.nom)}</h4><div class="taula"><table><thead><tr><th>Indicador</th><th class="n">${esc(NOMS_MUN[codi])}</th><th class="n">Baix Empordà</th><th class="n">Catalunya</th><th>Període</th></tr></thead><tbody>` +
+        tb.files.map(x => `<tr><td style="white-space:normal;min-width:140px">${esc(x.concepte)}${x.unitat ? ` <span class="det">(${esc(x.unitat)})</span>` : ""}</td>` +
+          `<td class="n"><b>${esc(valIde(x.valors[c6]))}</b></td><td class="n">${esc(valIde(x.valorcom))}</td><td class="n">${esc(valIde(x.valorcat))}</td><td>${esc(x.periodes[c6] || "")}</td></tr>`).join("") +
+        `</tbody></table></div>`).join("") + `</details>`).join("") +
+    notaOb("Idescat, El municipi en xifres (EMEX). Cada dada amb el seu període: no totes són del mateix any. «(p)», provisional. En blanc, dada no disponible o en secret estadístic. Quan l'Idescat publica o revisa una dada, l'avís arriba al bot LaTdG_infos amb una primera interpretació.");
+}
+async function carregaIdescat() {
+  const el = document.getElementById("idescat");
+  if (!el) return;
+  const titol = `<h2>${(el.dataset.numero ? el.dataset.numero + " " : "📊 ")}EL MUNICIPI EN XIFRES (IDESCAT)</h2>`;
+  try { IDE = await obtenir("dades/idescat.json"); } catch (e) { IDE = null; }
+  if (!IDE || !(IDE.fitxa || []).length) { el.innerHTML = titol + `<p class="buit">Encara no s'han baixat les dades.</p>`; return; }
+  const detall = c => { const n = (IDE.fitxa || []).filter(x => x.valors && x.valors[IDS6[c]] !== undefined).length; return n ? `${nCa(n)} indicadors` : ""; };
+  el.innerHTML = titol + `<p class="font">Revisat el ${dataIso(IDE.generat)} · Font: Idescat, El municipi en xifres</p>` + plegaMun(MUNS4, detall) + separaNota(cosIdescat(MUNS4[0]))[1];
+  activaPlega(el, (c, caixa) => { caixa.innerHTML = separaNota(cosIdescat(c))[0]; });
+  if (typeof normalitzaDates === "function") normalitzaDates(el);
+}
+
 // --- Cursos de català del CPNL (29.11.2026) ---
 // Inscripcions de les persones que viuen a cada municipi; la taxa, per 1.000 habitants.
 function cosCatala(codi) {
@@ -2719,6 +2762,7 @@ async function inicia() {
   if (cal("seguretat")) carregaSeguretat();
   if (cal("entitats")) carregaEntitats();
   if (cal(["renda", "habitatge", "ramaderia", "residus", "escoles", "catala"])) carregaObertes();
+  if (cal("idescat")) carregaIdescat();
   if (cal("turisme")) carregaTurisme();
   if (cal("vehicles")) carregaVehicles();
   if (cal("empreses")) carregaEmpreses();

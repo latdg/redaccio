@@ -1,5 +1,5 @@
 {
-  "actualitzat": "2026-11-29T14:16:00+01:00",
+  "actualitzat": "2026-11-29T18:13:00+01:00",
   "font": "Ministeri de l'Interior (resultados.29neleccionesgenerales.com), passat a mà",
   "avancos": {
     "14:00": {
@@ -37,6 +37,43 @@
         "comunicat": 100,
         "votants": 95,
         "votants2023": 70
+      }
+    },
+    "18:00": {
+      "17022": {
+        "pct": 66.11,
+        "pct2023": 47.39,
+        "comunicat": 100,
+        "votants": 4916,
+        "votants2023": 3432
+      },
+      "17902": {
+        "pct": 66.1,
+        "pct2023": 48.78,
+        "comunicat": 100,
+        "votants": 862,
+        "votants2023": 642
+      },
+      "17057": {
+        "pct": 70.84,
+        "pct2023": 50.45,
+        "comunicat": 100,
+        "votants": 690,
+        "votants2023": 497
+      },
+      "17901": {
+        "pct": 64.67,
+        "pct2023": 46.71,
+        "comunicat": 100,
+        "votants": 681,
+        "votants2023": 469
+      },
+      "17205": {
+        "pct": 61.72,
+        "pct2023": 47.8,
+        "comunicat": 100,
+        "votants": 129,
+        "votants2023": 98
       }
     }
   },

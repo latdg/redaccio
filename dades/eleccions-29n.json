@@ -201,6 +201,68 @@
           "pct": 0.0
         }
       ]
+    },
+    "17057": {
+      "nom": "Corçà",
+      "cens": 974,
+      "votants": 784,
+      "participacio": 80.49,
+      "blanc": 15,
+      "nuls": 8,
+      "valids": 776,
+      "escrutat": 100,
+      "resultats": [
+        {
+          "sigles": "ERC",
+          "vots": 210,
+          "pct": 27.06
+        },
+        {
+          "sigles": "PSC",
+          "vots": 194,
+          "pct": 25.0
+        },
+        {
+          "sigles": "JXCAT",
+          "vots": 161,
+          "pct": 20.74
+        },
+        {
+          "sigles": "VOX",
+          "vots": 68,
+          "pct": 8.76
+        },
+        {
+          "sigles": "PP",
+          "vots": 54,
+          "pct": 6.95
+        },
+        {
+          "sigles": "COMUNS-FRONT AMPLI",
+          "vots": 50,
+          "pct": 6.44
+        },
+        {
+          "sigles": "ALHORA",
+          "vots": 16,
+          "pct": 2.06
+        },
+        {
+          "sigles": "PACMA",
+          "vots": 7,
+          "pct": 0.9
+        },
+        {
+          "sigles": "PCTC",
+          "vots": 1,
+          "pct": 0.12
+        },
+        {
+          "sigles": "FO",
+          "vots": 0,
+          "pct": 0.0
+        }
+      ]
     }
   }
 }

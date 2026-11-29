@@ -507,6 +507,96 @@
           "pct": 1.29
         }
       ]
+    },
+    "17057": {
+      "nom": "Corçà",
+      "cens": 974,
+      "votants": 767,
+      "participacio": 78.74,
+      "paperetes_valides": 749,
+      "paperetes_nules": 18,
+      "paperetes_blanc": 20,
+      "escrutat": 100,
+      "candidats": [
+        {
+          "nom": "Etna Estrems Fayos",
+          "sigles": "ERC-EH BILDU",
+          "vots": 246,
+          "pct": 32.84
+        },
+        {
+          "nom": "Gael Rodríguez Garrido",
+          "sigles": "PSC",
+          "vots": 219,
+          "pct": 29.23
+        },
+        {
+          "nom": "Miquel Reverter Tres",
+          "sigles": "ERC-EH BILDU",
+          "vots": 219,
+          "pct": 29.23
+        },
+        {
+          "nom": "Roser Carré Gonzàlez",
+          "sigles": "ERC-EH BILDU",
+          "vots": 217,
+          "pct": 28.97
+        },
+        {
+          "nom": "Consol Cantenys Arbolí",
+          "sigles": "PSC",
+          "vots": 214,
+          "pct": 28.57
+        },
+        {
+          "nom": "Moisès Tomàs Alcobé",
+          "sigles": "PSC",
+          "vots": 200,
+          "pct": 26.7
+        },
+        {
+          "nom": "Joan Bagué i Roura",
+          "sigles": "JXCAT",
+          "vots": 192,
+          "pct": 25.63
+        },
+        {
+          "nom": "Júlia Barceló i Puig",
+          "sigles": "JXCAT",
+          "vots": 186,
+          "pct": 24.83
+        },
+        {
+          "nom": "Pau Taberner i Pibernat",
+          "sigles": "JXCAT",
+          "vots": 182,
+          "pct": 24.29
+        },
+        {
+          "nom": "Francisco Javier Domínguez García",
+          "sigles": "VOX",
+          "vots": 93,
+          "pct": 12.41
+        },
+        {
+          "nom": "María Carmen Comas Viladot",
+          "sigles": "VOX",
+          "vots": 89,
+          "pct": 11.88
+        },
+        {
+          "nom": "Gerónimo Vargas Henao",
+          "sigles": "VOX",
+          "vots": 86,
+          "pct": 11.48
+        },
+        {
+          "nom": "Bernat Roig Arnau",
+          "sigles": "PCTC",
+          "vots": 7,
+          "pct": 0.93
+        }
+      ]
     }
   }
 }

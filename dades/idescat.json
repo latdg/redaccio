@@ -1,5 +1,5 @@
 {
- "generat": "2026-11-28T23:23:01.337Z",
+ "generat": "2026-11-29T08:00:27.328Z",
  "font": "Idescat, El municipi en xifres (EMEX)",
  "municipis": [
   {
@@ -23,7 +23,7340 @@
    "nom": "Ullastret"
   }
  ],
- "fitxa": [],
+ "llegits": [
+  "170221",
+  "170577",
+  "172057",
+  "179011",
+  "179026"
+ ],
+ "fitxa": [
+  {
+   "tema": "Territori",
+   "taula": "Indicadors geogràfics",
+   "concepte": "Superfície",
+   "unitat": "km²",
+   "font": "",
+   "taulaid": "t176",
+   "concepteid": "f271",
+   "valorcom": "701,68",
+   "valorcat": "32107,98",
+   "valors": {
+    "170221": "20,62",
+    "170577": "16,29",
+    "172057": "11,09",
+    "179011": "99,84",
+    "179026": "50,63"
+   },
+   "periodes": {
+    "170221": "2026 (p)",
+    "170577": "2026 (p)",
+    "172057": "2026 (p)",
+    "179011": "2026 (p)",
+    "179026": "2026 (p)"
+   },
+   "num": {
+    "170221": 20.62,
+    "170577": 16.29,
+    "172057": 11.09,
+    "179011": 99.84,
+    "179026": 50.63
+   },
+   "numcom": 701.68,
+   "numcat": 32107.98
+  },
+  {
+   "tema": "Territori",
+   "taula": "Indicadors geogràfics",
+   "concepte": "Altitud",
+   "unitat": "m",
+   "font": "",
+   "taulaid": "t176",
+   "concepteid": "f258",
+   "valorcom": "",
+   "valorcat": "",
+   "valors": {
+    "170221": "39",
+    "170577": "43",
+    "172057": "49",
+    "179011": "110",
+    "179026": "51"
+   },
+   "periodes": {
+    "170221": "2013",
+    "170577": "2013",
+    "172057": "2013",
+    "179011": "2013",
+    "179026": "2013"
+   },
+   "num": {
+    "170221": 39,
+    "170577": 43,
+    "172057": 49,
+    "179011": 110,
+    "179026": 51
+   },
+   "numcom": null,
+   "numcat": null
+  },
+  {
+   "tema": "Territori",
+   "taula": "Indicadors geogràfics",
+   "concepte": "Longitud",
+   "unitat": "º",
+   "font": "",
+   "taulaid": "t176",
+   "concepteid": "f328",
+   "valorcom": "",
+   "valorcat": "",
+   "valors": {
+    "170221": "3,040422",
+    "170577": "3,018108",
+    "172057": "3,069731",
+    "179011": "2,992761",
+    "179026": "3,056411"
+   },
+   "periodes": {
+    "170221": "2013",
+    "170577": "2013",
+    "172057": "2013",
+    "179011": "2013",
+    "179026": "2013"
+   },
+   "num": {
+    "170221": 3.040422,
+    "170577": 3.018108,
+    "172057": 3.069731,
+    "179011": 2.992761,
+    "179026": 3.056411
+   },
+   "numcom": null,
+   "numcat": null
+  },
+  {
+   "tema": "Territori",
+   "taula": "Indicadors geogràfics",
+   "concepte": "Latitud",
+   "unitat": "º",
+   "font": "",
+   "taulaid": "t176",
+   "concepteid": "f329",
+   "valorcom": "",
+   "valorcat": "",
+   "valors": {
+    "170221": "41,959386",
+    "170577": "41,989114",
+    "172057": "42,001478",
+    "179011": "41,957592",
+    "179026": "41,960731"
+   },
+   "periodes": {
+    "170221": "2013",
+    "170577": "2013",
+    "172057": "2013",
+    "179011": "2013",
+    "179026": "2013"
+   },
+   "num": {
+    "170221": 41.959386,
+    "170577": 41.989114,
+    "172057": 42.001478,
+    "179011": 41.957592,
+    "179026": 41.960731
+   },
+   "numcom": null,
+   "numcat": null
+  },
+  {
+   "tema": "Territori",
+   "taula": "Indicadors geogràfics",
+   "concepte": "Coordenades UTM x",
+   "unitat": "m",
+   "font": "",
+   "taulaid": "t176",
+   "concepteid": "f259",
+   "valorcom": "",
+   "valorcat": "",
+   "valors": {
+    "170221": "503350",
+    "170577": "501500",
+    "172057": "505775",
+    "179011": "499400",
+    "179026": "504675"
+   },
+   "periodes": {
+    "170221": "2013",
+    "170577": "2013",
+    "172057": "2013",
+    "179011": "2013",
+    "179026": "2013"
+   },
+   "num": {
+    "170221": 503350,
+    "170577": 501500,
+    "172057": 505775,
+    "179011": 499400,
+    "179026": 504675
+   },
+   "numcom": null,
+   "numcat": null
+  },
+  {
+   "tema": "Territori",
+   "taula": "Indicadors geogràfics",
+   "concepte": "Coordenades UTM y",
+   "unitat": "m",
+   "font": "",
+   "taulaid": "t176",
+   "concepteid": "f260",
+   "valorcom": "",
+   "valorcat": "",
+   "valors": {
+    "170221": "4645350",
+    "170577": "4648650",
+    "172057": "4650025",
+    "179011": "4645150",
+    "179026": "4645500"
+   },
+   "periodes": {
+    "170221": "2013",
+    "170577": "2013",
+    "172057": "2013",
+    "179011": "2013",
+    "179026": "2013"
+   },
+   "num": {
+    "170221": 4645350,
+    "170577": 4648650,
+    "172057": 4650025,
+    "179011": 4645150,
+    "179026": 4645500
+   },
+   "numcom": null,
+   "numcat": null
+  },
+  {
+   "tema": "Població",
+   "taula": "Densitat de població",
+   "concepte": "Superfície",
+   "unitat": "km²",
+   "font": "",
+   "taulaid": "t192",
+   "concepteid": "f261",
+   "valorcom": "701,68",
+   "valorcat": "32107,98",
+   "valors": {
+    "170221": "20,62",
+    "170577": "16,29",
+    "172057": "11,09",
+    "179011": "99,84",
+    "179026": "50,63"
+   },
+   "periodes": {
+    "170221": "2026 (p)",
+    "170577": "2026 (p)",
+    "172057": "2026 (p)",
+    "179011": "2026 (p)",
+    "179026": "2026 (p)"
+   },
+   "num": {
+    "170221": 20.62,
+    "170577": 16.29,
+    "172057": 11.09,
+    "179011": 99.84,
+    "179026": 50.63
+   },
+   "numcom": 701.68,
+   "numcat": 32107.98
+  },
+  {
+   "tema": "Població",
+   "taula": "Densitat de població",
+   "concepte": "Densitat",
+   "unitat": "hab./km²",
+   "font": "",
+   "taulaid": "t192",
+   "concepteid": "f262",
+   "valorcom": "208,8",
+   "valorcat": "255,6",
+   "valors": {
+    "170221": "570,5",
+    "170577": "77,7",
+    "172057": "22,9",
+    "179011": "13,4",
+    "179026": "35,1"
+   },
+   "periodes": {
+    "170221": "2026 (p)",
+    "170577": "2026 (p)",
+    "172057": "2026 (p)",
+    "179011": "2026 (p)",
+    "179026": "2026 (p)"
+   },
+   "num": {
+    "170221": 570.5,
+    "170577": 77.7,
+    "172057": 22.9,
+    "179011": 13.4,
+    "179026": 35.1
+   },
+   "numcom": 208.8,
+   "numcat": 255.6
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per sexe",
+   "concepte": "Homes",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t195",
+   "concepteid": "f318",
+   "valorcom": "73367",
+   "valorcat": "4057633",
+   "valors": {
+    "170221": "5923",
+    "170577": "646",
+    "172057": "129",
+    "179011": "672",
+    "179026": "865"
+   },
+   "periodes": {
+    "170221": "2026",
+    "170577": "2026",
+    "172057": "2026",
+    "179011": "2026",
+    "179026": "2026"
+   },
+   "num": {
+    "170221": 5923,
+    "170577": 646,
+    "172057": 129,
+    "179011": 672,
+    "179026": 865
+   },
+   "numcom": 73367,
+   "numcat": 4057633
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per sexe",
+   "concepte": "Dones",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t195",
+   "concepteid": "f320",
+   "valorcom": "73142",
+   "valorcat": "4148643",
+   "valors": {
+    "170221": "5840",
+    "170577": "620",
+    "172057": "125",
+    "179011": "669",
+    "179026": "913"
+   },
+   "periodes": {
+    "170221": "2026",
+    "170577": "2026",
+    "172057": "2026",
+    "179011": "2026",
+    "179026": "2026"
+   },
+   "num": {
+    "170221": 5840,
+    "170577": 620,
+    "172057": 125,
+    "179011": 669,
+    "179026": 913
+   },
+   "numcom": 73142,
+   "numcat": 4148643
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per sexe",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t195",
+   "concepteid": "f321",
+   "valorcom": "146509",
+   "valorcat": "8206276",
+   "valors": {
+    "170221": "11763",
+    "170577": "1266",
+    "172057": "254",
+    "179011": "1341",
+    "179026": "1778"
+   },
+   "periodes": {
+    "170221": "2026",
+    "170577": "2026",
+    "172057": "2026",
+    "179011": "2026",
+    "179026": "2026"
+   },
+   "num": {
+    "170221": 11763,
+    "170577": 1266,
+    "172057": 254,
+    "179011": 1341,
+    "179026": 1778
+   },
+   "numcom": 146509,
+   "numcat": 8206276
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat",
+   "concepte": "De 0 a 14 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t25",
+   "concepteid": "f167",
+   "valorcom": "19417",
+   "valorcat": "1079859",
+   "valors": {
+    "170221": "1852",
+    "170577": "193",
+    "172057": "31",
+    "179011": "162",
+    "179026": "246"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1852,
+    "170577": 193,
+    "172057": 31,
+    "179011": 162,
+    "179026": 246
+   },
+   "numcom": 19417,
+   "numcat": 1079859
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat",
+   "concepte": "De 15 a 64 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t25",
+   "concepteid": "f27",
+   "valorcom": "95080",
+   "valorcat": "5442280",
+   "valors": {
+    "170221": "7759",
+    "170577": "761",
+    "172057": "164",
+    "179011": "867",
+    "179026": "1097"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 7759,
+    "170577": 761,
+    "172057": 164,
+    "179011": 867,
+    "179026": 1097
+   },
+   "numcom": 95080,
+   "numcat": 5442280
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat",
+   "concepte": "De 65 a 84 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t25",
+   "concepteid": "f28",
+   "valorcom": "26341",
+   "valorcat": "1356476",
+   "valors": {
+    "170221": "1828",
+    "170577": "287",
+    "172057": "51",
+    "179011": "286",
+    "179026": "400"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1828,
+    "170577": 287,
+    "172057": 51,
+    "179011": 286,
+    "179026": 400
+   },
+   "numcom": 26341,
+   "numcat": 1356476
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat",
+   "concepte": "De 85 anys i més",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t25",
+   "concepteid": "f29",
+   "valorcom": "3980",
+   "valorcat": "245511",
+   "valors": {
+    "170221": "292",
+    "170577": "44",
+    "172057": "6",
+    "179011": "32",
+    "179026": "43"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 292,
+    "170577": 44,
+    "172057": 6,
+    "179011": 32,
+    "179026": 43
+   },
+   "numcom": 3980,
+   "numcat": 245511
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t25",
+   "concepteid": "f171",
+   "valorcom": "144818",
+   "valorcat": "8124126",
+   "valors": {
+    "170221": "11731",
+    "170577": "1285",
+    "172057": "252",
+    "179011": "1347",
+    "179026": "1786"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 11731,
+    "170577": 1285,
+    "172057": 252,
+    "179011": 1347,
+    "179026": 1786
+   },
+   "numcom": 144818,
+   "numcat": 8124126
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Homes",
+   "concepte": "De 0 a 14 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t31",
+   "concepteid": "f176",
+   "valorcom": "9959",
+   "valorcat": "555498",
+   "valors": {
+    "170221": "953",
+    "170577": "119",
+    "172057": "13",
+    "179011": "87",
+    "179026": "125"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 953,
+    "170577": 119,
+    "172057": 13,
+    "179011": 87,
+    "179026": 125
+   },
+   "numcom": 9959,
+   "numcat": 555498
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Homes",
+   "concepte": "De 15 a 64 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t31",
+   "concepteid": "f33",
+   "valorcom": "48461",
+   "valorcat": "2760614",
+   "valors": {
+    "170221": "3977",
+    "170577": "378",
+    "172057": "91",
+    "179011": "445",
+    "179026": "538"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 3977,
+    "170577": 378,
+    "172057": 91,
+    "179011": 445,
+    "179026": 538
+   },
+   "numcom": 48461,
+   "numcat": 2760614
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Homes",
+   "concepte": "De 65 a 84 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t31",
+   "concepteid": "f34",
+   "valorcom": "12438",
+   "valorcat": "608582",
+   "valors": {
+    "170221": "848",
+    "170577": "143",
+    "172057": "24",
+    "179011": "141",
+    "179026": "194"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 848,
+    "170577": 143,
+    "172057": 24,
+    "179011": 141,
+    "179026": 194
+   },
+   "numcom": 12438,
+   "numcat": 608582
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Homes",
+   "concepte": "De 85 anys i més",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t31",
+   "concepteid": "f35",
+   "valorcom": "1376",
+   "valorcat": "82140",
+   "valors": {
+    "170221": "89",
+    "170577": "21",
+    "172057": "3",
+    "179011": "9",
+    "179026": "14"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 89,
+    "170577": 21,
+    "172057": 3,
+    "179011": 9,
+    "179026": 14
+   },
+   "numcom": 1376,
+   "numcat": 82140
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Homes",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t31",
+   "concepteid": "f36",
+   "valorcom": "72234",
+   "valorcat": "4006834",
+   "valors": {
+    "170221": "5867",
+    "170577": "661",
+    "172057": "131",
+    "179011": "682",
+    "179026": "871"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 5867,
+    "170577": 661,
+    "172057": 131,
+    "179011": 682,
+    "179026": 871
+   },
+   "numcom": 72234,
+   "numcat": 4006834
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Dones",
+   "concepte": "De 0 a 14 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t37",
+   "concepteid": "f38",
+   "valorcom": "9458",
+   "valorcat": "524361",
+   "valors": {
+    "170221": "899",
+    "170577": "74",
+    "172057": "18",
+    "179011": "75",
+    "179026": "121"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 899,
+    "170577": 74,
+    "172057": 18,
+    "179011": 75,
+    "179026": 121
+   },
+   "numcom": 9458,
+   "numcat": 524361
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Dones",
+   "concepte": "De 15 a 64 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t37",
+   "concepteid": "f39",
+   "valorcom": "46619",
+   "valorcat": "2681666",
+   "valors": {
+    "170221": "3782",
+    "170577": "383",
+    "172057": "73",
+    "179011": "422",
+    "179026": "559"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 3782,
+    "170577": 383,
+    "172057": 73,
+    "179011": 422,
+    "179026": 559
+   },
+   "numcom": 46619,
+   "numcat": 2681666
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Dones",
+   "concepte": "De 65 a 84 anys",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t37",
+   "concepteid": "f40",
+   "valorcom": "13903",
+   "valorcat": "747894",
+   "valors": {
+    "170221": "980",
+    "170577": "144",
+    "172057": "27",
+    "179011": "145",
+    "179026": "206"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 980,
+    "170577": 144,
+    "172057": 27,
+    "179011": 145,
+    "179026": 206
+   },
+   "numcom": 13903,
+   "numcat": 747894
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Dones",
+   "concepte": "De 85 anys i més",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t37",
+   "concepteid": "f41",
+   "valorcom": "2604",
+   "valorcat": "163371",
+   "valors": {
+    "170221": "203",
+    "170577": "23",
+    "172057": "3",
+    "179011": "23",
+    "179026": "29"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 203,
+    "170577": 23,
+    "172057": 3,
+    "179011": 23,
+    "179026": 29
+   },
+   "numcom": 2604,
+   "numcat": 163371
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per grups d'edat. Dones",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t37",
+   "concepteid": "f42",
+   "valorcom": "72584",
+   "valorcat": "4117292",
+   "valors": {
+    "170221": "5864",
+    "170577": "624",
+    "172057": "121",
+    "179011": "665",
+    "179026": "915"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 5864,
+    "170577": 624,
+    "172057": 121,
+    "179011": 665,
+    "179026": 915
+   },
+   "numcom": 72584,
+   "numcat": 4117292
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per lloc de naixement",
+   "concepte": "Catalunya",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t68",
+   "concepteid": "f69",
+   "valorcom": "88307",
+   "valorcat": "4987842",
+   "valors": {
+    "170221": "7530",
+    "170577": "1074",
+    "172057": "218",
+    "179011": "1040",
+    "179026": "1364"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 7530,
+    "170577": 1074,
+    "172057": 218,
+    "179011": 1040,
+    "179026": 1364
+   },
+   "numcom": 88307,
+   "numcat": 4987842
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per lloc de naixement",
+   "concepte": "Resta d'Espanya",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t68",
+   "concepteid": "f72",
+   "valorcom": "16017",
+   "valorcat": "1097269",
+   "valors": {
+    "170221": "1059",
+    "170577": "101",
+    "172057": "12",
+    "179011": "129",
+    "179026": "142"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1059,
+    "170577": 101,
+    "172057": 12,
+    "179011": 129,
+    "179026": 142
+   },
+   "numcom": 16017,
+   "numcat": 1097269
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per lloc de naixement",
+   "concepte": "Estranger",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t68",
+   "concepteid": "f73",
+   "valorcom": "40494",
+   "valorcat": "2039015",
+   "valors": {
+    "170221": "3142",
+    "170577": "110",
+    "172057": "22",
+    "179011": "178",
+    "179026": "280"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 3142,
+    "170577": 110,
+    "172057": 22,
+    "179011": 178,
+    "179026": 280
+   },
+   "numcom": 40494,
+   "numcat": 2039015
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per lloc de naixement",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t68",
+   "concepteid": "f74",
+   "valorcom": "144818",
+   "valorcat": "8124126",
+   "valors": {
+    "170221": "11731",
+    "170577": "1285",
+    "172057": "252",
+    "179011": "1347",
+    "179026": "1786"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 11731,
+    "170577": 1285,
+    "172057": 252,
+    "179011": 1347,
+    "179026": 1786
+   },
+   "numcom": 144818,
+   "numcat": 8124126
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat",
+   "concepte": "Espanyola",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t75",
+   "concepteid": "f183",
+   "valorcom": "112520",
+   "valorcat": "6601307",
+   "valors": {
+    "170221": "9166",
+    "170577": "1198",
+    "172057": "231",
+    "179011": "1218",
+    "179026": "1545"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 9166,
+    "170577": 1198,
+    "172057": 231,
+    "179011": 1218,
+    "179026": 1545
+   },
+   "numcom": 112520,
+   "numcat": 6601307
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat",
+   "concepte": "Estrangera",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t75",
+   "concepteid": "f184",
+   "valorcom": "32298",
+   "valorcat": "1522819",
+   "valors": {
+    "170221": "2565",
+    "170577": "87",
+    "172057": "21",
+    "179011": "129",
+    "179026": "241"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 2565,
+    "170577": 87,
+    "172057": 21,
+    "179011": 129,
+    "179026": 241
+   },
+   "numcom": 32298,
+   "numcat": 1522819
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t75",
+   "concepteid": "f263",
+   "valorcom": "144818",
+   "valorcat": "8124126",
+   "valors": {
+    "170221": "11731",
+    "170577": "1285",
+    "172057": "252",
+    "179011": "1347",
+    "179026": "1786"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 11731,
+    "170577": 1285,
+    "172057": 252,
+    "179011": 1347,
+    "179026": 1786
+   },
+   "numcom": 144818,
+   "numcat": 8124126
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat. Homes",
+   "concepte": "Espanyola",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t78",
+   "concepteid": "f178",
+   "valorcom": "55593",
+   "valorcat": "3210979",
+   "valors": {
+    "170221": "4501",
+    "170577": "615",
+    "172057": "118",
+    "179011": "614",
+    "179026": "748"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 4501,
+    "170577": 615,
+    "172057": 118,
+    "179011": 614,
+    "179026": 748
+   },
+   "numcom": 55593,
+   "numcat": 3210979
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat. Homes",
+   "concepte": "Estrangera",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t78",
+   "concepteid": "f77",
+   "valorcom": "16641",
+   "valorcat": "795855",
+   "valors": {
+    "170221": "1366",
+    "170577": "46",
+    "172057": "13",
+    "179011": "68",
+    "179026": "123"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1366,
+    "170577": 46,
+    "172057": 13,
+    "179011": 68,
+    "179026": 123
+   },
+   "numcom": 16641,
+   "numcat": 795855
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat. Homes",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t78",
+   "concepteid": "f264",
+   "valorcom": "72234",
+   "valorcat": "4006834",
+   "valors": {
+    "170221": "5867",
+    "170577": "661",
+    "172057": "131",
+    "179011": "682",
+    "179026": "871"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 5867,
+    "170577": 661,
+    "172057": 131,
+    "179011": 682,
+    "179026": 871
+   },
+   "numcom": 72234,
+   "numcat": 4006834
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat. Dones",
+   "concepte": "Espanyola",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t81",
+   "concepteid": "f82",
+   "valorcom": "56927",
+   "valorcat": "3390328",
+   "valors": {
+    "170221": "4665",
+    "170577": "583",
+    "172057": "113",
+    "179011": "604",
+    "179026": "797"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 4665,
+    "170577": 583,
+    "172057": 113,
+    "179011": 604,
+    "179026": 797
+   },
+   "numcom": 56927,
+   "numcat": 3390328
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat. Dones",
+   "concepte": "Estrangera",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t81",
+   "concepteid": "f83",
+   "valorcom": "15657",
+   "valorcat": "726964",
+   "valors": {
+    "170221": "1199",
+    "170577": "41",
+    "172057": "8",
+    "179011": "61",
+    "179026": "118"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1199,
+    "170577": 41,
+    "172057": 8,
+    "179011": 61,
+    "179026": 118
+   },
+   "numcom": 15657,
+   "numcat": 726964
+  },
+  {
+   "tema": "Població",
+   "taula": "Població. Per nacionalitat. Dones",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t81",
+   "concepteid": "f265",
+   "valorcom": "72584",
+   "valorcat": "4117292",
+   "valors": {
+    "170221": "5864",
+    "170577": "624",
+    "172057": "121",
+    "179011": "665",
+    "179026": "915"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 5864,
+    "170577": 624,
+    "172057": 121,
+    "179011": 665,
+    "179026": 915
+   },
+   "numcom": 72584,
+   "numcat": 4117292
+  },
+  {
+   "tema": "Població",
+   "taula": "Població resident a l'estranger a 1 de gener. Per sexe",
+   "concepte": "Homes",
+   "unitat": "",
+   "font": "Idescat, a partir del Padró d'espanyols residents a l'estranger de l'INE.",
+   "taulaid": "t197",
+   "concepteid": "f334",
+   "valorcom": "3848",
+   "valorcat": "218308",
+   "valors": {
+    "170221": "370",
+    "170577": "10",
+    "172057": "9",
+    "179011": "6",
+    "179026": "18"
+   },
+   "periodes": {
+    "170221": "2026",
+    "170577": "2026",
+    "172057": "2026",
+    "179011": "2026",
+    "179026": "2026"
+   },
+   "num": {
+    "170221": 370,
+    "170577": 10,
+    "172057": 9,
+    "179011": 6,
+    "179026": 18
+   },
+   "numcom": 3848,
+   "numcat": 218308
+  },
+  {
+   "tema": "Població",
+   "taula": "Població resident a l'estranger a 1 de gener. Per sexe",
+   "concepte": "Dones",
+   "unitat": "",
+   "font": "Idescat, a partir del Padró d'espanyols residents a l'estranger de l'INE.",
+   "taulaid": "t197",
+   "concepteid": "f335",
+   "valorcom": "3618",
+   "valorcat": "209115",
+   "valors": {
+    "170221": "363",
+    "170577": "12",
+    "172057": "9",
+    "179011": "8",
+    "179026": "12"
+   },
+   "periodes": {
+    "170221": "2026",
+    "170577": "2026",
+    "172057": "2026",
+    "179011": "2026",
+    "179026": "2026"
+   },
+   "num": {
+    "170221": 363,
+    "170577": 12,
+    "172057": 9,
+    "179011": 8,
+    "179026": 12
+   },
+   "numcom": 3618,
+   "numcat": 209115
+  },
+  {
+   "tema": "Població",
+   "taula": "Població resident a l'estranger a 1 de gener. Per sexe",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Padró d'espanyols residents a l'estranger de l'INE.",
+   "taulaid": "t197",
+   "concepteid": "f336",
+   "valorcom": "7466",
+   "valorcat": "427423",
+   "valors": {
+    "170221": "733",
+    "170577": "22",
+    "172057": "18",
+    "179011": "14",
+    "179026": "30"
+   },
+   "periodes": {
+    "170221": "2026",
+    "170577": "2026",
+    "172057": "2026",
+    "179011": "2026",
+    "179026": "2026"
+   },
+   "num": {
+    "170221": 733,
+    "170577": 22,
+    "172057": 18,
+    "179011": 14,
+    "179026": 30
+   },
+   "numcom": 7466,
+   "numcat": 427423
+  },
+  {
+   "tema": "Població",
+   "taula": "Població ETCA (equivalent a temps complet anual)",
+   "concepte": "Població resident",
+   "unitat": "",
+   "font": "Idescat. Estimacions de població estacional (base 2021).",
+   "taulaid": "t198",
+   "concepteid": "f341",
+   "valorcom": "143443",
+   "valorcat": "8012231",
+   "valors": {
+    "170221": "11637",
+    "170577": "1282",
+    "179011": "1323",
+    "179026": "1761"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 11637,
+    "170577": 1282,
+    "179011": 1323,
+    "179026": 1761
+   },
+   "numcom": 143443,
+   "numcat": 8012231
+  },
+  {
+   "tema": "Població",
+   "taula": "Població ETCA (equivalent a temps complet anual)",
+   "concepte": "Població estacional ETCA",
+   "unitat": "",
+   "font": "Idescat. Estimacions de població estacional (base 2021).",
+   "taulaid": "t198",
+   "concepteid": "f342",
+   "valorcom": "48264",
+   "valorcat": "",
+   "valors": {
+    "170221": "-648",
+    "170577": "74",
+    "179011": "63",
+    "179026": "79"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": -648,
+    "170577": 74,
+    "179011": 63,
+    "179026": 79
+   },
+   "numcom": 48264,
+   "numcat": null
+  },
+  {
+   "tema": "Població",
+   "taula": "Població ETCA (equivalent a temps complet anual)",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat. Estimacions de població estacional (base 2021).",
+   "taulaid": "t198",
+   "concepteid": "f343",
+   "valorcom": "191707",
+   "valorcat": "",
+   "valors": {
+    "170221": "10989",
+    "170577": "1356",
+    "179011": "1386",
+    "179026": "1840"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 10989,
+    "170577": 1356,
+    "179011": 1386,
+    "179026": 1840
+   },
+   "numcom": 191707,
+   "numcat": null
+  },
+  {
+   "tema": "Població",
+   "taula": "Població ETCA (equivalent a temps complet anual)",
+   "concepte": "Població ETCA / població resident",
+   "unitat": "%",
+   "font": "Idescat. Estimacions de població estacional (base 2021).",
+   "taulaid": "t198",
+   "concepteid": "f344",
+   "valorcom": "133,6",
+   "valorcat": "",
+   "valors": {
+    "170221": "94,4",
+    "170577": "105,8",
+    "179011": "104,8",
+    "179026": "104,5"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 94.4,
+    "170577": 105.8,
+    "179011": 104.8,
+    "179026": 104.5
+   },
+   "numcom": 133.6,
+   "numcat": null
+  },
+  {
+   "tema": "Població",
+   "taula": "Mobilitat obligada per raó d'estudis no universitaris",
+   "concepte": "Alumnes residents",
+   "unitat": "",
+   "font": "Idescat, a partir de la matrícula del Departament d'Educació.",
+   "taulaid": "t211",
+   "concepteid": "f380",
+   "valorcom": "21105",
+   "valorcat": "1208755",
+   "valors": {
+    "170221": "2095",
+    "170577": "210",
+    "172057": "40",
+    "179011": "170",
+    "179026": "230"
+   },
+   "periodes": {
+    "170221": "Curs 2025/26",
+    "170577": "Curs 2025/26",
+    "172057": "Curs 2025/26",
+    "179011": "Curs 2025/26",
+    "179026": "Curs 2025/26"
+   },
+   "num": {
+    "170221": 2095,
+    "170577": 210,
+    "172057": 40,
+    "179011": 170,
+    "179026": 230
+   },
+   "numcom": 21105,
+   "numcat": 1208755
+  },
+  {
+   "tema": "Població",
+   "taula": "Mobilitat obligada per raó d'estudis no universitaris",
+   "concepte": "Alumnes residents que estudien al mateix municipi",
+   "unitat": "%",
+   "font": "Idescat, a partir de la matrícula del Departament d'Educació.",
+   "taulaid": "t211",
+   "concepteid": "f381",
+   "valorcom": "74,6",
+   "valorcat": "81,0",
+   "valors": {
+    "170221": "84,5",
+    "170577": "47,6",
+    "172057": "37,5",
+    "179011": "32,4",
+    "179026": "43,5"
+   },
+   "periodes": {
+    "170221": "Curs 2025/26",
+    "170577": "Curs 2025/26",
+    "172057": "Curs 2025/26",
+    "179011": "Curs 2025/26",
+    "179026": "Curs 2025/26"
+   },
+   "num": {
+    "170221": 84.5,
+    "170577": 47.6,
+    "172057": 37.5,
+    "179011": 32.4,
+    "179026": 43.5
+   },
+   "numcom": 74.6,
+   "numcat": 81
+  },
+  {
+   "tema": "Població",
+   "taula": "Naixements. Per sexe",
+   "concepte": "Nens",
+   "unitat": "",
+   "font": "Idescat. Estadística de naixements. Moviment natural de la població.",
+   "taulaid": "t164",
+   "concepteid": "f185",
+   "valorcom": "458",
+   "valorcat": "28030",
+   "valors": {
+    "170221": "45",
+    "170577": "5",
+    "172057": "0",
+    "179011": "3",
+    "179026": "8"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 45,
+    "170577": 5,
+    "172057": 0,
+    "179011": 3,
+    "179026": 8
+   },
+   "numcom": 458,
+   "numcat": 28030
+  },
+  {
+   "tema": "Població",
+   "taula": "Naixements. Per sexe",
+   "concepte": "Nenes",
+   "unitat": "",
+   "font": "Idescat. Estadística de naixements. Moviment natural de la població.",
+   "taulaid": "t164",
+   "concepteid": "f186",
+   "valorcom": "398",
+   "valorcat": "26241",
+   "valors": {
+    "170221": "36",
+    "170577": "0",
+    "172057": "1",
+    "179011": "3",
+    "179026": "8"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 36,
+    "170577": 0,
+    "172057": 1,
+    "179011": 3,
+    "179026": 8
+   },
+   "numcom": 398,
+   "numcat": 26241
+  },
+  {
+   "tema": "Població",
+   "taula": "Naixements. Per sexe",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat. Estadística de naixements. Moviment natural de la població.",
+   "taulaid": "t164",
+   "concepteid": "f187",
+   "valorcom": "856",
+   "valorcat": "54271",
+   "valors": {
+    "170221": "81",
+    "170577": "5",
+    "172057": "1",
+    "179011": "6",
+    "179026": "16"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 81,
+    "170577": 5,
+    "172057": 1,
+    "179011": 6,
+    "179026": 16
+   },
+   "numcom": 856,
+   "numcat": 54271
+  },
+  {
+   "tema": "Població",
+   "taula": "Defuncions. Per sexe",
+   "concepte": "Homes",
+   "unitat": "",
+   "font": "Idescat a partir de l'INE, Estadística de defuncions. Moviment natural de la població.",
+   "taulaid": "t165",
+   "concepteid": "f181",
+   "valorcom": "615",
+   "valorcat": "34339",
+   "valors": {
+    "170221": "44",
+    "170577": "10",
+    "172057": "2",
+    "179011": "6",
+    "179026": "5"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 44,
+    "170577": 10,
+    "172057": 2,
+    "179011": 6,
+    "179026": 5
+   },
+   "numcom": 615,
+   "numcat": 34339
+  },
+  {
+   "tema": "Població",
+   "taula": "Defuncions. Per sexe",
+   "concepte": "Dones",
+   "unitat": "",
+   "font": "Idescat a partir de l'INE, Estadística de defuncions. Moviment natural de la població.",
+   "taulaid": "t165",
+   "concepteid": "f182",
+   "valorcom": "589",
+   "valorcat": "34080",
+   "valors": {
+    "170221": "31",
+    "170577": "4",
+    "172057": "3",
+    "179011": "2",
+    "179026": "3"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 31,
+    "170577": 4,
+    "172057": 3,
+    "179011": 2,
+    "179026": 3
+   },
+   "numcom": 589,
+   "numcat": 34080
+  },
+  {
+   "tema": "Població",
+   "taula": "Defuncions. Per sexe",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat a partir de l'INE, Estadística de defuncions. Moviment natural de la població.",
+   "taulaid": "t165",
+   "concepteid": "f188",
+   "valorcom": "1204",
+   "valorcat": "68419",
+   "valors": {
+    "170221": "75",
+    "170577": "14",
+    "172057": "5",
+    "179011": "8",
+    "179026": "8"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 75,
+    "170577": 14,
+    "172057": 5,
+    "179011": 8,
+    "179026": 8
+   },
+   "numcom": 1204,
+   "numcat": 68419
+  },
+  {
+   "tema": "Població",
+   "taula": "Matrimonis",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir de l’Estadística de matrimonis i del Moviment natural de la població, de l'INE.",
+   "taulaid": "t166",
+   "concepteid": "f179",
+   "valorcom": "550",
+   "valorcat": "29796",
+   "valors": {
+    "170221": "43",
+    "170577": "7",
+    "172057": "3",
+    "179011": "9",
+    "179026": "5"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 43,
+    "170577": 7,
+    "172057": 3,
+    "179011": 9,
+    "179026": 5
+   },
+   "numcom": 550,
+   "numcat": 29796
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per grandària de la llar",
+   "concepte": "Una persona",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t97",
+   "concepteid": "f98",
+   "valorcom": "15009",
+   "valorcat": "762624",
+   "valors": {
+    "170221": "1029",
+    "170577": "90",
+    "172057": "21",
+    "179011": "111",
+    "179026": "132"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 1029,
+    "170577": 90,
+    "172057": 21,
+    "179011": 111,
+    "179026": 132
+   },
+   "numcom": 15009,
+   "numcat": 762624
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per grandària de la llar",
+   "concepte": "Dues persones",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t97",
+   "concepteid": "f99",
+   "valorcom": "15027",
+   "valorcat": "871499",
+   "valors": {
+    "170221": "1173",
+    "170577": "150",
+    "172057": "24",
+    "179011": "135",
+    "179026": "186"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 1173,
+    "170577": 150,
+    "172057": 24,
+    "179011": 135,
+    "179026": 186
+   },
+   "numcom": 15027,
+   "numcat": 871499
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per grandària de la llar",
+   "concepte": "Tres persones",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t97",
+   "concepteid": "f100",
+   "valorcom": "10458",
+   "valorcat": "622581",
+   "valors": {
+    "170221": "837",
+    "170577": "87",
+    "172057": "21",
+    "179011": "108",
+    "179026": "132"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 837,
+    "170577": 87,
+    "172057": 21,
+    "179011": 108,
+    "179026": 132
+   },
+   "numcom": 10458,
+   "numcat": 622581
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per grandària de la llar",
+   "concepte": "Quatre persones",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t97",
+   "concepteid": "f101",
+   "valorcom": "8295",
+   "valorcat": "500357",
+   "valors": {
+    "170221": "717",
+    "170577": "99",
+    "172057": "21",
+    "179011": "78",
+    "179026": "120"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 717,
+    "170577": 99,
+    "172057": 21,
+    "179011": 78,
+    "179026": 120
+   },
+   "numcom": 8295,
+   "numcat": 500357
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per grandària de la llar",
+   "concepte": "Cinc persones i més",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t97",
+   "concepteid": "f405",
+   "valorcom": "4821",
+   "valorcat": "232296",
+   "valors": {
+    "170221": "423",
+    "170577": "39",
+    "172057": "9",
+    "179011": "51",
+    "179026": "60"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 423,
+    "170577": 39,
+    "172057": 9,
+    "179011": 51,
+    "179026": 60
+   },
+   "numcom": 4821,
+   "numcat": 232296
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per grandària de la llar",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t97",
+   "concepteid": "f107",
+   "valorcom": "53610",
+   "valorcat": "2989357",
+   "valors": {
+    "170221": "4179",
+    "170577": "468",
+    "172057": "96",
+    "179011": "486",
+    "179026": "633"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 4179,
+    "170577": 468,
+    "172057": 96,
+    "179011": 486,
+    "179026": 633
+   },
+   "numcom": 53610,
+   "numcat": 2989357
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Una persona",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f109",
+   "valorcom": "15006",
+   "valorcat": "762624",
+   "valors": {
+    "170221": "1029",
+    "170577": "90",
+    "179011": "111",
+    "179026": "132"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 1029,
+    "170577": 90,
+    "179011": 111,
+    "179026": 132
+   },
+   "numcom": 15006,
+   "numcat": 762624
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Dues persones o més sense nucli",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f110",
+   "valorcom": "2688",
+   "valorcat": "159150",
+   "valors": {
+    "170221": "207",
+    "170577": "24",
+    "179011": "21",
+    "179026": "30"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 207,
+    "170577": 24,
+    "179011": 21,
+    "179026": 30
+   },
+   "numcom": 2688,
+   "numcat": 159150
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Parella sense fills",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f111",
+   "valorcom": "10074",
+   "valorcat": "597161",
+   "valors": {
+    "170221": "750",
+    "170577": "99",
+    "179011": "99",
+    "179026": "132"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 750,
+    "170577": 99,
+    "179011": 99,
+    "179026": 132
+   },
+   "numcom": 10074,
+   "numcat": 597161
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Parella amb fills",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f112",
+   "valorcom": "16248",
+   "valorcat": "965843",
+   "valors": {
+    "170221": "1437",
+    "170577": "159",
+    "179011": "171",
+    "179026": "216"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 1437,
+    "170577": 159,
+    "179011": 171,
+    "179026": 216
+   },
+   "numcom": 16248,
+   "numcat": 965843
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Pare o mare amb fills",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f113",
+   "valorcom": "7860",
+   "valorcat": "430471",
+   "valors": {
+    "170221": "654",
+    "170577": "72",
+    "179011": "69",
+    "179026": "93"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 654,
+    "170577": 72,
+    "179011": 69,
+    "179026": 93
+   },
+   "numcom": 7860,
+   "numcat": 430471
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Dos nuclis o més",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f114",
+   "valorcom": "1728",
+   "valorcat": "74108",
+   "valors": {
+    "170221": "102",
+    "170577": "27",
+    "179011": "21",
+    "179026": "27"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 102,
+    "170577": 27,
+    "179011": 21,
+    "179026": 27
+   },
+   "numcom": 1728,
+   "numcat": 74108
+  },
+  {
+   "tema": "Població",
+   "taula": "Llars. Per tipus de nucli",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t108",
+   "concepteid": "f115",
+   "valorcom": "53610",
+   "valorcat": "2989357",
+   "valors": {
+    "170221": "4179",
+    "170577": "468",
+    "179011": "489",
+    "179026": "630"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 4179,
+    "170577": 468,
+    "179011": 489,
+    "179026": 630
+   },
+   "numcom": 53610,
+   "numcat": 2989357
+  },
+  {
+   "tema": "Població",
+   "taula": "Migracions internes. Saldos destinació-procedència",
+   "concepte": "Saldo amb Catalunya",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t196",
+   "concepteid": "f322",
+   "valorcom": "180",
+   "valorcat": "",
+   "valors": {
+    "170221": "23",
+    "170577": "10",
+    "172057": "-4",
+    "179011": "27",
+    "179026": "6"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 23,
+    "170577": 10,
+    "172057": -4,
+    "179011": 27,
+    "179026": 6
+   },
+   "numcom": 180,
+   "numcat": null
+  },
+  {
+   "tema": "Població",
+   "taula": "Migracions internes. Saldos destinació-procedència",
+   "concepte": "Saldo amb Espanya",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t196",
+   "concepteid": "f323",
+   "valorcom": "-57",
+   "valorcat": "-6437",
+   "valors": {
+    "170221": "-13",
+    "170577": "1",
+    "172057": "-1",
+    "179011": "0",
+    "179026": "-1"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": -13,
+    "170577": 1,
+    "172057": -1,
+    "179011": 0,
+    "179026": -1
+   },
+   "numcom": -57,
+   "numcat": -6437
+  },
+  {
+   "tema": "Població",
+   "taula": "Migracions internes. Saldos destinació-procedència",
+   "concepte": "Saldo migratori intern",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t196",
+   "concepteid": "f324",
+   "valorcom": "123",
+   "valorcat": "-6437",
+   "valors": {
+    "170221": "10",
+    "170577": "11",
+    "172057": "-5",
+    "179011": "27",
+    "179026": "5"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 10,
+    "170577": 11,
+    "172057": -5,
+    "179011": 27,
+    "179026": 5
+   },
+   "numcom": 123,
+   "numcat": -6437
+  },
+  {
+   "tema": "Població",
+   "taula": "Migracions externes",
+   "concepte": "Immigracions",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t208",
+   "concepteid": "f372",
+   "valorcom": "5046",
+   "valorcat": "276046",
+   "valors": {
+    "170221": "389",
+    "170577": "5",
+    "172057": "2",
+    "179011": "23",
+    "179026": "46"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 389,
+    "170577": 5,
+    "172057": 2,
+    "179011": 23,
+    "179026": 46
+   },
+   "numcom": 5046,
+   "numcat": 276046
+  },
+  {
+   "tema": "Població",
+   "taula": "Migracions externes",
+   "concepte": "Emigracions",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t208",
+   "concepteid": "f373",
+   "valorcom": "3313",
+   "valorcat": "147016",
+   "valors": {
+    "170221": "294",
+    "170577": "10",
+    "172057": "8",
+    "179011": "11",
+    "179026": "17"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 294,
+    "170577": 10,
+    "172057": 8,
+    "179011": 11,
+    "179026": 17
+   },
+   "numcom": 3313,
+   "numcat": 147016
+  },
+  {
+   "tema": "Població",
+   "taula": "Immigracions externes. Per lloc de procedència",
+   "concepte": "Resta de la UE",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t194",
+   "concepteid": "f314",
+   "valorcom": "853",
+   "valorcat": "39385",
+   "valors": {
+    "170221": "53",
+    "170577": "3",
+    "172057": "0",
+    "179011": "4",
+    "179026": "8"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 53,
+    "170577": 3,
+    "172057": 0,
+    "179011": 4,
+    "179026": 8
+   },
+   "numcom": 853,
+   "numcat": 39385
+  },
+  {
+   "tema": "Població",
+   "taula": "Immigracions externes. Per lloc de procedència",
+   "concepte": "Resta del món",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t194",
+   "concepteid": "f316",
+   "valorcom": "4193",
+   "valorcat": "236661",
+   "valors": {
+    "170221": "336",
+    "170577": "2",
+    "172057": "2",
+    "179011": "19",
+    "179026": "38"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 336,
+    "170577": 2,
+    "172057": 2,
+    "179011": 19,
+    "179026": 38
+   },
+   "numcom": 4193,
+   "numcat": 236661
+  },
+  {
+   "tema": "Població",
+   "taula": "Immigracions externes. Per lloc de procedència",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Estadística de migracions i canvis de residència de l'INE.",
+   "taulaid": "t194",
+   "concepteid": "f317",
+   "valorcom": "5046",
+   "valorcat": "276046",
+   "valors": {
+    "170221": "389",
+    "170577": "5",
+    "172057": "2",
+    "179011": "23",
+    "179026": "46"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 389,
+    "170577": 5,
+    "172057": 2,
+    "179011": 23,
+    "179026": 46
+   },
+   "numcom": 5046,
+   "numcat": 276046
+  },
+  {
+   "tema": "Població",
+   "taula": "Creixement de la població",
+   "concepte": "Taxa bruta de natalitat",
+   "unitat": "taxa bruta per 1.000 habitants",
+   "font": "Idescat. Indicadors demogràfics.",
+   "taulaid": "t52",
+   "concepteid": "f330",
+   "valorcom": "5,91",
+   "valorcat": "6,66",
+   "valors": {
+    "170221": "6,90",
+    "170577": "3,89",
+    "172057": "3,97",
+    "179011": "4,45",
+    "179026": "8,96"
+   },
+   "periodes": {
+    "170221": "2025 (p)",
+    "170577": "2025 (p)",
+    "172057": "2025 (p)",
+    "179011": "2025 (p)",
+    "179026": "2025 (p)"
+   },
+   "num": {
+    "170221": 6.9,
+    "170577": 3.89,
+    "172057": 3.97,
+    "179011": 4.45,
+    "179026": 8.96
+   },
+   "numcom": 5.91,
+   "numcat": 6.66
+  },
+  {
+   "tema": "Població",
+   "taula": "Creixement de la població",
+   "concepte": "Taxa bruta de mortalitat",
+   "unitat": "taxa bruta per 1.000 habitants",
+   "font": "Idescat. Indicadors demogràfics.",
+   "taulaid": "t52",
+   "concepteid": "f331",
+   "valorcom": "8,31",
+   "valorcat": "8,39",
+   "valors": {
+    "170221": "8,38",
+    "170577": "5,46",
+    "172057": "11,58",
+    "179011": "13,42",
+    "179026": "10,71"
+   },
+   "periodes": {
+    "170221": "2025 (p)",
+    "170577": "2025 (p)",
+    "172057": "2025 (p)",
+    "179011": "2025 (p)",
+    "179026": "2025 (p)"
+   },
+   "num": {
+    "170221": 8.38,
+    "170577": 5.46,
+    "172057": 11.58,
+    "179011": 13.42,
+    "179026": 10.71
+   },
+   "numcom": 8.31,
+   "numcat": 8.39
+  },
+  {
+   "tema": "Població",
+   "taula": "Creixement de la població",
+   "concepte": "Creixement natural",
+   "unitat": "taxa bruta per 1.000 habitants",
+   "font": "Idescat. Indicadors demogràfics.",
+   "taulaid": "t52",
+   "concepteid": "f54",
+   "valorcom": "-3,17",
+   "valorcat": "-1,70",
+   "valors": {
+    "170221": "-1,28",
+    "170577": "0,00",
+    "172057": "-11,58",
+    "179011": "-11,19",
+    "179026": "-6,20"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": -1.28,
+    "170577": 0,
+    "172057": -11.58,
+    "179011": -11.19,
+    "179026": -6.2
+   },
+   "numcom": -3.17,
+   "numcat": -1.7
+  },
+  {
+   "tema": "Població",
+   "taula": "Creixement de la població",
+   "concepte": "Creixement migratori",
+   "unitat": "taxa bruta per 1.000 habitants",
+   "font": "Idescat. Indicadors demogràfics.",
+   "taulaid": "t52",
+   "concepteid": "f55",
+   "valorcom": "12,88",
+   "valorcat": "15,19",
+   "valors": {
+    "170221": "8,98",
+    "170577": "4,68",
+    "172057": "-42,47",
+    "179011": "29,08",
+    "179026": "19,17"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 8.98,
+    "170577": 4.68,
+    "172057": -42.47,
+    "179011": 29.08,
+    "179026": 19.17
+   },
+   "numcom": 12.88,
+   "numcat": 15.19
+  },
+  {
+   "tema": "Població",
+   "taula": "Creixement de la població",
+   "concepte": "Creixement total",
+   "unitat": "taxa bruta per 1.000 habitants",
+   "font": "Idescat. Indicadors demogràfics.",
+   "taulaid": "t52",
+   "concepteid": "f53",
+   "valorcom": "9,54",
+   "valorcat": "13,87",
+   "valors": {
+    "170221": "8,04",
+    "170577": "2,34",
+    "172057": "-54,05",
+    "179011": "17,90",
+    "179026": "14,09"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 8.04,
+    "170577": 2.34,
+    "172057": -54.05,
+    "179011": 17.9,
+    "179026": 14.09
+   },
+   "numcom": 9.54,
+   "numcat": 13.87
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Població de 2 anys i més. Per coneixement del català",
+   "concepte": "L'entén",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t90",
+   "concepteid": "f91",
+   "valorcom": "121682",
+   "valorcat": "6949344",
+   "valors": {
+    "170221": "9674",
+    "170577": "1229",
+    "172057": "254",
+    "179011": "1206",
+    "179026": "1594"
+   },
+   "periodes": {
+    "170221": "2011",
+    "170577": "2011",
+    "172057": "2011",
+    "179011": "2011",
+    "179026": "2011"
+   },
+   "num": {
+    "170221": 9674,
+    "170577": 1229,
+    "172057": 254,
+    "179011": 1206,
+    "179026": 1594
+   },
+   "numcom": 121682,
+   "numcat": 6949344
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Població de 2 anys i més. Per coneixement del català",
+   "concepte": "El sap parlar",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t90",
+   "concepteid": "f92",
+   "valorcom": "97255",
+   "valorcat": "5345484",
+   "valors": {
+    "170221": "7939",
+    "170577": "1120",
+    "172057": "244",
+    "179011": "1122",
+    "179026": "1510"
+   },
+   "periodes": {
+    "170221": "2011",
+    "170577": "2011",
+    "172057": "2011",
+    "179011": "2011",
+    "179026": "2011"
+   },
+   "num": {
+    "170221": 7939,
+    "170577": 1120,
+    "172057": 244,
+    "179011": 1122,
+    "179026": 1510
+   },
+   "numcom": 97255,
+   "numcat": 5345484
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Població de 2 anys i més. Per coneixement del català",
+   "concepte": "El sap llegir",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t90",
+   "concepteid": "f93",
+   "valorcom": "101989",
+   "valorcat": "5750348",
+   "valors": {
+    "170221": "8008",
+    "170577": "1040",
+    "172057": "243",
+    "179011": "1157",
+    "179026": "1461"
+   },
+   "periodes": {
+    "170221": "2011",
+    "170577": "2011",
+    "172057": "2011",
+    "179011": "2011",
+    "179026": "2011"
+   },
+   "num": {
+    "170221": 8008,
+    "170577": 1040,
+    "172057": 243,
+    "179011": 1157,
+    "179026": 1461
+   },
+   "numcom": 101989,
+   "numcat": 5750348
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Població de 2 anys i més. Per coneixement del català",
+   "concepte": "El sap escriure",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t90",
+   "concepteid": "f94",
+   "valorcom": "75972",
+   "valorcat": "4069219",
+   "valors": {
+    "170221": "6274",
+    "170577": "775",
+    "172057": "202",
+    "179011": "886",
+    "179026": "1182"
+   },
+   "periodes": {
+    "170221": "2011",
+    "170577": "2011",
+    "172057": "2011",
+    "179011": "2011",
+    "179026": "2011"
+   },
+   "num": {
+    "170221": 6274,
+    "170577": 775,
+    "172057": 202,
+    "179011": 886,
+    "179026": 1182
+   },
+   "numcom": 75972,
+   "numcat": 4069219
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Població de 2 anys i més. Per coneixement del català",
+   "concepte": "No l'entén",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t90",
+   "concepteid": "f95",
+   "valorcom": "7089",
+   "valorcat": "356728",
+   "valors": {
+    "170221": "513",
+    "170577": "",
+    "172057": "",
+    "179011": "",
+    "179026": ""
+   },
+   "periodes": {
+    "170221": "2011",
+    "170577": "2011",
+    "172057": "2011",
+    "179011": "2011",
+    "179026": "2011"
+   },
+   "num": {
+    "170221": 513,
+    "170577": null,
+    "172057": null,
+    "179011": null,
+    "179026": null
+   },
+   "numcom": 7089,
+   "numcat": 356728
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Població de 2 anys i més. Per coneixement del català",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t90",
+   "concepteid": "f96",
+   "valorcom": "128771",
+   "valorcat": "7306072",
+   "valors": {
+    "170221": "10188",
+    "170577": "1264",
+    "172057": "262",
+    "179011": "1223",
+    "179026": "1666"
+   },
+   "periodes": {
+    "170221": "2011",
+    "170577": "2011",
+    "172057": "2011",
+    "179011": "2011",
+    "179026": "2011"
+   },
+   "num": {
+    "170221": 10188,
+    "170577": 1264,
+    "172057": 262,
+    "179011": 1223,
+    "179026": 1666
+   },
+   "numcom": 128771,
+   "numcat": 7306072
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Pavellons",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f293",
+   "valorcom": "28",
+   "valorcat": "1032",
+   "valors": {
+    "170221": "3",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 3,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 28,
+   "numcat": 1032
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Pistes poliesportives",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f294",
+   "valorcom": "242",
+   "valorcat": "8414",
+   "valors": {
+    "170221": "12",
+    "170577": "3",
+    "172057": "2",
+    "179011": "3",
+    "179026": "4"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 12,
+    "170577": 3,
+    "172057": 2,
+    "179011": 3,
+    "179026": 4
+   },
+   "numcom": 242,
+   "numcat": 8414
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Camps poliesportius",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f295",
+   "valorcom": "111",
+   "valorcat": "2280",
+   "valors": {
+    "170221": "7",
+    "170577": "2",
+    "172057": "0",
+    "179011": "2",
+    "179026": "2"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 7,
+    "170577": 2,
+    "172057": 0,
+    "179011": 2,
+    "179026": 2
+   },
+   "numcom": 111,
+   "numcat": 2280
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Sales esportives",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f296",
+   "valorcom": "218",
+   "valorcat": "9360",
+   "valors": {
+    "170221": "18",
+    "170577": "3",
+    "172057": "1",
+    "179011": "2",
+    "179026": "1"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 18,
+    "170577": 3,
+    "172057": 1,
+    "179011": 2,
+    "179026": 1
+   },
+   "numcom": 218,
+   "numcat": 9360
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Piscines cobertes",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f301",
+   "valorcom": "31",
+   "valorcat": "1107",
+   "valors": {
+    "170221": "2",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 2,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 31,
+   "numcat": 1107
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Pistes d'atletisme",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f302",
+   "valorcom": "6",
+   "valorcat": "436",
+   "valors": {
+    "170221": "0",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 6,
+   "numcat": 436
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Altres espais",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f299",
+   "valorcom": "1705",
+   "valorcat": "29479",
+   "valors": {
+    "170221": "46",
+    "170577": "20",
+    "172057": "3",
+    "179011": "15",
+    "179026": "27"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 46,
+    "170577": 20,
+    "172057": 3,
+    "179011": 15,
+    "179026": 27
+   },
+   "numcom": 1705,
+   "numcat": 29479
+  },
+  {
+   "tema": "Cultura · Llengua",
+   "taula": "Espais esportius",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Consell Català de l'Esport.",
+   "taulaid": "t175",
+   "concepteid": "f300",
+   "valorcom": "2341",
+   "valorcat": "52108",
+   "valors": {
+    "170221": "88",
+    "170577": "28",
+    "172057": "6",
+    "179011": "22",
+    "179026": "34"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 88,
+    "170577": 28,
+    "172057": 6,
+    "179011": 22,
+    "179026": 34
+   },
+   "numcom": 2341,
+   "numcat": 52108
+  },
+  {
+   "tema": "Educació",
+   "taula": "Població de 15 anys i més. Per nivell de formació assolit",
+   "concepte": "Educació primària o inferior",
+   "unitat": "%",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t215",
+   "concepteid": "f386",
+   "valorcom": "14,9",
+   "valorcat": "12,8",
+   "valors": {
+    "170221": "17,6",
+    "170577": "13,8",
+    "172057": "3,0",
+    "179011": "13,2",
+    "179026": "8,7"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 17.6,
+    "170577": 13.8,
+    "172057": 3,
+    "179011": 13.2,
+    "179026": 8.7
+   },
+   "numcom": 14.9,
+   "numcat": 12.8
+  },
+  {
+   "tema": "Educació",
+   "taula": "Població de 15 anys i més. Per nivell de formació assolit",
+   "concepte": "Primera etapa d’educació secundària",
+   "unitat": "%",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t215",
+   "concepteid": "f387",
+   "valorcom": "32,2",
+   "valorcat": "27,2",
+   "valors": {
+    "170221": "36,1",
+    "170577": "29,2",
+    "172057": "32,2",
+    "179011": "27,7",
+    "179026": "31,3"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 36.1,
+    "170577": 29.2,
+    "172057": 32.2,
+    "179011": 27.7,
+    "179026": 31.3
+   },
+   "numcom": 32.2,
+   "numcat": 27.2
+  },
+  {
+   "tema": "Educació",
+   "taula": "Població de 15 anys i més. Per nivell de formació assolit",
+   "concepte": "Segona etapa d’educació secundària",
+   "unitat": "%",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t215",
+   "concepteid": "f388",
+   "valorcom": "22,6",
+   "valorcat": "23,3",
+   "valors": {
+    "170221": "21,4",
+    "170577": "21,9",
+    "172057": "21,7",
+    "179011": "23,1",
+    "179026": "24,8"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 21.4,
+    "170577": 21.9,
+    "172057": 21.7,
+    "179011": 23.1,
+    "179026": 24.8
+   },
+   "numcom": 22.6,
+   "numcat": 23.3
+  },
+  {
+   "tema": "Educació",
+   "taula": "Població de 15 anys i més. Per nivell de formació assolit",
+   "concepte": "Educació superior",
+   "unitat": "%",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t215",
+   "concepteid": "f389",
+   "valorcom": "30,3",
+   "valorcat": "36,7",
+   "valors": {
+    "170221": "24,8",
+    "170577": "35,1",
+    "172057": "43,0",
+    "179011": "36,0",
+    "179026": "35,2"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 24.8,
+    "170577": 35.1,
+    "172057": 43,
+    "179011": 36,
+    "179026": 35.2
+   },
+   "numcom": 30.3,
+   "numcat": 36.7
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions municipals",
+   "concepte": "Electors",
+   "unitat": "",
+   "font": "Departament d'Acció Exterior i Unió Europea.",
+   "taulaid": "t148",
+   "concepteid": "f266",
+   "valorcom": "95449",
+   "valorcat": "5489975",
+   "valors": {
+    "170221": "7319",
+    "170577": "1017",
+    "172057": "212",
+    "179011": "1024",
+    "179026": "1352"
+   },
+   "periodes": {
+    "170221": "2023",
+    "170577": "2023",
+    "172057": "2023",
+    "179011": "2023",
+    "179026": "2023"
+   },
+   "num": {
+    "170221": 7319,
+    "170577": 1017,
+    "172057": 212,
+    "179011": 1024,
+    "179026": 1352
+   },
+   "numcom": 95449,
+   "numcat": 5489975
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions municipals",
+   "concepte": "Participació",
+   "unitat": "%",
+   "font": "Departament d'Acció Exterior i Unió Europea.",
+   "taulaid": "t148",
+   "concepteid": "f149",
+   "valorcom": "51,8",
+   "valorcat": "54,8",
+   "valors": {
+    "170221": "51,9",
+    "170577": "63,6",
+    "172057": "89,6",
+    "179011": "39,5",
+    "179026": "62,5"
+   },
+   "periodes": {
+    "170221": "2023",
+    "170577": "2023",
+    "172057": "2023",
+    "179011": "2023",
+    "179026": "2023"
+   },
+   "num": {
+    "170221": 51.9,
+    "170577": 63.6,
+    "172057": 89.6,
+    "179011": 39.5,
+    "179026": 62.5
+   },
+   "numcom": 51.8,
+   "numcat": 54.8
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions al Parlament de Catalunya",
+   "concepte": "Electors",
+   "unitat": "",
+   "font": "",
+   "taulaid": "t189",
+   "concepteid": "f267",
+   "valorcom": "92995",
+   "valorcat": "5754952",
+   "valors": {
+    "170221": "7322",
+    "170577": "976",
+    "172057": "201",
+    "179011": "1023",
+    "179026": "1308"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 7322,
+    "170577": 976,
+    "172057": 201,
+    "179011": 1023,
+    "179026": 1308
+   },
+   "numcom": 92995,
+   "numcat": 5754952
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions al Parlament de Catalunya",
+   "concepte": "Participació",
+   "unitat": "%",
+   "font": "",
+   "taulaid": "t189",
+   "concepteid": "f254",
+   "valorcom": "55,5",
+   "valorcat": "54,8",
+   "valors": {
+    "170221": "55,6",
+    "170577": "69,6",
+    "172057": "71,1",
+    "179011": "61,6",
+    "179026": "64,8"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 55.6,
+    "170577": 69.6,
+    "172057": 71.1,
+    "179011": 61.6,
+    "179026": 64.8
+   },
+   "numcom": 55.5,
+   "numcat": 54.8
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions al Congrés dels Diputats",
+   "concepte": "Electors",
+   "unitat": "",
+   "font": "Departament d'Acció Exterior i Unió Europea.",
+   "taulaid": "t190",
+   "concepteid": "f268",
+   "valorcom": "92060",
+   "valorcat": "5703784",
+   "valors": {
+    "170221": "7241",
+    "170577": "985",
+    "172057": "205",
+    "179011": "1004",
+    "179026": "1316"
+   },
+   "periodes": {
+    "170221": "2023",
+    "170577": "2023",
+    "172057": "2023",
+    "179011": "2023",
+    "179026": "2023"
+   },
+   "num": {
+    "170221": 7241,
+    "170577": 985,
+    "172057": 205,
+    "179011": 1004,
+    "179026": 1316
+   },
+   "numcom": 92060,
+   "numcat": 5703784
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions al Congrés dels Diputats",
+   "concepte": "Participació",
+   "unitat": "%",
+   "font": "Departament d'Acció Exterior i Unió Europea.",
+   "taulaid": "t190",
+   "concepteid": "f255",
+   "valorcom": "61,9",
+   "valorcat": "62,1",
+   "valors": {
+    "170221": "61,1",
+    "170577": "69,0",
+    "172057": "65,4",
+    "179011": "64,1",
+    "179026": "66,6"
+   },
+   "periodes": {
+    "170221": "2023",
+    "170577": "2023",
+    "172057": "2023",
+    "179011": "2023",
+    "179026": "2023"
+   },
+   "num": {
+    "170221": 61.1,
+    "170577": 69,
+    "172057": 65.4,
+    "179011": 64.1,
+    "179026": 66.6
+   },
+   "numcom": 61.9,
+   "numcat": 62.1
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions al Parlament Europeu",
+   "concepte": "Participació",
+   "unitat": "%",
+   "font": "Departament de Justícia i Qualitat Democràtica.",
+   "taulaid": "t191",
+   "concepteid": "f256",
+   "valorcom": "38,9",
+   "valorcat": "41,3",
+   "valors": {
+    "170221": "38,6",
+    "170577": "46,2",
+    "172057": "42,2",
+    "179011": "44,1",
+    "179026": "44,3"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 38.6,
+    "170577": 46.2,
+    "172057": 42.2,
+    "179011": 44.1,
+    "179026": 44.3
+   },
+   "numcom": 38.9,
+   "numcat": 41.3
+  },
+  {
+   "tema": "Eleccions",
+   "taula": "Eleccions al Parlament Europeu",
+   "concepte": "Electors",
+   "unitat": "",
+   "font": "Departament de Justícia i Qualitat Democràtica.",
+   "taulaid": "t191",
+   "concepteid": "f269",
+   "valorcom": "96101",
+   "valorcat": "5807185",
+   "valors": {
+    "170221": "7385",
+    "170577": "1000",
+    "172057": "211",
+    "179011": "1047",
+    "179026": "1342"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 7385,
+    "170577": 1000,
+    "172057": 211,
+    "179011": 1047,
+    "179026": 1342
+   },
+   "numcom": 96101,
+   "numcat": 5807185
+  },
+  {
+   "tema": "Treball",
+   "taula": "Població. Per relació amb l'activitat econòmica",
+   "concepte": "Població ocupada",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t56",
+   "concepteid": "f221",
+   "valorcom": "57091",
+   "valorcat": "3498248",
+   "valors": {
+    "170221": "4838",
+    "170577": "586",
+    "179011": "604",
+    "179026": "767"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 4838,
+    "170577": 586,
+    "179011": 604,
+    "179026": 767
+   },
+   "numcom": 57091,
+   "numcat": 3498248
+  },
+  {
+   "tema": "Treball",
+   "taula": "Població. Per relació amb l'activitat econòmica",
+   "concepte": "Població desocupada",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t56",
+   "concepteid": "f222",
+   "valorcom": "4684",
+   "valorcat": "330516",
+   "valors": {
+    "170221": "496",
+    "170577": "29",
+    "179011": "38",
+    "179026": "59"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 496,
+    "170577": 29,
+    "179011": 38,
+    "179026": 59
+   },
+   "numcom": 4684,
+   "numcat": 330516
+  },
+  {
+   "tema": "Treball",
+   "taula": "Població. Per relació amb l'activitat econòmica",
+   "concepte": "Població activa",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t56",
+   "concepteid": "f223",
+   "valorcom": "61775",
+   "valorcat": "3828764",
+   "valors": {
+    "170221": "5334",
+    "170577": "615",
+    "179011": "642",
+    "179026": "826"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 5334,
+    "170577": 615,
+    "179011": 642,
+    "179026": 826
+   },
+   "numcom": 61775,
+   "numcat": 3828764
+  },
+  {
+   "tema": "Treball",
+   "taula": "Població. Per relació amb l'activitat econòmica",
+   "concepte": "Població inactiva",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t56",
+   "concepteid": "f60",
+   "valorcom": "59975",
+   "valorcat": "2993468",
+   "valors": {
+    "170221": "4241",
+    "170577": "455",
+    "179011": "505",
+    "179026": "678"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 4241,
+    "170577": 455,
+    "179011": 505,
+    "179026": 678
+   },
+   "numcom": 59975,
+   "numcat": 2993468
+  },
+  {
+   "tema": "Treball",
+   "taula": "Població. Per relació amb l'activitat econòmica",
+   "concepte": "Població de 16 anys i més",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població anual de l'INE.",
+   "taulaid": "t56",
+   "concepteid": "f224",
+   "valorcom": "121750",
+   "valorcat": "6822232",
+   "valors": {
+    "170221": "9575",
+    "170577": "1070",
+    "179011": "1147",
+    "179026": "1504"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 9575,
+    "170577": 1070,
+    "179011": 1147,
+    "179026": 1504
+   },
+   "numcom": 121750,
+   "numcat": 6822232
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliats a la Seguretat Social segons residència de l'afiliat",
+   "concepte": "Homes",
+   "unitat": "",
+   "font": "Idescat.",
+   "taulaid": "t210",
+   "concepteid": "f378",
+   "valorcom": "34345",
+   "valorcat": "2040645",
+   "valors": {
+    "170221": "2930",
+    "170577": "295",
+    "172057": "80",
+    "179011": "335",
+    "179026": "420"
+   },
+   "periodes": {
+    "170221": "10/2026 (p)",
+    "170577": "10/2026 (p)",
+    "172057": "10/2026 (p)",
+    "179011": "10/2026 (p)",
+    "179026": "10/2026 (p)"
+   },
+   "num": {
+    "170221": 2930,
+    "170577": 295,
+    "172057": 80,
+    "179011": 335,
+    "179026": 420
+   },
+   "numcom": 34345,
+   "numcat": 2040645
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliats a la Seguretat Social segons residència de l'afiliat",
+   "concepte": "Dones",
+   "unitat": "",
+   "font": "Idescat.",
+   "taulaid": "t210",
+   "concepteid": "f379",
+   "valorcom": "28685",
+   "valorcat": "1804505",
+   "valors": {
+    "170221": "2320",
+    "170577": "275",
+    "172057": "50",
+    "179011": "280",
+    "179026": "360"
+   },
+   "periodes": {
+    "170221": "10/2026 (p)",
+    "170577": "10/2026 (p)",
+    "172057": "10/2026 (p)",
+    "179011": "10/2026 (p)",
+    "179026": "10/2026 (p)"
+   },
+   "num": {
+    "170221": 2320,
+    "170577": 275,
+    "172057": 50,
+    "179011": 280,
+    "179026": 360
+   },
+   "numcom": 28685,
+   "numcat": 1804505
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliats a la Seguretat Social segons residència de l'afiliat",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat.",
+   "taulaid": "t210",
+   "concepteid": "f377",
+   "valorcom": "63030",
+   "valorcat": "3845150",
+   "valors": {
+    "170221": "5250",
+    "170577": "570",
+    "172057": "130",
+    "179011": "615",
+    "179026": "780"
+   },
+   "periodes": {
+    "170221": "10/2026 (p)",
+    "170577": "10/2026 (p)",
+    "172057": "10/2026 (p)",
+    "179011": "10/2026 (p)",
+    "179026": "10/2026 (p)"
+   },
+   "num": {
+    "170221": 5250,
+    "170577": 570,
+    "172057": 130,
+    "179011": 615,
+    "179026": 780
+   },
+   "numcom": 63030,
+   "numcat": 3845150
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions a la Seguretat Social segons residència de l'afiliat",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "",
+   "taulaid": "t203",
+   "concepteid": "f363",
+   "valorcom": "65815",
+   "valorcat": "4041900",
+   "valors": {
+    "170221": "5465",
+    "170577": "600",
+    "172057": "140",
+    "179011": "650",
+    "179026": "815"
+   },
+   "periodes": {
+    "170221": "10/2026 (p)",
+    "170577": "10/2026 (p)",
+    "172057": "10/2026 (p)",
+    "179011": "10/2026 (p)",
+    "179026": "10/2026 (p)"
+   },
+   "num": {
+    "170221": 5465,
+    "170577": 600,
+    "172057": 140,
+    "179011": 650,
+    "179026": 815
+   },
+   "numcom": 65815,
+   "numcat": 4041900
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per sectors",
+   "concepte": "Agricultura",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t183",
+   "concepteid": "f273",
+   "valorcom": "200",
+   "valorcat": "12310",
+   "valors": {
+    "170221": "10",
+    "170577": "5",
+    "172057": "0",
+    "179011": "5",
+    "179026": "5"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 10,
+    "170577": 5,
+    "172057": 0,
+    "179011": 5,
+    "179026": 5
+   },
+   "numcom": 200,
+   "numcat": 12310
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per sectors",
+   "concepte": "Indústria",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t183",
+   "concepteid": "f278",
+   "valorcom": "3830",
+   "valorcat": "480000",
+   "valors": {
+    "170221": "160",
+    "170577": "105",
+    "172057": "5",
+    "179011": "260",
+    "179026": "150"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 160,
+    "170577": 105,
+    "172057": 5,
+    "179011": 260,
+    "179026": 150
+   },
+   "numcom": 3830,
+   "numcat": 480000
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per sectors",
+   "concepte": "Construcció",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t183",
+   "concepteid": "f279",
+   "valorcom": "4850",
+   "valorcat": "173425",
+   "valors": {
+    "170221": "400",
+    "170577": "15",
+    "172057": "5",
+    "179011": "15",
+    "179026": "105"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 400,
+    "170577": 15,
+    "172057": 5,
+    "179011": 15,
+    "179026": 105
+   },
+   "numcom": 4850,
+   "numcat": 173425
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per sectors",
+   "concepte": "Serveis",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t183",
+   "concepteid": "f280",
+   "valorcom": "30345",
+   "valorcat": "2630950",
+   "valors": {
+    "170221": "1420",
+    "170577": "520",
+    "172057": "30",
+    "179011": "275",
+    "179026": "405"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 1420,
+    "170577": 520,
+    "172057": 30,
+    "179011": 275,
+    "179026": 405
+   },
+   "numcom": 30345,
+   "numcat": 2630950
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per sectors",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t183",
+   "concepteid": "f282",
+   "valorcom": "39225",
+   "valorcat": "3296690",
+   "valors": {
+    "170221": "1995",
+    "170577": "640",
+    "172057": "45",
+    "179011": "560",
+    "179026": "670"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 1995,
+    "170577": 640,
+    "172057": 45,
+    "179011": 560,
+    "179026": 670
+   },
+   "numcom": 39225,
+   "numcat": 3296690
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim d'autònoms de la S.S. Per sectors",
+   "concepte": "Agricultura",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t184",
+   "concepteid": "f229",
+   "valorcom": "475",
+   "valorcat": "20070",
+   "valors": {
+    "170221": "15",
+    "170577": "20",
+    "172057": "5",
+    "179011": "25",
+    "179026": "30"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 15,
+    "170577": 20,
+    "172057": 5,
+    "179011": 25,
+    "179026": 30
+   },
+   "numcom": 475,
+   "numcat": 20070
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim d'autònoms de la S.S. Per sectors",
+   "concepte": "Indústria",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t184",
+   "concepteid": "f288",
+   "valorcom": "670",
+   "valorcat": "35985",
+   "valors": {
+    "170221": "70",
+    "170577": "15",
+    "172057": "5",
+    "179011": "10",
+    "179026": "35"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 70,
+    "170577": 15,
+    "172057": 5,
+    "179011": 10,
+    "179026": 35
+   },
+   "numcom": 670,
+   "numcat": 35985
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim d'autònoms de la S.S. Per sectors",
+   "concepte": "Construcció",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t184",
+   "concepteid": "f289",
+   "valorcom": "2345",
+   "valorcat": "69890",
+   "valors": {
+    "170221": "175",
+    "170577": "15",
+    "172057": "10",
+    "179011": "30",
+    "179026": "45"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 175,
+    "170577": 15,
+    "172057": 10,
+    "179011": 30,
+    "179026": 45
+   },
+   "numcom": 2345,
+   "numcat": 69890
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim d'autònoms de la S.S. Per sectors",
+   "concepte": "Serveis",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t184",
+   "concepteid": "f290",
+   "valorcom": "9190",
+   "valorcat": "460725",
+   "valors": {
+    "170221": "650",
+    "170577": "90",
+    "172057": "25",
+    "179011": "60",
+    "179026": "140"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 650,
+    "170577": 90,
+    "172057": 25,
+    "179011": 60,
+    "179026": 140
+   },
+   "numcom": 9190,
+   "numcat": 460725
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim d'autònoms de la S.S. Per sectors",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t184",
+   "concepteid": "f291",
+   "valorcom": "12680",
+   "valorcat": "586665",
+   "valors": {
+    "170221": "910",
+    "170577": "145",
+    "172057": "40",
+    "179011": "125",
+    "179026": "250"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 910,
+    "170577": 145,
+    "172057": 40,
+    "179011": 125,
+    "179026": 250
+   },
+   "numcom": 12680,
+   "numcat": 586665
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per grandària del compte",
+   "concepte": "Fins a 9 treballadors",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t185",
+   "concepteid": "f225",
+   "valorcom": "13290",
+   "valorcat": "568790",
+   "valors": {
+    "170221": "785",
+    "170577": "145",
+    "172057": "35",
+    "179011": "100",
+    "179026": "320"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 785,
+    "170577": 145,
+    "172057": 35,
+    "179011": 100,
+    "179026": 320
+   },
+   "numcom": 13290,
+   "numcat": 568790
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per grandària del compte",
+   "concepte": "De 10 a 49 treballadors",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t185",
+   "concepteid": "f284",
+   "valorcom": "13685",
+   "valorcat": "776925",
+   "valors": {
+    "170221": "750",
+    "170577": "165",
+    "172057": "10",
+    "179011": "55",
+    "179026": "210"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 750,
+    "170577": 165,
+    "172057": 10,
+    "179011": 55,
+    "179026": 210
+   },
+   "numcom": 13685,
+   "numcat": 776925
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per grandària del compte",
+   "concepte": "De 50 a 249 treballadors",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t185",
+   "concepteid": "f390",
+   "valorcom": "9475",
+   "valorcat": "794985",
+   "valors": {
+    "170221": "455",
+    "170577": "0",
+    "172057": "0",
+    "179011": "400",
+    "179026": "135"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 455,
+    "170577": 0,
+    "172057": 0,
+    "179011": 400,
+    "179026": 135
+   },
+   "numcom": 9475,
+   "numcat": 794985
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per grandària del compte",
+   "concepte": "De 250 i més treballadors",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t185",
+   "concepteid": "f227",
+   "valorcom": "2775",
+   "valorcat": "1155990",
+   "valors": {
+    "170221": "0",
+    "170577": "330",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 330,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 2775,
+   "numcat": 1155990
+  },
+  {
+   "tema": "Treball",
+   "taula": "Afiliacions al règim general de la S.S. segons ubicació del compte de cotització. Per grandària del compte",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t185",
+   "concepteid": "f286",
+   "valorcom": "39225",
+   "valorcat": "3296690",
+   "valors": {
+    "170221": "1995",
+    "170577": "640",
+    "172057": "45",
+    "179011": "560",
+    "179026": "670"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 1995,
+    "170577": 640,
+    "172057": 45,
+    "179011": 560,
+    "179026": 670
+   },
+   "numcom": 39225,
+   "numcat": 3296690
+  },
+  {
+   "tema": "Treball",
+   "taula": "Comptes de cotització",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir dels fitxers d'afiliacions i comptes de cotització de la Tresoreria General de la Seguretat Social.",
+   "taulaid": "t186",
+   "concepteid": "f239",
+   "valorcom": "5693",
+   "valorcat": "253133",
+   "valors": {
+    "170221": "323",
+    "170577": "58",
+    "172057": "12",
+    "179011": "43",
+    "179026": "127"
+   },
+   "periodes": {
+    "170221": "09/2026 (p)",
+    "170577": "09/2026 (p)",
+    "172057": "09/2026 (p)",
+    "179011": "09/2026 (p)",
+    "179026": "09/2026 (p)"
+   },
+   "num": {
+    "170221": 323,
+    "170577": 58,
+    "172057": 12,
+    "179011": 43,
+    "179026": 127
+   },
+   "numcom": 5693,
+   "numcat": 253133
+  },
+  {
+   "tema": "Treball",
+   "taula": "Pensions contributives de la Seguretat Social. Desembre",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Institut Nacional de la Seguretat Social (INSS) i de l'Institut Social de la Marina (ISM).",
+   "taulaid": "t209",
+   "concepteid": "f375",
+   "valorcom": "29299",
+   "valorcat": "1790548",
+   "valors": {
+    "170221": "2405",
+    "170577": "353",
+    "172057": "59",
+    "179011": "305",
+    "179026": "466"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 2405,
+    "170577": 353,
+    "172057": 59,
+    "179011": 305,
+    "179026": 466
+   },
+   "numcom": 29299,
+   "numcat": 1790548
+  },
+  {
+   "tema": "Treball",
+   "taula": "Pensions contributives de la Seguretat Social. Desembre",
+   "concepte": "Pensió mitjana",
+   "unitat": "euros",
+   "font": "Idescat, a partir de l'Institut Nacional de la Seguretat Social (INSS) i de l'Institut Social de la Marina (ISM).",
+   "taulaid": "t209",
+   "concepteid": "f376",
+   "valorcom": "1189,96",
+   "valorcat": "1384,82",
+   "valors": {
+    "170221": "1157,87",
+    "170577": "1193,75",
+    "172057": "1002,67",
+    "179011": "1188,01",
+    "179026": "1230,98"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1157.87,
+    "170577": 1193.75,
+    "172057": 1002.67,
+    "179011": 1188.01,
+    "179026": 1230.98
+   },
+   "numcom": 1189.96,
+   "numcat": 1384.82
+  },
+  {
+   "tema": "Treball",
+   "taula": "Pensionistes de la Seguretat Social. Per sexe. Desembre",
+   "concepte": "Homes",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Institut Nacional de la Seguretat Social (INSS) i de l'Institut Social de la Marina (ISM).",
+   "taulaid": "t212",
+   "concepteid": "f382",
+   "valorcom": "12604",
+   "valorcat": "754097",
+   "valors": {
+    "170221": "1027",
+    "170577": "164",
+    "172057": "22",
+    "179011": "143",
+    "179026": "205"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1027,
+    "170577": 164,
+    "172057": 22,
+    "179011": 143,
+    "179026": 205
+   },
+   "numcom": 12604,
+   "numcat": 754097
+  },
+  {
+   "tema": "Treball",
+   "taula": "Pensionistes de la Seguretat Social. Per sexe. Desembre",
+   "concepte": "Dones",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Institut Nacional de la Seguretat Social (INSS) i de l'Institut Social de la Marina (ISM).",
+   "taulaid": "t212",
+   "concepteid": "f383",
+   "valorcom": "12947",
+   "valorcat": "819960",
+   "valors": {
+    "170221": "1079",
+    "170577": "144",
+    "172057": "27",
+    "179011": "124",
+    "179026": "204"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 1079,
+    "170577": 144,
+    "172057": 27,
+    "179011": 124,
+    "179026": 204
+   },
+   "numcom": 12947,
+   "numcat": 819960
+  },
+  {
+   "tema": "Treball",
+   "taula": "Pensionistes de la Seguretat Social. Per sexe. Desembre",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir de l'Institut Nacional de la Seguretat Social (INSS) i de l'Institut Social de la Marina (ISM).",
+   "taulaid": "t212",
+   "concepteid": "f384",
+   "valorcom": "25551",
+   "valorcat": "1574057",
+   "valors": {
+    "170221": "2106",
+    "170577": "308",
+    "172057": "49",
+    "179011": "267",
+    "179026": "409"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 2106,
+    "170577": 308,
+    "172057": 49,
+    "179011": 267,
+    "179026": 409
+   },
+   "numcom": 25551,
+   "numcat": 1574057
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sectors",
+   "concepte": "Agricultura",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t188",
+   "concepteid": "f243",
+   "valorcom": "105,9",
+   "valorcat": "4827,0",
+   "valors": {
+    "170221": "22,5",
+    "170577": "0,0",
+    "172057": "0,0",
+    "179011": "0,0",
+    "179026": "0,0"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 22.5,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 105.9,
+   "numcat": 4827
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sectors",
+   "concepte": "Indústria",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t188",
+   "concepteid": "f303",
+   "valorcom": "336,8",
+   "valorcat": "33463,2",
+   "valors": {
+    "170221": "47,3",
+    "170577": "8,0",
+    "172057": "0,0",
+    "179011": "0,0",
+    "179026": "4,3"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 47.3,
+    "170577": 8,
+    "172057": 0,
+    "179011": 0,
+    "179026": 4.3
+   },
+   "numcom": 336.8,
+   "numcat": 33463.2
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sectors",
+   "concepte": "Construcció",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t188",
+   "concepteid": "f304",
+   "valorcom": "494,3",
+   "valorcat": "23241,4",
+   "valors": {
+    "170221": "43,5",
+    "170577": "0,0",
+    "172057": "0,0",
+    "179011": "0,0",
+    "179026": "4,9"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 43.5,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 4.9
+   },
+   "numcom": 494.3,
+   "numcat": 23241.4
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sectors",
+   "concepte": "Serveis",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t188",
+   "concepteid": "f305",
+   "valorcom": "2968,2",
+   "valorcat": "237451,8",
+   "valors": {
+    "170221": "310,6",
+    "170577": "18,5",
+    "172057": "5,0",
+    "179011": "35,2",
+    "179026": "37,5"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 310.6,
+    "170577": 18.5,
+    "172057": 5,
+    "179011": 35.2,
+    "179026": 37.5
+   },
+   "numcom": 2968.2,
+   "numcat": 237451.8
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sectors",
+   "concepte": "Sense ocupació anterior",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t188",
+   "concepteid": "f307",
+   "valorcom": "282,0",
+   "valorcat": "26101,4",
+   "valors": {
+    "170221": "46,5",
+    "170577": "0,0",
+    "172057": "0,0",
+    "179011": "0,0",
+    "179026": "0,0"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 46.5,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 282,
+   "numcat": 26101.4
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sectors",
+   "concepte": "Total",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t188",
+   "concepteid": "f308",
+   "valorcom": "4187,2",
+   "valorcat": "325084,8",
+   "valors": {
+    "170221": "470,4",
+    "170577": "29,3",
+    "172057": "5,2",
+    "179011": "43,6",
+    "179026": "49,8"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 470.4,
+    "170577": 29.3,
+    "172057": 5.2,
+    "179011": 43.6,
+    "179026": 49.8
+   },
+   "numcom": 4187.2,
+   "numcat": 325084.8
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sexe",
+   "concepte": "Homes",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t187",
+   "concepteid": "f240",
+   "valorcom": "1819,2",
+   "valorcat": "136788,3",
+   "valors": {
+    "170221": "211,6",
+    "170577": "11,7",
+    "172057": "",
+    "179011": "13,3",
+    "179026": "22,0"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 211.6,
+    "170577": 11.7,
+    "172057": null,
+    "179011": 13.3,
+    "179026": 22
+   },
+   "numcom": 1819.2,
+   "numcat": 136788.3
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sexe",
+   "concepte": "Dones",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t187",
+   "concepteid": "f241",
+   "valorcom": "2367,9",
+   "valorcat": "188296,0",
+   "valors": {
+    "170221": "258,8",
+    "170577": "17,6",
+    "172057": "",
+    "179011": "30,3",
+    "179026": "27,8"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 258.8,
+    "170577": 17.6,
+    "172057": null,
+    "179011": 30.3,
+    "179026": 27.8
+   },
+   "numcom": 2367.9,
+   "numcat": 188296
+  },
+  {
+   "tema": "Treball",
+   "taula": "Atur registrat. Per sexe",
+   "concepte": "Total",
+   "unitat": "mitjanes anuals",
+   "font": "Departament d'Empresa i Treball.",
+   "taulaid": "t187",
+   "concepteid": "f242",
+   "valorcom": "4187,2",
+   "valorcat": "325084,3",
+   "valors": {
+    "170221": "243,1",
+    "170577": "29,3",
+    "172057": "5,2",
+    "179011": "43,6",
+    "179026": "49,8"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 243.1,
+    "170577": 29.3,
+    "172057": 5.2,
+    "179011": 43.6,
+    "179026": 49.8
+   },
+   "numcom": 4187.2,
+   "numcat": 325084.3
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Lloguer d'habitatges",
+   "concepte": "Contractes de lloguer",
+   "unitat": "",
+   "font": "Incasòl",
+   "taulaid": "t217",
+   "concepteid": "f406",
+   "valorcom": "1685",
+   "valorcat": "108057",
+   "valors": {
+    "170221": "137",
+    "170577": "7",
+    "172057": "6",
+    "179011": "7",
+    "179026": "19"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 137,
+    "170577": 7,
+    "172057": 6,
+    "179011": 7,
+    "179026": 19
+   },
+   "numcom": 1685,
+   "numcat": 108057
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Lloguer d'habitatges",
+   "concepte": "Lloguer mitjà (€/mes)",
+   "unitat": "€/mes",
+   "font": "Incasòl",
+   "taulaid": "t217",
+   "concepteid": "f407",
+   "valorcom": "718,0",
+   "valorcat": "860,7",
+   "valors": {
+    "170221": "534,3",
+    "170577": "725,0",
+    "172057": "1183,3",
+    "179011": "1017,9",
+    "179026": "784,2"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 534.3,
+    "170577": 725,
+    "172057": 1183.3,
+    "179011": 1017.9,
+    "179026": 784.2
+   },
+   "numcom": 718,
+   "numcat": 860.7
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars. Per tipus",
+   "concepte": "Principals",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t116",
+   "concepteid": "f250",
+   "valorcom": "53610",
+   "valorcat": "2989357",
+   "valors": {
+    "170221": "4180",
+    "170577": "469",
+    "172057": "95",
+    "179011": "487",
+    "179026": "632"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 4180,
+    "170577": 469,
+    "172057": 95,
+    "179011": 487,
+    "179026": 632
+   },
+   "numcom": 53610,
+   "numcat": 2989357
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars. Per tipus",
+   "concepte": "No principals",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t116",
+   "concepteid": "f398",
+   "valorcom": "62737",
+   "valorcat": "925770",
+   "valors": {
+    "170221": "922",
+    "170577": "240",
+    "172057": "102",
+    "179011": "295",
+    "179026": "420"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 922,
+    "170577": 240,
+    "172057": 102,
+    "179011": 295,
+    "179026": 420
+   },
+   "numcom": 62737,
+   "numcat": 925770
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars. Per tipus",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t116",
+   "concepteid": "f122",
+   "valorcom": "116347",
+   "valorcat": "3915127",
+   "valors": {
+    "170221": "5102",
+    "170577": "709",
+    "172057": "197",
+    "179011": "782",
+    "179026": "1052"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 5102,
+    "170577": 709,
+    "172057": 197,
+    "179011": 782,
+    "179026": 1052
+   },
+   "numcom": 116347,
+   "numcat": 3915127
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars. Per tipus",
+   "concepte": "Principals (%)",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t116",
+   "concepteid": "f399",
+   "valorcom": "46,1",
+   "valorcat": "76,4",
+   "valors": {
+    "170221": "81,9",
+    "170577": "66,1",
+    "172057": "48,2",
+    "179011": "62,3",
+    "179026": "60,1"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "172057": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 81.9,
+    "170577": 66.1,
+    "172057": 48.2,
+    "179011": 62.3,
+    "179026": 60.1
+   },
+   "numcom": 46.1,
+   "numcat": 76.4
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per règim de tinença",
+   "concepte": "De propietat",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t124",
+   "concepteid": "f126",
+   "valorcom": "36180",
+   "valorcat": "2066591",
+   "valors": {
+    "170221": "2820",
+    "170577": "357",
+    "179011": "342",
+    "179026": "444"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 2820,
+    "170577": 357,
+    "179011": 342,
+    "179026": 444
+   },
+   "numcom": 36180,
+   "numcat": 2066591
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per règim de tinença",
+   "concepte": "De lloguer",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t124",
+   "concepteid": "f128",
+   "valorcom": "11967",
+   "valorcat": "692285",
+   "valors": {
+    "170221": "963",
+    "170577": "69",
+    "179011": "93",
+    "179026": "105"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 963,
+    "170577": 69,
+    "179011": 93,
+    "179026": 105
+   },
+   "numcom": 11967,
+   "numcat": 692285
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per règim de tinença",
+   "concepte": "Altra forma",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t124",
+   "concepteid": "f130",
+   "valorcom": "5466",
+   "valorcat": "230481",
+   "valors": {
+    "170221": "396",
+    "170577": "45",
+    "179011": "54",
+    "179026": "81"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 396,
+    "170577": 45,
+    "179011": 54,
+    "179026": 81
+   },
+   "numcom": 5466,
+   "numcat": 230481
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per règim de tinença",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t124",
+   "concepteid": "f131",
+   "valorcom": "53610",
+   "valorcat": "2989357",
+   "valors": {
+    "170221": "4179",
+    "170577": "468",
+    "179011": "486",
+    "179026": "633"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 4179,
+    "170577": 468,
+    "179011": 486,
+    "179026": 633
+   },
+   "numcom": 53610,
+   "numcat": 2989357
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per règim de tinença",
+   "concepte": "De lloguer (%)",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t124",
+   "concepteid": "f401",
+   "valorcom": "22,3",
+   "valorcat": "23,2",
+   "valors": {
+    "170221": "23,0",
+    "170577": "14,7",
+    "179011": "19,1",
+    "179026": "16,6"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 23,
+    "170577": 14.7,
+    "179011": 19.1,
+    "179026": 16.6
+   },
+   "numcom": 22.3,
+   "numcat": 23.2
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "Fins a 45 m²",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f402",
+   "valorcom": "3366",
+   "valorcat": "270604",
+   "valors": {
+    "170221": "129",
+    "170577": "3",
+    "179011": "6",
+    "179026": "9"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 129,
+    "170577": 3,
+    "179011": 6,
+    "179026": 9
+   },
+   "numcom": 3366,
+   "numcat": 270604
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "De 46 a 60 m²",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f403",
+   "valorcom": "6870",
+   "valorcat": "657547",
+   "valors": {
+    "170221": "474",
+    "170577": "6",
+    "179011": "12",
+    "179026": "45"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 474,
+    "170577": 6,
+    "179011": 12,
+    "179026": 45
+   },
+   "numcom": 6870,
+   "numcat": 657547
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "De 61 a 90 m²",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f190",
+   "valorcom": "17664",
+   "valorcat": "1181950",
+   "valors": {
+    "170221": "1788",
+    "170577": "159",
+    "179011": "72",
+    "179026": "102"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 1788,
+    "170577": 159,
+    "179011": 72,
+    "179026": 102
+   },
+   "numcom": 17664,
+   "numcat": 1181950
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "De 91 a 120 m²",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f191",
+   "valorcom": "9687",
+   "valorcat": "443055",
+   "valors": {
+    "170221": "897",
+    "170577": "96",
+    "179011": "99",
+    "179026": "141"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 897,
+    "170577": 96,
+    "179011": 99,
+    "179026": 141
+   },
+   "numcom": 9687,
+   "numcat": 443055
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "Més de 120 m²",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f192",
+   "valorcom": "12630",
+   "valorcat": "403659",
+   "valors": {
+    "170221": "876",
+    "170577": "195",
+    "179011": "285",
+    "179026": "330"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 876,
+    "170577": 195,
+    "179011": 285,
+    "179026": 330
+   },
+   "numcom": 12630,
+   "numcat": 403659
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "No hi consta",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f404",
+   "valorcom": "3387",
+   "valorcat": "32542",
+   "valors": {
+    "170221": "21",
+    "170577": "9",
+    "179011": "3",
+    "179026": "6"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 21,
+    "170577": 9,
+    "179011": 3,
+    "179026": 6
+   },
+   "numcom": 3387,
+   "numcat": 32542
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Habitatges familiars principals. Per superfície útil",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens de població i habitatges de l'INE.",
+   "taulaid": "t177",
+   "concepteid": "f193",
+   "valorcom": "53610",
+   "valorcat": "2989357",
+   "valors": {
+    "170221": "4179",
+    "170577": "471",
+    "179011": "486",
+    "179026": "630"
+   },
+   "periodes": {
+    "170221": "2021",
+    "170577": "2021",
+    "179011": "2021",
+    "179026": "2021"
+   },
+   "num": {
+    "170221": 4179,
+    "170577": 471,
+    "179011": 486,
+    "179026": 630
+   },
+   "numcom": 53610,
+   "numcat": 2989357
+  },
+  {
+   "tema": "Qualitat de vida",
+   "taula": "Índex socioeconòmic territorial (IST). Índex Catalunya=100",
+   "concepte": "Índex socioeconòmic territorial",
+   "unitat": "índex Catalunya=100",
+   "font": "Idescat. Índex socioeconòmic territorial.",
+   "taulaid": "t213",
+   "concepteid": "f385",
+   "valorcom": "90,5",
+   "valorcat": "100,0",
+   "valors": {
+    "170221": "85,3",
+    "170577": "107,4",
+    "172057": "118,4",
+    "179011": "104,7",
+    "179026": "105,5"
+   },
+   "periodes": {
+    "170221": "2024 (p)",
+    "170577": "2024 (p)",
+    "172057": "2024 (p)",
+    "179011": "2024 (p)",
+    "179026": "2024 (p)"
+   },
+   "num": {
+    "170221": 85.3,
+    "170577": 107.4,
+    "172057": 118.4,
+    "179011": 104.7,
+    "179026": 105.5
+   },
+   "numcom": 90.5,
+   "numcat": 100
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Producte interior brut",
+   "concepte": "PIB",
+   "unitat": "milions €",
+   "font": "Idescat.",
+   "taulaid": "t1",
+   "concepteid": "f2",
+   "valorcom": "3898,6",
+   "valorcat": "296476,8",
+   "valors": {
+    "170221": "234,8"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 234.8
+   },
+   "numcom": 3898.6,
+   "numcat": 296476.8
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Producte interior brut",
+   "concepte": "PIB per habitant",
+   "unitat": "€",
+   "font": "Idescat.",
+   "taulaid": "t1",
+   "concepteid": "f3",
+   "valorcom": "27379",
+   "valorcat": "37259",
+   "valors": {
+    "170221": "20421"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 20421
+   },
+   "numcom": 27379,
+   "numcat": 37259
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Producte interior brut",
+   "concepte": "PIB per habitant",
+   "unitat": "índex Catalunya=100",
+   "font": "Idescat.",
+   "taulaid": "t1",
+   "concepteid": "f4",
+   "valorcom": "73,5",
+   "valorcat": "100,0",
+   "valors": {
+    "170221": "54,8"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 54.8
+   },
+   "numcom": 73.5,
+   "numcat": 100
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Valor afegit brut. Per sectors",
+   "concepte": "Agricultura",
+   "unitat": "milions €",
+   "font": "Idescat.",
+   "taulaid": "t178",
+   "concepteid": "f194",
+   "valorcom": "68,6",
+   "valorcat": "2177,7",
+   "valors": {
+    "170221": "0,6"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 0.6
+   },
+   "numcom": 68.6,
+   "numcat": 2177.7
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Valor afegit brut. Per sectors",
+   "concepte": "Indústria",
+   "unitat": "milions €",
+   "font": "Idescat.",
+   "taulaid": "t178",
+   "concepteid": "f195",
+   "valorcom": "299,3",
+   "valorcat": "52200,0",
+   "valors": {
+    "170221": "11,2"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 11.2
+   },
+   "numcom": 299.3,
+   "numcat": 52200
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Valor afegit brut. Per sectors",
+   "concepte": "Construcció",
+   "unitat": "milions €",
+   "font": "Idescat.",
+   "taulaid": "t178",
+   "concepteid": "f196",
+   "valorcom": "375,1",
+   "valorcat": "13500,6",
+   "valors": {
+    "170221": "28,2"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 28.2
+   },
+   "numcom": 375.1,
+   "numcat": 13500.6
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Valor afegit brut. Per sectors",
+   "concepte": "Serveis",
+   "unitat": "milions €",
+   "font": "Idescat.",
+   "taulaid": "t178",
+   "concepteid": "f197",
+   "valorcom": "2835,2",
+   "valorcat": "204236,1",
+   "valors": {
+    "170221": "175,6"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 175.6
+   },
+   "numcom": 2835.2,
+   "numcat": 204236.1
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Valor afegit brut. Per sectors",
+   "concepte": "Total",
+   "unitat": "milions €",
+   "font": "Idescat.",
+   "taulaid": "t178",
+   "concepteid": "f251",
+   "valorcom": "3578,3",
+   "valorcat": "272114,4",
+   "valors": {
+    "170221": "215,5"
+   },
+   "periodes": {
+    "170221": "2023 (p)"
+   },
+   "num": {
+    "170221": 215.5
+   },
+   "numcom": 3578.3,
+   "numcat": 272114.4
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Renda disponible bruta de les llars",
+   "concepte": "RFDB",
+   "unitat": "milers €",
+   "font": "Idescat.",
+   "taulaid": "t5",
+   "concepteid": "f6",
+   "valorcom": "2501501",
+   "valorcat": "165424076",
+   "valors": {
+    "170221": "191339",
+    "170577": "27414",
+    "179011": "31622",
+    "179026": "36393"
+   },
+   "periodes": {
+    "170221": "2023 (p)",
+    "170577": "2023 (p)",
+    "179011": "2023 (p)",
+    "179026": "2023 (p)"
+   },
+   "num": {
+    "170221": 191339,
+    "170577": 27414,
+    "179011": 31622,
+    "179026": 36393
+   },
+   "numcom": 2501501,
+   "numcat": 165424076
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Renda disponible bruta de les llars",
+   "concepte": "RFDB per habitant",
+   "unitat": "€",
+   "font": "Idescat.",
+   "taulaid": "t5",
+   "concepteid": "f7",
+   "valorcom": "17567",
+   "valorcat": "20789",
+   "valors": {
+    "170221": "16638",
+    "170577": "21301",
+    "179011": "23866",
+    "179026": "20713"
+   },
+   "periodes": {
+    "170221": "2023 (p)",
+    "170577": "2023 (p)",
+    "179011": "2023 (p)",
+    "179026": "2023 (p)"
+   },
+   "num": {
+    "170221": 16638,
+    "170577": 21301,
+    "179011": 23866,
+    "179026": 20713
+   },
+   "numcom": 17567,
+   "numcat": 20789
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Renda disponible bruta de les llars",
+   "concepte": "RFDB per habitant",
+   "unitat": "índex Catalunya=100",
+   "font": "Idescat.",
+   "taulaid": "t5",
+   "concepteid": "f8",
+   "valorcom": "84,5",
+   "valorcat": "100,0",
+   "valors": {
+    "170221": "80,0",
+    "170577": "102,5",
+    "179011": "114,8",
+    "179026": "99,6"
+   },
+   "periodes": {
+    "170221": "2023 (p)",
+    "170577": "2023 (p)",
+    "179011": "2023 (p)",
+    "179026": "2023 (p)"
+   },
+   "num": {
+    "170221": 80,
+    "170577": 102.5,
+    "179011": 114.8,
+    "179026": 99.6
+   },
+   "numcom": 84.5,
+   "numcat": 100
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Impost sobre la renda de les persones físiques (IRPF)",
+   "concepte": "Base imposable general per declarant",
+   "unitat": "euros",
+   "font": "Idescat, a partir de l'Agència Estatal d'Administració Tributària.",
+   "taulaid": "t9",
+   "concepteid": "f10",
+   "valorcom": "25732",
+   "valorcat": "29272",
+   "valors": {
+    "170221": "22657",
+    "170577": "26311",
+    "172057": "110953",
+    "179011": "28252",
+    "179026": "31327"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 22657,
+    "170577": 26311,
+    "172057": 110953,
+    "179011": 28252,
+    "179026": 31327
+   },
+   "numcom": 25732,
+   "numcat": 29272
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Impost sobre la renda de les persones físiques (IRPF)",
+   "concepte": "Quota resultant de l'autoliquidació per declarant",
+   "unitat": "euros",
+   "font": "Idescat, a partir de l'Agència Estatal d'Administració Tributària.",
+   "taulaid": "t9",
+   "concepteid": "f11",
+   "valorcom": "7945",
+   "valorcat": "9033",
+   "valors": {
+    "170221": "6139",
+    "170577": "7802",
+    "172057": "59636",
+    "179011": "10336",
+    "179026": "11684"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 6139,
+    "170577": 7802,
+    "172057": 59636,
+    "179011": 10336,
+    "179026": 11684
+   },
+   "numcom": 7945,
+   "numcat": 9033
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Impost de béns immobles urbans (IBI)",
+   "concepte": "Nombre de rebuts",
+   "unitat": "",
+   "font": "Idescat, a partir de la Direcció General del Cadastre.",
+   "taulaid": "t179",
+   "concepteid": "f198",
+   "valorcom": "178456",
+   "valorcat": "6004904",
+   "valors": {
+    "170221": "8167",
+    "170577": "890",
+    "172057": "226",
+    "179011": "672",
+    "179026": "1517"
+   },
+   "periodes": {
+    "170221": "2025 (p)",
+    "170577": "2025 (p)",
+    "172057": "2025 (p)",
+    "179011": "2025 (p)",
+    "179026": "2025 (p)"
+   },
+   "num": {
+    "170221": 8167,
+    "170577": 890,
+    "172057": 226,
+    "179011": 672,
+    "179026": 1517
+   },
+   "numcom": 178456,
+   "numcat": 6004904
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Impost de béns immobles urbans (IBI)",
+   "concepte": "Base imposable",
+   "unitat": "milers €",
+   "font": "Idescat, a partir de la Direcció General del Cadastre.",
+   "taulaid": "t179",
+   "concepteid": "f199",
+   "valorcom": "10704853",
+   "valorcat": "412260886",
+   "valors": {
+    "170221": "364906",
+    "170577": "68294",
+    "172057": "17754",
+    "179011": "60631",
+    "179026": "209303"
+   },
+   "periodes": {
+    "170221": "2025 (p)",
+    "170577": "2025 (p)",
+    "172057": "2025 (p)",
+    "179011": "2025 (p)",
+    "179026": "2025 (p)"
+   },
+   "num": {
+    "170221": 364906,
+    "170577": 68294,
+    "172057": 17754,
+    "179011": 60631,
+    "179026": 209303
+   },
+   "numcom": 10704853,
+   "numcat": 412260886
+  },
+  {
+   "tema": "Macromagnituds · Finances públiques",
+   "taula": "Impost de béns immobles urbans (IBI)",
+   "concepte": "Quota íntegra",
+   "unitat": "€",
+   "font": "Idescat, a partir de la Direcció General del Cadastre.",
+   "taulaid": "t179",
+   "concepteid": "f200",
+   "valorcom": "98630715",
+   "valorcat": "3201405665",
+   "valors": {
+    "170221": "3247819",
+    "170577": "443912",
+    "172057": "106348",
+    "179011": "333469",
+    "179026": "1262936"
+   },
+   "periodes": {
+    "170221": "2025 (p)",
+    "170577": "2025 (p)",
+    "172057": "2025 (p)",
+    "179011": "2025 (p)",
+    "179026": "2025 (p)"
+   },
+   "num": {
+    "170221": 3247819,
+    "170577": 443912,
+    "172057": 106348,
+    "179011": 333469,
+    "179026": 1262936
+   },
+   "numcom": 98630715,
+   "numcat": 3201405665
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Superfície agrícola utilitzada (SAU)",
+   "concepte": "Terres llaurades",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t132",
+   "concepteid": "f133",
+   "valorcom": "21181",
+   "valorcat": "800833",
+   "valors": {
+    "170221": "400",
+    "170577": "1290",
+    "172057": "681",
+    "179011": "1372",
+    "179026": "1255"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 400,
+    "170577": 1290,
+    "172057": 681,
+    "179011": 1372,
+    "179026": 1255
+   },
+   "numcom": 21181,
+   "numcat": 800833
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Superfície agrícola utilitzada (SAU)",
+   "concepte": "Pastures permanents",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t132",
+   "concepteid": "f134",
+   "valorcom": "303",
+   "valorcat": "291383",
+   "valors": {
+    "170221": "1",
+    "170577": "1",
+    "172057": "0",
+    "179011": "14",
+    "179026": "2"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 1,
+    "170577": 1,
+    "172057": 0,
+    "179011": 14,
+    "179026": 2
+   },
+   "numcom": 303,
+   "numcat": 291383
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Superfície agrícola utilitzada (SAU)",
+   "concepte": "Total",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t132",
+   "concepteid": "f345",
+   "valorcom": "21484",
+   "valorcat": "1092215",
+   "valors": {
+    "170221": "401",
+    "170577": "1291",
+    "172057": "681",
+    "179011": "1386",
+    "179026": "1257"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 401,
+    "170577": 1291,
+    "172057": 681,
+    "179011": 1386,
+    "179026": 1257
+   },
+   "numcom": 21484,
+   "numcat": 1092215
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Cereals per a gra",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f391",
+   "valorcom": "12185",
+   "valorcat": "360408",
+   "valors": {
+    "170221": "264",
+    "170577": "895",
+    "172057": "401",
+    "179011": "713",
+    "179026": "781"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 264,
+    "170577": 895,
+    "172057": 401,
+    "179011": 713,
+    "179026": 781
+   },
+   "numcom": 12185,
+   "numcat": 360408
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Conreus collits en verd",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f392",
+   "valorcom": "3862",
+   "valorcat": "79907",
+   "valors": {
+    "170221": "66",
+    "170577": "118",
+    "172057": "82",
+    "179011": "400",
+    "179026": "262"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 66,
+    "170577": 118,
+    "172057": 82,
+    "179011": 400,
+    "179026": 262
+   },
+   "numcom": 3862,
+   "numcat": 79907
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Altres conreus herbacis",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f393",
+   "valorcom": "2194",
+   "valorcat": "48347",
+   "valors": {
+    "170221": "56",
+    "170577": "227",
+    "172057": "140",
+    "179011": "151",
+    "179026": "99"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 56,
+    "170577": 227,
+    "172057": 140,
+    "179011": 151,
+    "179026": 99
+   },
+   "numcom": 2194,
+   "numcat": 48347
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Guarets",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f346",
+   "valorcom": "824",
+   "valorcat": "38416",
+   "valors": {
+    "170221": "4",
+    "170577": "32",
+    "172057": "40",
+    "179011": "45",
+    "179026": "43"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 4,
+    "170577": 32,
+    "172057": 40,
+    "179011": 45,
+    "179026": 43
+   },
+   "numcom": 824,
+   "numcat": 38416
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Fruiters a l’aire lliure",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f347",
+   "valorcom": "1361",
+   "valorcat": "106030",
+   "valors": {
+    "170221": "0",
+    "170577": "1",
+    "172057": "0",
+    "179011": "34",
+    "179026": "1"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 1,
+    "172057": 0,
+    "179011": 34,
+    "179026": 1
+   },
+   "numcom": 1361,
+   "numcat": 106030
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Olivera",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f348",
+   "valorcom": "409",
+   "valorcat": "100123",
+   "valors": {
+    "170221": "6",
+    "170577": "5",
+    "172057": "16",
+    "179011": "15",
+    "179026": "44"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 6,
+    "170577": 5,
+    "172057": 16,
+    "179011": 15,
+    "179026": 44
+   },
+   "numcom": 409,
+   "numcat": 100123
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Vinya",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f349",
+   "valorcom": "237",
+   "valorcat": "59533",
+   "valors": {
+    "170221": "2",
+    "170577": "2",
+    "172057": "0",
+    "179011": "12",
+    "179026": "17"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 2,
+    "170577": 2,
+    "172057": 0,
+    "179011": 12,
+    "179026": 17
+   },
+   "numcom": 237,
+   "numcat": 59533
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Altres conreus llenyosos",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f350",
+   "valorcom": "92",
+   "valorcat": "7111",
+   "valors": {
+    "170221": "0",
+    "170577": "8",
+    "172057": "0",
+    "179011": "1",
+    "179026": "8"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 8,
+    "172057": 0,
+    "179011": 1,
+    "179026": 8
+   },
+   "numcom": 92,
+   "numcat": 7111
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Conreus en hivernacle",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f394",
+   "valorcom": "11",
+   "valorcat": "752",
+   "valors": {
+    "170221": "0",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 11,
+   "numcat": 752
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Horts per a consum propi",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f395",
+   "valorcom": "5",
+   "valorcat": "206",
+   "valors": {
+    "170221": "0",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 5,
+   "numcat": 206
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Terres llaurades. Per tipus de conreu",
+   "concepte": "Total",
+   "unitat": "hectàrees",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t199",
+   "concepteid": "f351",
+   "valorcom": "21181",
+   "valorcat": "800833",
+   "valors": {
+    "170221": "400",
+    "170577": "1290",
+    "172057": "681",
+    "179011": "1372",
+    "179026": "1255"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 400,
+    "170577": 1290,
+    "172057": 681,
+    "179011": 1372,
+    "179026": 1255
+   },
+   "numcom": 21181,
+   "numcat": 800833
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Explotacions agràries",
+   "concepte": "Explotacions amb SAU",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t216",
+   "concepteid": "f396",
+   "valorcom": "823",
+   "valorcat": "53903",
+   "valors": {
+    "170221": "21",
+    "170577": "43",
+    "172057": "26",
+    "179011": "52",
+    "179026": "66"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 21,
+    "170577": 43,
+    "172057": 26,
+    "179011": 52,
+    "179026": 66
+   },
+   "numcom": 823,
+   "numcat": 53903
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Explotacions agràries",
+   "concepte": "Explotacions amb ramaderia",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t216",
+   "concepteid": "f397",
+   "valorcom": "261",
+   "valorcat": "10890",
+   "valors": {
+    "170221": "10",
+    "170577": "20",
+    "172057": "4",
+    "179011": "23",
+    "179026": "27"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 10,
+    "170577": 20,
+    "172057": 4,
+    "179011": 23,
+    "179026": 27
+   },
+   "numcom": 261,
+   "numcat": 10890
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Bovins",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f141",
+   "valorcom": "9931",
+   "valorcat": "676097",
+   "valors": {
+    "170221": "0",
+    "170577": "583",
+    "172057": "0",
+    "179011": "2217",
+    "179026": "824"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 583,
+    "172057": 0,
+    "179011": 2217,
+    "179026": 824
+   },
+   "numcom": 9931,
+   "numcat": 676097
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Ovins",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f142",
+   "valorcom": "20720",
+   "valorcat": "488771",
+   "valors": {
+    "170221": "783",
+    "170577": "1928",
+    "172057": "",
+    "179011": "1389",
+    "179026": "1874"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 783,
+    "170577": 1928,
+    "172057": null,
+    "179011": 1389,
+    "179026": 1874
+   },
+   "numcom": 20720,
+   "numcat": 488771
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Cabrum",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f252",
+   "valorcom": "2332",
+   "valorcat": "69820",
+   "valors": {
+    "170221": "",
+    "170577": "368",
+    "172057": "",
+    "179011": "140",
+    "179026": "66"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": null,
+    "170577": 368,
+    "172057": null,
+    "179011": 140,
+    "179026": 66
+   },
+   "numcom": 2332,
+   "numcat": 69820
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Porcins",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f144",
+   "valorcom": "119407",
+   "valorcat": "8192796",
+   "valors": {
+    "170221": "5113",
+    "170577": "19278",
+    "172057": "",
+    "179011": "3661",
+    "179026": "28515"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 5113,
+    "170577": 19278,
+    "172057": null,
+    "179011": 3661,
+    "179026": 28515
+   },
+   "numcom": 119407,
+   "numcat": 8192796
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Aviram",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f145",
+   "valorcom": "531485",
+   "valorcat": "42544012",
+   "valors": {
+    "170221": "",
+    "170577": "519",
+    "172057": "",
+    "179011": "172702",
+    "179026": "59357"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": null,
+    "170577": 519,
+    "172057": null,
+    "179011": 172702,
+    "179026": 59357
+   },
+   "numcom": 531485,
+   "numcat": 42544012
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Conilles mares",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f146",
+   "valorcom": "868",
+   "valorcat": "138400",
+   "valors": {
+    "170221": "",
+    "170577": "",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": null,
+    "170577": null,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 868,
+   "numcat": 138400
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Caps de bestiar. Per espècies",
+   "concepte": "Equins",
+   "unitat": "",
+   "font": "Idescat, a partir del Cens agrari de l'INE.",
+   "taulaid": "t140",
+   "concepteid": "f147",
+   "valorcom": "252",
+   "valorcat": "13380",
+   "valors": {
+    "170221": "0",
+    "170577": "5",
+    "172057": "0",
+    "179011": "",
+    "179026": ""
+   },
+   "periodes": {
+    "170221": "2020",
+    "170577": "2020",
+    "172057": "2020",
+    "179011": "2020",
+    "179026": "2020"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 5,
+    "172057": 0,
+    "179011": null,
+    "179026": null
+   },
+   "numcom": 252,
+   "numcat": 13380
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Construcció d'habitatges",
+   "concepte": "Habitatges iniciats de protecció oficial",
+   "unitat": "",
+   "font": "Departament de Territori, Habitatge i Transició Ecològica.",
+   "taulaid": "t12",
+   "concepteid": "f13",
+   "valorcom": "6",
+   "valorcat": "3128",
+   "valors": {
+    "170221": "0",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 6,
+   "numcat": 3128
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Construcció d'habitatges",
+   "concepte": "Habitatges iniciats",
+   "unitat": "",
+   "font": "Departament de Territori, Habitatge i Transició Ecològica.",
+   "taulaid": "t12",
+   "concepteid": "f14",
+   "valorcom": "1062",
+   "valorcat": "15589",
+   "valors": {
+    "170221": "20",
+    "170577": "1",
+    "172057": "1",
+    "179011": "2",
+    "179026": "11"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 20,
+    "170577": 1,
+    "172057": 1,
+    "179011": 2,
+    "179026": 11
+   },
+   "numcom": 1062,
+   "numcat": 15589
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Allotjaments turístics",
+   "concepte": "Hotels",
+   "unitat": "",
+   "font": "Idescat, a partir del Departament d'Empresa i Treball.",
+   "taulaid": "t182",
+   "concepteid": "f215",
+   "valorcom": "213",
+   "valorcat": "3182",
+   "valors": {
+    "170221": "4",
+    "170577": "2",
+    "172057": "1",
+    "179011": "3",
+    "179026": "7"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 4,
+    "170577": 2,
+    "172057": 1,
+    "179011": 3,
+    "179026": 7
+   },
+   "numcom": 213,
+   "numcat": 3182
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Allotjaments turístics",
+   "concepte": "Places d'hotels",
+   "unitat": "",
+   "font": "Idescat, a partir del Departament d'Empresa i Treball.",
+   "taulaid": "t182",
+   "concepteid": "f216",
+   "valorcom": "16174",
+   "valorcat": "331853",
+   "valors": {
+    "170221": "179",
+    "170577": "20",
+    "172057": "8",
+    "179011": "76",
+    "179026": "127"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 179,
+    "170577": 20,
+    "172057": 8,
+    "179011": 76,
+    "179026": 127
+   },
+   "numcom": 16174,
+   "numcat": 331853
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Allotjaments turístics",
+   "concepte": "Càmpings",
+   "unitat": "",
+   "font": "Idescat, a partir del Departament d'Empresa i Treball.",
+   "taulaid": "t182",
+   "concepteid": "f217",
+   "valorcom": "43",
+   "valorcat": "351",
+   "valors": {
+    "170221": "0",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 43,
+   "numcat": 351
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Allotjaments turístics",
+   "concepte": "Places de càmpings",
+   "unitat": "",
+   "font": "Idescat, a partir del Departament d'Empresa i Treball.",
+   "taulaid": "t182",
+   "concepteid": "f218",
+   "valorcom": "59208",
+   "valorcat": "267507",
+   "valors": {
+    "170221": "0",
+    "170577": "0",
+    "172057": "0",
+    "179011": "0",
+    "179026": "0"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 0,
+    "172057": 0,
+    "179011": 0,
+    "179026": 0
+   },
+   "numcom": 59208,
+   "numcat": 267507
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Allotjaments turístics",
+   "concepte": "Turisme rural",
+   "unitat": "",
+   "font": "Idescat, a partir del Departament d'Empresa i Treball.",
+   "taulaid": "t182",
+   "concepteid": "f219",
+   "valorcom": "124",
+   "valorcat": "2773",
+   "valors": {
+    "170221": "0",
+    "170577": "5",
+    "172057": "3",
+    "179011": "11",
+    "179026": "11"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 5,
+    "172057": 3,
+    "179011": 11,
+    "179026": 11
+   },
+   "numcom": 124,
+   "numcat": 2773
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Allotjaments turístics",
+   "concepte": "Places de turisme rural",
+   "unitat": "",
+   "font": "Idescat, a partir del Departament d'Empresa i Treball.",
+   "taulaid": "t182",
+   "concepteid": "f220",
+   "valorcom": "1090",
+   "valorcat": "23002",
+   "valors": {
+    "170221": "0",
+    "170577": "52",
+    "172057": "15",
+    "179011": "113",
+    "179026": "121"
+   },
+   "periodes": {
+    "170221": "2025",
+    "170577": "2025",
+    "172057": "2025",
+    "179011": "2025",
+    "179026": "2025"
+   },
+   "num": {
+    "170221": 0,
+    "170577": 52,
+    "172057": 15,
+    "179011": 113,
+    "179026": 121
+   },
+   "numcom": 1090,
+   "numcat": 23002
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Parc de vehicles",
+   "concepte": "Turismes",
+   "unitat": "",
+   "font": "Idescat, a partir de la DGT.",
+   "taulaid": "t18",
+   "concepteid": "f19",
+   "valorcom": "79617",
+   "valorcat": "3451607",
+   "valors": {
+    "170221": "5842",
+    "170577": "881",
+    "172057": "167",
+    "179011": "888",
+    "179026": "1161"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 5842,
+    "170577": 881,
+    "172057": 167,
+    "179011": 888,
+    "179026": 1161
+   },
+   "numcom": 79617,
+   "numcat": 3451607
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Parc de vehicles",
+   "concepte": "Motocicletes",
+   "unitat": "",
+   "font": "Idescat, a partir de la DGT.",
+   "taulaid": "t18",
+   "concepteid": "f325",
+   "valorcom": "24187",
+   "valorcat": "978679",
+   "valors": {
+    "170221": "1173",
+    "170577": "188",
+    "172057": "43",
+    "179011": "253",
+    "179026": "355"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 1173,
+    "170577": 188,
+    "172057": 43,
+    "179011": 253,
+    "179026": 355
+   },
+   "numcom": 24187,
+   "numcat": 978679
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Parc de vehicles",
+   "concepte": "Vehicles industrials",
+   "unitat": "",
+   "font": "Idescat, a partir de la DGT.",
+   "taulaid": "t18",
+   "concepteid": "f272",
+   "valorcom": "22336",
+   "valorcat": "760767",
+   "valors": {
+    "170221": "1637",
+    "170577": "356",
+    "172057": "76",
+    "179011": "341",
+    "179026": "565"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 1637,
+    "170577": 356,
+    "172057": 76,
+    "179011": 341,
+    "179026": 565
+   },
+   "numcom": 22336,
+   "numcat": 760767
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Parc de vehicles",
+   "concepte": "Altres",
+   "unitat": "",
+   "font": "Idescat, a partir de la DGT.",
+   "taulaid": "t18",
+   "concepteid": "f326",
+   "valorcom": "3406",
+   "valorcat": "193639",
+   "valors": {
+    "170221": "188",
+    "170577": "64",
+    "172057": "17",
+    "179011": "70",
+    "179026": "91"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 188,
+    "170577": 64,
+    "172057": 17,
+    "179011": 70,
+    "179026": 91
+   },
+   "numcom": 3406,
+   "numcat": 193639
+  },
+  {
+   "tema": "Sectors econòmics",
+   "taula": "Parc de vehicles",
+   "concepte": "Total",
+   "unitat": "",
+   "font": "Idescat, a partir de la DGT.",
+   "taulaid": "t18",
+   "concepteid": "f163",
+   "valorcom": "129546",
+   "valorcat": "5384692",
+   "valors": {
+    "170221": "8840",
+    "170577": "1489",
+    "172057": "303",
+    "179011": "1552",
+    "179026": "2172"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 8840,
+    "170577": 1489,
+    "172057": 303,
+    "179011": 1552,
+    "179026": 2172
+   },
+   "numcom": 129546,
+   "numcat": 5384692
+  },
+  {
+   "tema": "Medi ambient",
+   "taula": "Residus municipals",
+   "concepte": "Generació per càpita",
+   "unitat": "kg/hab./dia",
+   "font": "Agència de Residus de Catalunya.",
+   "taulaid": "t204",
+   "concepteid": "f366",
+   "valorcom": "2,23",
+   "valorcat": "1,37",
+   "valors": {
+    "170221": "1,45",
+    "170577": "1,72",
+    "172057": "2,34",
+    "179011": "2,11",
+    "179026": "1,68"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 1.45,
+    "170577": 1.72,
+    "172057": 2.34,
+    "179011": 2.11,
+    "179026": 1.68
+   },
+   "numcom": 2.23,
+   "numcat": 1.37
+  },
+  {
+   "tema": "Medi ambient",
+   "taula": "Residus municipals",
+   "concepte": "Recollida selectiva",
+   "unitat": "%",
+   "font": "Agència de Residus de Catalunya.",
+   "taulaid": "t204",
+   "concepteid": "f368",
+   "valorcom": "55,5",
+   "valorcat": "49,2",
+   "valors": {
+    "170221": "52,0",
+    "170577": "92,4",
+    "172057": "53,6",
+    "179011": "55,2",
+    "179026": "89,3"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 52,
+    "170577": 92.4,
+    "172057": 53.6,
+    "179011": 55.2,
+    "179026": 89.3
+   },
+   "numcom": 55.5,
+   "numcat": 49.2
+  },
+  {
+   "tema": "Medi ambient",
+   "taula": "Residus industrials",
+   "concepte": "Establiments amb declaració anual de residus",
+   "unitat": "",
+   "font": "Agència de Residus de Catalunya.",
+   "taulaid": "t207",
+   "concepteid": "f371",
+   "valorcom": "170",
+   "valorcat": "11570",
+   "valors": {
+    "170221": "13",
+    "170577": "8",
+    "172057": "1",
+    "179011": "5",
+    "179026": "18"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 13,
+    "170577": 8,
+    "172057": 1,
+    "179011": 5,
+    "179026": 18
+   },
+   "numcom": 170,
+   "numcat": 11570
+  },
+  {
+   "tema": "Medi ambient",
+   "taula": "Residus industrials",
+   "concepte": "Generació de residus",
+   "unitat": "tones",
+   "font": "Agència de Residus de Catalunya.",
+   "taulaid": "t207",
+   "concepteid": "f369",
+   "valorcom": "15526,07",
+   "valorcat": "3590630,97",
+   "valors": {
+    "170221": "122,00",
+    "170577": "266,08",
+    "172057": "0,20",
+    "179011": "6010,89",
+    "179026": "704,87"
+   },
+   "periodes": {
+    "170221": "2024",
+    "170577": "2024",
+    "172057": "2024",
+    "179011": "2024",
+    "179026": "2024"
+   },
+   "num": {
+    "170221": 122,
+    "170577": 266.08,
+    "172057": 0.2,
+    "179011": 6010.89,
+    "179026": 704.87
+   },
+   "numcom": 15526.07,
+   "numcat": 3590630.97
+  }
+ ],
  "mesosAfiliacioTraspassats": 3,
  "afiliacio": {
   "capcalera": [

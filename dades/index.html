@@ -318,6 +318,7 @@ header{padding-bottom:0}
     <section id="ramaderia"><h2>🐄 Explotacions ramaderes</h2><p class="buit">Carregant…</p></section>
     <section id="residus"><h2>♻️ Residus municipals</h2><p class="buit">Carregant…</p></section>
     <section id="escoles"><h2>🏫 Escoles i alumnes</h2><p class="buit">Carregant…</p></section>
+    <section id="cpnl"><h2>🗣️ CURSOS DE CATALÀ PER A ADULTS (CPNL)</h2><p class="buit">Carregant…</p></section>
     <section id="atur" class="amp" data-clau="atur" data-nom="Atur i afiliació"><h2>📉 Atur i afiliació</h2><p class="buit">Carregant…</p></section>
     <section id="edificis" class="amp" data-clau="edificis" data-nom="Edat dels edificis"><h2>🏘️ Edat dels edificis</h2><div id="edificisCos"><p class="buit">Carregant…</p></div></section>
     <section id="preu-aigua" class="amp" data-clau="preu-aigua" data-nom="Preu de l'aigua"><h2>🚰 Preu de l'aigua</h2><div id="aiguaCos"><p class="buit">Carregant…</p></div></section>
@@ -1405,6 +1406,7 @@ const BLOCS_PROPIS = [
   { id: "seguretat", nom: "Seguretat i emergències", titol: "SEGURETAT I EMERGÈNCIES (MOSSOS, 112 I BOMBERS)" },
   { id: "entitats", nom: "Entitats", titol: "ENTITATS I ASSOCIACIONS (REGISTRE D'ENTITATS)" },
   { id: "escoles", nom: "Escoles", titol: "ESCOLES I ALUMNES (MATRÍCULA I PREINSCRIPCIÓ)" },
+  { id: "cpnl", nom: "Cursos de català", titol: "CURSOS DE CATALÀ PER A ADULTS (CPNL)" },
   { id: "eleccions", nom: "Eleccions", titol: "RESULTATS ELECTORALS (MESA A MESA)" },
 ];
 
@@ -1422,7 +1424,7 @@ const ORDRE = [
   // Aigua (preu, subterrània) i energia.
   "preu-aigua", "piezometres", "energia",
   // Residus, ramaderia, seguretat, escoles, entitats i, per acabar, les eleccions.
-  "residus", "ramaderia", "seguretat", "escoles", "entitats", "eleccions",
+  "residus", "ramaderia", "seguretat", "escoles", "cpnl", "entitats", "eleccions",
 ];
 
 function clauDelBloc(titol) {
@@ -2302,6 +2304,28 @@ async function carregaObertes() {
     try { await pintaOb(id, emoji, titol, font, "17022", cos); }
     catch (err) { console.error(id, err); el.innerHTML = `<h2>${emoji} ${titol}</h2><p class="buit">No s'han pogut mostrar les dades.</p>`; }
   }
+  pintaCpnl();
+}
+
+// Cursos de català (29.11.2026): la xifra de cada any de l'Oficina de Català de la
+// Bisbal, de la memòria del CNL de Girona. obertes.py l'acumula any a any.
+function pintaCpnl() {
+  const el = document.getElementById("cpnl");
+  if (!el) return;
+  const titol = `<h2>${(el.dataset.numero ? el.dataset.numero + " " : "🗣️ ")}CURSOS DE CATALÀ PER A ADULTS (CPNL)</h2>`;
+  const of = OB && OB.cpnl && OB.cpnl.oficines && OB.cpnl.oficines.bisbal;
+  const anys = of ? Object.keys(of.anys).sort() : [];
+  if (!anys.length) { el.innerHTML = titol + '<p class="buit">Encara no s\'han baixat les dades.</p>'; return; }
+  const u = anys[anys.length - 1], d = of.anys[u], ant = of.anys[String(Number(u) - 1)];
+  el.innerHTML = titol + `<p class="font">Font: <a href="${esc(of.url)}" target="_blank" rel="noopener">Oficina de Català de la Bisbal d'Empordà</a>, memòria del CNL de Girona</p>` +
+    `<article class="fitxa"><h3>Oficina de Català de la Bisbal d'Empordà · ${esc(u)}</h3><div class="xifres">` +
+    `<div class="xifra"><div class="etq">Inscripcions</div><div class="val">${nCa(d.inscripcions)}</div><div class="det">${ant ? variacio(d.inscripcions, ant.inscripcions) + ` respecte al ${Number(u) - 1} (${nCa(ant.inscripcions)})` : ""}</div></div>` +
+    `<div class="xifra"><div class="etq">Cursos</div><div class="val">${nCa(d.cursos)}</div><div class="det">${ant ? `${Number(u) - 1}: ${nCa(ant.cursos)}` : ""}</div></div>` +
+    `<div class="xifra"><div class="etq">Voluntariat per la llengua</div><div class="val">${nCa(d.parelles)}</div><div class="det">parelles lingüístiques · ${nCa(d.participants)} participants</div></div></div>` +
+    (anys.length > 1 ? `<div class="taula"><table><thead><tr><th>Any</th><th class="n">Cursos</th><th class="n">Inscripcions</th><th class="n">Parelles</th><th class="n">Participants</th></tr></thead><tbody>` +
+      anys.slice().reverse().map(a => { const x = of.anys[a]; return `<tr><td>${esc(a)}</td><td class="n">${nCa(x.cursos)}</td><td class="n">${nCa(x.inscripcions)}</td><td class="n">${nCa(x.parelles)}</td><td class="n">${nCa(x.participants)}</td></tr>`; }).join("") + `</tbody></table></div>` : "") +
+    `</article>` +
+    notaOb(`Les xifres són les dels cursos que fa l'Oficina de Català de la Bisbal, visqui on visqui l'alumne. Cada any, el CNL de Girona publica la memòria de l'any anterior: la de ${esc(u)} és la darrera publicada, i la de ${Number(u) + 1} hauria d'arribar el ${Number(u) + 2}. Cada any nou s'afegeix sol i es guarda, per poder comparar.`);
 }
 
 // -----------------------------------------------------------------------------

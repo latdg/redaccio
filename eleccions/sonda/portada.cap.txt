@@ -1,0 +1,16 @@
+HTTP/2 403 
+date: Sun, 29 Nov 2026 09:56:44 GMT
+content-type: text/html
+content-length: 919
+x-cache: Error from cloudfront
+via: 1.1 f621e311ccc164f0a22a221e6e119092.cloudfront.net (CloudFront)
+x-amz-cf-pop: ORD58-P7
+x-amz-cf-id: iXv45ujsgivCeU0OSjYPn8Co_YtVnXenXSb7argUSgZ_WzM3yM-RBw==
+x-xss-protection: 1; mode=block
+x-frame-options: SAMEORIGIN
+referrer-policy: same-origin
+x-content-type-options: nosniff
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+server: *
+x-amz-server-side-encryption: *
+

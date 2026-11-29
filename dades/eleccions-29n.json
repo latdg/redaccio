@@ -139,6 +139,68 @@
           "pct": 0.14
         }
       ]
+    },
+    "17901": {
+      "nom": "Cruïlles, Monells i Sant Sadurní de l'Heura",
+      "cens": 1053,
+      "votants": 791,
+      "participacio": 75.11,
+      "blanc": 5,
+      "nuls": 14,
+      "valids": 777,
+      "escrutat": 100,
+      "resultats": [
+        {
+          "sigles": "PSC",
+          "vots": 206,
+          "pct": 26.51
+        },
+        {
+          "sigles": "JXCAT",
+          "vots": 179,
+          "pct": 23.03
+        },
+        {
+          "sigles": "ERC",
+          "vots": 171,
+          "pct": 22.0
+        },
+        {
+          "sigles": "COMUNS-FRONT AMPLI",
+          "vots": 61,
+          "pct": 7.85
+        },
+        {
+          "sigles": "PP",
+          "vots": 58,
+          "pct": 7.46
+        },
+        {
+          "sigles": "VOX",
+          "vots": 55,
+          "pct": 7.07
+        },
+        {
+          "sigles": "ALHORA",
+          "vots": 28,
+          "pct": 3.6
+        },
+        {
+          "sigles": "PACMA",
+          "vots": 13,
+          "pct": 1.67
+        },
+        {
+          "sigles": "FO",
+          "vots": 1,
+          "pct": 0.12
+        },
+        {
+          "sigles": "PCTC",
+          "vots": 0,
+          "pct": 0.0
+        }
+      ]
     }
   }
 }

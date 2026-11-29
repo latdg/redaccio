@@ -94,7 +94,7 @@ footer{color:var(--suau);font-size:.85rem;padding-bottom:24px}
   </section>
   <section id="historic"><h2>🗳️ HISTÒRIC DE RESULTATS</h2>
     <p class="font" id="hFont"></p>
-    <div class="eines"><select id="hEleccio" aria-label="Elecció"></select><select id="hVista" aria-label="Què es pinta al mapa"></select><select id="hNivell" aria-label="Nivell del mapa"><option value="seccions">Per seccions censals</option><option value="municipis">Per municipis</option></select></div>
+    <div class="eines"><select id="hEleccio" aria-label="Elecció"></select><select id="hVista" aria-label="Què es pinta al mapa"></select><select id="hNivell" aria-label="Nivell del mapa"><option value="municipis" selected>Per municipis</option><option value="seccions">Per seccions censals</option></select></div>
     <div id="hMapa" class="mapa"></div>
     <div class="llegenda" id="hLlegenda"></div>
     <p class="nota" id="hNota"></p>
@@ -419,6 +419,8 @@ async function iniciaResultats() {
   sel.value = ELEC.eleccions.filter(x => x.tipus === "congres").sort((a, b) => b.data.localeCompare(a.data))[0].id;
   if (GEO && GEO.features && GEO.features.length && typeof L !== "undefined") { creaMapa("d"); creaMapa("h"); }
   else ["dMapa", "hMapa"].forEach(id => $(id).outerHTML = `<p class="buit">El mapa no està disponible ara mateix.</p>`);
+  // Per defecte, el mapa de l'històric es veu per municipis (29.11.2026).
+  try { MUNGEO = await json("municipis.geojson"); } catch (e) { MUNGEO = null; }
   omplenaVistes("h", eleccioMapa(sel.value));
   pintaHistoric();
   pintaDirecteBloc();

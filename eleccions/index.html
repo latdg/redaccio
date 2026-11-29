@@ -277,18 +277,21 @@ function obreZona(k, codi, sec) {
 // Avanços de participació del 29N (dades/eleccions-29n.json → avancos: {"14:00": {codi: %}, ...}).
 const AVANCOS = () => (DIRECTE && DIRECTE.avancos) || {};
 const horaCa = h => String(h).replace(":", ".");
+// Cada avanç pot ser un número (%) o {pct, pct2023, comunicat} (29.11.2026).
+const avPct = v => v == null ? null : typeof v === "object" ? v.pct : Number(v);
 function pintaMapa(k, e) {
   const B = BLOCS[k];
   if (!B.mapa) return;
   const vista = $(k + "Vista").value || "guanyador";
   // Nivell: per seccions censals (si l'elecció en té) o per municipis sencers.
-  const perMunicipi = !!$(k + "Nivell") && $(k + "Nivell").value === "municipis";
+  // El 29N només té dades per municipi: aquest mapa sempre es veu per municipis.
+  const perMunicipi = k === "d" || (!!$(k + "Nivell") && $(k + "Nivell").value === "municipis");
   const { res, senceres, nomesMunicipi } = zonesDe(e, perMunicipi);
   let llegenda = "", color, valor = null, etiqueta = "";
   if (vista.startsWith("av:")) {
     // Avanç de participació: es pinta el municipi sencer amb el percentatge d'aquella hora.
     const h = vista.slice(3), av = AVANCOS()[h] || {};
-    GEO.features.forEach(f => { const v = av[f.properties.municipi]; res.set(f, v == null ? null : { participacio: Number(v), items: [], seccio: false, avanc: true }); });
+    GEO.features.forEach(f => { const v = av[f.properties.municipi]; res.set(f, avPct(v) == null ? null : { participacio: avPct(v), av: typeof v === "object" ? v : {}, items: [], seccio: false, avanc: true }); });
     valor = z => z.participacio; etiqueta = `Participació a les ${horaCa(h)} h`;
   } else if (vista === "participacio") { valor = z => z.participacio; }
   else if (vista !== "guanyador") { valor = z => { const it = z.items.find(x => clauCand(x.sigles) === vista); return it ? it.pct : 0; }; }
@@ -314,7 +317,9 @@ function pintaMapa(k, e) {
     onEachFeature: (f, ly) => {
       const z = zDe(f), p = f.properties, sec = p.districte + "-" + p.seccio;
       const nom = esc(nomMun(p.municipi)) + (z && z.seccio ? ` · secció ${String(p.districte).padStart(2, "0")}-${String(p.seccio).padStart(3, "0")}` : "");
-      ly.bindPopup(!z ? `<b>${nom}</b><br>Sense dades.` : z.avanc ? `<b>${nom}</b><br>${esc(etiqueta)}: <b>${pctCa(z.participacio)}</b>` :
+      ly.bindPopup(!z ? `<b>${nom}</b><br>Sense dades.` : z.avanc ? `<b>${nom}</b><br>${esc(etiqueta)}: <b>${pctCa(z.participacio, 2)}</b>` +
+        (z.av.pct2023 != null ? `<br>2023, a la mateixa hora: ${pctCa(z.av.pct2023, 2)} (${difCa(z.participacio - z.av.pct2023)} punts)` : "") +
+        (z.av.comunicat != null ? `<br><small>Meses comunicades: ${pctCa(z.av.comunicat, 2)}</small>` : "") :
         `<b>${nom}</b><br>Participació: ${pctCa(z.participacio)}${z.cens ? ` (${nCa(z.votants)} de ${nCa(z.cens)})` : ""}` +
         `<table>${z.items.slice(0, 6).map(it => `<tr><td><i style="display:inline-block;width:10px;height:10px;background:${colorDe(it.sigles)}"></i> ${esc(it.sigles)}</td><td style="text-align:right">${nCa(it.vots)}</td><td style="text-align:right"><b>${pctCa(it.pct)}</b></td></tr>`).join("")}</table>`);
       ly.on("click", () => obreZona(k, p.municipi, z && z.seccio ? sec : null));
@@ -354,14 +359,16 @@ function quanCa(iso) {
   if (!h || isNaN(h)) return "";
   const p = new Intl.DateTimeFormat("ca-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).formatToParts(h);
   const v = t => (p.find(x => x.type === t) || {}).value;
-  return `${v("day")}.${v("month")}.${v("year")}, ${v("hour")}:${v("minute")} h`;
+  return `${v("day")}.${v("month")}.${v("year")}, ${v("hour")}.${v("minute")} h`;
 }
 // Taula dels avanços de participació, municipi a municipi.
 function pintaAvancos() {
   const av = AVANCOS(), hores = Object.keys(av).sort();
   if (!hores.length) { $("dAvanc").innerHTML = ""; return; }
   $("dAvanc").innerHTML = `<h3 style="font-size:1rem;margin:12px 0 4px">Avanços de participació</h3><div class="taula"><table><thead><tr><th>Municipi</th>${hores.map(h => `<th class="n">${esc(horaCa(h))} h</th>`).join("")}</tr></thead><tbody>` +
-    ORDRE_MUN.map(c => `<tr><td>${esc(nomMun(c))}</td>${hores.map(h => `<td class="n">${av[h][c] != null ? pctCa(av[h][c]) : "—"}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
+    ORDRE_MUN.map(c => `<tr><td>${esc(nomMun(c))}</td>${hores.map(h => { const v = av[h][c], p = avPct(v);
+      return `<td class="n">${p != null ? `<b>${pctCa(p, 2)}</b>` + (v.pct2023 != null ? `<br><small>2023: ${pctCa(v.pct2023, 2)} · ${difCa(p - v.pct2023)}</small>` : "") : "—"}</td>`; }).join("")}</tr>`).join("") +
+    `</tbody></table></div><p class="nota">Participació sobre el cens a l'hora de l'avanç; sota, la del 2023 a la mateixa hora i la diferència en punts. Font: web de resultats d'Interior (29neleccionesgenerales).</p>`;
 }
 function pintaDirecteBloc() {
   const e = eleccioMapa("29N");

@@ -304,7 +304,7 @@ header{padding-bottom:0}
 
 <main>
   <div id="resum" hidden>
-    <section id="idescat"><h2>📊 El municipi en xifres (Idescat)</h2><p class="buit">Carregant…</p></section>
+    <section id="idescat"><h2>📊 ELS MUNICIPIS EN XIFRES (IDESCAT)</h2><p class="buit">Carregant…</p></section>
     <section id="aigua"><h2>💧 Aigua potable</h2><p class="buit">Carregant…</p></section>
     <section id="dades-municipals"><h2>🏦 Dades municipals</h2><p class="buit">Carregant…</p></section>
     <section id="hut"><h2>🏠 Habitatges d'ús turístic</h2><p class="buit">Carregant…</p></section>
@@ -1392,7 +1392,7 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 // Blocs propis. Els del resum que no són de La TdG dades (incidències, agenda) no hi surten.
 const AMAGATS_DADES = [...BLOCS_AMAGATS, /^ATUR/i];
 const BLOCS_PROPIS = [
-  { id: "idescat", nom: "Municipi en xifres", titol: "EL MUNICIPI EN XIFRES (IDESCAT)" },
+  { id: "idescat", nom: "Municipis en xifres", titol: "ELS MUNICIPIS EN XIFRES (IDESCAT)" },
   { id: "dades-municipals", nom: "Dades municipals", titol: "DADES MUNICIPALS (ENDEUTAMENT, PRESSUPOST I LIQUIDACIÓ)" },
   { id: "renda", nom: "Renda garantida", titol: "RENDA GARANTIDA DE CIUTADANIA" },
   { id: "hut", nom: "Habitatges turístics", titol: "HABITATGES D'ÚS TURÍSTIC I ALTRES ALLOTJAMENTS" },
@@ -2279,7 +2279,7 @@ function cosIdescat(codi) {
 async function carregaIdescat() {
   const el = document.getElementById("idescat");
   if (!el) return;
-  const titol = `<h2>${(el.dataset.numero ? el.dataset.numero + " " : "📊 ")}EL MUNICIPI EN XIFRES (IDESCAT)</h2>`;
+  const titol = `<h2>${(el.dataset.numero ? el.dataset.numero + " " : "📊 ")}ELS MUNICIPIS EN XIFRES (IDESCAT)</h2>`;
   try { IDE = await obtenir("dades/idescat.json"); } catch (e) { IDE = null; }
   if (!IDE || !(IDE.fitxa || []).length) { el.innerHTML = titol + `<p class="buit">Encara no s'han baixat les dades.</p>`; return; }
   const detall = c => { const n = (IDE.fitxa || []).filter(x => x.valors && x.valors[IDS6[c]] !== undefined).length; return n ? `${nCa(n)} indicadors` : ""; };

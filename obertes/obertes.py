@@ -8,6 +8,8 @@
 #   ramaderia  Registre d'explotacions ramaderes (7bpt-5azk)
 #   residus  Estadística de residus municipals (69zu-w48s), anual
 #   escoles  Alumnes matriculats per centre (xvme-26kg) i preinscripció (99md-r3rq)
+#   cpnl     Xifres anuals de l'Oficina de Català de la Bisbal i del Servei Comarcal
+#            del Baix Empordà (memòries del CNL de Girona); només s'acumulen (29.11.2026)
 # Cada apartat es baixa per separat: si un falla, els altres es desen igualment
 # (i del que falla es manté el de la revisió anterior).
 # =============================================================================
@@ -273,6 +275,51 @@ def escoles():
             "centresCursos": centres_cursos, "preinscripcioCursos": dict(sorted(preins_cursos.items()))}
 
 
+# --- Memòries del CNL de Girona: l'Oficina de Català de la Bisbal (29.11.2026) --
+# No es mostra enlloc: només s'acumula, any a any, la xifra que el CNL de Girona
+# posa a la pàgina de cada oficina a partir de la memòria de l'any (la «memòria
+# CNLG 2025» dona l'activitat del 2025 i es publica el 2026). Cada any nou
+# s'afegeix i els anteriors es conserven, encara que la pàgina ja no els mostri.
+OFICINES_CPNL = [
+    ("bisbal", "Oficina de Català de la Bisbal d'Empordà", "https://www.cpnl.cat/xarxa/cnlgirona/bisbal/"),
+    ("baix-emporda", "Servei Comarcal de Català del Baix Empordà (sense la Bisbal, Palamós, Palafrugell, Calonge ni Torroella)",
+     "https://www.cpnl.cat/xarxa/cnlgirona/baix-emporda/"),
+]
+
+
+def cpnl(anterior):
+    sortida = {"oficines": {}}
+    vell = (anterior or {}).get("oficines", {})
+    for clau, nom, url in OFICINES_CPNL:
+        anys = dict((vell.get(clau) or {}).get("anys", {}))
+        try:
+            r = requests.get(url, headers=CAPCALERES, timeout=60)
+            r.raise_for_status()
+            t = re.sub(r"<[^>]+>", " ", r.text)
+            t = re.sub(r"&nbsp;|\s+", " ", t)
+            i = t.find("Dades estad")
+            bloc = t[i:i + 1500] if i >= 0 else ""
+            any_m = re.search(r"mem[oò]ria (?:del )?CNLG (\d{4})", bloc)
+            cursos = re.search(r"(\d[\d.]*) ?cursos", bloc)
+            inscr = re.search(r"(\d[\d.]*) ?inscri(?:pcions|ts)", bloc)
+            if not (any_m and cursos and inscr):
+                raise RuntimeError("no s'ha trobat la taula de dades estadístiques")
+            n = lambda m: int(m.group(1).replace(".", "")) if m else None
+            anys[any_m.group(1)] = {
+                "cursos": n(cursos), "inscripcions": n(inscr),
+                "parelles": n(re.search(r"(\d[\d.]*) ?parelles", bloc)),
+                "participants": n(re.search(r"(\d[\d.]*) ?participants", bloc)),
+                "font": "memòria CNLG " + any_m.group(1), "llegit": datetime.now(timezone.utc).date().isoformat(),
+            } if any_m.group(1) not in anys else anys[any_m.group(1)]
+        except Exception:
+            print("cpnl", clau, "ha fallat:")
+            traceback.print_exc()
+            if not anys:
+                raise
+        sortida["oficines"][clau] = {"nom": nom, "url": url, "anys": dict(sorted(anys.items()))}
+    return sortida
+
+
 def main():
     anterior = json.loads(SORTIDA.read_text(encoding="utf-8")) if SORTIDA.exists() else {}
     sortida = {"generat": datetime.now(timezone.utc).isoformat(timespec="seconds"), "municipis": MUNICIPIS}
@@ -285,6 +332,14 @@ def main():
             traceback.print_exc()
             if nom in anterior:
                 sortida[nom] = anterior[nom]
+    try:
+        sortida["cpnl"] = cpnl(anterior.get("cpnl"))
+        print("cpnl fet")
+    except Exception:
+        print("cpnl ha fallat:")
+        traceback.print_exc()
+        if "cpnl" in anterior:
+            sortida["cpnl"] = anterior["cpnl"]
     SORTIDA.write_text(json.dumps(sortida, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

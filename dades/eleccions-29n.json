@@ -1,5 +1,5 @@
 {
-  "actualitzat": "2026-11-29T23:30:00+01:00",
+  "actualitzat": "2026-11-29T23:58:00+01:00",
   "font": "Ministeri de l'Interior (resultados.29neleccionesgenerales.com), passat a mà",
   "avancos": {
     "14:00": {
@@ -747,6 +747,96 @@
           "sigles": "PCTC",
           "vots": 19,
           "pct": 2.01
+        }
+      ]
+    },
+    "17022": {
+      "nom": "la Bisbal d'Empordà",
+      "cens": 7436,
+      "votants": 5408,
+      "participacio": 72.72,
+      "paperetes_valides": 5264,
+      "paperetes_nules": 144,
+      "paperetes_blanc": 149,
+      "escrutat": 100,
+      "candidats": [
+        {
+          "nom": "Gael Rodríguez Garrido",
+          "sigles": "PSC",
+          "vots": 1862,
+          "pct": 35.37
+        },
+        {
+          "nom": "Consol Cantenys Arbolí",
+          "sigles": "PSC",
+          "vots": 1804,
+          "pct": 34.27
+        },
+        {
+          "nom": "Moisès Tomàs Alcobé",
+          "sigles": "PSC",
+          "vots": 1728,
+          "pct": 32.82
+        },
+        {
+          "nom": "Etna Estrems Fayos",
+          "sigles": "ERC-EH BILDU",
+          "vots": 1470,
+          "pct": 27.92
+        },
+        {
+          "nom": "Miquel Reverter Tres",
+          "sigles": "ERC-EH BILDU",
+          "vots": 1332,
+          "pct": 25.3
+        },
+        {
+          "nom": "Roser Carré Gonzàlez",
+          "sigles": "ERC-EH BILDU",
+          "vots": 1277,
+          "pct": 24.25
+        },
+        {
+          "nom": "Joan Bagué i Roura",
+          "sigles": "JXCAT",
+          "vots": 1115,
+          "pct": 21.18
+        },
+        {
+          "nom": "Júlia Barceló i Puig",
+          "sigles": "JXCAT",
+          "vots": 1074,
+          "pct": 20.4
+        },
+        {
+          "nom": "Pau Taberner i Pibernat",
+          "sigles": "JXCAT",
+          "vots": 1006,
+          "pct": 19.11
+        },
+        {
+          "nom": "Francisco Javier Domínguez García",
+          "sigles": "VOX",
+          "vots": 738,
+          "pct": 14.01
+        },
+        {
+          "nom": "María Carmen Comas Viladot",
+          "sigles": "VOX",
+          "vots": 705,
+          "pct": 13.39
+        },
+        {
+          "nom": "Gerónimo Vargas Henao",
+          "sigles": "VOX",
+          "vots": 689,
+          "pct": 13.08
+        },
+        {
+          "nom": "Bernat Roig Arnau",
+          "sigles": "PCTC",
+          "vots": 118,
+          "pct": 2.24
         }
       ]
     }

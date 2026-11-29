@@ -91,6 +91,7 @@ footer{color:var(--suau);font-size:.85rem;padding-bottom:24px}
     <p class="nota" id="dNota"></p>
     <div id="dAvanc"></div>
     <div id="dFitxes"></div>
+    <div id="dSenat"></div>
   </section>
   <section id="historic"><h2>🗳️ HISTÒRIC DE RESULTATS</h2>
     <p class="font" id="hFont"></p>
@@ -370,6 +371,23 @@ function pintaAvancos() {
       return `<td class="n">${p != null ? `<b>${pctCa(p, 2)}</b>` + (v.pct2023 != null ? `<br><small>2023: ${pctCa(v.pct2023, 2)} · ${difCa(p - v.pct2023)}</small>` : "") : "—"}</td>`; }).join("")}</tr>`).join("") +
     `</tbody></table></div><p class="nota">Participació sobre el cens a l'hora de l'avanç; sota, la del 2023 a la mateixa hora i la diferència en punts. Font: web de resultats d'Interior (29neleccionesgenerales).</p>`;
 }
+// Senat del 29N (30.11.2026): DIRECTE.senat[codi] = {cens, votants, participacio,
+// paperetes_valides, paperetes_nules, paperetes_blanc, candidats:[{nom, sigles, vots, pct}]}.
+function pintaSenat() {
+  const S = (DIRECTE && DIRECTE.senat) || {};
+  const codis = ORDRE_MUN.filter(c => S[c]);
+  if (!codis.length) { $("dSenat").innerHTML = ""; return; }
+  $("dSenat").innerHTML = `<h3 style="font-size:1rem;margin:16px 0 4px">🏛️ Senat</h3>` +
+    codis.map(c => { const m = S[c], max = Math.max(1, ...m.candidats.map(x => x.pct));
+      return `<details class="mun" data-senat="${c}"><summary>${imgEscut(c)}<b>${esc(m.nom || nomMun(c))}</b>` +
+        `<span class="res">${m.candidats[0] ? `${esc(m.candidats[0].nom)} · ${pctCa(m.candidats[0].pct, 2)}` : ""}</span></summary>` +
+        `<div class="xifres"><div class="xifra"><div class="etq">Participació</div><div class="val">${pctCa(m.participacio, 2)}</div><div class="det">${nCa(m.votants)} de ${nCa(m.cens)} electors</div></div>` +
+        `<div class="xifra"><div class="etq">Paperetes en blanc i nul·les</div><div class="val">${nCa(m.paperetes_blanc)} · ${nCa(m.paperetes_nules)}</div><div class="det">${nCa(m.paperetes_valides)} paperetes vàlides</div></div></div>` +
+        `<div class="taula"><table><thead><tr><th>Candidat/a</th><th>Candidatura</th><th style="width:22%"></th><th class="n">Vots</th><th class="n">%</th></tr></thead><tbody>` +
+        m.candidats.map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.sigles)}</td><td><span class="barra" style="width:${(x.pct / max * 100).toFixed(0)}%;background:${colorDe(x.sigles)}"></span></td><td class="n">${nCa(x.vots)}</td><td class="n"><b>${pctCa(x.pct, 2)}</b></td></tr>`).join("") +
+        `</tbody></table></div></details>`; }).join("") +
+    `<p class="nota">Percentatges sobre paperetes vàlides. Cada elector pot votar fins a tres candidats, per això els percentatges sumen més de 100 %.</p>`;
+}
 function pintaDirecteBloc() {
   const e = eleccioMapa("29N");
   const hiHa = DIRECTE && (Object.keys(e.municipis).length || Object.keys(AVANCOS()).length);
@@ -385,6 +403,7 @@ function pintaDirecteBloc() {
   } else { $("dLlegenda").innerHTML = ""; $("dNota").innerHTML = ""; }
   pintaAvancos();
   pintaFitxes("d", e);
+  pintaSenat();
 }
 function pintaHistoric() {
   const e = eleccioMapa($("hEleccio").value);

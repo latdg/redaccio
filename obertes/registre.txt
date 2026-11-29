@@ -3,4 +3,4 @@ habitatge fet
 ramaderia fet
 residus fet
 escoles fet
-catala fet
+cpnl fet

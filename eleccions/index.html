@@ -94,7 +94,7 @@ footer{color:var(--suau);font-size:.85rem;padding-bottom:24px}
   </section>
   <section id="historic"><h2>🗳️ HISTÒRIC DE RESULTATS</h2>
     <p class="font" id="hFont"></p>
-    <div class="eines"><select id="hEleccio" aria-label="Elecció"></select><select id="hVista" aria-label="Què es pinta al mapa"></select></div>
+    <div class="eines"><select id="hEleccio" aria-label="Elecció"></select><select id="hVista" aria-label="Què es pinta al mapa"></select><select id="hNivell" aria-label="Nivell del mapa"><option value="seccions">Per seccions censals</option><option value="municipis">Per municipis</option></select></div>
     <div id="hMapa" class="mapa"></div>
     <div class="llegenda" id="hLlegenda"></div>
     <p class="nota" id="hNota"></p>
@@ -196,19 +196,22 @@ function eleccioMapa(id) {
   return ELEC.eleccions.find(e => e.id === id);
 }
 // Per a cada secció del mapa, la zona que li toca i si és la secció o el municipi sencer.
-function zonesDe(e) {
+function zonesDe(e, perMunicipi) {
   const res = new Map(), senceres = [], nomesMunicipi = [];
   ORDRE_MUN.forEach(c => {
     const feats = GEO.features.filter(f => f.properties.municipi === c);
     const m = e.municipis[c];
     if (!m) { feats.forEach(f => res.set(f, null)); return; }
     const secs = new Map((m.seccions || []).map(s => [normSec(s.seccio), s]));
-    const casen = secs.size === feats.length && feats.every(f => secs.has(f.properties.districte + "-" + f.properties.seccio));
-    if (!casen && feats.length > 1) ((m.seccions || []).length ? senceres : nomesMunicipi).push(m.nom || nomMun(c));
+    const casen = !perMunicipi && secs.size === feats.length && feats.every(f => secs.has(f.properties.districte + "-" + f.properties.seccio));
+    if (!perMunicipi && !casen && feats.length > 1) ((m.seccions || []).length ? senceres : nomesMunicipi).push(m.nom || nomMun(c));
     feats.forEach(f => res.set(f, casen ? { ...zonaSeccio(secs.get(f.properties.districte + "-" + f.properties.seccio)), seccio: true } : { ...zonaMunicipi(m), seccio: false }));
   });
   return { res, senceres, nomesMunicipi };
 }
+// Contorn de cada municipi (29.11.2026): eleccions/municipis.geojson, la unió de les
+// seccions censals de l'INE de cada municipi (es torna a fer si canvia seccions.geojson).
+let MUNGEO = null;
 function escalaVermella(t) { // 0..1
   const a = [253, 236, 230], b = [140, 35, 15];
   return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
@@ -278,7 +281,9 @@ function pintaMapa(k, e) {
   const B = BLOCS[k];
   if (!B.mapa) return;
   const vista = $(k + "Vista").value || "guanyador";
-  const { res, senceres, nomesMunicipi } = zonesDe(e);
+  // Nivell: per seccions censals (si l'elecció en té) o per municipis sencers.
+  const perMunicipi = !!$(k + "Nivell") && $(k + "Nivell").value === "municipis";
+  const { res, senceres, nomesMunicipi } = zonesDe(e, perMunicipi);
   let llegenda = "", color, valor = null, etiqueta = "";
   if (vista.startsWith("av:")) {
     // Avanç de participació: es pinta el municipi sencer amb el percentatge d'aquella hora.
@@ -298,16 +303,23 @@ function pintaMapa(k, e) {
     llegenda = vals.length ? `<span><i style="background:${escalaVermella(0)}"></i>${pctCa(lo)}</span><span><i style="background:${escalaVermella(1)}"></i>${pctCa(hi)}</span>` : "";
   }
   if (B.capa) B.capa.remove();
-  B.capa = L.geoJSON(GEO, {
-    style: f => { const z = res.get(f); return { color: "#fff", weight: 1.5, fillOpacity: z ? .78 : .15, fillColor: z ? color(z) : "#999" }; },
+  // Per municipis es pinten els contorns de municipis.geojson (unió de les seccions);
+  // si no s'ha pogut carregar, les seccions amb les dades del municipi sencer.
+  const capaMun = perMunicipi && MUNGEO;
+  const zonaMun = new Map();
+  GEO.features.forEach(f => { if (!zonaMun.has(f.properties.municipi)) zonaMun.set(f.properties.municipi, res.get(f)); });
+  const zDe = f => capaMun ? zonaMun.get(f.properties.municipi) : res.get(f);
+  B.capa = L.geoJSON(capaMun ? MUNGEO : GEO, {
+    style: f => { const z = zDe(f); return { color: "#fff", weight: perMunicipi ? 2.5 : 1.5, fillOpacity: z ? .78 : .15, fillColor: z ? color(z) : "#999" }; },
     onEachFeature: (f, ly) => {
-      const z = res.get(f), p = f.properties, sec = p.districte + "-" + p.seccio;
+      const z = zDe(f), p = f.properties, sec = p.districte + "-" + p.seccio;
       const nom = esc(nomMun(p.municipi)) + (z && z.seccio ? ` · secció ${String(p.districte).padStart(2, "0")}-${String(p.seccio).padStart(3, "0")}` : "");
       ly.bindPopup(!z ? `<b>${nom}</b><br>Sense dades.` : z.avanc ? `<b>${nom}</b><br>${esc(etiqueta)}: <b>${pctCa(z.participacio)}</b>` :
         `<b>${nom}</b><br>Participació: ${pctCa(z.participacio)}${z.cens ? ` (${nCa(z.votants)} de ${nCa(z.cens)})` : ""}` +
         `<table>${z.items.slice(0, 6).map(it => `<tr><td><i style="display:inline-block;width:10px;height:10px;background:${colorDe(it.sigles)}"></i> ${esc(it.sigles)}</td><td style="text-align:right">${nCa(it.vots)}</td><td style="text-align:right"><b>${pctCa(it.pct)}</b></td></tr>`).join("")}</table>`);
       ly.on("click", () => obreZona(k, p.municipi, z && z.seccio ? sec : null));
-      ly.on("mouseover", () => ly.setStyle({ weight: 3 })).on("mouseout", () => ly.setStyle({ weight: 1.5 }));
+      const g = perMunicipi ? 2.5 : 1.5;
+      ly.on("mouseover", () => ly.setStyle({ weight: g + 1.5 })).on("mouseout", () => ly.setStyle({ weight: g }));
     }
   }).addTo(B.mapa);
   $(k + "Llegenda").innerHTML = llegenda;
@@ -315,6 +327,7 @@ function pintaMapa(k, e) {
   if (!vista.startsWith("av:")) {
     if (senceres.length) nota += (senceres.length === 1 ? ` En aquesta elecció, el municipi de ${esc(senceres[0])} es mostra sencer` : ` En aquesta elecció, els municipis de ${esc(senceres.join(" i "))} es mostren sencers`) + " (les seccions d'aquell any no coincideixen amb les d'ara).";
     if (nomesMunicipi.length) nota += " Aquests resultats són per municipi, sense el detall per seccions.";
+    if (!perMunicipi && k === "h") nota += " Les meses no tenen contorn propi al mapa: el detall mesa a mesa és a la taula de seccions de cada fitxa.";
   }
   $(k + "Nota").innerHTML = nota;
 }
@@ -411,6 +424,10 @@ async function iniciaResultats() {
   pintaDirecteBloc();
   sel.onchange = () => { omplenaVistes("h", eleccioMapa(sel.value)); pintaHistoric(); };
   $("hVista").onchange = pintaHistoric;
+  $("hNivell").onchange = async () => {
+    if ($("hNivell").value === "municipis" && !MUNGEO) { try { MUNGEO = await json("municipis.geojson"); } catch (e) { MUNGEO = null; } }
+    pintaHistoric();
+  };
   $("dVista").onchange = () => pintaMapa("d", eleccioMapa("29N"));
   // Cada minut es mira si hi ha dades noves del 29N; si n'hi ha, es repinta el bloc de dalt.
   setInterval(async () => { if (await carregaDirecte()) pintaDirecteBloc(); }, 60000);

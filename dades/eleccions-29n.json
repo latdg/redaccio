@@ -1,5 +1,5 @@
 {
-  "actualitzat": "2026-11-29T22:30:00+01:00",
+  "actualitzat": "2026-11-29T23:30:00+01:00",
   "font": "Ministeri de l'Interior (resultados.29neleccionesgenerales.com), passat a mà",
   "avancos": {
     "14:00": {
@@ -318,6 +318,68 @@
           "sigles": "FO",
           "vots": 0,
           "pct": 0.0
+        },
+        {
+          "sigles": "PCTC",
+          "vots": 0,
+          "pct": 0.0
+        }
+      ]
+    },
+    "17902": {
+      "nom": "Forallac",
+      "cens": 1304,
+      "votants": 978,
+      "participacio": 75.0,
+      "blanc": 18,
+      "nuls": 9,
+      "valids": 969,
+      "escrutat": 100,
+      "resultats": [
+        {
+          "sigles": "JXCAT",
+          "vots": 268,
+          "pct": 27.65
+        },
+        {
+          "sigles": "PSC",
+          "vots": 239,
+          "pct": 24.66
+        },
+        {
+          "sigles": "ERC",
+          "vots": 190,
+          "pct": 19.6
+        },
+        {
+          "sigles": "PP",
+          "vots": 117,
+          "pct": 12.07
+        },
+        {
+          "sigles": "VOX",
+          "vots": 63,
+          "pct": 6.5
+        },
+        {
+          "sigles": "COMUNS-FRONT AMPLI",
+          "vots": 38,
+          "pct": 3.92
+        },
+        {
+          "sigles": "ALHORA",
+          "vots": 27,
+          "pct": 2.78
+        },
+        {
+          "sigles": "PACMA",
+          "vots": 7,
+          "pct": 0.72
+        },
+        {
+          "sigles": "FO",
+          "vots": 2,
+          "pct": 0.2
         },
         {
           "sigles": "PCTC",

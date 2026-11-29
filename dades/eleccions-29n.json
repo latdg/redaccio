@@ -263,6 +263,68 @@
           "pct": 0.0
         }
       ]
+    },
+    "17205": {
+      "nom": "Ullastret",
+      "cens": 209,
+      "votants": 156,
+      "participacio": 74.64,
+      "blanc": 1,
+      "nuls": 1,
+      "valids": 155,
+      "escrutat": 100,
+      "resultats": [
+        {
+          "sigles": "JXCAT",
+          "vots": 44,
+          "pct": 28.38
+        },
+        {
+          "sigles": "ERC",
+          "vots": 32,
+          "pct": 20.64
+        },
+        {
+          "sigles": "PSC",
+          "vots": 32,
+          "pct": 20.64
+        },
+        {
+          "sigles": "PP",
+          "vots": 16,
+          "pct": 10.32
+        },
+        {
+          "sigles": "VOX",
+          "vots": 13,
+          "pct": 8.38
+        },
+        {
+          "sigles": "ALHORA",
+          "vots": 9,
+          "pct": 5.8
+        },
+        {
+          "sigles": "COMUNS-FRONT AMPLI",
+          "vots": 8,
+          "pct": 5.16
+        },
+        {
+          "sigles": "PACMA",
+          "vots": 0,
+          "pct": 0.0
+        },
+        {
+          "sigles": "FO",
+          "vots": 0,
+          "pct": 0.0
+        },
+        {
+          "sigles": "PCTC",
+          "vots": 0,
+          "pct": 0.0
+        }
+      ]
     }
   }
 }

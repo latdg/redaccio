@@ -318,7 +318,6 @@ header{padding-bottom:0}
     <section id="ramaderia"><h2>🐄 Explotacions ramaderes</h2><p class="buit">Carregant…</p></section>
     <section id="residus"><h2>♻️ Residus municipals</h2><p class="buit">Carregant…</p></section>
     <section id="escoles"><h2>🏫 Escoles i alumnes</h2><p class="buit">Carregant…</p></section>
-    <section id="catala"><h2>🗣️ Cursos de català (CPNL)</h2><p class="buit">Carregant…</p></section>
     <section id="atur" class="amp" data-clau="atur" data-nom="Atur i afiliació"><h2>📉 Atur i afiliació</h2><p class="buit">Carregant…</p></section>
     <section id="edificis" class="amp" data-clau="edificis" data-nom="Edat dels edificis"><h2>🏘️ Edat dels edificis</h2><div id="edificisCos"><p class="buit">Carregant…</p></div></section>
     <section id="preu-aigua" class="amp" data-clau="preu-aigua" data-nom="Preu de l'aigua"><h2>🚰 Preu de l'aigua</h2><div id="aiguaCos"><p class="buit">Carregant…</p></div></section>
@@ -1406,7 +1405,6 @@ const BLOCS_PROPIS = [
   { id: "seguretat", nom: "Seguretat i emergències", titol: "SEGURETAT I EMERGÈNCIES (MOSSOS, 112 I BOMBERS)" },
   { id: "entitats", nom: "Entitats", titol: "ENTITATS I ASSOCIACIONS (REGISTRE D'ENTITATS)" },
   { id: "escoles", nom: "Escoles", titol: "ESCOLES I ALUMNES (MATRÍCULA I PREINSCRIPCIÓ)" },
-  { id: "catala", nom: "Cursos de català", titol: "CURSOS DE CATALÀ PER A ADULTS (CPNL)" },
   { id: "eleccions", nom: "Eleccions", titol: "RESULTATS ELECTORALS (MESA A MESA)" },
 ];
 
@@ -1424,7 +1422,7 @@ const ORDRE = [
   // Aigua (preu, subterrània) i energia.
   "preu-aigua", "piezometres", "energia",
   // Residus, ramaderia, seguretat, escoles, entitats i, per acabar, les eleccions.
-  "residus", "ramaderia", "seguretat", "escoles", "catala", "entitats", "eleccions",
+  "residus", "ramaderia", "seguretat", "escoles", "entitats", "eleccions",
 ];
 
 function clauDelBloc(titol) {
@@ -2127,7 +2125,6 @@ const DETALL_OB = {
     const n = k ? cc[k].filter(x => x.mun === c).reduce((a, x) => a + x.alumnes, 0) : 0;
     return n ? `${nCa(n)} alumnes (${k.replace(/\//g, "-")})` : "";
   },
-  catala: c => { const m = (OB.catala.municipis || {})[c], u = m && m.serie[m.serie.length - 1]; return u ? `${nCa(u.total)} inscripcions (${u.any})` : ""; },
 };
 async function pintaOb(id, emoji, titol, font, codi, cos) {
   const el = document.getElementById(id);
@@ -2288,36 +2285,6 @@ async function carregaIdescat() {
   if (typeof normalitzaDates === "function") normalitzaDates(el);
 }
 
-// --- Cursos de català del CPNL (29.11.2026) ---
-// Inscripcions de les persones que viuen a cada municipi; la taxa, per 1.000 habitants.
-function cosCatala(codi) {
-  const d = OB.catala, m = (d.municipis || {})[codi];
-  const s = m ? m.serie : [], u = s[s.length - 1];
-  if (!u) return '<p class="buit">No hi ha dades d\'aquest municipi.</p>';
-  const ant = s.find(x => x.any === u.any - 1), fa5 = s.find(x => x.any === u.any - 5);
-  const est = u.origen["Nascuts a l'estranger"] || 0;
-  const ord = n => n === 1 ? "1r" : n === 2 ? "2n" : n === 3 ? "3r" : n === 4 ? "4t" : n + "è";
-  const lloc = (n, de) => n ? `${ord(n)} de ${nCa(de)}` : "—";
-  const barres = (obj) => {
-    const e = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...e.map(x => x[1]));
-    return e.length ? `<div class="barres" style="grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) auto">` +
-      e.map(([k, v]) => `<span>${esc(k)}</span><span class="barra" style="width:${(v / max * 100).toFixed(0)}%"></span><span class="num">${nCa(v)}</span>`).join("") + `</div>` : '<p class="buit">La font no ho detalla.</p>';
-  };
-  return `<article class="fitxa"><h3>${esc(NOMS_MUN[codi])} · ${u.any}</h3><div class="xifres">` +
-    `<div class="xifra"><div class="etq">Inscripcions als cursos</div><div class="val">${nCa(u.total)}</div><div class="det">${ant ? variacio(u.total, ant.total) + ` respecte al ${ant.any} (${nCa(ant.total)})` : ""}</div></div>` +
-    `<div class="xifra"><div class="etq">Per cada 1.000 habitants</div><div class="val">${m.taxa == null ? "—" : decCa(m.taxa, 1)}</div><div class="det">${d.comarca.taxa != null ? esc(d.comarca.nom) + ": " + decCa(d.comarca.taxa, 1) : ""}${d.catalunya.taxa != null ? " · Catalunya: " + decCa(d.catalunya.taxa, 1) : ""}</div></div>` +
-    `<div class="xifra"><div class="etq">Nascuts a l'estranger</div><div class="val">${u.total ? pctCa(est / u.total * 100, 0) : "—"}</div><div class="det">${nCa(est)} de ${nCa(u.total)}</div></div></div>` +
-    `<div class="taula"><table><thead><tr><th>Lloc per taxa (${u.any})</th><th class="n">Posició</th></tr></thead><tbody>` +
-    `<tr><td>${esc(d.comarca.nom)}</td><td class="n">${lloc(m.llocComarca, d.municipisComarca)}</td></tr>` +
-    `<tr><td>Catalunya, municipis de 5.000 habitants o més</td><td class="n">${m.poblacio >= 5000 ? lloc(m.llocCatalunya5000, d.municipis5000) : "—"}</td></tr>` +
-    `<tr><td>Catalunya, tots els municipis</td><td class="n">${lloc(m.llocCatalunya, d.municipisAmbDades)}</td></tr></tbody></table></div>` +
-    `<h4>Inscripcions cada any</h4>${serieAnysOb(s.map(x => [String(x.any), x.total]))}` +
-    (fa5 ? `<p class="det" style="font-size:.85rem">El ${fa5.any} n'hi havia ${nCa(fa5.total)}: ${variacio(u.total, fa5.total)} en cinc anys.</p>` : "") +
-    `<h4>Segons el nivell (${u.any})</h4>${barres(u.nivell)}` +
-    `<h4>Segons on van néixer (${u.any})</h4>${barres(u.origen)}` +
-    (Object.keys(m.regions || {}).length ? `<h4>Nascuts a l'estranger, per regions (${u.any})</h4>${barres(m.regions)}` : "") + `</article>` +
-    notaOb(`Inscripcions anuals als cursos de català per a adults del Consorci per a la Normalització Lingüística, segons el municipi on viu cada alumne (una persona que fa dos cursos l'any compta dues vegades). La taxa es calcula amb la població del registre d'ens locals (${esc(String(d.anyPoblacio || "darrer any"))}). Als municipis petits, uns quants alumnes més o menys fan pujar o baixar molt la xifra: per això hi ha la classificació dels de 5.000 habitants o més.`);
-}
 
 async function carregaObertes() {
   try { OB = await obtenir("dades/obertes.json"); } catch (e) { OB = null; }
@@ -2327,7 +2294,6 @@ async function carregaObertes() {
     ["ramaderia", "🐄", "EXPLOTACIONS RAMADERES", "Departament d'Agricultura (dades obertes de la Generalitat)", cosRamaderia, "ramaderia"],
     ["residus", "♻️", "RESIDUS MUNICIPALS (RECOLLIDA SELECTIVA)", "Agència de Residus de Catalunya (dades obertes de la Generalitat)", cosResidus, "residus"],
     ["escoles", "🏫", "ESCOLES I ALUMNES (MATRÍCULA I PREINSCRIPCIÓ)", "Departament d'Educació (dades obertes de la Generalitat)", cosEscoles, "escoles"],
-    ["catala", "🗣️", "CURSOS DE CATALÀ PER A ADULTS (CPNL)", "Consorci per a la Normalització Lingüística (dades obertes de la Generalitat)", cosCatala, "catala"],
   ];
   for (const [id, emoji, titol, font, cos, clau] of blocs) {
     const el = document.getElementById(id);
@@ -2761,7 +2727,7 @@ async function inicia() {
   if (cal("eleccions")) carregaEleccions();
   if (cal("seguretat")) carregaSeguretat();
   if (cal("entitats")) carregaEntitats();
-  if (cal(["renda", "habitatge", "ramaderia", "residus", "escoles", "catala"])) carregaObertes();
+  if (cal(["renda", "habitatge", "ramaderia", "residus", "escoles"])) carregaObertes();
   if (cal("idescat")) carregaIdescat();
   if (cal("turisme")) carregaTurisme();
   if (cal("vehicles")) carregaVehicles();

@@ -113,7 +113,7 @@ const ANTERIOR_29N = "02202307"; // Congrés 2023, per comparar l'escrutini del 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
 const nCa = n => Number(n || 0).toLocaleString("ca-ES");
 const pctCa = (v, d = 1) => Number(v || 0).toLocaleString("ca-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " %";
-const difCa = d => `<span class="${d >= 0 ? "amunt" : "avall"}">${d >= 0 ? "+" : "−"}${Math.abs(d).toLocaleString("ca-ES", { maximumFractionDigits: 1 })}</span>`;
+const difCa = d => `<span class="${d >= 0 ? "amunt" : "avall"}">${d >= 0 ? "+" : "−"}${Math.abs(d).toLocaleString("ca-ES", { maximumFractionDigits: Math.abs(d) < 0.1 ? 2 : 1 })}</span>`;
 const clauCand = s => String(s || "").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\./g, "").replace(/[^A-Z0-9]+/g, " ").trim();
 let ELEC = null, ESCUTS = {};
 

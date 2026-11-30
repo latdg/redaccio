@@ -1,27 +1,27 @@
 {
- "generat": "2026-11-23T15:24:39+00:00",
- "actualitzatFont": "2026-10-05T06:24:56+00:00",
+ "generat": "2026-11-30T16:14:27+00:00",
+ "actualitzatFont": "2026-11-24T08:49:41+00:00",
  "comparatAmb": "2026-10-05T06:24:56+00:00",
  "font": "Registre de Turisme de Catalunya (Departament d'Empresa i Treball), dades obertes de la Generalitat",
  "comarca": {
-  "hut": 17799,
+  "hut": 17739,
   "municipis": 36,
   "primers": [
    [
     "Castell d'Aro, Platja d'Aro i s'Agaró",
-    2902
+    2891
    ],
    [
     "Palafrugell",
-    2770
+    2765
    ],
    [
     "Torroella de Montgrí",
-    2638
+    2631
    ],
    [
     "Calonge i Sant Antoni",
-    2397
+    2390
    ],
    [
     "Begur",
@@ -207,8 +207,8 @@
   },
   "17057": {
    "nom": "Corçà",
-   "hut": 45,
-   "places": 134,
+   "hut": 46,
+   "places": 149,
    "lloc": 16,
    "carrers": [
     [
@@ -342,6 +342,10 @@
     [
      "Carrer Canigó",
      1
+    ],
+    [
+     "Carretera de Figueres ( Ca Lisern)",
+     1
     ]
    ],
    "altres": [
@@ -361,13 +365,13 @@
      "places": 11
     }
    ],
-   "altes": 0,
+   "altes": 1,
    "baixes": 0
   },
   "17902": {
    "nom": "Forallac",
-   "hut": 111,
-   "places": 448,
+   "hut": 112,
+   "places": 456,
    "lloc": 10,
    "carrers": [
     [
@@ -420,6 +424,10 @@
     ],
     [
      "Plaça de les Voltes",
+     2
+    ],
+    [
+     "Carrer Sant Joan",
      2
     ],
     [
@@ -607,10 +615,6 @@
      1
     ],
     [
-     "Carrer Sant Joan",
-     1
-    ],
-    [
      "Carrer Mas Puigsec, Polï¿¿Gon 4, Parcelï¿¿La 36",
      1
     ],
@@ -721,18 +725,18 @@
      "places": 16
     }
    ],
-   "altes": 0,
+   "altes": 1,
    "baixes": 0
   },
   "17901": {
    "nom": "Cruïlles, Monells i Sant Sadurní de l'Heura",
-   "hut": 61,
+   "hut": 58,
    "places": 58,
    "lloc": 13,
    "carrers": [
     [
      "Carrer Major",
-     8
+     7
     ],
     [
      "Plaça Jaume I",
@@ -743,16 +747,16 @@
      4
     ],
     [
-     "Carrer Església",
-     4
-    ],
-    [
      "Carrer Riera",
      4
     ],
     [
      "Carrer Vilanova",
      3
+    ],
+    [
+     "Carrer Església",
+     2
     ],
     [
      "Barri Banyeres - Mas Vancells,",
@@ -910,7 +914,7 @@
     }
    ],
    "altes": 0,
-   "baixes": 0
+   "baixes": 3
   },
   "17205": {
    "nom": "Ullastret",
@@ -1007,6 +1011,14 @@
    "17057": 45,
    "17902": 111,
    "17901": 61
+  },
+  {
+   "data": "2026-11-24",
+   "17022": 49,
+   "17057": 46,
+   "17902": 112,
+   "17901": 58,
+   "17205": 18
   }
  ]
 }

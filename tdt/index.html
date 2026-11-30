@@ -1271,10 +1271,11 @@ const PAISOS_HISPANS = new Set(["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", 
 const ambSubtitols = c => !!c;
 const SUB = { actiu: false, asr: null, carregant: null, ctx: null, fonts: new Map(), proc: null, mostres: [], total: 0, ocupat: false, linies: [], aina: null, ainaLlest: false, ainaCarregant: null, mode: "" };
 const usaAina = ll => (ll === "catalan" || ll === "spanish") && $("motorSub").value !== "whisper";
-// Al motor d'Aina se li passen trossos de 6 s, i només quan ha acabat l'anterior: a la tele gairebé
+// Al motor d'Aina se li passen trossos de 4 s (abans 6), i només quan ha acabat l'anterior: a la tele gairebé
 // mai hi ha silenci i el seu detector de veu acumularia minuts seguits. Si l'ordinador no dona l'abast,
 // es descarta el so que no pot processar: els subtítols no s'endarrereixen, però hi pot haver buits.
-const AINA_TROS_S = 6;
+// 30.11.2026: 4 s (abans 6) perquè els subtítols surtin abans.
+const AINA_TROS_S = 4;
 // --- Motor del Projecte Aina (el mateix de l'estudi d'àudio: mateix model i mateixa memòria cau) ---
 const AINA_DIR = new URL("../audio/transcriu/", location.href);
 async function baixaModelAina() {
@@ -1343,7 +1344,8 @@ async function preparaMotorSub() {
   }
   if (SUB.actiu) estatSub("💬 Escoltant… (els primers subtítols surten d'aquí a uns segons)");
 }
-const TROS_S = 10, MAX_S = 20;
+// 30.11.2026: trossos de 5 s (abans 10) perquè els subtítols surtin abans; si s'acumula feina, com a molt 10 s.
+const TROS_S = 5, MAX_S = 10;
 // Llengua que es parla: Whisper l'ha de saber (si no, respon «speaking in foreign language»).
 // [codi de Whisper, nom en català, codi de Softcatalà si hi tradueix directament]
 const LLENGUES_SUB = [["spanish", "castellà", "spa"], ["catalan", "català", "-"], ["english", "anglès", "eng"], ["french", "francès", "fra"], ["german", "alemany", "deu"], ["italian", "italià", "ita"],

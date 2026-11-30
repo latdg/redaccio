@@ -21,6 +21,9 @@
   - 22.11.2026: tdt/mon.json (llista oberta d'iptv-org, la de FreeTV), que el mateix workflow baixa
     cada dia a la mateixa hora que TDTChannels, s'afegeix a la llista de televisió: una sola llista
     amb filtres per àmbit (Espanya) o país (món) i per categoria; la cerca és global (tele i ràdio).
+  - 30.11.2026: botó «🗗 Finestra flotant» (PiP). Chrome/Edge d'ordinador: la pantalla sencera (tele, ràdio,
+    YouTube i subtítols) passa a una finestra flotant; mòbil: PiP del sistema per a la tele i, per a la
+    ràdio, una finestreta amb el nom i el logo de l'emissora que governa el play/pausa.
 -->
 <style>
 :root{--fons:#f6f5f2;--targeta:#fff;--text:#1d1d1b;--suau:#6b6b66;--linia:#e3e1db;--accent:#b4462c;--vermell:#e30613}
@@ -65,6 +68,7 @@ button:disabled{opacity:.5;cursor:default}
 .subtitols{position:absolute;left:4%;right:4%;bottom:14%;text-align:center;pointer-events:none;z-index:2}
 .subtitols span{display:inline-block;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(.95rem,2.2vw,1.35rem);line-height:1.35;padding:4px 10px;border-radius:6px;margin-top:4px}
 .subtitols.radio{position:static;margin-top:8px}
+button.suau.actiu{background:var(--accent);color:#fff}
 .estat-sub{font-size:.85rem;color:var(--suau)}
 video{width:100%;max-height:62vh;background:#000;border-radius:8px;display:block}
 audio{width:100%;display:block}
@@ -154,6 +158,7 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
             <option value="aina">Precís (Aina)</option>
             <option value="whisper">Ràpid (Whisper)</option>
           </select>
+          <button type="button" class="suau" id="pip" hidden title="Mira o escolta la cadena en una finestra petita flotant mentre fas altres coses">🗗 Finestra flotant</button>
           <a id="webCanal" target="_blank" rel="noopener">Web de la cadena ↗</a>
         </div>
       </div>
@@ -256,7 +261,9 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script>
-const $ = id => document.getElementById(id);
+// 30.11.2026: si la pantalla és a la finestra flotant (PiP), els elements també es busquen allà.
+let PIPW = null;
+const $ = id => document.getElementById(id) || (PIPW && !PIPW.closed ? PIPW.document.getElementById(id) : null);
 const llegeix = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
 const escriu = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
 const z = n => String(n).padStart(2, "0");
@@ -662,6 +669,7 @@ const esHD = o => {
 function obre(c) {
   const ops = c.o.filter(o => reproduible(o, c._t)).map((o, i) => ({ ...o, i }))
     .sort((a, b) => (a.f === "youtube") - (b.f === "youtube") || esHD(b) - esHD(a) || (ORDRE_GEO[a.g] ?? 2) - (ORDRE_GEO[b.g] ?? 2) || a.i - b.i);
+  pipCanvi(c._t || TIPUS);
   actual = { c, tipus: c._t || TIPUS, ops, op: null };
   $("reproductor").hidden = false;
   const t = $("titolCanal"); t.innerHTML = ""; const b = document.createElement("b"); b.textContent = c.n; t.append(logo(c), b);
@@ -680,7 +688,7 @@ function obre(c) {
   s.parentElement.hidden = ops.length < 2;
   pinta();
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (!ops.length) { aturaReproduccio(); avis(`Aquesta ${actual.tipus === "tv" ? "cadena" : "emissora"} no té cap senyal obert a la llista: només es pot veure a la seva web.`); pintaOrdres(); controlsGravacio(); return; }
+  if (!ops.length) { aturaReproduccio(); avis(`Aquesta ${actual.tipus === "tv" ? "cadena" : "emissora"} no té cap senyal obert a la llista: només es pot veure a la seva web.`); pintaOrdres(); controlsGravacio(); marcaPip(); return; }
   reprodueix(0);
 }
 $("senyal").onchange = () => {
@@ -716,7 +724,7 @@ function reprodueix(i, perPassarella) {
     const e = embedYouTube(o.u);
     if (e) { $("yt").src = e; $("yt").hidden = false; }
     avis("Senyal de YouTube: es mira aquí, però el navegador no el pot gravar. Es pot gravar a l'ordinador de casa.");
-    controlsGravacio(); return;
+    controlsGravacio(); marcaPip(); return;
   }
   const m = media(); m.hidden = false;
   if (o.f === "m3u8") {
@@ -748,7 +756,7 @@ function reprodueix(i, perPassarella) {
   if ("mediaSession" in navigator) {
     try { navigator.mediaSession.metadata = new MediaMetadata({ title: actual.c.n, artist: "La TdG", artwork: actual.c.l ? [{ src: actual.c.l, sizes: "200x200" }] : [] }); } catch (e) {}
   }
-  controlsGravacio();
+  controlsGravacio(); marcaPip();
 }
 
 function omplQualitat(levels) {
@@ -765,6 +773,178 @@ function omplQualitat(levels) {
   $("qualitatGravBox").hidden = actual.tipus !== "tv";
 }
 $("qualitat").onchange = () => { if (HLS) HLS.currentLevel = +$("qualitat").value; };
+
+// ---------- Finestra flotant (PiP) · 30.11.2026 ----------
+// · Chrome i Edge d'ordinador: tota la pantalla (vídeo o ràdio, YouTube i subtítols inclosos) passa a una
+//   finestra flotant pròpia (Document Picture-in-Picture), amb el nom i el logo de la cadena.
+// · Mòbil i altres navegadors: tele amb el PiP del sistema; ràdio amb una imatge amb el nom de l'emissora
+//   que fa de finestreta, i el play/pausa de la finestreta governa el so.
+const PIP = { video: null, canvas: null, logo: null, logoDe: null, timer: null };
+const docPip = () => "documentPictureInPicture" in window && window.isSecureContext;
+function pipVideoActiu() {
+  const v = document.getElementById("video") || $("video");
+  return !!(document.pictureInPictureElement || (v && v.webkitPresentationMode === "picture-in-picture"));
+}
+function pipActiu() { return !!(PIPW && !PIPW.closed) || pipVideoActiu(); }
+function pipPossible() {
+  if (!actual || !actual.op) return false;
+  if (docPip()) return true;
+  if (actual.op.f === "youtube") return false;
+  if (actual.tipus === "tv") {
+    const v = $("video");
+    return !!((document.pictureInPictureEnabled && !v.disablePictureInPicture) || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture")));
+  }
+  return !!(document.pictureInPictureEnabled && HTMLCanvasElement.prototype.captureStream);
+}
+function marcaPip() {
+  const b = document.getElementById("pip"), on = pipActiu();
+  b.hidden = !on && !pipPossible();
+  b.textContent = on ? "🗗 Tanca la finestra flotant" : "🗗 Finestra flotant";
+  b.classList.toggle("actiu", on);
+  if (PIPW && !PIPW.closed && actual) pintaCapPip();
+  if (PIP.video && document.pictureInPictureElement === PIP.video) logoRadioPip();
+}
+// En canviar de canal: la finestra de Chrome segueix (canvia el nom); el PiP del sistema es tanca si canvia de tele a ràdio o al revés.
+function pipCanvi(tipusNou) {
+  if (!pipVideoActiu() || !actual) return;
+  const deRadio = document.pictureInPictureElement === PIP.video;
+  if ((deRadio && tipusNou === "tv") || (!deRadio && tipusNou !== "tv")) tancaPip();
+}
+
+function pintaCapPip() {
+  const d = PIPW.document, cap = d.getElementById("pipCap");
+  if (!cap) return;
+  cap.innerHTML = "";
+  const b = d.createElement("b"); b.textContent = actual.c.n;
+  cap.append(logo(actual.c), b);
+  d.title = actual.c.n + " · La TdG";
+}
+async function obreDocPip() {
+  const tv = actual.tipus === "tv";
+  const w = await documentPictureInPicture.requestWindow({ width: tv ? 520 : 360, height: tv ? 340 : 190 });
+  PIPW = w;
+  const d = w.document;
+  for (const n of document.querySelectorAll('style, link[rel="stylesheet"]')) d.head.append(n.cloneNode(true));
+  const st = d.createElement("style");
+  st.textContent = "body{margin:0;padding:8px;background:#111;color:#fff;overflow:hidden}" +
+    "#pipCap{margin-bottom:6px}#pipCap b{color:#fff;font-size:1rem}#pipCap img,#pipCap .inicials{width:32px;height:32px}" +
+    ".pantalla{margin-top:0!important}video{max-height:calc(100vh - 56px);border-radius:6px}iframe.yt{max-height:calc(100vh - 56px)}" +
+    ".subtitols.radio span{font-size:.95rem}";
+  d.head.append(st);
+  const cap = d.createElement("div"); cap.id = "pipCap"; cap.className = "titol-canal";
+  const pant = document.getElementById("pantalla");
+  const m = media(), sonava = m && !m.paused;
+  d.body.append(cap, pant);
+  pintaCapPip();
+  if (sonava) m.play().catch(() => {});
+  w.addEventListener("pagehide", () => {
+    const p = w.document.getElementById("pantalla");
+    const mm = p && p.querySelector(actual && actual.tipus === "tv" ? "video" : "audio"), seguia = mm && !mm.paused;
+    if (p) document.getElementById("avis").before(p);
+    PIPW = null;
+    if (seguia) mm.play().catch(() => {});
+    marcaPip();
+  });
+  marcaPip();
+}
+
+async function obreVideoPip() {
+  const v = $("video");
+  if (v.readyState < 1) throw new Error("espera que comenci a sortir la imatge i torna-ho a provar");
+  if (document.pictureInPictureEnabled && !v.disablePictureInPicture && v.requestPictureInPicture) await v.requestPictureInPicture();
+  else v.webkitSetPresentationMode("picture-in-picture");
+}
+
+// Ràdio al mòbil: una imatge petita (nom, logo i subtítols si n'hi ha) feta vídeo, perquè el sistema la pugui fer flotar.
+function dibuixaRadioPip() {
+  const c = PIP.canvas, x = c.getContext("2d"), W = c.width, H = c.height;
+  x.fillStyle = "#1d1d1b"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#b4462c"; x.fillRect(0, 0, W, 8);
+  let esq = 24;
+  if (PIP.logo && PIP.logo.complete && PIP.logo.naturalWidth) {
+    x.fillStyle = "#fff"; x.fillRect(24, 40, 120, 120);
+    const r = Math.min(110 / PIP.logo.naturalWidth, 110 / PIP.logo.naturalHeight), lw = PIP.logo.naturalWidth * r, lh = PIP.logo.naturalHeight * r;
+    try { x.drawImage(PIP.logo, 84 - lw / 2, 100 - lh / 2, lw, lh); } catch (e) {}
+    esq = 164;
+  }
+  x.fillStyle = "#fff"; x.font = "bold 34px system-ui,sans-serif"; x.textBaseline = "top";
+  let nom = actual ? actual.c.n : "";
+  while (nom.length > 3 && x.measureText(nom).width > W - esq - 20) nom = nom.slice(0, -2) + "…";
+  x.fillText(nom, esq, 62);
+  const a = $("audio");
+  x.fillStyle = "#c9c9c4"; x.font = "24px system-ui,sans-serif";
+  x.fillText(a && !a.paused ? "▶ En directe · La TdG" : "⏸ En pausa · La TdG", esq, 112);
+  const sub = SUB.linies.length ? SUB.linies[SUB.linies.length - 1].text : "";
+  if (sub) {
+    x.fillStyle = "#fff"; x.font = "22px system-ui,sans-serif";
+    const paraules = sub.split(/\s+/), linies = []; let l = "";
+    for (const p of paraules) { const t = l ? l + " " + p : p; if (x.measureText(t).width > W - 48 && l) { linies.push(l); l = p; } else l = t; }
+    if (l) linies.push(l);
+    linies.slice(-2).forEach((t, i) => x.fillText(t, 24, 196 + i * 30));
+  }
+}
+function logoRadioPip() {
+  if (!actual || PIP.logoDe === actual.c) return;
+  PIP.logoDe = actual.c; PIP.logo = null;
+  const c = actual.c;
+  if (!c.l) return;
+  const im = new Image(); im.crossOrigin = "anonymous";
+  im.onerror = () => { if (c.lo && im.src !== c.lo) im.src = c.lo; else if (PIP.logo === im) PIP.logo = null; };
+  im.src = c.l; PIP.logo = im;
+}
+async function obreRadioPip() {
+  if (!PIP.video) {
+    PIP.canvas = document.createElement("canvas"); PIP.canvas.width = 640; PIP.canvas.height = 270;
+    const v = PIP.video = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.setAttribute("playsinline", "");
+    v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none";
+    document.body.append(v);
+    // El play/pausa de la finestreta mana sobre el so de l'emissora.
+    v.addEventListener("play", () => { const a = $("audio"); if (pipVideoActiu() && a.paused) a.play().catch(() => {}); });
+    v.addEventListener("pause", () => { const a = $("audio"); if (document.pictureInPictureElement === v && !a.paused) a.pause(); });
+    v.addEventListener("leavepictureinpicture", () => { clearInterval(PIP.timer); PIP.timer = null; v.pause(); marcaPip(); });
+    v.addEventListener("enterpictureinpicture", marcaPip);
+    const a = $("audio");
+    a.addEventListener("play", () => { if (document.pictureInPictureElement === v && v.paused) v.play().catch(() => {}); });
+    a.addEventListener("pause", () => { if (document.pictureInPictureElement === v && !v.paused) v.pause(); });
+  }
+  logoRadioPip();
+  dibuixaRadioPip();
+  if (!PIP.video.srcObject) PIP.video.srcObject = PIP.canvas.captureStream(2);
+  clearInterval(PIP.timer); PIP.timer = setInterval(dibuixaRadioPip, 500);
+  await PIP.video.play();
+  await PIP.video.requestPictureInPicture();
+  if ($("audio").paused) $("audio").play().catch(() => {});
+}
+
+async function obrePip() {
+  if (!actual || !actual.op) return;
+  try {
+    if (docPip()) await obreDocPip();
+    else if (actual.tipus === "tv") await obreVideoPip();
+    else await obreRadioPip();
+    avis("");
+  } catch (e) {
+    avis("No s'ha pogut obrir la finestra flotant: " + (e && e.message ? e.message : e) + ".");
+  }
+  marcaPip();
+}
+async function tancaPip() {
+  try {
+    if (PIPW && !PIPW.closed) PIPW.close();
+    if (document.pictureInPictureElement) await document.exitPictureInPicture();
+    const v = document.getElementById("video") || $("video");
+    if (v && v.webkitPresentationMode === "picture-in-picture") v.webkitSetPresentationMode("inline");
+  } catch (e) {}
+  marcaPip();
+}
+document.getElementById("pip").onclick = () => { pipActiu() ? tancaPip() : obrePip(); };
+{
+  const v = document.getElementById("video");
+  for (const ev of ["enterpictureinpicture", "leavepictureinpicture", "webkitpresentationmodechanged"]) v.addEventListener(ev, marcaPip);
+  // Chrome pot obrir la finestra flotant sol quan canvies de pestanya mentre sona alguna cosa.
+  if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("enterpictureinpicture", () => { if (!pipActiu() && pipPossible()) obrePip(); }); } catch (e) {} }
+}
 
 // ---------- Preferits ----------
 function marcaPreferit() {

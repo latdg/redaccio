@@ -734,12 +734,17 @@ function reprodueix(i, perPassarella) {
   if (o.f === "youtube") {
     if (document.pictureInPictureElement === $("video")) document.exitPictureInPicture().catch(() => {});
     if (PIP.mode === "captura" && PIPW && !PIPW.closed) PIPW.close();
+    if (PIP.mode === "yt" && PIPW && !PIPW.closed) {
+      const e2 = embedYouTube(o.u), f = PIPW.document.getElementById("pipYT");
+      if (e2 && f) f.src = new URL("yt.html", location.href).href + "?v=5&copia=1&u=" + encodeURIComponent(e2);
+    }
     const e = embedYouTube(o.u);
     // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
     if (e) { $("yt").src = srcYT(e, !!(PIPW && !PIPW.closed)); $("yt").hidden = false; }
     avis("Senyal de YouTube: es mira aquí, però el navegador no el pot gravar. Es pot gravar a l'ordinador de casa.");
     controlsGravacio(); marcaPip(); return;
   }
+  if (PIP.mode === "yt" && PIPW && !PIPW.closed) PIPW.close();   // de YouTube a un senyal propi: es tanca
   const m = media(); m.hidden = false;
   if (o.f === "m3u8") {
     if (window.Hls && Hls.isSupported()) {
@@ -844,7 +849,7 @@ function marcaPip() {
 }
 // En canviar de canal: la finestra de Chrome segueix (canvia el nom); el PiP del sistema es tanca si canvia de tele a ràdio o al revés.
 function pipCanvi(tipusNou) {
-  if (PIP.mode === "captura" && PIPW && !PIPW.closed && tipusNou !== "tv") { tancaPip(); return; }
+  if ((PIP.mode === "captura" || PIP.mode === "yt") && PIPW && !PIPW.closed && tipusNou !== "tv") { tancaPip(); return; }
   if (!pipVideoActiu() || !actual) return;
   const deRadio = document.pictureInPictureElement === PIP.video;
   if ((deRadio && tipusNou === "tv") || (!deRadio && tipusNou !== "tv")) tancaPip();
@@ -860,7 +865,31 @@ function pintaCapPip() {
 }
 // 30.11.2026: adreça del pont de YouTube. A la finestra flotant, YouTube arrenca sense so (és l'única manera
 // que Chrome el deixi començar sol en una finestra nova) i surt «🔊 Activa el so».
-function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=4" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
+function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=5" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
+// 30.11.2026 (3): YouTube a la finestra flotant. El YouTube de la sala NO es mou i continua sonant (tapat);
+// a la finestra hi va un segon YouTube només per a la imatge, sense so i sincronitzat amb el de la sala.
+async function obreYTPip() {
+  const e = embedYouTube(actual.op.u);
+  if (!e) throw new Error("aquest senyal de YouTube no es pot obrir aquí");
+  const w = await documentPictureInPicture.requestWindow({ width: 640, height: 400 });
+  PIPW = w; PIP.mode = "yt";
+  const d = w.document;
+  for (const n of document.querySelectorAll('style, link[rel="stylesheet"]')) d.head.append(n.cloneNode(true));
+  const st = d.createElement("style");
+  st.textContent = "body{margin:0;padding:8px;background:#111;color:#fff;overflow:hidden}" +
+    "#pipCap{margin-bottom:6px}#pipCap b{color:#fff;font-size:1rem}#pipCap img,#pipCap .inicials{width:32px;height:32px}" +
+    "#pipYT{width:100%;height:calc(100vh - 60px);border:0;border-radius:6px;background:#000;display:block}";
+  d.head.append(st);
+  const cap = d.createElement("div"); cap.id = "pipCap"; cap.className = "titol-canal";
+  const f = d.createElement("iframe"); f.id = "pipYT";
+  f.allow = "autoplay; encrypted-media; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.src = new URL("yt.html", location.href).href + "?v=5&copia=1&u=" + encodeURIComponent(e);
+  d.body.append(cap, f);
+  pintaCapPip();
+  $("tapaPip").hidden = false;
+  w.addEventListener("pagehide", () => { PIPW = null; PIP.mode = null; $("tapaPip").hidden = true; marcaPip(); });
+  marcaPip();
+}
 function reconnectaPip() {
   if (!actual || !actual.op) return;
   if (actual.op.f === "youtube") {
@@ -1033,6 +1062,7 @@ async function obrePip() {
     if (actual.tipus === "tv" && actual.op.f !== "youtube" && docPip()) {
       try { await obreCapturaPip(); } catch (e) { if (PIPW && !PIPW.closed) throw e; await obreVideoPip(); }
     }
+    else if (actual.op.f === "youtube" && docPip()) await obreYTPip();
     else if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();
     else if (docPip()) await obreDocPip();
     else if (actual.tipus === "tv") await obreVideoPip();

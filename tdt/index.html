@@ -751,7 +751,7 @@ function reprodueix(i, perPassarella) {
   if (o.f === "m3u8") {
     if (window.Hls && Hls.isSupported()) {
       HLS = new Hls({ maxBufferLength: 30, backBufferLength: 30 });
-      HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => omplQualitat(d.levels));
+      HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
       HLS.on(Hls.Events.ERROR, (ev, d) => {
         if (!d.fatal) return;
         if (d.type === Hls.ErrorTypes.MEDIA_ERROR) { HLS.recoverMediaError(); return; }
@@ -1477,7 +1477,8 @@ function despatxaSincro() {
 // Posa la imatge de la sala uns SINC.D segons per darrere del reproductor amagat.
 function ajustaSincro() {
   if (!SINC.actiu || !HLS) return;
-  const v = $("video"), pe = posEsc(), pv = posVis();
+  const v = media(), pe = posEsc(), pv = posVis();
+  if (!v) return;
   if (pe == null || pv == null) return;
   const falta = SINC.D - (pe - pv) / 1000;
   if (falta > 0.7 && v.seekable.length) v.currentTime = Math.max(v.seekable.start(0) + 0.5, v.currentTime - falta);
@@ -1509,7 +1510,7 @@ async function engegaSincro() {
     for (const f of SUB.fonts.values()) { try { f.disconnect(SUB.proc); } catch (e) {} }
     if (SUB.proc) { try { SINC.font.connect(SUB.proc); } catch (e) {} }
     SUB.mostres = []; SUB.total = 0;
-    setTimeout(ajustaSincro, 800); setTimeout(ajustaSincro, 4000);
+    setTimeout(ajustaSincro, 800); setTimeout(ajustaSincro, 4000); setTimeout(ajustaSincro, 9000);
   }, { once: true });
   SINC.timer = setInterval(despatxaSincro, 200);
 }
@@ -1526,7 +1527,7 @@ function aturaSincro(tornaDirecte) {
   // Els subtítols tornen a escoltar el reproductor de la sala.
   if (SUB.actiu && SUB.proc && media()) { try { fontDe(media()).connect(SUB.proc); } catch (e) {} SUB.mostres = []; SUB.total = 0; }
   if (tornaDirecte && HLS && typeof HLS.liveSyncPosition === "number" && isFinite(HLS.liveSyncPosition)) {
-    try { $("video").currentTime = HLS.liveSyncPosition; } catch (e) {}
+    try { media().currentTime = HLS.liveSyncPosition; } catch (e) {}
   }
 }
 $("alhora").onclick = () => { if (SINC.actiu) { aturaSincro(true); estatSub("💬 Subtítols actius · de nou en directe"); } else engegaSincro(); };
@@ -1579,6 +1580,8 @@ async function engegaSubtitols() {
   if (actual.op.f !== "m3u8" && !m.crossOrigin) { reprodueix(actual.ops.indexOf(actual.op), true); }
   try {
     const font = fontDe(media());
+    // 30.11.2026: amb senyals .m3u8 els subtítols van sempre alhora amb la imatge (sense cap botó).
+    engegaSincro();
     await SUB.ctx.resume();
     if (!SUB.proc) {
       SUB.proc = SUB.ctx.createScriptProcessor(4096, 1, 1);
@@ -1613,7 +1616,7 @@ async function engegaSubtitols() {
     if (SINC.actiu && SINC.font) SINC.font.connect(SUB.proc); else font.connect(SUB.proc);
     SUB.mostres = []; SUB.total = 0; SUB.mode = "";
     await preparaMotorSub();
-    $("alhora").hidden = !(SUB.actiu && actual && actual.op && actual.op.f === "m3u8" && window.Hls && HLS);
+
   } catch (e) {
     aturaSubtitols();
     estatSub("❌ No s'han pogut engegar els subtítols: " + (e && e.message ? e.message : e));

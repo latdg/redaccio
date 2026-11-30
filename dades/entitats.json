@@ -1,6 +1,6 @@
 {
- "generat": "2026-11-23T16:27:07+00:00",
- "actualitzatFont": "2026-11-20T19:05:46+00:00",
+ "generat": "2026-11-30T17:24:24+00:00",
+ "actualitzatFont": "2026-11-28T19:05:50+00:00",
  "font": "Registre d'entitats de Catalunya (Departament de Justícia), dades obertes de la Generalitat",
  "primeraRevisio": false,
  "municipis": {
@@ -5706,24 +5706,8 @@
      ]
     },
     {
-     "id": "23332",
-     "nom": "Associació de Festes el Firal - Corçà",
-     "tipus": "Associació",
-     "data": "1991-09-16",
-     "nucli": "Corçà",
-     "adreca": "Plaça Espanya, 1",
-     "cp": "17121",
-     "telefon": "",
-     "ambit": "Cultura",
-     "detall": "Tradicions diverses",
-     "finalitats": "",
-     "utilitatPublica": false,
-     "fundadors": "",
-     "junta": []
-    },
-    {
      "id": "91928",
-     "nom": "Associació de Mares i Pares d'Alumnes Escola Bressol La Bòbila",
+     "nom": "Associació de Famílies d'Alumnes Escola Bressol La Bòbila",
      "tipus": "Associació",
      "data": "2015-02-23",
      "nucli": "Corçà",
@@ -5749,6 +5733,22 @@
        "persona": "Marc Llorens Duran"
       }
      ]
+    },
+    {
+     "id": "23332",
+     "nom": "Associació de Festes el Firal - Corçà",
+     "tipus": "Associació",
+     "data": "1991-09-16",
+     "nucli": "Corçà",
+     "adreca": "Plaça Espanya, 1",
+     "cp": "17121",
+     "telefon": "",
+     "ambit": "Cultura",
+     "detall": "Tradicions diverses",
+     "finalitats": "",
+     "utilitatPublica": false,
+     "fundadors": "",
+     "junta": []
     },
     {
      "id": "41561",

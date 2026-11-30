@@ -29,7 +29,10 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
 <button type="button" id="so" hidden>🔊 Activa el so</button>
 <script>
 (() => {
-  const q = new URLSearchParams(location.search), u = q.get("u") || "", pip = q.get("pip") === "1";
+  const q = new URLSearchParams(location.search), u = q.get("u") || "", copia = q.get("copia") === "1", pip = q.get("pip") === "1" && !copia;
+  // 30.11.2026 (3): «copia=1» és la imatge de la finestra flotant: sempre sense so (el so el dona el YouTube de
+  // la sala, que continua sonant tapat) i sincronitzada amb el de la sala pel canal «latdg-yt».
+  const canal = "BroadcastChannel" in window ? new BroadcastChannel("latdg-yt") : null;
   if (!/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(u)) {
     const p = document.createElement("p"); p.textContent = "No hi ha cap vídeo de YouTube per obrir."; document.body.append(p); return;
   }
@@ -39,12 +42,13 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
   // A la finestra flotant arrenca sense so (mute=1): és l'única manera que Chrome el deixi començar sol.
-  const adreca = mut => u + (u.includes("?") ? "&" : "?") + "autoplay=1&playsinline=1&enablejsapi=1" + (mut ? "&mute=1" : "") + "&origin=" + encodeURIComponent(location.origin);
-  f.src = adreca(pip);
+  const adreca = mut => u + (u.includes("?") ? "&" : "?") + "autoplay=1&playsinline=1&enablejsapi=1" + (mut ? "&mute=1" : "") + (copia ? "&controls=0&disablekb=1&iv_load_policy=3" : "") + "&origin=" + encodeURIComponent(location.origin);
+  f.src = adreca(pip || copia);
   document.body.append(f);
 
   const so = document.getElementById("so");
   if (pip) so.hidden = false;
+  if (copia) so.remove();
   let P = null, intents = 0, provatSo = false;
   const enMarxa = () => { const e = P && P.getPlayerState ? P.getPlayerState() : -1; return e === 1 || e === 3; };
   // Si no ha començat sol, s'engega sense so (això el navegador sempre ho deixa fer) i s'ofereix el so.
@@ -64,8 +68,13 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
   window.onYouTubeIframeAPIReady = () => {
     P = new YT.Player("yt", {
       events: {
-        onReady: () => setTimeout(assegura, 1200),
+        onReady: () => {
+          if (copia) { P.mute(); P.playVideo(); setTimeout(() => { if (!enMarxa()) P.playVideo(); }, 1500); return; }
+          setTimeout(assegura, 1200);
+        },
         onStateChange: ev => {
+          // Si a la finestra flotant es fa pausa o play, el so (que surt del YouTube de la sala) fa el mateix.
+          if (copia) { if (canal && (ev.data === 1 || ev.data === 2)) canal.postMessage({ ordre: ev.data === 2 ? "pausa" : "play" }); return; }
           if (ev.data !== 1) return;
           if (P.isMuted && !P.isMuted()) { so.hidden = true; return; }
           // A la finestra flotant ha arrencat sense so: es prova de posar-hi so tot sol. Si Chrome no ho deixa
@@ -82,6 +91,27 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
       }
     });
   };
+  // El de la sala diu cada segon si va o està en pausa; la còpia fa el mateix.
+  if (canal && !copia) canal.onmessage = ev => {
+    const m = ev.data || {};
+    if (!P || !P.getPlayerState) return;
+    if (m.ordre === "pausa" && enMarxa()) P.pauseVideo();
+    if (m.ordre === "play" && !enMarxa()) P.playVideo();
+  };
+  if (canal && !copia) setInterval(() => {
+    if (!P || !P.getCurrentTime) return;
+    try { canal.postMessage({ t: P.getCurrentTime(), estat: P.getPlayerState(), ara: Date.now() }); } catch (e) {}
+  }, 1000);
+  if (canal && copia) {
+    canal.onmessage = ev => {
+      const m = ev.data || {};
+      if (!P || !P.getCurrentTime || typeof m.t !== "number") return;
+      if (m.estat === 2 && enMarxa()) { P.pauseVideo(); return; }
+      if (m.estat === 1 && !enMarxa()) P.playVideo();
+      // 30.11.2026: no es fa saltar la còpia de lloc: YouTube compta el temps del directe diferent a cada
+      // reproductor i el salt la portava a l'inici de l'emissió (-12 h).
+    };
+  }
   const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.append(s);
 })();
 </script>

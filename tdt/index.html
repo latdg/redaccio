@@ -708,6 +708,7 @@ function avis(t) { $("avis").textContent = t || ""; $("avis").hidden = !t; }
 
 function aturaReproduccio() {
   if (typeof aturaSincro === "function") aturaSincro(false);
+  try { for (const dl of SUB.retards.values()) dl.delayTime.value = 0; } catch (e) {}
   if (HLS) { HLS.destroy(); HLS = null; }
   for (const id of ["video", "audio"]) { const m = $(id); m.pause(); m.removeAttribute("src"); m.load(); m.hidden = true; }
   $("yt").src = "about:blank"; $("yt").hidden = true;
@@ -776,6 +777,7 @@ function reprodueix(i, perPassarella) {
       if (!perPassarella) { reprodueix(i, true); return; }
       avis("❌ No es pot reproduir aquest senyal ara mateix." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
     };
+    if (SUB.actiu && SUB.fonts.has(m)) engegaRetardRadio();
   }
   // 30.11.2026: a la sala, com sempre; només a la finestra flotant de Chrome hi ha el pla B (sense so + botó).
   if (PIPW && !PIPW.closed && !PIP.mode) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
@@ -1275,7 +1277,7 @@ $("corOriginal").onclick = () => { const c = actual && actual.c; if (c) desaCorr
 // aquestes llengües i tallat per frases; el castellà després es tradueix amb Apertium.
 const PAISOS_HISPANS = new Set(["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "UY", "CR", "PA", "DO", "CU", "GT", "HN", "SV", "NI", "PR", "GQ"]);
 const ambSubtitols = c => !!c;
-const SUB = { actiu: false, asr: null, carregant: null, ctx: null, fonts: new Map(), proc: null, mostres: [], total: 0, ocupat: false, linies: [], aina: null, ainaLlest: false, ainaCarregant: null, mode: "" };
+const SUB = { retards: new Map(), actiu: false, asr: null, carregant: null, ctx: null, fonts: new Map(), proc: null, mostres: [], total: 0, ocupat: false, linies: [], aina: null, ainaLlest: false, ainaCarregant: null, mode: "" };
 const usaAina = ll => (ll === "catalan" || ll === "spanish") && $("motorSub").value !== "whisper";
 // Al motor d'Aina se li passen trossos de 4 s (abans 6), i només quan ha acabat l'anterior: a la tele gairebé
 // mai hi ha silenci i el seu detector de veu acumularia minuts seguits. Si l'ordinador no dona l'abast,
@@ -1409,7 +1411,13 @@ function fontDe(m) {
   if (!SUB.fonts.has(m)) {
     // Un cop connectat, el so de l'element passa sempre pel context: també cal enviar-lo als altaveus.
     const f = SUB.ctx.createMediaElementSource(m);
-    f.connect(SUB.ctx.destination);
+    if (m.tagName === "AUDIO") {
+      // 30.11.2026: la ràdio passa per un retard (0 s normalment; SINC.D s amb subtítols) perquè els subtítols
+      // hi vagin alhora: els subtítols escolten el so abans del retard i surten quan el so retardat hi arriba.
+      const dl = SUB.ctx.createDelay(60); dl.delayTime.value = 0;
+      f.connect(dl); dl.connect(SUB.ctx.destination);
+      SUB.retards.set(m, dl);
+    } else f.connect(SUB.ctx.destination);
     SUB.fonts.set(m, f);
   }
   return SUB.fonts.get(m);
@@ -1461,7 +1469,16 @@ function posHls(h) {
   const l = h.latency;
   return typeof l === "number" && isFinite(l) ? Date.now() - l * 1000 : null;
 }
-const posEsc = () => posHls(SINC.hls), posVis = () => posHls(HLS);
+const posEsc = () => SINC.retard ? Date.now() : posHls(SINC.hls);
+const posVis = () => SINC.retard ? Date.now() - SINC.D * 1000 : posHls(HLS);
+// Ràdio (mp3/aac/icecast, sense poder anar enrere): el so que se sent passa pel retard de SINC.D segons.
+function engegaRetardRadio() {
+  const m = media(), dl = m && SUB.retards.get(m);
+  if (!dl || (SINC.actiu && SINC.retard)) return;
+  dl.delayTime.setValueAtTime(SINC.D, SUB.ctx.currentTime);
+  Object.assign(SINC, { actiu: true, retard: true, cua: [], compta: 0 });
+  clearInterval(SINC.timer); SINC.timer = setInterval(despatxaSincro, 200);
+}
 // Moment de l'emissió en què comença un tros de so de «segons» que acaba d'arribar (només amb «alhora»).
 function momentTros(segons) { if (!SINC.actiu) return null; const p = posEsc(); return p == null ? null : p - segons * 1000; }
 function subAlhora(text, S) {
@@ -1528,7 +1545,7 @@ async function engegaSincro() {
 }
 function aturaSincro(tornaDirecte) {
   if (!SINC || !SINC.actiu) return;
-  SINC.actiu = false;
+  SINC.actiu = false; SINC.retard = false;
   clearInterval(SINC.timer); SINC.timer = null;
   for (const c of SINC.cua) mostraSub(c.text);
   SINC.cua = [];
@@ -1594,6 +1611,7 @@ async function engegaSubtitols() {
     const font = fontDe(media());
     // 30.11.2026: amb senyals .m3u8 els subtítols van sempre alhora amb la imatge (sense cap botó).
     engegaSincro();
+    if (actual.op.f !== "m3u8") engegaRetardRadio();
     await SUB.ctx.resume();
     if (!SUB.proc) {
       SUB.proc = SUB.ctx.createScriptProcessor(4096, 1, 1);

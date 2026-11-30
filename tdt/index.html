@@ -731,7 +731,7 @@ function reprodueix(i, perPassarella) {
     if (document.pictureInPictureElement === $("video")) document.exitPictureInPicture().catch(() => {});
     const e = embedYouTube(o.u);
     // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
-    if (e) { $("yt").src = new URL("yt.html", location.href).href + "?v=2&u=" + encodeURIComponent(e); $("yt").hidden = false; }
+    if (e) { $("yt").src = srcYT(e, !!(PIPW && !PIPW.closed)); $("yt").hidden = false; }
     avis("Senyal de YouTube: es mira aquí, però el navegador no el pot gravar. Es pot gravar a l'ordinador de casa.");
     controlsGravacio(); marcaPip(); return;
   }
@@ -762,6 +762,8 @@ function reprodueix(i, perPassarella) {
     };
   }
   engega(m);
+  // Si el canal encara no era a punt quan s'ha demanat d'engegar-lo, s'engega en quant ho estigui.
+  m.addEventListener("canplay", () => { if (m.paused && actual && actual.op === o) engega(m); }, { once: true });
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
     m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
   }
@@ -851,8 +853,16 @@ function pintaCapPip() {
   cap.append(logo(actual.c), b);
   d.title = actual.c.n + " · La TdG";
 }
+// 30.11.2026: adreça del pont de YouTube. A la finestra flotant, YouTube arrenca sense so (és l'única manera
+// que Chrome el deixi començar sol en una finestra nova) i surt «🔊 Activa el so».
+function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=3" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
 function reconnectaPip() {
-  if (!actual || !actual.op || actual.op.f === "youtube") return;   // YouTube es recarrega sol
+  if (!actual || !actual.op) return;
+  if (actual.op.f === "youtube") {
+    const e = embedYouTube(actual.op.u);
+    if (e) $("yt").src = srcYT(e, !!(PIPW && !PIPW.closed));
+    return;
+  }
   const i = actual.ops.indexOf(actual.op);
   if (i >= 0) reprodueix(i);
 }
@@ -986,7 +996,16 @@ async function tancaPip() {
   } catch (e) {}
   marcaPip();
 }
-document.getElementById("pip").onclick = () => { pipActiu() ? tancaPip() : obrePip(); };
+document.getElementById("pip").onclick = () => {
+  if (pipActiu()) { tancaPip(); return; }
+  // 30.11.2026: s'engega aquí mateix, dins del clic, perquè Chrome deixi sonar el canal a la finestreta.
+  const v = document.getElementById("video");
+  if (actual && actual.tipus === "tv" && actual.op && actual.op.f !== "youtube" && v && v.paused) {
+    if (v.dataset.mutAuto) { v.muted = false; delete v.dataset.mutAuto; }
+    v.play().catch(() => {});
+  }
+  obrePip();
+};
 {
   const v = document.getElementById("video");
   for (const ev of ["enterpictureinpicture", "leavepictureinpicture", "webkitpresentationmodechanged"]) v.addEventListener(ev, marcaPip);

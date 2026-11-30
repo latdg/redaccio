@@ -29,7 +29,7 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
 <button type="button" id="so" hidden>🔊 Activa el so</button>
 <script>
 (() => {
-  const u = new URLSearchParams(location.search).get("u") || "";
+  const q = new URLSearchParams(location.search), u = q.get("u") || "", pip = q.get("pip") === "1";
   if (!/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(u)) {
     const p = document.createElement("p"); p.textContent = "No hi ha cap vídeo de YouTube per obrir."; document.body.append(p); return;
   }
@@ -38,10 +38,13 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
   f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.src = u + (u.includes("?") ? "&" : "?") + "autoplay=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  // A la finestra flotant arrenca sense so (mute=1): és l'única manera que Chrome el deixi començar sol.
+  const adreca = mut => u + (u.includes("?") ? "&" : "?") + "autoplay=1&playsinline=1&enablejsapi=1" + (mut ? "&mute=1" : "") + "&origin=" + encodeURIComponent(location.origin);
+  f.src = adreca(pip);
   document.body.append(f);
 
   const so = document.getElementById("so");
+  if (pip) so.hidden = false;
   let P = null, intents = 0;
   const enMarxa = () => { const e = P && P.getPlayerState ? P.getPlayerState() : -1; return e === 1 || e === 3; };
   // Si no ha començat sol, s'engega sense so (això el navegador sempre ho deixa fer) i s'ofereix el so.
@@ -52,7 +55,11 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
     P.mute(); P.playVideo(); so.hidden = false;
     if (intents < 4) setTimeout(assegura, 2000);
   }
-  so.onclick = () => { if (!P) return; P.unMute(); P.setVolume(100); P.playVideo(); so.hidden = true; };
+  so.onclick = () => {
+    so.hidden = true;
+    if (P && P.unMute) { P.unMute(); P.setVolume(100); P.playVideo(); return; }
+    f.src = adreca(false);   // sense connexió amb el reproductor: es torna a obrir amb so (el clic ho permet)
+  };
 
   window.onYouTubeIframeAPIReady = () => {
     P = new YT.Player("yt", {

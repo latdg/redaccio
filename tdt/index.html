@@ -722,10 +722,13 @@ function embedYouTube(u) {
 function media() { return actual && actual.tipus === "tv" ? $("video") : $("audio"); }
 
 function reprodueix(i, perPassarella) {
+  // 30.11.2026: si la tele era al PiP del navegador, el canal nou hi torna sol.
+  const eraPip = document.pictureInPictureElement && document.pictureInPictureElement === $("video");
   aturaReproduccio(); avis("");
   const o = actual.ops[i]; actual.op = o; $("senyal").value = i;
   pintaOrdres();
   if (o.f === "youtube") {
+    if (document.pictureInPictureElement === $("video")) document.exitPictureInPicture().catch(() => {});
     const e = embedYouTube(o.u);
     // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
     if (e) { $("yt").src = new URL("yt.html", location.href).href + "?v=2&u=" + encodeURIComponent(e); $("yt").hidden = false; }
@@ -759,6 +762,9 @@ function reprodueix(i, perPassarella) {
     };
   }
   engega(m);
+  if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
+    m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
+  }
   if ("mediaSession" in navigator) {
     try { navigator.mediaSession.metadata = new MediaMetadata({ title: actual.c.n, artist: "La TdG", artwork: actual.c.l ? [{ src: actual.c.l, sizes: "200x200" }] : [] }); } catch (e) {}
   }
@@ -879,9 +885,17 @@ async function obreDocPip() {
   marcaPip();
 }
 
+function videoPipNatiu() {
+  const v = $("video");
+  return !!((document.pictureInPictureEnabled && !v.disablePictureInPicture && v.requestPictureInPicture) || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture")));
+}
 async function obreVideoPip() {
   const v = $("video");
-  if (v.readyState < 1) throw new Error("espera que comenci a sortir la imatge i torna-ho a provar");
+  if (v.readyState < 1) {
+    // Si el canal encara carrega, s'espera un moment (fins a 3 s) que arribi la imatge.
+    await new Promise(r => { const t = setTimeout(r, 3000); v.addEventListener("loadedmetadata", () => { clearTimeout(t); r(); }, { once: true }); });
+    if (v.readyState < 1) throw new Error("el canal encara no ha començat; espera que surti la imatge i torna-ho a provar");
+  }
   if (document.pictureInPictureEnabled && !v.disablePictureInPicture && v.requestPictureInPicture) await v.requestPictureInPicture();
   else v.webkitSetPresentationMode("picture-in-picture");
 }
@@ -951,7 +965,10 @@ async function obreRadioPip() {
 async function obrePip() {
   if (!actual || !actual.op) return;
   try {
-    if (docPip()) await obreDocPip();
+    // 30.11.2026: la tele (senyals de vídeo propis) va sempre amb el PiP del navegador: el vídeo no es mou de
+    // lloc, no es talla i no s'atura. La finestra flotant de Chrome queda per a YouTube i la ràdio.
+    if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();
+    else if (docPip()) await obreDocPip();
     else if (actual.tipus === "tv") await obreVideoPip();
     else await obreRadioPip();
     avis("");

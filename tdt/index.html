@@ -820,6 +820,11 @@ function pintaCapPip() {
   cap.append(logo(actual.c), b);
   d.title = actual.c.n + " · La TdG";
 }
+function reconnectaPip() {
+  if (!actual || !actual.op || actual.op.f === "youtube") return;   // YouTube es recarrega sol
+  const i = actual.ops.indexOf(actual.op);
+  if (i >= 0) reprodueix(i);
+}
 async function obreDocPip() {
   const tv = actual.tipus === "tv";
   const w = await documentPictureInPicture.requestWindow({ width: tv ? 520 : 360, height: tv ? 340 : 190 });
@@ -834,16 +839,16 @@ async function obreDocPip() {
   d.head.append(st);
   const cap = d.createElement("div"); cap.id = "pipCap"; cap.className = "titol-canal";
   const pant = document.getElementById("pantalla");
-  const m = media(), sonava = m && !m.paused;
   d.body.append(cap, pant);
   pintaCapPip();
-  if (sonava) m.play().catch(() => {});
+  // 30.11.2026: en canviar de finestra, el navegador desconnecta el senyal (hls.js) del reproductor i la imatge
+  // es queda glaçada; es torna a connectar el mateix senyal ja a la finestra flotant.
+  reconnectaPip();
   w.addEventListener("pagehide", () => {
     const p = w.document.getElementById("pantalla");
-    const mm = p && p.querySelector(actual && actual.tipus === "tv" ? "video" : "audio"), seguia = mm && !mm.paused;
     if (p) document.getElementById("avis").before(p);
     PIPW = null;
-    if (seguia) mm.play().catch(() => {});
+    reconnectaPip();
     marcaPip();
   });
   marcaPip();

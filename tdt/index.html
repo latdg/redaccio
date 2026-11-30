@@ -69,6 +69,9 @@ button:disabled{opacity:.5;cursor:default}
 .subtitols span{display:inline-block;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(.95rem,2.2vw,1.35rem);line-height:1.35;padding:4px 10px;border-radius:6px;margin-top:4px}
 .subtitols.radio{position:static;margin-top:8px}
 button.suau.actiu{background:var(--accent);color:#fff}
+/* 30.11.2026: si el navegador no deixa engegar amb so, el canal comença sense so i surt aquest botó */
+.so-pip{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.so-pip[hidden]{display:none}
 .estat-sub{font-size:.85rem;color:var(--suau)}
 video{width:100%;max-height:62vh;background:#000;border-radius:8px;display:block}
 audio{width:100%;display:block}
@@ -181,6 +184,7 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
         <video id="video" controls playsinline hidden></video>
         <audio id="audio" controls hidden></audio>
         <div class="subtitols" id="capaSub" hidden></div>
+        <button type="button" class="so-pip" id="activaSo" hidden>🔊 Activa el so</button>
         <iframe class="yt" id="yt" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <div class="avis" id="avis" hidden></div>
@@ -701,6 +705,7 @@ function aturaReproduccio() {
   if (HLS) { HLS.destroy(); HLS = null; }
   for (const id of ["video", "audio"]) { const m = $(id); m.pause(); m.removeAttribute("src"); m.load(); m.hidden = true; }
   $("yt").src = "about:blank"; $("yt").hidden = true;
+  $("activaSo").hidden = true;
   $("qualitatBox").hidden = true;
   $("audio").removeAttribute("crossorigin"); $("audio").onerror = null;
   $("qualitatGrav").innerHTML = '<option value="auto">Automàtica (la que permet la connexió)</option><option value="alta">La millor disponible</option>'; $("qualitatGravBox").hidden = true;
@@ -723,7 +728,7 @@ function reprodueix(i, perPassarella) {
   if (o.f === "youtube") {
     const e = embedYouTube(o.u);
     // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
-    if (e) { $("yt").src = new URL("yt.html", location.href).href + "?u=" + encodeURIComponent(e); $("yt").hidden = false; }
+    if (e) { $("yt").src = new URL("yt.html", location.href).href + "?v=2&u=" + encodeURIComponent(e); $("yt").hidden = false; }
     avis("Senyal de YouTube: es mira aquí, però el navegador no el pot gravar. Es pot gravar a l'ordinador de casa.");
     controlsGravacio(); marcaPip(); return;
   }
@@ -753,12 +758,32 @@ function reprodueix(i, perPassarella) {
       avis("❌ No es pot reproduir aquest senyal ara mateix." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
     };
   }
-  m.play().catch(() => {});
+  engega(m);
   if ("mediaSession" in navigator) {
     try { navigator.mediaSession.metadata = new MediaMetadata({ title: actual.c.n, artist: "La TdG", artwork: actual.c.l ? [{ src: actual.c.l, sizes: "200x200" }] : [] }); } catch (e) {}
   }
   controlsGravacio(); marcaPip();
 }
+
+// 30.11.2026: el canal ha de començar sempre en marxa. Si el navegador no deixa engegar-lo amb so
+// (passa sovint a la finestra flotant), comença sense so i surt «🔊 Activa el so».
+function engega(m) {
+  $("activaSo").hidden = true;
+  if (m.dataset.mutAuto) { m.muted = false; delete m.dataset.mutAuto; }
+  const p = m.play();
+  if (!p || !p.catch) return;
+  p.catch(e => {
+    if (!e || e.name !== "NotAllowedError") return;
+    m.muted = true; m.dataset.mutAuto = "1";
+    m.play().then(() => { $("activaSo").hidden = false; }).catch(() => {});
+  });
+}
+$("activaSo").onclick = () => {
+  const m = media(); if (!m) return;
+  m.muted = false; delete m.dataset.mutAuto; m.play().catch(() => {});
+  $("activaSo").hidden = true;
+};
+for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", ev => { if (!ev.target.muted) { delete ev.target.dataset.mutAuto; $("activaSo").hidden = true; } });
 
 function omplQualitat(levels) {
   const s = $("qualitat"); s.innerHTML = '<option value="-1">Automàtica</option>';

@@ -761,9 +761,8 @@ function reprodueix(i, perPassarella) {
       avis("❌ No es pot reproduir aquest senyal ara mateix." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
     };
   }
-  engega(m);
-  // Si el canal encara no era a punt quan s'ha demanat d'engegar-lo, s'engega en quant ho estigui.
-  m.addEventListener("canplay", () => { if (m.paused && actual && actual.op === o) engega(m); }, { once: true });
+  // 30.11.2026: a la sala, com sempre; només a la finestra flotant de Chrome hi ha el pla B (sense so + botó).
+  if (PIPW && !PIPW.closed) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
     m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
   }
@@ -855,7 +854,7 @@ function pintaCapPip() {
 }
 // 30.11.2026: adreça del pont de YouTube. A la finestra flotant, YouTube arrenca sense so (és l'única manera
 // que Chrome el deixi començar sol en una finestra nova) i surt «🔊 Activa el so».
-function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=3" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
+function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=4" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
 function reconnectaPip() {
   if (!actual || !actual.op) return;
   if (actual.op.f === "youtube") {

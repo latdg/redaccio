@@ -45,7 +45,7 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
 
   const so = document.getElementById("so");
   if (pip) so.hidden = false;
-  let P = null, intents = 0;
+  let P = null, intents = 0, provatSo = false;
   const enMarxa = () => { const e = P && P.getPlayerState ? P.getPlayerState() : -1; return e === 1 || e === 3; };
   // Si no ha començat sol, s'engega sense so (això el navegador sempre ho deixa fer) i s'ofereix el so.
   function assegura() {
@@ -65,7 +65,20 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
     P = new YT.Player("yt", {
       events: {
         onReady: () => setTimeout(assegura, 1200),
-        onStateChange: ev => { if (ev.data === 1 && P.isMuted && !P.isMuted()) so.hidden = true; }
+        onStateChange: ev => {
+          if (ev.data !== 1) return;
+          if (P.isMuted && !P.isMuted()) { so.hidden = true; return; }
+          // A la finestra flotant ha arrencat sense so: es prova de posar-hi so tot sol. Si Chrome no ho deixa
+          // (atura el vídeo), es torna a engegar sense so i queda el botó.
+          if (pip && !provatSo) {
+            provatSo = true;
+            P.unMute(); P.setVolume(100);
+            setTimeout(() => {
+              if (enMarxa() && !P.isMuted()) { so.hidden = true; return; }
+              P.mute(); P.playVideo(); so.hidden = false;
+            }, 900);
+          }
+        }
       }
     });
   };

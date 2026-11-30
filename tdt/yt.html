@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YouTube · La TdG sala de control audiovisual</title>
+<!--
+  30.11.2026 · Pont per als senyals de YouTube de la sala de control (tdt/index.html).
+  YouTube exigeix saber des de quina web s'incrusta el vídeo (capçalera Referer); si no ho sap,
+  dona l'«Error 153». Dins la finestra flotant (PiP) el reproductor viu en una finestra sense
+  adreça pròpia i YouTube no rebia aquesta dada. Aquesta pàgina sí que té adreça
+  (latdg.github.io), i per això el vídeo s'obre bé tant a la sala com a la finestra flotant.
+  Ús: yt.html?u=<adreça https://www.youtube.com/embed/...>
+-->
+<style>
+html,body{margin:0;height:100%;background:#000}
+iframe{border:0;width:100%;height:100%;display:block}
+p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
+</style>
+</head>
+<body>
+<script>
+(() => {
+  const u = new URLSearchParams(location.search).get("u") || "";
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(u)) {
+    const p = document.createElement("p"); p.textContent = "No hi ha cap vídeo de YouTube per obrir."; document.body.append(p); return;
+  }
+  const f = document.createElement("iframe");
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.src = u;
+  document.body.append(f);
+})();
+</script>
+</body>
+</html>

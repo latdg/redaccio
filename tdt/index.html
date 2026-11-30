@@ -722,7 +722,8 @@ function reprodueix(i, perPassarella) {
   pintaOrdres();
   if (o.f === "youtube") {
     const e = embedYouTube(o.u);
-    if (e) { $("yt").src = e; $("yt").hidden = false; }
+    // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
+    if (e) { $("yt").src = new URL("yt.html", location.href).href + "?u=" + encodeURIComponent(e); $("yt").hidden = false; }
     avis("Senyal de YouTube: es mira aquí, però el navegador no el pot gravar. Es pot gravar a l'ordinador de casa.");
     controlsGravacio(); marcaPip(); return;
   }

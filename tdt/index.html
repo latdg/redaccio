@@ -159,6 +159,7 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
           <button type="button" class="suau" id="preferit" title="Afegeix o treu dels preferits">☆ Preferit</button>
           <button type="button" class="suau" id="classifica" title="Canvia on surt a la llista (es manté encara que la llista s'actualitzi)">✏️ Classifica</button>
           <button type="button" class="suau" id="subtitols" hidden title="Subtítols automàtics traduïts al català (Whisper al navegador i traductor de Softcatalà)">💬 Subtítols</button>
+          <button type="button" class="suau" id="alhora" hidden title="Endarrereix uns segons la imatge i el so perquè els subtítols hi vagin exactament a la par">⏱ Subtítols alhora</button>
           <select id="idiomaSub" hidden title="Llengua que es parla en aquesta cadena (per als subtítols)"></select>
           <select id="motorSub" hidden title="Per al català i el castellà: Aina és més precís però necessita un ordinador potent; Whisper és més ràpid i fa més errors">
             <option value="aina">Precís (Aina)</option>
@@ -706,6 +707,7 @@ $("senyal").onchange = () => {
 function avis(t) { $("avis").textContent = t || ""; $("avis").hidden = !t; }
 
 function aturaReproduccio() {
+  if (typeof aturaSincro === "function") aturaSincro(false);
   if (HLS) { HLS.destroy(); HLS = null; }
   for (const id of ["video", "audio"]) { const m = $(id); m.pause(); m.removeAttribute("src"); m.load(); m.hidden = true; }
   $("yt").src = "about:blank"; $("yt").hidden = true;
@@ -756,7 +758,8 @@ function reprodueix(i, perPassarella) {
         if (!perPassarella && !actual.c.ref) { reprodueix(i, true); avis("Aquesta cadena no es deixa veure directament des d'aquí: es prova per la passarel·la de La TdG."); return; }
         avis("❌ No es pot reproduir aquest senyal des d'aquí (pot estar geobloquejat, caigut o no deixar-se veure en altres webs)." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
       });
-      HLS.loadSource(perPassarella || actual.c.ref ? via(o.u, actual.c.ref) : o.u); HLS.attachMedia(m);
+      actual.urlHls = perPassarella || actual.c.ref ? via(o.u, actual.c.ref) : o.u;
+      HLS.loadSource(actual.urlHls); HLS.attachMedia(m);
     } else if (m.canPlayType("application/vnd.apple.mpegurl")) {
       m.src = o.u;
       avis("Aquest navegador reprodueix el senyal pel seu compte i no deixa gravar-lo. Per gravar, fes servir un altre navegador o l'ordre de ffmpeg.");
@@ -1327,9 +1330,9 @@ async function fraseAina(text) {
   const llengua = $("idiomaSub").value;
   const cat = llengua === "spanish" ? await tradueix(text, "spa") : text;
   if (!SUB.actiu) return;
-  mostraSub(cat || text + " (sense traduir: el traductor no respon)");
+  subAlhora(cat || text + " (sense traduir: el traductor no respon)", SUB.ainaS);
   const saltat = SUB.ainaSaltat && SUB.ainaEnviat ? Math.round(100 * SUB.ainaSaltat / (SUB.ainaSaltat + SUB.ainaEnviat)) : 0;
-  estatSub(`💬 Subtítols actius · ${llengua === "catalan" ? "en català" : "del castellà, traduïts al català per Softcatalà"} · model del Projecte Aina · uns segons de retard${saltat > 15 ? ` · aquest ordinador no dona l'abast i se n'ha saltat un ${saltat} % (amb «Ràpid (Whisper)» no se'n salta cap)` : ""}`);
+  if (!SINC.actiu) estatSub(`💬 Subtítols actius · ${llengua === "catalan" ? "en català" : "del castellà, traduïts al català per Softcatalà"} · model del Projecte Aina · uns segons de retard${saltat > 15 ? ` · aquest ordinador no dona l'abast i se n'ha saltat un ${saltat} % (amb «Ràpid (Whisper)» no se'n salta cap)` : ""}`);
 }
 // Prepara el motor que toca per a la llengua triada (Aina per al català i el castellà; Whisper per a la resta).
 async function preparaMotorSub() {
@@ -1443,6 +1446,91 @@ async function tradueix(text, de) {
   } catch (e) {}
   return null;
 }
+// ---------- Subtítols alhora · 30.11.2026 ----------
+// Per passar el so a text cal escoltar-lo primer: els subtítols sempre arriben uns segons tard. Amb «⏱ Subtítols
+// alhora», un segon reproductor amagat (sense so pels altaveus) escolta el canal en directe i en fa els
+// subtítols, i el que es veu i se sent a la sala va uns segons enrere (SINC.D). Cada subtítol es guarda amb el
+// moment de l'emissió en què es va dir i surt quan la imatge hi arriba. Només per a senyals .m3u8 (hls.js).
+var SINC = { actiu: false, hls: null, el: null, font: null, cua: [], D: 9, timer: null, compta: 0 };
+function posHls(h) {
+  if (!h) return null;
+  if (SINC.ambData && h.playingDate) return h.playingDate.getTime();
+  const l = h.latency;
+  return typeof l === "number" && isFinite(l) ? Date.now() - l * 1000 : null;
+}
+const posEsc = () => posHls(SINC.hls), posVis = () => posHls(HLS);
+// Moment de l'emissió en què comença un tros de so de «segons» que acaba d'arribar (només amb «alhora»).
+function momentTros(segons) { if (!SINC.actiu) return null; const p = posEsc(); return p == null ? null : p - segons * 1000; }
+function subAlhora(text, S) {
+  if (SINC.actiu && S != null) { SINC.cua.push({ text, S }); despatxaSincro(); }
+  else mostraSub(text);
+}
+function despatxaSincro() {
+  if (!SINC.actiu) return;
+  const pv = posVis();
+  while (SINC.cua.length && (pv == null || SINC.cua[0].S <= pv + 300)) mostraSub(SINC.cua.shift().text);
+  if (++SINC.compta % 10 === 0) {
+    const pe = posEsc(), d = pe != null && pv != null ? Math.round((pe - pv) / 1000) : null;
+    estatSub(`⏱ Subtítols alhora · la imatge i el so van ${d != null ? "uns " + d + " s" : "uns segons"} enrere del directe perquè els subtítols hi vagin a la par`);
+  }
+}
+// Posa la imatge de la sala uns SINC.D segons per darrere del reproductor amagat.
+function ajustaSincro() {
+  if (!SINC.actiu || !HLS) return;
+  const v = $("video"), pe = posEsc(), pv = posVis();
+  if (pe == null || pv == null) return;
+  const falta = SINC.D - (pe - pv) / 1000;
+  if (falta > 0.7 && v.seekable.length) v.currentTime = Math.max(v.seekable.start(0) + 0.5, v.currentTime - falta);
+}
+async function engegaSincro() {
+  if (SINC.actiu || !actual || !actual.op || actual.op.f !== "m3u8" || !HLS || !actual.urlHls || !window.Hls) return;
+  const v = media();
+  fontDe(v);   // crea el context de so si cal
+  const el = document.createElement("video");
+  el.playsInline = true; el.setAttribute("playsinline", "");
+  el.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none";
+  document.body.append(el);
+  const h = new Hls({ liveSyncDurationCount: 1, maxBufferLength: 20, backBufferLength: 10 });
+  Object.assign(SINC, { actiu: true, hls: h, el, cua: [], compta: 0 });
+  SINC.font = SUB.ctx.createMediaElementSource(el);   // aquest so NO va als altaveus: només als subtítols
+  $("alhora").textContent = "⏱ Torna al directe"; $("alhora").classList.add("actiu");
+  estatSub("⏱ Preparant els subtítols alhora…");
+  h.on(Hls.Events.ERROR, (ev, d) => {
+    if (!d.fatal) return;
+    if (d.type === Hls.ErrorTypes.MEDIA_ERROR) { h.recoverMediaError(); return; }
+    aturaSincro(false); estatSub("❌ No s'han pogut posar els subtítols alhora amb aquest canal; continuen com abans.");
+  });
+  h.loadSource(actual.urlHls); h.attachMedia(el);
+  el.play().catch(() => {});
+  el.addEventListener("playing", () => {
+    if (!SINC.actiu) return;
+    SINC.ambData = !!(h.playingDate && HLS && HLS.playingDate);
+    // Els subtítols passen a escoltar el reproductor amagat.
+    for (const f of SUB.fonts.values()) { try { f.disconnect(SUB.proc); } catch (e) {} }
+    if (SUB.proc) { try { SINC.font.connect(SUB.proc); } catch (e) {} }
+    SUB.mostres = []; SUB.total = 0;
+    setTimeout(ajustaSincro, 800); setTimeout(ajustaSincro, 4000);
+  }, { once: true });
+  SINC.timer = setInterval(despatxaSincro, 200);
+}
+function aturaSincro(tornaDirecte) {
+  if (!SINC || !SINC.actiu) return;
+  SINC.actiu = false;
+  clearInterval(SINC.timer); SINC.timer = null;
+  for (const c of SINC.cua) mostraSub(c.text);
+  SINC.cua = [];
+  if (SINC.font) { try { SINC.font.disconnect(); } catch (e) {} SINC.font = null; }
+  if (SINC.hls) { try { SINC.hls.destroy(); } catch (e) {} SINC.hls = null; }
+  if (SINC.el) { try { SINC.el.pause(); SINC.el.removeAttribute("src"); SINC.el.load(); } catch (e) {} SINC.el.remove(); SINC.el = null; }
+  $("alhora").textContent = "⏱ Subtítols alhora"; $("alhora").classList.remove("actiu");
+  // Els subtítols tornen a escoltar el reproductor de la sala.
+  if (SUB.actiu && SUB.proc && media()) { try { fontDe(media()).connect(SUB.proc); } catch (e) {} SUB.mostres = []; SUB.total = 0; }
+  if (tornaDirecte && HLS && typeof HLS.liveSyncPosition === "number" && isFinite(HLS.liveSyncPosition)) {
+    try { $("video").currentTime = HLS.liveSyncPosition; } catch (e) {}
+  }
+}
+$("alhora").onclick = () => { if (SINC.actiu) { aturaSincro(true); estatSub("💬 Subtítols actius · de nou en directe"); } else engegaSincro(); };
+
 function mostraSub(text) {
   const capa = $("capaSub"), ara = Date.now();
   const darrera = SUB.linies[SUB.linies.length - 1];
@@ -1463,6 +1551,7 @@ async function processaTros() {
   // Si s'acumula feina, es descarta el so més antic per no quedar enrere.
   while (SUB.total > MAX_S * sr && SUB.mostres.length > 1) SUB.total -= SUB.mostres.shift().length;
   const trossos = SUB.mostres, total = SUB.total;
+  const momentS = momentTros(total / sr);
   SUB.mostres = []; SUB.total = 0;
   try {
     const so = a16k(trossos, total, sr);
@@ -1475,8 +1564,8 @@ async function processaTros() {
     const text = netejaSub(String((r && r.text) || "").replace(/\s+/g, " ").trim());
     if (!SUB.actiu || !text || AL_LUCINACIONS.test(text)) return;
     const cat = sc === "-" ? text : await tradueix(text, sc || "eng");
-    if (SUB.actiu) mostraSub(cat || text + " (sense traduir: el traductor no respon)");
-    estatSub(`💬 Subtítols actius · ${sc === "-" ? "en català" : "traduïts al català per Softcatalà"} · uns ${TROS_S}-${TROS_S + 6} s de retard${SUB.gpu ? "" : " · sense targeta gràfica: pot anar lent"}`);
+    if (SUB.actiu) subAlhora(cat || text + " (sense traduir: el traductor no respon)", momentS);
+    if (!SINC.actiu) estatSub(`💬 Subtítols actius · ${sc === "-" ? "en català" : "traduïts al català per Softcatalà"} · uns ${TROS_S}-${TROS_S + 6} s de retard${SUB.gpu ? "" : " · sense targeta gràfica: pot anar lent"}`);
   } catch (e) {
     estatSub("❌ Subtítols: " + (e && e.message ? e.message : e));
   } finally { SUB.ocupat = false; }
@@ -1506,6 +1595,7 @@ async function engegaSubtitols() {
           if (!SUB.ainaOcupat && SUB.total >= AINA_TROS_S * sr) {
             const y = a16k(SUB.mostres, SUB.total, sr);
             SUB.ainaEnviat = (SUB.ainaEnviat || 0) + y.length / 16000;
+            SUB.ainaS = momentTros(SUB.total / sr);
             SUB.mostres = []; SUB.total = 0; SUB.ainaOcupat = true;
             SUB.aina.postMessage({ tipus: "audio", mostres: y }, [y.buffer]);
             SUB.aina.postMessage({ tipus: "fi" });
@@ -1520,9 +1610,10 @@ async function engegaSubtitols() {
       SUB.proc.connect(mut); mut.connect(SUB.ctx.destination);
     }
     for (const f of SUB.fonts.values()) { try { f.disconnect(SUB.proc); } catch (e) {} }
-    font.connect(SUB.proc);
+    if (SINC.actiu && SINC.font) SINC.font.connect(SUB.proc); else font.connect(SUB.proc);
     SUB.mostres = []; SUB.total = 0; SUB.mode = "";
     await preparaMotorSub();
+    $("alhora").hidden = !(SUB.actiu && actual && actual.op && actual.op.f === "m3u8" && window.Hls && HLS);
   } catch (e) {
     aturaSubtitols();
     estatSub("❌ No s'han pogut engegar els subtítols: " + (e && e.message ? e.message : e));
@@ -1536,6 +1627,7 @@ function aturaSubtitols(silenci) {
   if (SUB.proc) for (const f of SUB.fonts.values()) { try { f.disconnect(SUB.proc); } catch (e) {} }
   $("subtitols").textContent = "💬 Subtítols"; $("subtitols").classList.remove("actiu");
   $("capaSub").hidden = true; $("capaSub").innerHTML = "";
+  aturaSincro(true); $("alhora").hidden = true;
   if (!silenci) estatSub("");
 }
 $("subtitols").onclick = () => { if (SUB.actiu) aturaSubtitols(); else engegaSubtitols(); };

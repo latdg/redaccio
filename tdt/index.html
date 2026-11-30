@@ -759,6 +759,9 @@ function reprodueix(i, perPassarella) {
         avis("❌ No es pot reproduir aquest senyal des d'aquí (pot estar geobloquejat, caigut o no deixar-se veure en altres webs)." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
       });
       actual.urlHls = perPassarella || actual.c.ref ? via(o.u, actual.c.ref) : o.u;
+      // 30.11.2026: els canals .m3u8 surten ja d'entrada uns segons enrere del directe; així, quan s'engeguen
+      // els subtítols, ja hi ha marge perquè vagin alhora amb la imatge i no cal fer cap salt.
+      m.addEventListener("playing", () => retardInicial(m), { once: true });
       HLS.loadSource(actual.urlHls); HLS.attachMedia(m);
     } else if (m.canPlayType("application/vnd.apple.mpegurl")) {
       m.src = o.u;
@@ -1474,6 +1477,15 @@ function despatxaSincro() {
     estatSub(`⏱ Subtítols alhora · la imatge i el so van ${d != null ? "uns " + d + " s" : "uns segons"} enrere del directe perquè els subtítols hi vagin a la par`);
   }
 }
+function retardInicial(m) {
+  try {
+    if (!HLS || !HLS.levels || !HLS.levels.length) return;
+    const det = (HLS.levels[Math.max(0, HLS.currentLevel)] || HLS.levels[0]).details;
+    if (!det || !det.live || !m.seekable.length) return;
+    const t = det.edge - det.targetduration - SINC.D;
+    if (m.currentTime > t + 0.5) m.currentTime = Math.max(m.seekable.start(0) + 0.5, t);
+  } catch (e) {}
+}
 // Posa la imatge de la sala uns SINC.D segons per darrere del reproductor amagat.
 function ajustaSincro() {
   if (!SINC.actiu || !HLS) return;
@@ -1630,7 +1642,7 @@ function aturaSubtitols(silenci) {
   if (SUB.proc) for (const f of SUB.fonts.values()) { try { f.disconnect(SUB.proc); } catch (e) {} }
   $("subtitols").textContent = "💬 Subtítols"; $("subtitols").classList.remove("actiu");
   $("capaSub").hidden = true; $("capaSub").innerHTML = "";
-  aturaSincro(true); $("alhora").hidden = true;
+  aturaSincro(false); $("alhora").hidden = true;   // la imatge es queda enrere: sense salts
   if (!silenci) estatSub("");
 }
 $("subtitols").onclick = () => { if (SUB.actiu) aturaSubtitols(); else engegaSubtitols(); };

@@ -100,16 +100,28 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
   };
   if (canal && !copia) setInterval(() => {
     if (!P || !P.getCurrentTime) return;
-    try { canal.postMessage({ t: P.getCurrentTime(), estat: P.getPlayerState(), ara: Date.now() }); } catch (e) {}
+    try { canal.postMessage({ t: P.getCurrentTime(), retard: retardDirecte(), estat: P.getPlayerState(), ara: Date.now() }); } catch (e) {}
   }, 1000);
+  // 30.11.2026 (2): cada reproductor compta el temps des d'un punt diferent, però tots dos saben quants
+  // segons van per darrere del directe (durada - posició). La còpia es posa igual de lluny del directe que la sala.
+  function retardDirecte() {
+    try { const d = P.getDuration(), t = P.getCurrentTime(); return d > 0 && t >= 0 && d >= t ? d - t : null; } catch (e) { return null; }
+  }
   if (canal && copia) {
+    let darrerSalt = 0;
     canal.onmessage = ev => {
       const m = ev.data || {};
       if (!P || !P.getCurrentTime || typeof m.t !== "number") return;
       if (m.estat === 2 && enMarxa()) { P.pauseVideo(); return; }
       if (m.estat === 1 && !enMarxa()) P.playVideo();
-      // 30.11.2026: no es fa saltar la còpia de lloc: YouTube compta el temps del directe diferent a cada
-      // reproductor i el salt la portava a l'inici de l'emissió (-12 h).
+      if (m.estat !== 1 || typeof m.retard !== "number" || !enMarxa() || Date.now() - darrerSalt < 6000) return;
+      const meu = retardDirecte(), d = P.getDuration();
+      if (meu == null || !(d > 0)) return;
+      const r = m.retard;
+      if (Math.abs(meu - r) > 0.6) {
+        darrerSalt = Date.now();
+        P.seekTo(Math.max(0, Math.min(d - 0.5, d - r)), true);
+      }
     };
   }
   const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.append(s);

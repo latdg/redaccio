@@ -739,7 +739,7 @@ function reprodueix(i, perPassarella) {
     if (PIP.mode === "captura" && PIPW && !PIPW.closed) PIPW.close();
     if (PIP.mode === "yt" && PIPW && !PIPW.closed) {
       const e2 = embedYouTube(o.u), f = PIPW.document.getElementById("pipYT");
-      if (e2 && f) f.src = new URL("yt.html", location.href).href + "?v=7&copia=1&u=" + encodeURIComponent(e2);
+      if (e2 && f) f.src = new URL("yt.html", location.href).href + "?v=8&copia=1&u=" + encodeURIComponent(e2);
     }
     const e = embedYouTube(o.u);
     // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
@@ -874,7 +874,7 @@ function pintaCapPip() {
 }
 // 30.11.2026: adreça del pont de YouTube. A la finestra flotant, YouTube arrenca sense so (és l'única manera
 // que Chrome el deixi començar sol en una finestra nova) i surt «🔊 Activa el so».
-function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=7" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
+function srcYT(e, pip) { return new URL("yt.html", location.href).href + "?v=8" + (pip ? "&pip=1" : "") + "&u=" + encodeURIComponent(e); }
 // 30.11.2026 (3): YouTube a la finestra flotant. El YouTube de la sala NO es mou i continua sonant (tapat);
 // a la finestra hi va un segon YouTube només per a la imatge, sense so i sincronitzat amb el de la sala.
 async function obreYTPip() {
@@ -892,7 +892,7 @@ async function obreYTPip() {
   const cap = d.createElement("div"); cap.id = "pipCap"; cap.className = "titol-canal";
   const f = d.createElement("iframe"); f.id = "pipYT";
   f.allow = "autoplay; encrypted-media; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.src = new URL("yt.html", location.href).href + "?v=7&copia=1&u=" + encodeURIComponent(e);
+  f.src = new URL("yt.html", location.href).href + "?v=8&copia=1&u=" + encodeURIComponent(e);
   d.body.append(cap, f);
   pintaCapPip();
   $("tapaPip").hidden = false;

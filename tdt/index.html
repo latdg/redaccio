@@ -72,6 +72,9 @@ button.suau.actiu{background:var(--accent);color:#fff}
 /* 30.11.2026: si el navegador no deixa engegar amb so, el canal comença sense so i surt aquest botó */
 .so-pip{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .so-pip[hidden]{display:none}
+/* 30.11.2026: mentre la tele és a la finestra flotant, la sala no la mostra (el reproductor segueix, tapat, perquè dona la imatge i el so) */
+.tapa-pip{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#000;color:#c9c9c4;border-radius:8px;font-size:1.1rem;text-align:center;padding:16px}
+.tapa-pip[hidden]{display:none}
 .estat-sub{font-size:.85rem;color:var(--suau)}
 video{width:100%;max-height:62vh;background:#000;border-radius:8px;display:block}
 audio{width:100%;display:block}
@@ -185,6 +188,7 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
         <audio id="audio" controls hidden></audio>
         <div class="subtitols" id="capaSub" hidden></div>
         <button type="button" class="so-pip" id="activaSo" hidden>🔊 Activa el so</button>
+        <div class="tapa-pip" id="tapaPip" hidden>🗗 Es veu a la finestra flotant</div>
         <iframe class="yt" id="yt" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <div class="avis" id="avis" hidden></div>
@@ -911,6 +915,7 @@ async function obreCapturaPip() {
   if (!flux.getVideoTracks().length) throw new Error("sense imatge per copiar");
   const w = await documentPictureInPicture.requestWindow({ width: 640, height: 400 });
   PIPW = w; PIP.mode = "captura";
+  $("tapaPip").hidden = false;
   const d = w.document;
   for (const n of document.querySelectorAll('style, link[rel="stylesheet"]')) d.head.append(n.cloneNode(true));
   const st = d.createElement("style");
@@ -937,6 +942,7 @@ async function obreCapturaPip() {
     v.removeEventListener("loadeddata", recaptura);
     try { flux.getTracks().forEach(t => t.stop()); } catch (e) {}
     PIPW = null; PIP.mode = null;
+    $("tapaPip").hidden = true;
     marcaPip();
   });
   marcaPip();

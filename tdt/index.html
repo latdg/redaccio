@@ -729,6 +729,7 @@ function reprodueix(i, perPassarella) {
   pintaOrdres();
   if (o.f === "youtube") {
     if (document.pictureInPictureElement === $("video")) document.exitPictureInPicture().catch(() => {});
+    if (PIP.mode === "captura" && PIPW && !PIPW.closed) PIPW.close();
     const e = embedYouTube(o.u);
     // 30.11.2026: a través de tdt/yt.html (adreça pròpia), perquè YouTube no doni l'«Error 153» a la finestra flotant.
     if (e) { $("yt").src = srcYT(e, !!(PIPW && !PIPW.closed)); $("yt").hidden = false; }
@@ -762,7 +763,7 @@ function reprodueix(i, perPassarella) {
     };
   }
   // 30.11.2026: a la sala, com sempre; només a la finestra flotant de Chrome hi ha el pla B (sense so + botó).
-  if (PIPW && !PIPW.closed) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
+  if (PIPW && !PIPW.closed && PIP.mode !== "captura") engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
     m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
   }
@@ -812,7 +813,7 @@ $("qualitat").onchange = () => { if (HLS) HLS.currentLevel = +$("qualitat").valu
 //   finestra flotant pròpia (Document Picture-in-Picture), amb el nom i el logo de la cadena.
 // · Mòbil i altres navegadors: tele amb el PiP del sistema; ràdio amb una imatge amb el nom de l'emissora
 //   que fa de finestreta, i el play/pausa de la finestreta governa el so.
-const PIP = { video: null, canvas: null, logo: null, logoDe: null, timer: null };
+const PIP = { video: null, canvas: null, logo: null, logoDe: null, timer: null, mode: null };
 const docPip = () => "documentPictureInPicture" in window && window.isSecureContext;
 function pipVideoActiu() {
   const v = document.getElementById("video") || $("video");
@@ -839,6 +840,7 @@ function marcaPip() {
 }
 // En canviar de canal: la finestra de Chrome segueix (canvia el nom); el PiP del sistema es tanca si canvia de tele a ràdio o al revés.
 function pipCanvi(tipusNou) {
+  if (PIP.mode === "captura" && PIPW && !PIPW.closed && tipusNou !== "tv") { tancaPip(); return; }
   if (!pipVideoActiu() || !actual) return;
   const deRadio = document.pictureInPictureElement === PIP.video;
   if ((deRadio && tipusNou === "tv") || (!deRadio && tipusNou !== "tv")) tancaPip();
@@ -889,6 +891,52 @@ async function obreDocPip() {
     if (p) document.getElementById("avis").before(p);
     PIPW = null;
     reconnectaPip();
+    marcaPip();
+  });
+  marcaPip();
+}
+
+// 30.11.2026 (3): tele a Chrome/Edge d'ordinador. La finestra del PiP propi de Chrome no es pot fer més gran
+// des de la web; per això la tele va a la finestra flotant de La TdG (640×400, se'n tria la mida), però el
+// reproductor NO es mou: hi va una còpia en directe de la imatge (captureStream) i el so continua sortint del
+// reproductor de la sala. Així no es talla, no s'atura i no perd el so.
+async function obreCapturaPip() {
+  const v = $("video");
+  if (!v.captureStream) throw new Error("sense captura");
+  if (v.readyState < 1) {
+    await new Promise(r => { const t = setTimeout(r, 3000); v.addEventListener("loadedmetadata", () => { clearTimeout(t); r(); }, { once: true }); });
+    if (v.readyState < 1) throw new Error("el canal encara no ha començat; espera que surti la imatge i torna-ho a provar");
+  }
+  let flux = v.captureStream();
+  if (!flux.getVideoTracks().length) throw new Error("sense imatge per copiar");
+  const w = await documentPictureInPicture.requestWindow({ width: 640, height: 400 });
+  PIPW = w; PIP.mode = "captura";
+  const d = w.document;
+  for (const n of document.querySelectorAll('style, link[rel="stylesheet"]')) d.head.append(n.cloneNode(true));
+  const st = d.createElement("style");
+  st.textContent = "body{margin:0;padding:8px;background:#111;color:#fff;overflow:hidden}" +
+    "#pipCap{margin-bottom:6px}#pipCap b{color:#fff;font-size:1rem}#pipCap img,#pipCap .inicials{width:32px;height:32px}" +
+    "#pipVid{width:100%;height:calc(100vh - 60px);max-height:none;object-fit:contain;border-radius:6px;background:#000}";
+  d.head.append(st);
+  const cap = d.createElement("div"); cap.id = "pipCap"; cap.className = "titol-canal";
+  const pv = d.createElement("video"); pv.id = "pipVid"; pv.muted = true; pv.autoplay = true; pv.playsInline = true;
+  pv.srcObject = flux;
+  d.body.append(cap, pv);
+  pintaCapPip();
+  pv.play().catch(() => {});
+  if (v.paused) v.play().catch(() => {});
+  // Quan canvia el canal (o el senyal), la còpia es torna a agafar del reproductor.
+  const recaptura = () => {
+    if (!PIPW || PIPW.closed || PIP.mode !== "captura") return;
+    try { const f = v.captureStream(); if (f.getVideoTracks().length) { try { flux.getTracks().forEach(t => t.stop()); } catch (e) {} flux = f; pv.srcObject = f; pv.play().catch(() => {}); } } catch (e) {}
+  };
+  v.addEventListener("loadeddata", recaptura);
+  // Clicar la imatge de la finestra fa pausa / continua al reproductor de la sala.
+  pv.addEventListener("click", () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+  w.addEventListener("pagehide", () => {
+    v.removeEventListener("loadeddata", recaptura);
+    try { flux.getTracks().forEach(t => t.stop()); } catch (e) {}
+    PIPW = null; PIP.mode = null;
     marcaPip();
   });
   marcaPip();
@@ -976,7 +1024,10 @@ async function obrePip() {
   try {
     // 30.11.2026: la tele (senyals de vídeo propis) va sempre amb el PiP del navegador: el vídeo no es mou de
     // lloc, no es talla i no s'atura. La finestra flotant de Chrome queda per a YouTube i la ràdio.
-    if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();
+    if (actual.tipus === "tv" && actual.op.f !== "youtube" && docPip()) {
+      try { await obreCapturaPip(); } catch (e) { if (PIPW && !PIPW.closed) throw e; await obreVideoPip(); }
+    }
+    else if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();
     else if (docPip()) await obreDocPip();
     else if (actual.tipus === "tv") await obreVideoPip();
     else await obreRadioPip();

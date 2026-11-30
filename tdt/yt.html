@@ -12,15 +12,21 @@
   dona l'«Error 153». Dins la finestra flotant (PiP) el reproductor viu en una finestra sense
   adreça pròpia i YouTube no rebia aquesta dada. Aquesta pàgina sí que té adreça
   (latdg.github.io), i per això el vídeo s'obre bé tant a la sala com a la finestra flotant.
+  30.11.2026 (2): el vídeo ha de començar sempre en marxa. Si el navegador no deixa engegar-lo amb
+  so (passa a la finestra flotant), comença sense so i surt el botó «🔊 Activa el so».
   Ús: yt.html?u=<adreça https://www.youtube.com/embed/...>
 -->
 <style>
-html,body{margin:0;height:100%;background:#000}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
 iframe{border:0;width:100%;height:100%;display:block}
 p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
+#so{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;font:600 15px/1.3 system-ui,sans-serif;
+  padding:8px 16px;border:0;border-radius:999px;background:#b4462c;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#so[hidden]{display:none}
 </style>
 </head>
 <body>
+<button type="button" id="so" hidden>🔊 Activa el so</button>
 <script>
 (() => {
   const u = new URLSearchParams(location.search).get("u") || "";
@@ -28,11 +34,35 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
     const p = document.createElement("p"); p.textContent = "No hi ha cap vídeo de YouTube per obrir."; document.body.append(p); return;
   }
   const f = document.createElement("iframe");
+  f.id = "yt";
   f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.src = u;
+  f.src = u + (u.includes("?") ? "&" : "?") + "autoplay=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   document.body.append(f);
+
+  const so = document.getElementById("so");
+  let P = null, intents = 0;
+  const enMarxa = () => { const e = P && P.getPlayerState ? P.getPlayerState() : -1; return e === 1 || e === 3; };
+  // Si no ha començat sol, s'engega sense so (això el navegador sempre ho deixa fer) i s'ofereix el so.
+  function assegura() {
+    if (!P || enMarxa()) { if (P && P.isMuted && P.isMuted()) so.hidden = false; return; }
+    intents++;
+    if (intents === 1) { P.playVideo(); setTimeout(assegura, 1500); return; }
+    P.mute(); P.playVideo(); so.hidden = false;
+    if (intents < 4) setTimeout(assegura, 2000);
+  }
+  so.onclick = () => { if (!P) return; P.unMute(); P.setVolume(100); P.playVideo(); so.hidden = true; };
+
+  window.onYouTubeIframeAPIReady = () => {
+    P = new YT.Player("yt", {
+      events: {
+        onReady: () => setTimeout(assegura, 1200),
+        onStateChange: ev => { if (ev.data === 1 && P.isMuted && !P.isMuted()) so.hidden = true; }
+      }
+    });
+  };
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.append(s);
 })();
 </script>
 </body>

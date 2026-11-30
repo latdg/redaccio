@@ -772,7 +772,7 @@ function reprodueix(i, perPassarella) {
     };
   }
   // 30.11.2026: a la sala, com sempre; només a la finestra flotant de Chrome hi ha el pla B (sense so + botó).
-  if (PIPW && !PIPW.closed && PIP.mode !== "captura") engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
+  if (PIPW && !PIPW.closed && !PIP.mode) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
     m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
   }
@@ -850,6 +850,7 @@ function marcaPip() {
 // En canviar de canal: la finestra de Chrome segueix (canvia el nom); el PiP del sistema es tanca si canvia de tele a ràdio o al revés.
 function pipCanvi(tipusNou) {
   if ((PIP.mode === "captura" || PIP.mode === "yt") && PIPW && !PIPW.closed && tipusNou !== "tv") { tancaPip(); return; }
+  if (PIP.mode === "radio" && PIPW && !PIPW.closed && tipusNou === "tv") { tancaPip(); return; }
   if (!pipVideoActiu() || !actual) return;
   const deRadio = document.pictureInPictureElement === PIP.video;
   if ((deRadio && tipusNou === "tv") || (!deRadio && tipusNou !== "tv")) tancaPip();
@@ -933,6 +934,55 @@ async function obreDocPip() {
 // des de la web; per això la tele va a la finestra flotant de La TdG (640×400, se'n tria la mida), però el
 // reproductor NO es mou: hi va una còpia en directe de la imatge (captureStream) i el so continua sortint del
 // reproductor de la sala. Així no es talla, no s'atura i no perd el so.
+// 30.11.2026 (4): ràdio a la finestra flotant de Chrome. El reproductor de la sala NO es mou i continua sonant
+// (així no s'atura ni perd el so); la finestra té el logo, el nom, el play/pausa, el volum i els subtítols.
+async function obreRadioFinestra() {
+  const a = $("audio");
+  if (a.paused) a.play().catch(() => {});
+  const w = await documentPictureInPicture.requestWindow({ width: 380, height: 220 });
+  PIPW = w; PIP.mode = "radio";
+  const d = w.document;
+  for (const n of document.querySelectorAll('style, link[rel="stylesheet"]')) d.head.append(n.cloneNode(true));
+  const st = d.createElement("style");
+  st.textContent = "body{margin:0;padding:12px;background:#111;color:#fff;overflow:hidden;font-family:system-ui,sans-serif}" +
+    "#pipCap{margin-bottom:12px}#pipCap b{color:#fff;font-size:1.1rem}#pipCap img,#pipCap .inicials{width:40px;height:40px}" +
+    ".ctrl{display:flex;align-items:center;gap:12px}#pipPlay{font-size:1.4rem;width:56px;height:56px;border-radius:50%;padding:0}" +
+    "#pipVol{flex:1;accent-color:#b4462c}#pipEstat{font-size:.85rem;color:#c9c9c4;margin-top:8px}" +
+    "#pipSub{margin-top:8px;font-size:.95rem;line-height:1.35}";
+  d.head.append(st);
+  const cap = d.createElement("div"); cap.id = "pipCap"; cap.className = "titol-canal";
+  const ctrl = d.createElement("div"); ctrl.className = "ctrl";
+  const bt = d.createElement("button"); bt.type = "button"; bt.id = "pipPlay";
+  const vol = d.createElement("input"); vol.type = "range"; vol.id = "pipVol"; vol.min = 0; vol.max = 1; vol.step = 0.05; vol.title = "Volum";
+  const estat = d.createElement("div"); estat.id = "pipEstat";
+  const sub = d.createElement("div"); sub.id = "pipSub";
+  ctrl.append(bt, vol);
+  d.body.append(cap, ctrl, estat, sub);
+  const pinta = () => {
+    const m = $("audio");
+    bt.textContent = m.paused ? "▶" : "⏸"; bt.title = m.paused ? "Escolta" : "Pausa";
+    estat.textContent = m.paused ? "En pausa · La TdG" : "En directe · La TdG";
+    vol.value = m.muted ? 0 : m.volume;
+  };
+  bt.onclick = () => { const m = $("audio"); if (m.paused) m.play().catch(() => {}); else m.pause(); };
+  vol.oninput = () => { const m = $("audio"); m.volume = +vol.value; m.muted = +vol.value === 0; };
+  const evs = ["play", "pause", "playing", "volumechange", "emptied"];
+  for (const ev of evs) a.addEventListener(ev, pinta);
+  // Els subtítols de la sala (si estan engegats) també surten a la finestra.
+  const obs = new MutationObserver(() => { sub.textContent = $("capaSub").hidden ? "" : $("capaSub").innerText; });
+  obs.observe($("capaSub"), { childList: true, subtree: true, characterData: true, attributes: true });
+  pintaCapPip(); pinta();
+  $("tapaPip").textContent = "🗗 S'escolta des de la finestra flotant"; $("tapaPip").hidden = false;
+  w.addEventListener("pagehide", () => {
+    for (const ev of evs) a.removeEventListener(ev, pinta);
+    obs.disconnect();
+    PIPW = null; PIP.mode = null;
+    $("tapaPip").hidden = true; $("tapaPip").textContent = "🗗 Es veu a la finestra flotant";
+    marcaPip();
+  });
+  marcaPip();
+}
+
 async function obreCapturaPip() {
   const v = $("video");
   if (!v.captureStream) throw new Error("sense captura");
@@ -1063,6 +1113,7 @@ async function obrePip() {
       try { await obreCapturaPip(); } catch (e) { if (PIPW && !PIPW.closed) throw e; await obreVideoPip(); }
     }
     else if (actual.op.f === "youtube" && docPip()) await obreYTPip();
+    else if (actual.tipus !== "tv" && docPip()) await obreRadioFinestra();
     else if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();
     else if (docPip()) await obreDocPip();
     else if (actual.tipus === "tv") await obreVideoPip();

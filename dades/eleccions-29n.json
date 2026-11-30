@@ -1,6 +1,6 @@
 {
-  "actualitzat": "2026-11-29T23:58:00+01:00",
-  "font": "Ministeri de l'Interior (resultados.29neleccionesgenerales.com), passat a mà",
+  "actualitzat": "2026-11-30T09:46:00+01:00",
+  "font": "Ministeri de l'Interior, informe de resultats provisionals (PDF), passat a mà",
   "avancos": {
     "14:00": {
       "17022": {
@@ -81,47 +81,47 @@
     "17022": {
       "nom": "la Bisbal d'Empordà",
       "cens": 7436,
-      "votants": 5485,
-      "participacio": 73.76,
-      "blanc": 65,
+      "votants": 5484,
+      "participacio": 73.74,
+      "blanc": 59,
       "nuls": 86,
-      "valids": 5399,
+      "valids": 5398,
       "escrutat": 100,
       "resultats": [
         {
           "sigles": "PSC",
-          "vots": 1790,
-          "pct": 33.15
+          "vots": 1836,
+          "pct": 34.01
         },
         {
           "sigles": "ERC",
-          "vots": 1189,
-          "pct": 22.02
+          "vots": 1152,
+          "pct": 21.34
         },
         {
           "sigles": "JXCAT",
-          "vots": 919,
-          "pct": 17.02
+          "vots": 906,
+          "pct": 16.78
         },
         {
           "sigles": "VOX",
-          "vots": 542,
-          "pct": 10.03
+          "vots": 537,
+          "pct": 9.94
         },
         {
           "sigles": "PP",
-          "vots": 426,
-          "pct": 7.89
+          "vots": 435,
+          "pct": 8.05
         },
         {
           "sigles": "COMUNS-FRONT AMPLI",
-          "vots": 269,
-          "pct": 4.98
+          "vots": 280,
+          "pct": 5.18
         },
         {
           "sigles": "ALHORA",
-          "vots": 130,
-          "pct": 2.4
+          "vots": 126,
+          "pct": 2.33
         },
         {
           "sigles": "PACMA",
@@ -130,8 +130,8 @@
         },
         {
           "sigles": "FO",
-          "vots": 15,
-          "pct": 0.27
+          "vots": 13,
+          "pct": 0.24
         },
         {
           "sigles": "PCTC",

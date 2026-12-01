@@ -1,10 +1,15 @@
 # Dades de l'INE per a La TdG dades — La TdG · 01.12.2026
+# Renda i pobresa (ADRH), nivell d'estudis (cens anual), habitatges segons el
+# consum elèctric (cens 2021), empreses per activitat (DIRCE) i població per
+# nuclis (Nomenclàtor), a dades/ine.json. Cada dilluns; també a mà.
 name: Dades de l'INE
 
 on:
+  schedule:
+    - cron: "37 5 * * 1"
   push:
     branches: [main]
-    paths: ["ine/*.py", ".github/workflows/ine.yml"]
+    paths: ["ine/ine.py"]
   workflow_dispatch:
 
 permissions:
@@ -26,10 +31,10 @@ jobs:
       - run: pip install requests
       - name: Genera i desa
         run: |
-          python ine/explora.py || true
+          python ine/ine.py
           git config user.name "La TdG (INE)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ine/explora.txt 2>/dev/null || true
+          git add ine/registre.txt dades/ine.json; git add ine/nomenclator-prova.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
           git commit -qm "Dades de l'INE ($(TZ=Europe/Madrid date '+%d.%m.%Y'))"
           for intent in 1 2 3 4 5 6; do

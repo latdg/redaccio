@@ -1,0 +1,15 @@
+== renda
+  ADRH 30824: darrer any 2024
+  ADRH 37677: darrer any 2024
+  ADRH 30829: darrer any 2024
+  ADRH 30825: darrer any 2024
+  ADRH 30832: darrer any 2024
+  Renda: 5 municipis, any 2024
+== estudis
+  Estudis: 5 municipis, any 2024, 7564 municipis a Espanya
+== habitatges
+  Habitatges: 5 municipis; consum per a 3185 municipis d'Espanya
+== empreses
+  Empreses: 5 municipis, any 2025
+== nuclis
+  ERROR nuclis: Nomenclàtor encara en prova (resposta desada a ine/nomenclator-prova.json)

@@ -419,18 +419,20 @@ def nuclis():
     s.get("https://www.ine.es/nomen2/index.do", timeout=120)
     anys_ok = ["2025", "2024"]
     prova = {}
-    for fmt in ("{m}", "17{m}", "17-{m}"):
-        dades = [("accion", "busquedaAvanzada"), ("entidad_amb", "T"), ("comunidad", "09"), ("provincias", "17"),
-                 ("desagregacion", "S"), ("poblacion_amb", "T"), ("poblacion_op", ""), ("poblacion_txt", ""), ("poblacion_txt_max", "")]
-        dades += [("municipios", fmt.format(m=c[2:])) for c in MUNS]
-        dades += [("anios", a) for a in anys_ok]
-        r = s.post("https://www.ine.es/nomen2/tabla.do", data=dades, timeout=180)
-        anys, fl = taula_nomen(r.text)
-        prova[fmt] = {"status": r.status_code, "files": len(fl), "mostra": fl[:6]}
-        p(f"  Nomenclàtor ({fmt}): {r.status_code}, {len(fl)} files")
-        if len({f["mun"] for f in fl}) >= 4 and len(fl) > 10:
-            break
-    else:
+    # Identificador intern de cada municipi (el formulari el demana a municipios.json)
+    llista = s.post("https://www.ine.es/nomen2/municipios.json", data={"p": "17"}, timeout=120).json()
+    ids = {str(x.get("codprov", "")).zfill(2) + str(x.get("codmuni", "")).zfill(3): x.get("id") for x in llista}
+    prova["ids"] = {c: ids.get(c) for c in MUNS}
+    p(f"  Nomenclàtor: {len(llista)} municipis de Girona; identificadors {prova['ids']}")
+    dades = [("accion", "busquedaAvanzada"), ("entidad_amb", "T"), ("comunidad", "09"), ("provincias", "17"),
+             ("desagregacion", "S"), ("poblacion_amb", "T"), ("poblacion_op", ""), ("poblacion_txt", ""), ("poblacion_txt_max", "")]
+    dades += [("municipios", str(ids[c])) for c in MUNS if ids.get(c) is not None]
+    dades += [("anios", a) for a in anys_ok]
+    r = s.post("https://www.ine.es/nomen2/tabla.do", data=dades, timeout=180)
+    anys, fl = taula_nomen(r.text)
+    prova["consulta"] = {"status": r.status_code, "files": len(fl), "mostra": fl[:8]}
+    p(f"  Nomenclàtor: {r.status_code}, {len(fl)} files")
+    if not (len({f["mun"] for f in fl}) >= 4 and len(fl) > 10):
         # Diagnosi: scripts del formulari i resposta de l'última prova
         idx = s.get("https://www.ine.es/nomen2/index.do", timeout=120).text
         prova["scripts"] = [m[:200] for m in re.findall(r"<script[^>]*src=[\"']([^\"']+)", idx)]

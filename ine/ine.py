@@ -416,7 +416,11 @@ def taula_nomen(html):
 def nuclis():
     s = requests.Session()
     s.headers.update(UA)
-    s.get("https://www.ine.es/nomen2/index.do", timeout=120)
+    idx = s.get("https://www.ine.es/nomen2/index.do", timeout=120).text
+    sel = re.search(r'<select[^>]*name="poblacion_op".*?</select>', idx, re.S)
+    ops = re.findall(r'<option([^>]*)value="([^"]*)"[^>]*>([^<]*)', sel.group(0)) if sel else []
+    p(f"  Nomenclàtor: operacions {[(v, t.strip()) for _, v, t in ops]}")
+    op = next((v for a, v, _ in ops if "selected" in a), ops[0][1] if ops else "")
     anys_ok = ["2025", "2024"]
     prova = {}
     # Identificador intern de cada municipi (el formulari el demana a municipios.json)
@@ -425,7 +429,7 @@ def nuclis():
     prova["ids"] = {c: ids.get(c) for c in MUNS}
     p(f"  Nomenclàtor: {len(llista)} municipis de Girona; identificadors {prova['ids']}")
     dades = [("accion", "busquedaAvanzada"), ("entidad_amb", "T"), ("comunidad", "09"), ("provincias", "17"),
-             ("desagregacion", "S"), ("poblacion_amb", "T"), ("poblacion_op", ""), ("poblacion_txt", ""), ("poblacion_txt_max", "")]
+             ("desagregacion", "S"), ("poblacion_amb", "T"), ("poblacion_op", op), ("poblacion_txt", ""), ("poblacion_txt_max", "")]
     dades += [("municipios", str(ids[c])) for c in MUNS if ids.get(c) is not None]
     dades += [("anios", a) for a in anys_ok]
     r = s.post("https://www.ine.es/nomen2/tabla.do", data=dades, timeout=180)

@@ -140,6 +140,13 @@ section.resum .cos .grup-nov img.escut-mun{height:32px;width:auto;max-width:72px
 .barres .barra{height:12px;background:var(--accent);border-radius:3px;min-width:2px}
 .barres .num{text-align:right;white-space:nowrap}
 .fitxa .taula{overflow-x:auto}
+/* 01.12.2026: taules dels blocs de l'INE, sense tallar-se al mòbil */
+.fitxa table.ine th,.fitxa table.ine td{white-space:normal;padding:5px 6px}
+.fitxa table.ine th.n,.fitxa table.ine td.n{white-space:nowrap}
+.fitxa table.ine th:first-child,.fitxa table.ine td:first-child{min-width:56px}
+.fitxa table.ine.nuc th:first-child,.fitxa table.ine.nuc td:first-child{min-width:96px}
+.fitxa table.ine.nuc th.n{white-space:normal}
+@media (max-width:480px){.fitxa table.ine{font-size:.8rem}.fitxa table.ine th,.fitxa table.ine td{padding:5px 4px}.fitxa table.ine th{font-size:.76rem;white-space:normal}}
 .fitxa table{width:100%;border-collapse:collapse;font-size:.88rem}
 .fitxa th,.fitxa td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--linia);white-space:nowrap}
 .fitxa th{color:var(--suau);font-weight:600}
@@ -305,19 +312,24 @@ header{padding-bottom:0}
 <main>
   <div id="resum" hidden>
     <section id="idescat"><h2>📊 ELS MUNICIPIS EN XIFRES (IDESCAT)</h2><p class="buit">Carregant…</p></section>
+    <section id="nuclis-ine"><h2>📍 POBLACIÓ PER NUCLIS (INE)</h2><p class="buit">Carregant…</p></section>
     <section id="aigua"><h2>💧 Aigua potable</h2><p class="buit">Carregant…</p></section>
     <section id="dades-municipals"><h2>🏦 Dades municipals</h2><p class="buit">Carregant…</p></section>
     <section id="hut"><h2>🏠 Habitatges d'ús turístic</h2><p class="buit">Carregant…</p></section>
     <section id="turisme"><h2>🧳 Turistes que hi arriben</h2><p class="buit">Carregant…</p></section>
     <section id="vehicles"><h2>🚗 Vehicles nous matriculats</h2><p class="buit">Carregant…</p></section>
     <section id="empreses"><h2>🏭 Empreses i facturació</h2><p class="buit">Carregant…</p></section>
+    <section id="empreses-ine"><h2>🏪 EMPRESES PER ACTIVITAT (INE)</h2><p class="buit">Carregant…</p></section>
     <section id="seguretat"><h2>🚨 Seguretat i emergències</h2><p class="buit">Carregant…</p></section>
     <section id="entitats"><h2>🤝 Entitats i associacions</h2><p class="buit">Carregant…</p></section>
     <section id="renda"><h2>🤲 Renda garantida de ciutadania</h2><p class="buit">Carregant…</p></section>
+    <section id="renda-ine"><h2>💶 RENDA, DESIGUALTAT I POBRESA (INE)</h2><p class="buit">Carregant…</p></section>
     <section id="habitatge"><h2>🔑 Lloguer i habitatges buits</h2><p class="buit">Carregant…</p></section>
+    <section id="habitatges-ine"><h2>💡 HABITATGES BUITS I D'ÚS ESPORÀDIC (INE)</h2><p class="buit">Carregant…</p></section>
     <section id="ramaderia"><h2>🐄 Explotacions ramaderes</h2><p class="buit">Carregant…</p></section>
     <section id="residus"><h2>♻️ Residus municipals</h2><p class="buit">Carregant…</p></section>
     <section id="escoles"><h2>🏫 Escoles i alumnes</h2><p class="buit">Carregant…</p></section>
+    <section id="estudis-ine"><h2>🎓 NIVELL D'ESTUDIS (INE)</h2><p class="buit">Carregant…</p></section>
     <section id="cpnl"><h2>🗣️ CURSOS DE CATALÀ PER A ADULTS (CPNL)</h2><p class="buit">Carregant…</p></section>
     <section id="atur" class="amp" data-clau="atur" data-nom="Atur i afiliació"><h2>📉 Atur i afiliació</h2><p class="buit">Carregant…</p></section>
     <section id="edificis" class="amp" data-clau="edificis" data-nom="Edat dels edificis"><h2>🏘️ Edat dels edificis</h2><div id="edificisCos"><p class="buit">Carregant…</p></div></section>
@@ -1393,8 +1405,13 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 const AMAGATS_DADES = [...BLOCS_AMAGATS, /^ATUR/i];
 const BLOCS_PROPIS = [
   { id: "idescat", nom: "Municipis en xifres", titol: "ELS MUNICIPIS EN XIFRES (IDESCAT)" },
+  { id: "nuclis-ine", nom: "Població per nuclis", titol: "POBLACIÓ PER NUCLIS (INE)" },
   { id: "dades-municipals", nom: "Dades municipals", titol: "DADES MUNICIPALS (ENDEUTAMENT, PRESSUPOST I LIQUIDACIÓ)" },
   { id: "renda", nom: "Renda garantida", titol: "RENDA GARANTIDA DE CIUTADANIA" },
+  { id: "renda-ine", nom: "Renda i pobresa", titol: "RENDA, DESIGUALTAT I POBRESA (INE)" },
+  { id: "estudis-ine", nom: "Nivell d'estudis", titol: "NIVELL D'ESTUDIS (INE)" },
+  { id: "habitatges-ine", nom: "Habitatges buits i esporàdics", titol: "HABITATGES BUITS I D'ÚS ESPORÀDIC (INE)" },
+  { id: "empreses-ine", nom: "Empreses per activitat", titol: "EMPRESES PER ACTIVITAT (INE)" },
   { id: "hut", nom: "Habitatges turístics", titol: "HABITATGES D'ÚS TURÍSTIC I ALTRES ALLOTJAMENTS" },
   { id: "turisme", nom: "Turistes", titol: "TURISTES QUE PERNOCTEN (TELEFONIA MÒBIL)" },
   { id: "vehicles", nom: "Vehicles", titol: "VEHICLES NOUS MATRICULATS" },
@@ -1415,16 +1432,18 @@ const BLOCS_PROPIS = [
 const ORDRE = [
   // 29.11.2026: la fitxa de l'Idescat (de tot una mica), la primera.
   "idescat",
+  // 01.12.2026: on viu la gent de cada municipi (Nomenclàtor de l'INE).
+  "nuclis-ine",
   // Diners públics: dades municipals, contractació, subvencions, obres (PUOSC); rendes.
-  "dades-municipals", "contractacio", "subvencions", "puosc", "renda",
+  "dades-municipals", "contractacio", "subvencions", "puosc", "renda", "renda-ine",
   // Treball; habitatge (edat dels edificis).
   "atur", "edificis",
   // 09.11.2026: empreses i facturació (Registre Mercantil), just després del treball.
-  "empreses", "habitatge", "hut", "turisme", "vehicles", "aigua",
+  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "aigua",
   // Aigua (preu, subterrània) i energia.
   "preu-aigua", "piezometres", "energia",
   // Residus, ramaderia, seguretat, escoles, entitats i, per acabar, les eleccions.
-  "residus", "ramaderia", "seguretat", "escoles", "cpnl", "entitats", "eleccions",
+  "residus", "ramaderia", "seguretat", "estudis-ine", "escoles", "cpnl", "entitats", "eleccions",
 ];
 
 function clauDelBloc(titol) {
@@ -2307,6 +2326,184 @@ async function carregaObertes() {
   pintaCpnl();
 }
 
+// -----------------------------------------------------------------------------
+// DADES DE L'INE (01.12.2026): renda i pobresa (ADRH), nivell d'estudis (cens
+// anual), habitatges segons el consum elèctric (cens 2021) i empreses per
+// activitat (DIRCE). dades/ine.json, que desa el workflow «Dades de l'INE»
+// (ine/ine.py) cada dilluns. Cada bloc porta la font al títol. La posició es
+// compta entre tots els municipis de Catalunya i d'Espanya amb dada (1r = el
+// valor més alt).
+// -----------------------------------------------------------------------------
+let INE = null;
+const TITOLS_INE = {
+  "renda-ine": ["💶", "RENDA, DESIGUALTAT I POBRESA (INE)"],
+  "estudis-ine": ["🎓", "NIVELL D'ESTUDIS (INE)"],
+  "habitatges-ine": ["💡", "HABITATGES BUITS I D'ÚS ESPORÀDIC (INE)"],
+  "empreses-ine": ["🏪", "EMPRESES PER ACTIVITAT (INE)"],
+  "nuclis-ine": ["📍", "POBLACIÓ PER NUCLIS (INE)"],
+};
+const titolIne = (el, id) => `<h2>${(el.dataset.numero ? el.dataset.numero + " " : TITOLS_INE[id][0] + " ") + TITOLS_INE[id][1]}</h2>`;
+const pIne = (v, d = 1) => v == null ? "—" : pctCa(v, d);
+const eIne = v => v == null ? "—" : nCa(Math.round(v)) + " €";
+const llocIne = p => p ? `${nCa(p[0])}${{ 1: "r", 2: "n", 3: "r", 4: "t" }[p[0]] || "è"} de ${nCa(p[1])}` : "—";
+// «A Catalunya, 23è de 947 · a Espanya, 1.234è de 8.100»
+const posIne = (pos, c) => { const x = pos && pos[c]; return x && (x.cat || x.esp) ? `A Catalunya, ${llocIne(x.cat)} · a Espanya, ${llocIne(x.esp)}` : ""; };
+const refIne = (ref, k, f) => ref && (ref.cat[k] != null || ref.esp[k] != null) ? `Catalunya: ${f(ref.cat[k])} · Espanya: ${f(ref.esp[k])}` : "";
+const xifraIne = (etq, val, ...det) => `<div class="xifra"><div class="etq">${etq}</div><div class="val">${val}</div>${det.filter(Boolean).map(d => `<div class="det">${d}</div>`).join("")}</div>`;
+const barresIne = files => { const max = Math.max(1, ...files.map(f => f[1] || 0));
+  return `<div class="barres">${files.map(([e, v, t]) => `<span>${esc(e)}</span><span class="barra" style="width:${((v || 0) / max * 100).toFixed(0)}%"></span><span class="num">${t}</span>`).join("")}</div>`; };
+const varAny = s => { if (!s || s.length < 2) return ""; const [a, b] = s.slice(-2); if (b[1] == null || !a[1]) return "";
+  return Math.abs((b[1] - a[1]) / a[1] * 100) < 0.5 ? `Sense canvis respecte al ${a[0]}` : `${variacio(b[1], a[1])} respecte al ${a[0]}`; };
+const darrerSerie = s => s && s.length ? s[s.length - 1][1] : null;
+
+// --- Renda, desigualtat i pobresa (ADRH) ---
+function cosRendaIne(c) {
+  const R = INE.renda, m = R.municipis[c];
+  if (!m) return '<p class="buit">L\'INE no publica aquestes dades per a aquest municipi.</p>';
+  const d = m.darrer, s = m.serie, ref = R.referencia, pos = R.posicions;
+  const fonts = [["Salaris", "salaris"], ["Pensions", "pensions"], ["Prestacions d'atur", "atur"], ["Altres prestacions", "altresPrestacions"], ["Altres ingressos", "altresIngressos"]].filter(([, k]) => d[k] != null);
+  const secs = (m.seccions || []).filter(x => x.persona != null || x.sota60 != null);
+  const nomSec = n => { const x = String(n).match(/secci[oó]n\s*(\d+)/i); return x ? x[1] : String(n).replace(/^\d+\s*/, ""); };
+  return `<article class="fitxa"><p class="pob">Any ${R.any}${R.poblacio && R.poblacio[c] ? ` · ${nCa(R.poblacio[c])} habitants` : ""}</p><div class="xifres">` +
+      xifraIne("Renda neta per persona", eIne(d.persona), varAny(s.persona), refIne(ref, "persona", eIne), posIne(pos.persona, c)) +
+      xifraIne("Renda neta per llar", eIne(d.llar), varAny(s.llar), refIne(ref, "llar", eIne), posIne(pos.llar, c)) +
+      xifraIne("Població en risc de pobresa", pIne(d.sota60), "Ingressos per sota del 60 % de la mediana estatal", refIne(ref, "sota60", pIne), posIne(pos.sota60, c)) +
+      xifraIne("Pobresa severa", pIne(d.sota40), "Per sota del 40 % de la mediana estatal", refIne(ref, "sota40", pIne)) +
+      xifraIne("Índex de Gini", d.gini == null ? "—" : decCa(d.gini, 1), "0 = tothom igual; 100 = tot per a una persona", refIne(ref, "gini", v => v == null ? "—" : decCa(v, 1)), posIne(pos.gini, c)) +
+      xifraIne("Ràtio P80/P20", d.p80p20 == null ? "—" : decCa(d.p80p20, 1), "Quantes vegades cobra el 20 % de dalt respecte al 20 % de baix", refIne(ref, "p80p20", v => v == null ? "—" : decCa(v, 1))) +
+      xifraIne("Ingressos alts", pIne(d.sobre200), "Per sobre del doble de la mediana estatal", refIne(ref, "sobre200", pIne)) +
+    `</div>` +
+    (s.persona && s.persona.length > 1 ? `<h4>Renda neta per persona, any a any</h4>${serieAnysOb(s.persona)}` : "") +
+    (s.sota60 && s.sota60.length > 1 ? `<h4>Població en risc de pobresa, any a any</h4>${serieAnysOb(s.sota60)}` : "") +
+    (fonts.length ? `<h4>D'on surten els ingressos (${R.any})</h4>` + barresIne(fonts.map(([e, k]) => [e, d[k], pIne(d[k])])) +
+      (fonts.some(([, k]) => ref.cat[k] != null) ? `<p class="det" style="margin-top:6px;font-size:.82rem;color:var(--suau)">A Catalunya: ${fonts.filter(([, k]) => ref.cat[k] != null).map(([e, k]) => `${esc(e.toLowerCase())}, ${pIne(ref.cat[k])}`).join(" · ")}</p>` : "") : "") +
+    (secs.length > 1 ? `<h4>Per seccions censals (${R.any})</h4><div class="taula"><table class="ine"><thead><tr><th>Secció</th><th class="n">Renda/persona</th><th class="n">Pobresa</th><th class="n">Gini</th></tr></thead><tbody>` +
+      secs.map(x => `<tr><td>${esc(nomSec(x.nom))}</td><td class="n">${eIne(x.persona)}</td><td class="n">${pIne(x.sota60)}</td><td class="n">${x.gini == null ? "—" : decCa(x.gini, 1)}</td></tr>`).join("") + `</tbody></table></div>` : "") +
+    `</article>` +
+    notaOb("Atles de distribució de la renda de les llars (ADRH) de l'INE, fet amb les dades fiscals de l'Agència Tributària; surt cada tardor amb les rendes de dos anys abans. El risc de pobresa i els ingressos alts es mesuren respecte a la mediana de tot l'Estat, per unitat de consum. La posició és entre els municipis amb dada (1r = el valor més alt).");
+}
+
+// --- Nivell d'estudis (cens anual) ---
+const NIVELLS_INE = [["Estudis superiors", "superior"], ["Batxillerat, FP de grau mitjà i similars", "batxFp"], ["ESO i similars", "eso"], ["Primària o menys", "primaria"]];
+function cosEstudisIne(c) {
+  const E = INE.estudis, m = E.municipis[c];
+  if (!m) return '<p class="buit">L\'INE no publica aquestes dades per a aquest municipi.</p>';
+  const pc = m.percent || {}, ref = E.referencia, sx = m.superiorSexe || {};
+  return `<article class="fitxa"><p class="pob">Any ${E.any} · ${nCa(m.poblacio15)} persones de 15 anys o més</p><div class="xifres">` +
+      xifraIne("Amb estudis superiors", pIne(pc.superior), varAny(m.serieSuperior) ? `El ${m.serieSuperior[0][0]}, ${pIne(m.serieSuperior[0][1])}` : "", refIne(ref, "superior", pIne), posIne(E.posicions.superior, c)) +
+      (sx.homes != null || sx.dones != null ? xifraIne("Estudis superiors per sexe", `${pIne(sx.dones)} <span style="font-size:.9rem;font-weight:400">dones</span>`, `Homes: ${pIne(sx.homes)}`) : "") +
+      xifraIne("Primària o menys", pIne(pc.primaria), refIne(ref, "primaria", pIne)) +
+    `</div><h4>Nivell de formació assolit (${E.any})</h4>` +
+    barresIne(NIVELLS_INE.map(([e, k]) => [e, pc[k], `${pIne(pc[k])} · ${m.nombre[k] == null ? "—" : nCa(m.nombre[k])}`])) +
+    (m.serieSuperior && m.serieSuperior.length > 1 ? `<h4>Població amb estudis superiors, any a any</h4>${serieAnysOb(m.serieSuperior)}` : "") +
+    `</article>` +
+    notaOb("Cens anual de població de l'INE (a l'1 de gener), població de 15 anys o més segons el nivell més alt de formació acabat. Estudis superiors: FP de grau superior, graus universitaris, màsters i doctorats. Als municipis petits, l'INE no dona algunes xifres per secret estadístic (—). La posició és entre els municipis amb dada (1r = el percentatge més alt).");
+}
+
+// --- Habitatges segons el consum elèctric (cens 2021) ---
+function cosHabitatgesIne(c) {
+  const H = INE.habitatges, m = H.municipis[c];
+  if (!m) return '<p class="buit">L\'INE no publica aquestes dades per a aquest municipi.</p>';
+  const k = m.consum, pr = m.principals, ref = H.referencia, pos = H.posicions;
+  return `<article class="fitxa"><p class="pob">Cens de població i habitatges, a l'1 de gener de 2021</p><div class="xifres">` +
+      (pr ? xifraIne("Habitatges que no són residència habitual", pIne(pr.pctNoPrincipals), `${nCa(pr.noPrincipals)} de ${nCa(pr.total)} habitatges`, ref.esp.pctNoPrincipals != null ? `Espanya: ${pIne(ref.esp.pctNoPrincipals)}` : "", posIne(pos.noPrincipals, c)) : "") +
+      (k ? xifraIne("Habitatges buits", pIne(k.pctBuits), `${nCa(k.buits)} habitatges sense llum o amb un consum gairebé nul el 2020`, refIne(ref, "pctBuits", pIne), posIne(pos.buits, c)) : "") +
+      (k && k.esporadic != null ? xifraIne("Habitatges d'ús esporàdic", pIne(k.pctEsporadic), `${nCa(k.esporadic)} amb un consum de pocs mesos l'any (251-750 kWh)`, refIne(ref, "pctEsporadic", pIne)) : "") +
+      (k && k.mediana != null ? xifraIne("Consum elèctric habitual", nCa(k.mediana) + " kWh", "Mediana de l'any per habitatge", refIne(ref, "mediana", v => v == null ? "—" : nCa(v) + " kWh")) : "") +
+    `</div>` +
+    (!k ? `<p class="det" style="font-size:.85rem;color:var(--suau)">L'INE no publica la classificació per consum elèctric d'aquest municipi.</p>` : "") +
+    `</article>` +
+    notaOb("Cens de població i habitatges 2021 de l'INE. Els habitatges buits i d'ús esporàdic es dedueixen del consum elèctric del 2020 (els que no tenen contracte de llum o hi gasten molt poc). No és el mateix que el bloc «Lloguer i habitatges buits», que compta els pisos buits d'empreses i bancs que paguen l'impost de la Generalitat. La posició és entre els municipis amb dada (1r = el percentatge més alt).");
+}
+
+// --- Empreses per activitat (DIRCE) ---
+const GRUPS_INE = [["Indústria", "industria"], ["Construcció", "construccio"], ["Comerç, transport i hostaleria", "comerc"],
+  ["Informació i comunicacions", "informacio"], ["Finances i assegurances", "financeres"], ["Activitats immobiliàries", "immobiliaries"],
+  ["Activitats professionals i tècniques", "professionals"], ["Educació, sanitat i serveis socials", "educacioSanitat"], ["Altres serveis personals", "altresServeis"]];
+function cosEmpresesIne(c) {
+  const D = INE.empreses, m = D.municipis[c];
+  if (!m) return '<p class="buit">L\'INE no publica aquestes dades per a aquest municipi.</p>';
+  const g = m.grups || {};
+  const detallServeis = ["informacio", "financeres", "immobiliaries", "professionals", "educacioSanitat", "altresServeis"].every(k => g[k] != null);
+  let files = GRUPS_INE.filter(([, k]) => ["industria", "construccio", "comerc"].includes(k) || detallServeis).filter(([, k]) => g[k] != null).map(([e, k]) => [e, g[k], nCa(g[k])]);
+  if (!detallServeis && g.serveis != null) files.push(["Resta de serveis", g.serveis, nCa(g.serveis)]);
+  return `<article class="fitxa"><p class="pob">Empreses actives a l'1 de gener de ${D.any}</p><div class="xifres">` +
+      xifraIne("Empreses", g.total == null ? "—" : nCa(g.total), varAny(m.serie), m.serie && m.serie.length > 1 ? `El ${m.serie[0][0]}, ${nCa(m.serie[0][1])}` : "") +
+      (m.per1000 != null ? xifraIne("Empreses per 1.000 habitants", decCa(m.per1000, 1), posIne(D.posicions.per1000, c)) : "") +
+    `</div>` +
+    (files.length ? `<h4>Per activitat principal (${D.any})</h4>` + barresIne(files) : `<p class="det" style="font-size:.85rem;color:var(--suau)">L'INE no dona el detall per activitat d'aquest municipi (secret estadístic).</p>`) +
+    (m.serie && m.serie.length > 1 ? `<h4>Empreses, any a any</h4>${serieAnysOb(m.serie)}` : "") +
+    `</article>` +
+    notaOb("Directori central d'empreses (DIRCE) de l'INE: totes les empreses amb activitat, també els autònoms, segons on tenen la seu. No inclou l'agricultura ni la ramaderia. Als municipis petits, l'INE no dona el detall per activitat per secret estadístic. A diferència del bloc «Empreses i facturació», que només compta les societats mercantils. Per 1.000 habitants, amb la població de l'ADRH; la posició és entre els municipis amb dada (1r = el valor més alt).");
+}
+
+// --- Població per nuclis (Nomenclàtor) ---
+// «de la Bordeta», «del Puig», «d'Ullastret»
+const deNom = n => /^El /.test(n) ? "del " + n.slice(3) : /^Els /.test(n) ? "dels " + n.slice(4) : /^(La |Les |L')/.test(n) ? "de " + n.charAt(0).toLowerCase() + n.slice(1) : /^[AEIOUÀÈÉÍÒÓÚ]/i.test(n) ? "d'" + n : "de " + n;
+function cosNuclisIne(c) {
+  const N = INE.nuclis, u = N.municipis[c];
+  if (!u || !u.length) return '<p class="buit">L\'INE no publica aquestes dades per a aquest municipi.</p>';
+  const [a1, a0] = [String(N.anys[0]), String(N.anys[1] || "")];
+  const ess = u.filter(x => x.tipus === "ES");
+  const total = (u.find(x => x.tipus === "M") || {}).poblacio || { [a1]: ess.reduce((t, x) => t + (x.poblacio[a1] || 0), 0), [a0]: ess.reduce((t, x) => t + (x.poblacio[a0] || 0), 0) };
+  const fills = es => u.filter(x => x.codi.slice(0, 4) === es.codi.slice(0, 4) && x.codi !== es.codi);
+  const fila = es => {
+    const f = fills(es), nucs = f.filter(x => x.tipus === "NUC"), dis = f.find(x => x.tipus === "DIS");
+    const det = [];
+    if (nucs.length > 1) nucs.forEach(x => det.push(`${esc(x.nom)}: ${nCa(x.poblacio[a1])}`));
+    else if (nucs.length === 1 && nucs[0].nom !== es.nom) det.push(`nucli ${esc(deNom(nucs[0].nom))}: ${nCa(nucs[0].poblacio[a1])}`);
+    return `<tr><td style="white-space:normal"><b>${esc(es.nom)}</b>${det.length ? `<br><span class="det">${det.join(" · ")}</span>` : ""}</td>` +
+      `<td class="n"><b>${nCa(es.poblacio[a1])}</b></td><td class="n">${a0 && es.poblacio[a0] != null ? nCa(es.poblacio[a0]) : "—"}</td>` +
+      `<td class="n">${dis ? nCa(dis.poblacio[a1]) : "0"}</td></tr>`;
+  };
+  const ecs = u.filter(x => x.tipus === "EC");
+  let cos = "";
+  if (ecs.length) ecs.forEach(ec => {
+    cos += `<tr><td colspan="4" style="background:var(--targeta)"><b>${esc(ec.nom)}</b> <span class="det">(${nCa(ec.poblacio[a1])} habitants)</span></td></tr>` +
+      ess.filter(x => x.codi.slice(0, 2) === ec.codi.slice(0, 2)).map(fila).join("");
+  });
+  else cos = ess.map(fila).join("");
+  return `<article class="fitxa"><p class="pob">A l'1 de gener de ${a1} · ${nCa(total[a1])} habitants en ${nCa(ess.length)} ${ess.length === 1 ? "entitat de població" : "entitats de població"}</p>` +
+    `<div class="taula"><table class="ine nuc"><thead><tr><th>Entitat de població</th><th class="n">${a1}</th><th class="n">${a0}</th><th class="n">Fora del nucli</th></tr></thead><tbody>${cos}</tbody></table></div></article>` +
+    notaOb("Nomenclàtor de l'INE: habitants de cada entitat de població a l'1 de gener, amb els noms i l'agrupació que hi consten (de vegades no coincideixen amb els d'ús local). Fora del nucli: qui viu en disseminat, en masos i cases escampades. Des del 2024, l'INE ho calcula amb el cens anual de població i no amb el padró.");
+}
+
+const DETALL_INE = {
+  "renda-ine": c => { const m = INE.renda.municipis[c]; return m ? `${eIne(m.darrer.persona)} per persona · ${pIne(m.darrer.sota60)} en risc de pobresa` : ""; },
+  "estudis-ine": c => { const m = INE.estudis.municipis[c]; return m && m.percent.superior != null ? `${pIne(m.percent.superior)} amb estudis superiors` : ""; },
+  "habitatges-ine": c => { const m = INE.habitatges.municipis[c]; return m ? (m.consum && m.consum.pctBuits != null ? `${pIne(m.consum.pctBuits)} buits · ` : "") + (m.principals ? `${pIne(m.principals.pctNoPrincipals)} no habituals` : "") : ""; },
+  "empreses-ine": c => { const m = INE.empreses.municipis[c]; return m && m.grups.total != null ? `${nCa(m.grups.total)} empreses` : ""; },
+  "nuclis-ine": c => { const u = INE.nuclis.municipis[c] || []; const n = u.filter(x => x.tipus === "ES").length; return n ? `${nCa(n)} ${n === 1 ? "entitat de població" : "entitats de població"}` : ""; },
+};
+const FONTS_INE = {
+  "renda-ine": ["renda", "INE, Atles de distribució de la renda de les llars (ADRH)", R => `Dades del ${R.any}`],
+  "estudis-ine": ["estudis", "INE, Cens anual de població", E => `Dades del ${E.any}`],
+  "habitatges-ine": ["habitatges", "INE, Cens de població i habitatges 2021", () => "Dades a l'01.01.2021"],
+  "empreses-ine": ["empreses", "INE, Directori central d'empreses (DIRCE)", D => `Dades a l'01.01.${D.any}`],
+  "nuclis-ine": ["nuclis", "INE, Nomenclàtor (població per unitat poblacional)", N => `Dades a l'01.01.${N.anys[0]}`],
+};
+const COS_INE = { "renda-ine": cosRendaIne, "estudis-ine": cosEstudisIne, "habitatges-ine": cosHabitatgesIne, "empreses-ine": cosEmpresesIne, "nuclis-ine": cosNuclisIne };
+
+async function carregaIne() {
+  try { INE = await obtenir("dades/ine.json"); } catch (e) { INE = null; }
+  for (const id of Object.keys(TITOLS_INE)) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const [clau, font, quan] = FONTS_INE[id];
+    if (!INE || !INE[clau]) { el.innerHTML = titolIne(el, id) + `<p class="buit">Encara no s'han baixat les dades de l'INE.</p>`; continue; }
+    try {
+      const dades = INE[clau], url = (dades.fonts || [])[0];
+      const codis = MUNS4.filter(c => dades.municipis[c]);
+      const nota = separaNota(COS_INE[id](codis[0]))[1];
+      el.innerHTML = titolIne(el, id) +
+        `<p class="font">${quan(dades)} · revisat el ${dataIso(INE.generat)} · Font: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(font)}</a>` : esc(font)}</p>` +
+        plegaMun(codis, DETALL_INE[id], id) + nota;
+      activaPlega(el, (c, caixa) => { caixa.innerHTML = separaNota(COS_INE[id](c))[0]; }, id);
+      if (typeof normalitzaDates === "function") normalitzaDates(el);
+    } catch (err) { console.error(id, err); el.innerHTML = titolIne(el, id) + `<p class="buit">No s'han pogut mostrar les dades.</p>`; }
+  }
+}
+
 // Cursos de català (29.11.2026): la xifra de cada any de l'Oficina de Català de la
 // Bisbal, de la memòria del CNL de Girona. obertes.py l'acumula any a any.
 function pintaCpnl() {
@@ -2756,6 +2953,7 @@ async function inicia() {
   if (cal("turisme")) carregaTurisme();
   if (cal("vehicles")) carregaVehicles();
   if (cal("empreses")) carregaEmpreses();
+  if (cal(Object.keys(TITOLS_INE))) carregaIne();
 }
 inicia();
 

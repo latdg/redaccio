@@ -7,9 +7,6 @@ name: Dades de l'INE
 on:
   schedule:
     - cron: "37 5 * * 1"
-  push:
-    branches: [main]
-    paths: ["ine/ine.py"]
   workflow_dispatch:
 
 permissions:
@@ -31,7 +28,7 @@ jobs:
       - run: pip install requests
       - name: Genera i desa
         run: |
-          NOMES=nuclis python ine/ine.py
+          python ine/ine.py
           git config user.name "La TdG (INE)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ine/registre.txt dades/ine.json; git add ine/nomenclator-prova.json 2>/dev/null || true

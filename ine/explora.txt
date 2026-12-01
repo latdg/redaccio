@@ -1,682 +1,377 @@
-OP 8 30243 CENSOPV Censos de Población y Viviendas
-OP 22 30245 DPOP Cifras Oficiales de Población de los Municipios Españoles: Revisión del Padrón Municipal
-OP 43 30203 DIR Explotación Estadística del Directorio Central de Empresas
-OP 189 30261 NOM Nomenclátor: Población del Padrón Continuo por Unidad Poblacional
-OP 230 85001 PERE Estadística del Padrón de la Población Española Residente en el Extranjero
-OP 353 30325 ADRH Atlas de distribución de renta de los hogares
-OP 463 30281 CENSOP Censo de Población
-OP 490  OCE Cifras del censo electoral
-TABLAS 353: 540
-  T 30656 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30824 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30833 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30842 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30851 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30860 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30869 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30878 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30887 | 1976_DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30896 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30917 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30926 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30935 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30944 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30953 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30962 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30971 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30980 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30989 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 30998 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31007 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31016 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31025 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31034 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31043 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31052 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31061 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31070 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31079 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31088 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31097 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31106 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31115 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31124 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31133 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31142 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31151 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31160 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31169 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31178 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31187 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31196 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31205 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31214 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31223 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31232 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31241 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31250 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31259 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31268 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31277 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31286 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 31295 | DIST-SECC-MUN | Indicadores de renta media y mediana
-  T 53689 | NAC-CCAA-PROV | Indicadores de renta media y mediana
-  T 30813 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30825 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30834 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30843 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30852 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30861 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30870 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30879 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30888 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30897 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30918 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30927 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30936 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30945 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30954 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30963 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30972 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30981 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30990 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 30999 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31008 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31017 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31026 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31035 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31044 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31053 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31062 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31071 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31080 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31089 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31098 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31107 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31116 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31125 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31134 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31143 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31152 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31161 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31170 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31179 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31188 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31197 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31206 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31215 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31224 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31233 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31242 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31251 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31260 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31269 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31278 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31287 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 31296 | DIST-SECC-MUN | Distribución por fuente de ingresos
-  T 53687 | NAC-CCAA-PROV | Distribución por fuente de ingresos
-  T 30657 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30826 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30835 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30844 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30853 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30862 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30871 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30880 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30889 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30898 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30919 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30928 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30937 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30946 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30955 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30964 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30973 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30982 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30991 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31000 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31018 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31027 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31036 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31045 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31054 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31063 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31072 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31081 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31090 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31099 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31108 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31117 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31126 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31135 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31144 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31153 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31162 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31171 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31180 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31189 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31198 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31207 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31216 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31225 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31234 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31243 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31252 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31261 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31270 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31279 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31288 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 31297 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 48549 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 53690 | NAC-CCAA-PROV | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo
-  T 30659 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30827 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30836 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30845 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30854 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30863 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30872 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30881 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30890 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30899 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30920 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30929 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30938 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30947 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30956 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30965 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30974 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30983 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30992 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31001 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31019 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31028 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31037 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31046 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31055 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31064 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31073 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31082 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31091 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31100 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31109 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31118 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31127 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31136 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31145 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31154 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31163 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31172 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31181 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31190 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31199 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31208 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31217 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31226 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31235 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31244 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31253 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31262 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31271 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31280 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31289 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 31298 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 37728 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 53692 | NAC-CCAA-PROV | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad
-  T 30660 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30828 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30837 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30846 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30855 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30864 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30873 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30882 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30891 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30900 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30921 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30930 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30939 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30948 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30957 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30966 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30975 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30984 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30993 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31002 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31020 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31029 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31038 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31047 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31056 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31065 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31074 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31083 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31092 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31101 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31110 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31119 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31128 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31137 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31146 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31155 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31164 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31173 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31182 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31191 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31200 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31209 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31218 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31227 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31236 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31245 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31254 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31263 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31272 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31281 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31290 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 31299 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 48439 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 53693 | NAC-CCAA-PROV | Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad
-  T 30661 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30829 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30838 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30847 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30856 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30865 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30874 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30883 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30892 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30901 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30922 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30931 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30940 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30949 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30958 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30967 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30976 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30985 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30994 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31003 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31021 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31030 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31039 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31048 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31057 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31066 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31075 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31084 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31093 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31102 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31111 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31120 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31129 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31138 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31147 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31156 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31165 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31174 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31183 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31192 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31201 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31210 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31219 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31228 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31237 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31246 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31255 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31264 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31273 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31282 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31291 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 31300 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 37742 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 53694 | NAC-CCAA-PROV | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo
-  T 30662 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30830 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30839 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30848 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30857 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30866 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30875 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30884 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30893 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30902 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30923 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30932 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30941 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30950 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30959 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30968 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30977 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30986 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30995 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31004 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31022 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31031 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31040 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31049 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31058 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31067 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31076 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31085 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31094 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31103 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31112 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31121 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31130 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31139 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31148 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31157 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31166 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31175 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31184 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31193 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31202 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31211 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31220 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31229 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31238 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31247 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31256 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31265 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31274 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31283 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31292 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 31301 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 37729 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 53695 | NAC-CCAA-PROV | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad
-  T 30663 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30831 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30840 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30849 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30858 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30867 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30876 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30885 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30894 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30903 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30924 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30933 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30942 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30951 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30960 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30969 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30978 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30987 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 30996 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 31005 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 31023 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-  T 31032 | DIST-SECC-MUN | Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad
-TABLAS 463: 988
-  T 65011 | NAC | Nivel de estudios completados: Población de 15 y más años por sexo, edad, nacionalidad (española/extranjera)  y nivel de estudios (detalle)
-  T 66600 | NAC-CCAA-PROV | Nivel de estudios completados: Población de 15 y más años por sexo, edad y nivel de estudios (detalle) 
-  T 66611 | MUN | Nivel de estudios completados: Población de 15 y más años por sexo, lugar de nacimiento (España/extranjero) y nivel de estudios (detalle) 
-  T 67217 | NAC-CCAA-PROV | Población por sexo, edad (año a año)  y nacionalidad (española/extranjera)
-  T 67573 | NAC-CCAA-PROV | Nivel de estudios completados: Población de 15 y más años por sexo, edad y nivel de estudios (detalle) 
-  T 70517 | SECC-MUN-PROV | Población por año de llegada a España (agregado) y sexo 
-  T 66596 | NAC | Nivel de estudios completados: Población de 15 y más años por sexo, edad, lugar de nacimiento (España/extranjero)  y nivel de estudios (detalle)
-  T 66601 | NAC-CCAA-PROV | Nivel de estudios completados: Población de 15 y más años por sexo, grupo de edad, nacionalidad (española/extranjera)  y nivel de estudios  (detalle) 
-  T 66612 | MUN | Nivel de estudios completados: Población de 15 y más años por sexo, nacionalidad (española/extranjera) y nivel de estudios (detalle) 
-  T 70017 | CNAE2009_SECC-MUN-PROV | Ocupados de 16 y más años por sexo y rama de actividad
-  T 66597 | NAC | Nivel de estudios completados: Población de 15 y más años por sexo, tamaño del municipio de nacimiento y nivel de estudios (detalle). 
-  T 66613 | MUN | Estudios en curso: Población de 15 y más años por sexo, lugar de nacimiento (España/extranjero) y nivel más alto de estudios en curso (agrupado) 
-  T 66615 | MUN | Nivel de estudios completados: Población de 15 y más años por sexo, edad y nivel de estudios (detalle) (Capitales de provincia y principales ciudades)
-  T 66635 | NAC-CCAA-PROV | Nivel de estudios completados: Población de 15 y más años por sexo, grupo de edad, lugar de nacimiento (España/extranjero)  y nivel de estudios  (detalle)
-  T 66637 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66645 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66649 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66661 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66665 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66669 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66673 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66677 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66681 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66685 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66689 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66693 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66697 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66701 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66705 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66709 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66713 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66717 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66721 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66725 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66729 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66733 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66737 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66741 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66745 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66749 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66753 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66757 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66761 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66765 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66769 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66773 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66777 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66781 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66785 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66789 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66793 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66797 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66801 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66805 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66809 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66813 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66817 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66821 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66825 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66829 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66833 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66837 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 66841 | SECC-MUN-PROV | Población de 15 y más años por sexo y nivel de estudios (agrupado)
-  T 70117 | SECC-MUN-PROV | Ocupados de 16 y más años por sexo y situación profesional (agregada)
-  T 66417 | SECC-MUN-PROV | Población por sexo y país de nacionalidad (principales países)
-  T 66614 | MUN | Estudios en curso: Población de 15 y más años por sexo, nacionalidad (española/extranjera) y nivel más alto de estudios en curso (agrupado)
-  T 66616 | MUN | Nivel de estudios completados: Población de 15 y más años por sexo, grupos de edad, nacionalidad (española/extranjera)  y nivel de estudios  (detalle) (Capitales de provincia y principales ciudades)
-  T 66636 | NAC-CCAA-PROV | Nivel de estudios completados: Población de 15 y más años por sexo, país de nacimiento (principales países) y nivel de estudios (agrupado)
-  T 66638 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66646 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66650 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66662 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66666 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66670 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66674 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66678 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66682 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66686 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66690 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-  T 66694 | SECC-MUN-PROV | Población de 15 y más años por país de nacimiento (España/extranjero) y nivel de estudios (agrupado)
-TABLAS 189: 0
-== ADRH 30824 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30824.csv -> 200 392317352 bytes
-  CAP: Municipios;Distritos;Secciones;Indicadores de renta media;Periodo;Total
-  L: 01001 Alegría-Dulantzi;;;Renta neta media por persona;2024;17.698
-  L: 01001 Alegría-Dulantzi;;;Renta neta media por persona;2023;16.429
-  L: 01001 Alegría-Dulantzi;;;Renta neta media por persona;2022;15.116
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2024;14.054
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2023;13.327
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2022;12.450
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2021;12.119
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2020;11.250
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2019;11.458
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2018;10.984
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2017;10.326
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2016;9.944
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por persona;2015;9.725
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2024;37.726
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2023;36.020
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2022;33.233
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2021;32.197
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2020;30.355
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2019;31.317
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2018;29.774
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2017;27.900
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2016;26.782
-  M: 17022 Bisbal d'Empordà, La;;;Renta neta media por hogar;2015;26.353
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2024;20.959
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2023;19.971
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2022;18.931
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2021;18.221
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2020;17.029
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2019;17.359
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2018;16.654
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2017;15.750
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2016;15.124
-  M: 17022 Bisbal d'Empordà, La;;;Media de la renta por unidad de consumo;2015;14.821
-  files: 3353101
-== ADRH 37677 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/37677.csv -> 200 119451221 bytes
-  CAP: Municipios;Distritos;Secciones;Indicadores de renta media;Periodo;Total
-  L: 01001 Alegría-Dulantzi;;;Índice de Gini;2024;27,2
-  L: 01001 Alegría-Dulantzi;;;Índice de Gini;2023;27,4
-  L: 01001 Alegría-Dulantzi;;;Índice de Gini;2022;29,7
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2024;29,2
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2023;29,2
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2022;29,4
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2021;30,3
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2020;30,5
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2019;30,2
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2018;31,1
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2017;31,1
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2016;32,7
-  M: 17022 Bisbal d'Empordà, La;;;Índice de Gini;2015;34,3
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2024;2,6
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2023;2,5
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2022;2,5
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2021;2,6
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2020;2,7
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2019;2,7
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2018;2,8
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2017;2,7
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2016;2,9
-  M: 17022 Bisbal d'Empordà, La;;;Distribución de la renta P80/P20;2015;3,1
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2024;28,7
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2023;28,8
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2022;28,6
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2021;29,1
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2020;29
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2019;28,5
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2018;29,2
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2017;29
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2016;30,1
-  M: 17022 Bisbal d'Empordà, La;1702201 Bisbal d'Empordà, La distrito 01;;Índice de Gini;2015;31
-  files: 1117701
-== ADRH 30832 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv -> 200 445592835 bytes
-  CAP: Municipios;Distritos;Secciones;Indicadores demográficos;Periodo;Total
-  L: 01001 Alegría-Dulantzi;;;Edad media de la población;2024;41
-  L: 01001 Alegría-Dulantzi;;;Edad media de la población;2023;40,8
-  L: 01001 Alegría-Dulantzi;;;Edad media de la población;2022;40,1
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2024;41,6
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2023;41,4
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2022;41,3
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2021;41,2
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2020;40,7
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2019;40,4
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2018;40,2
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2017;40,2
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2016;40,2
-  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2015;40
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2024;19,9
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2023;20,4
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2022;20,5
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2021;20,8
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2020;21,1
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2019;21,2
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2018;21,4
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2017;21,4
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2016;21,2
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2015;21,1
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2024;18,1
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2023;17,8
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2022;17,7
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2021;17,5
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2020;16,9
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2019;16,7
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2018;16,4
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2017;16,4
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2016;16,4
-  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2015;16,3
-  files: 3911951
-== DIRCE 4721 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/4721.csv -> 200 103726129 bytes
+== NOMEN https://www.ine.es/nomen2/ficheros.do -> 404
+  link: #
+  link: /
+  link: /buscar/?L=0
+  link: /buscar/?L=1
+  link: /buscar/searchResults.do
+  link: /dyngs/AYU/index.htm?cid=125
+  link: /dyngs/AYU/index.htm?cid=127
+  link: /dyngs/AYU/index.htm?cid=1303
+  link: /dyngs/CEL/index.htm?cid=41
+  link: /dyngs/DAB/es/index.htm?cid=1722
+  link: /dyngs/FYE/es/index.htm?cid=1802
+  link: /dyngs/FYE/index.htm?cid=166
+  link: /dyngs/FYE/index.htm?cid=1791
+  link: /dyngs/INE/index.htm?cid=401
+  link: /dyngs/INE/index.htm?cid=498
+  link: /dyngs/INE/index.htm?cid=542
+  link: /dyngs/INE/index.htm?cid=582
+  link: /dyngs/MYP/es/index.htm?cid=35
+  link: /dyngs/MYP/index.htm?cid=1
+  link: /dyngs/MYP/index.htm?cid=10
+  link: /dyngs/PUB/index.htm?cid=1440
+  link: /dyngs/Prensa/index.htm?cid=1608
+  link: /dyngs/SER/index.htm?cid=1391
+  link: /dyngs/SER/index.htm?cid=1550
+  link: /dyngs/explica/index.htm?cid=1693
+  link: /en/
+  link: /en/indexweb_en.htm
+  link: /indiceweb.htm
+  link: /infoine/
+  link: /menus/NC/status.js?L=0
+  link: /menus/_b/css/base.css?vnew=0
+  link: /menus/_b/css/bootstrapINE.min.css
+  link: /menus/_b/css/cabecera_pie.css
+  link: /menus/_b/css/cabecera_pie_print.css
+  link: /menus/_b/css/component/components.css?L=0&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
+  link: /menus/_b/css/iconos.css
+  link: /menus/_b/css/nav.css
+  link: /menus/_b/css/nav_print.css
+  link: /menus/_b/fonts/fontAwesome/css/all.min.css
+  link: /menus/_b/img/LogoINE.svg
+  link: /menus/_b/img/LogoINESiglasMini.svg
+  link: /menus/_b/js/cabecera.js?v=1&qz=0
+  link: /menus/_b/js/component/components.js?L=0&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
+  link: /menus/_b/js/component/ine.js?L=0
+  link: /menus/_b/js/general.js?L=0&fp=0
+  link: /menus/img/favicon.ico
+  link: /menus/js/cookie.js
+  link: /menus/lib/bootstrap/4.4.1/js/bootstrap.min.js
+  link: /menus/lib/jqplot/1.0.9/jquery.jqplot.min.css
+  link: /menus/lib/jqplot/1.0.9/jquery.jqplot.min.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.barRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasAxisLabelRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasAxisTickRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasOverlay.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasTextRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.categoryAxisRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.cursor.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.dateAxisRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.enhancedLegendRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.highlighter.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.json2.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.logAxisRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.pieRenderer.js
+  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.pointLabels.js
+  link: /menus/lib/jquery-ui/1.12.1/jquery-ui.css
+  link: /menus/lib/jquery-ui/1.12.1/jquery-ui.js
+  link: /menus/lib/jquery.js
+  link: /menus/plantillas/buscar/js/liveSearch.js
+  link: https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1
+  link: https://github.com/es-ine
+  link: https://sede.ine.gob.es
+  link: https://twitter.com/es_ine
+  link: https://www.ine.es/
+  link: https://www.instagram.com/es_ine_/
+  link: https://www.linkedin.com/company/ine-es
+  link: https://www.youtube.com/INEDifusion
+  txt: .loaderFCP { background-size: cover; width: 35px; height: 35px; transform: rotate(0deg); animation: rotationLoader 1s linear infinite; display: block; border: 2px solid white; border-radius: 100px; border-color: white white transparent white; }
+== NOMEN https://www.ine.es/nomen2/index.do -> 200
+  link: #shareClipboard
+  link: #shareFacebook
+  link: #shareLinkedin
+  link: #shareMail
+  link: #shareTwitter
+  link: #shareWhatsapp
+  link: /
+  link: /buscar/searchResults.do
+  link: /dyngs/AYU/index.htm?cid=125
+  link: /dyngs/AYU/index.htm?cid=127
+  link: /dyngs/AYU/index.htm?cid=1303
+  link: /dyngs/CEL/index.htm?cid=41
+  link: /dyngs/DAB/es/index.htm?cid=1722
+  link: /dyngs/FYE/es/index.htm?cid=1802
+  link: /dyngs/FYE/index.htm?cid=166
+  link: /dyngs/FYE/index.htm?cid=1791
+  link: /dyngs/INE/index.htm?cid=401
+  link: /dyngs/INE/index.htm?cid=498
+  link: /dyngs/INE/index.htm?cid=542
+  link: /dyngs/INE/index.htm?cid=582
+  link: /dyngs/INEbase/categoria.htm?c=Estadistica_P&amp;cid=1254734710984
+  link: /dyngs/INEbase/categoria.htm?c=Estadistica_P&amp;cid=1254735572981
+  link: /dyngs/INEbase/listaoperaciones.htm
+  link: /dyngs/INEbase/operacion.htm?c=Estadistica_C&amp;cid=1254736177010&amp;menu=resultados&amp;idp=1254735572981#_tabs-1254736195517
+  link: /dyngs/MYP/es/index.htm?cid=35
+  link: /dyngs/MYP/index.htm?cid=1
+  link: /dyngs/MYP/index.htm?cid=10
+  link: /dyngs/PUB/index.htm?cid=1440
+  link: /dyngs/Prensa/index.htm?cid=1608
+  link: /dyngs/SER/index.htm?cid=1391
+  link: /dyngs/SER/index.htm?cid=1550
+  link: /dyngs/explica/index.htm?cid=1693
+  link: /indiceweb.htm
+  link: /infoine/
+  link: /menus/NC/status.js?L=0
+  link: /menus/_b/css/base.css?vnew=1
+  link: /menus/_b/css/cabecera_pie.css
+  link: /menus/_b/css/cabecera_pie_print.css
+  link: /menus/_b/css/cesta.css
+  link: /menus/_b/css/component/components.css?L=0&amp;cddm=1&amp;cbar=1&amp;cs=1&amp;fxtbl=1&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
+  link: /menus/_b/css/iconos.css
+  link: /menus/_b/css/nav.css
+  link: /menus/_b/css/nav_print.css
+  link: /menus/_b/img/LogoINE.svg
+  link: /menus/_b/img/LogoINESiglasMini.svg
+  link: /menus/_b/js/cabecera.js?v=1&qz=0
+  link: /menus/_b/js/component/components.js?L=0&amp;cddm=1&amp;cbar=1&amp;cs=1&amp;fxtbl=1&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
+  link: /menus/_b/js/component/ine.js?L=0
+  link: /menus/_b/js/general.js?L=0&fp=0&chars=UTF-8
+  link: /menus/_b/js/social.js
+  link: /menus/img/apple-touch-icon-114x114-precomposed.png
+  link: /menus/img/apple-touch-icon-120x120-precomposed.png
+  link: /menus/img/apple-touch-icon-144x144-precomposed.png
+  link: /menus/img/apple-touch-icon-152x152-precomposed.png
+  link: /menus/img/apple-touch-icon-160x160-precomposed.png
+  link: /menus/img/apple-touch-icon-180x180-precomposed.png
+  link: /menus/img/apple-touch-icon-57x57-precomposed.png
+  link: /menus/img/apple-touch-icon-60x60-precomposed.png
+  link: /menus/img/apple-touch-icon-72x72-precomposed.png
+  link: /menus/img/apple-touch-icon-76x76-precomposed.png
+  link: /menus/img/favicon-128x128.png
+  link: /menus/img/favicon-160x160.png
+  link: /menus/img/favicon-16x16.png
+  link: /menus/img/favicon-192x192.png
+  link: /menus/img/favicon-32x32.png
+  link: /menus/img/favicon-96x96.png
+  link: /menus/img/favicon.ico
+  link: /menus/img/favicon.png
+  link: /menus/js/cookie.js
+  link: /menus/js/thickboxINE.js
+  link: /menus/plantillas/buscar/js/liveSearch.js
+  link: /menus/plantillas/nomen/css/nomen.css
+  link: /menus/plantillas/nomen/js/nomen.js
+  link: /menus/plantillas/nomen/js/tabla.js
+  link: /nomen2/ruxitagentjs_ICA7NVfgqrux_10349261020121938.js
+  link: /ua/urlcorta.js
+  link: https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1
+  link: https://github.com/es-ine
+  link: https://sede.ine.gob.es
+  link: https://twitter.com/es_ine
+  link: https://www.ine.es/
+  link: https://www.ine.es/menus/img/logoinebase.svg
+  link: https://www.instagram.com/es_ine_/
+  link: https://www.linkedin.com/company/ine-es
+  link: https://www.youtube.com/INEDifusion
+  link: index.htm?L=1
+  link: javascript:void(0)
+  link: tabla.do
+  txt: .loaderFCP { background-size: cover; width: 35px; height: 35px; transform: rotate(0deg); animation: rotationLoader 1s linear infinite; display: block; border: 2px solid white; border-radius: 100px; border-color: white white transparent white; }
+  txt: <p>Señalar que hasta el año 2002, para algunos municipios el INE no ha dispuesto de los correspondientes ficheros padronales, por lo que para éstos no se ha podido obtener la población a nivel inferior al municipal.</p>
+== ADRH fonts 30825 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30825.csv
+  status 200
+  CAP: Municipios;Distritos;Secciones;Distribución por fuente de ingresos;Periodo;Total
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2024;61
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2023;61,9
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2022;61,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2021;58,9
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2020;58,6
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2019;62
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2018;61,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2017;61,9
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2016;61,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2015;59,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2024;19
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2023;18,8
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2022;19,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2021;18,6
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2020;19,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2019;18
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2018;18,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2017;19,4
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2016;20
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2015;20,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2024;2,1
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2023;2,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2022;2,4
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2021;4,1
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2020;6,5
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2019;2,4
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2018;2,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2017;2,6
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2016;2,8
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2015;3,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2024;4
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2023;4,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2022;3,9
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2021;3,6
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2020;4
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2019;3,6
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2018;3,6
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2017;3,3
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2016;3,2
+  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2015;3
+  línies llegides: 914721
+== ADRH relatius 30829 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30829.csv
+  status 200
+  CAP: Municipios;Distritos;Secciones;Sexo;Distribución de la renta por unidad de consumo;Periodo;Total
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;8,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2023;9,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2022;9,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2021;9,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2020;9,9
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2019;9,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2018;10,6
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2017;10,6
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2016;12,6
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2015;14,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2024;15,5
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2023;16,1
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2022;15,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2021;15,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2020;16,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2019;16,1
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2018;16,4
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2017;16,9
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2016;17,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2015;19,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2024;23,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2023;23,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2022;22,5
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2021;22,6
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2020;23,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2019;22,4
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2018;23,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2017;23,6
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2016;23,9
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2015;25,5
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2024;20,4
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2023;20
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2022;21,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2021;24
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2020;23,1
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2019;23,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2018;24,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2017;25,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2016;26,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2015;25,5
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2024;13,4
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2023;13,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2022;14,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2021;16,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2020;16,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2019;16
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2018;16,3
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2017;16,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2016;18,4
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2015;17,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2024;6,1
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2023;5,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2022;7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2021;8,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2020;7,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2019;7,7
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2018;7,8
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2017;7,9
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2016;9,2
+  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2015;9,3
+  línies llegides: 3292623
+== DIRCE 4721 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/4721.csv
+  status 200
   CAP: Totales Territoriales;Provincias;Municipios;Grupos CNAE;Periodo;Total
-  L: Total Nacional;;;Total;2025;3.310.824
-  L: Total Nacional;;;Total;2024;3.255.276
-  L: Total Nacional;;;Total;2023;3.207.580
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2025;832
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2024;803
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2023;800
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2022;813
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2021;793
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2020;793
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2019;785
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2018;770
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2017;756
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2016;746
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2015;735
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2014;743
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2013;755
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Total;2012;778
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2025;41
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2024;36
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2023;39
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2022;39
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2021;46
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2020;42
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2019;45
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2018;49
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2017;49
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2016;51
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2015;48
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2014;54
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2013;61
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;Industria;2012;67
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;F Construcción;2025;145
-  M: Total Nacional;17 Girona;17022 Bisbal d'Empordà, La;F Construcción;2024;138
-  files: 1261107
-== CENS VIV 59531 https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/59531.csv -> 200 6351072 bytes
-  CAP: Total Nacional;Comunidades y Ciudades Autónomas;Provincias;Municipios;Consumo eléctrico;Total
-  L: Total Nacional;;;;Viviendas totales;26.623.708
-  L: Total Nacional;;;;Viviendas vacías;3.828.307
-  L: Total Nacional;;;;Mediana consumo anual;2.196
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas totales;5.102
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas vacías;346
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Mediana consumo anual;2.267
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con bajo consumo;125
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas de uso esporádico;371
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas de uso esporádico (entre 251 y 500 kwh);153
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas de uso esporádico (entre 501 y 750 kwh);218
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 751 y 1.000 kwh;265
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 1.001 y 2.000 kwh;1.311
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 2.001 y 3.000 kwh;1.184
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 3.001 y 4.000 kwh;642
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 4.001 y 5.000 kwh;368
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 5.001 y 6.000 kwh;176
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 6.001 y 7.000 kwh;104
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 7.001 y 8.000 kwh;73
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 8.001 y 9.000 kwh;35
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo entre 9.001 y 10.000 kwh;30
-  M: Total Nacional;09 Cataluña;17 Girona;17022 Bisbal d'Empordà, La;Viviendas con consumo mayor de 10.000 kwh;72
-  M: Total Nacional;09 Cataluña;17 Girona;17057 Corçà;Viviendas totales;709
-  M: Total Nacional;09 Cataluña;17 Girona;17057 Corçà;Viviendas vacías;153
-  files: 58627
-== CENS VIV 59525 https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/59525.csv -> 200 1356480 bytes
-  CAP: Total Nacional;Municipios;Tipo de vivienda (principal o no);Total
-  L: Total Nacional;;Total;26.623.708
-  L: Total Nacional;;Vivienda principal;18.536.616
-  L: Total Nacional;;Vivienda no principal;8.087.092
-  M: Total Nacional;17022 Bisbal d'Empordà, La;Total;5.102
-  M: Total Nacional;17022 Bisbal d'Empordà, La;Vivienda principal;4.180
-  M: Total Nacional;17022 Bisbal d'Empordà, La;Vivienda no principal;922
-  M: Total Nacional;17057 Corçà;Total;709
-  M: Total Nacional;17057 Corçà;Vivienda principal;469
-  M: Total Nacional;17057 Corçà;Vivienda no principal;240
-  M: Total Nacional;17205 Ullastret;Total;197
-  M: Total Nacional;17205 Ullastret;Vivienda principal;95
-  M: Total Nacional;17205 Ullastret;Vivienda no principal;102
-  M: Total Nacional;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Total;782
-  M: Total Nacional;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Vivienda principal;487
-  M: Total Nacional;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Vivienda no principal;295
-  M: Total Nacional;17902 Forallac;Total;1.052
-  M: Total Nacional;17902 Forallac;Vivienda principal;632
-  M: Total Nacional;17902 Forallac;Vivienda no principal;420
-  files: 24397
+  M: Total Nacional;17 Girona;17057 Corçà;Total;2025;131
+  M: Total Nacional;17 Girona;17057 Corçà;Industria;2025;11
+  M: Total Nacional;17 Girona;17057 Corçà;F Construcción;2025;21
+  M: Total Nacional;17 Girona;17057 Corçà;Comercio, transporte y hostelería;2025;38
+  M: Total Nacional;17 Girona;17057 Corçà;J Información y comunicaciones;2025;""
+  M: Total Nacional;17 Girona;17057 Corçà;K Actividades financieras y de seguros;2025;""
+  M: Total Nacional;17 Girona;17057 Corçà;L Actividades inmobiliarias;2025;""
+  M: Total Nacional;17 Girona;17057 Corçà;MN Actividades profesionales y técnicas;2025;""
+  M: Total Nacional;17 Girona;17057 Corçà;Educación, sanidad y servicios sociales;2025;""
+  M: Total Nacional;17 Girona;17057 Corçà;Otros servicios personales;2025;""
+  M: Total Nacional;17 Girona;17057 Corçà;Total servicios;2025;61
+  M: Total Nacional;17 Girona;17205 Ullastret;Total;2025;38
+  M: Total Nacional;17 Girona;17205 Ullastret;Industria;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;F Construcción;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;Comercio, transporte y hostelería;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;J Información y comunicaciones;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;K Actividades financieras y de seguros;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;L Actividades inmobiliarias;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;MN Actividades profesionales y técnicas;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;Educación, sanidad y servicios sociales;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;Otros servicios personales;2025;""
+  M: Total Nacional;17 Girona;17205 Ullastret;Total servicios;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Total;2025;119
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Industria;2025;8
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;F Construcción;2025;23
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Comercio, transporte y hostelería;2025;41
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;J Información y comunicaciones;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;K Actividades financieras y de seguros;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;L Actividades inmobiliarias;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;MN Actividades profesionales y técnicas;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Educación, sanidad y servicios sociales;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Otros servicios personales;2025;""
+  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Total servicios;2025;47
+  M: Total Nacional;17 Girona;17902 Forallac;Total;2025;265
+  M: Total Nacional;17 Girona;17902 Forallac;Industria;2025;46
+  M: Total Nacional;17 Girona;17902 Forallac;F Construcción;2025;40
+  M: Total Nacional;17 Girona;17902 Forallac;Comercio, transporte y hostelería;2025;71
+  M: Total Nacional;17 Girona;17902 Forallac;J Información y comunicaciones;2025;""
+  M: Total Nacional;17 Girona;17902 Forallac;K Actividades financieras y de seguros;2025;""
+  M: Total Nacional;17 Girona;17902 Forallac;L Actividades inmobiliarias;2025;""
+  M: Total Nacional;17 Girona;17902 Forallac;MN Actividades profesionales y técnicas;2025;""
+  M: Total Nacional;17 Girona;17902 Forallac;Educación, sanidad y servicios sociales;2025;""
+  M: Total Nacional;17 Girona;17902 Forallac;Otros servicios personales;2025;""
+  M: Total Nacional;17 Girona;17902 Forallac;Total servicios;2025;108
+  línies llegides: 1263194
+EST 66637 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 04 Almería;;;Total;Total;2024;640.451
+EST 66641 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 01 Araba/Álava;;;Total;Total;2024;292.484
+EST 66645 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 02 Albacete;;;Total;Total;2024;337.879
+EST 66649 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 33 Asturias;;;Total;Total;2024;908.705
+EST 66653 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 05 Ávila;;;Total;Total;2024;142.335
+EST 66657 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 03 Alicante/Alacant;;;Total;Total;2024;1.724.420
+EST 66661 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 06 Badajoz;;;Total;Total;2024;578.445
+EST 66665 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 07 Balears, Illes;;;Total;Total;2024;1.064.979
+EST 66669 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 08 Barcelona;;;Total;Total;2024;5.086.578
+EST 66673 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 48 Bizkaia;;;Total;Total;2024;1.021.201
+EST 66677 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 09 Burgos;;;Total;Total;2024;316.938
+EST 66681 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 10 Cáceres;;;Total;Total;2024;344.362
+EST 66685 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 11 Cádiz;;;Total;Total;2024;1.084.902
+EST 66689 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 39 Cantabria;;;Total;Total;2024;521.450
+EST 66693 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 12 Castellón/Castelló;;;Total;Total;2024;530.885
+EST 66697 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 13 Ciudad Real;;;Total;Total;2024;428.700
+EST 66701 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 14 Córdoba;;;Total;Total;2024;671.761
+EST 66705 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 15 Coruña, A;;;Total;Total;2024;1.002.263
+EST 66709 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 16 Cuenca;;;Total;Total;2024;175.601
+EST 66713 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 20 Gipuzkoa;;;Total;Total;2024;635.943
+EST 66717 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 17 Girona;;;Total;Total;2024;700.754
+EST 66721 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 18 Granada;;;Total;Total;2024;811.527
+EST 66725 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 19 Guadalajara;;;Total;Total;2024;238.879
+EST 66729 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 21 Huelva;;;Total;Total;2024;461.352
+EST 66733 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 22 Huesca;;;Total;Total;2024;199.094
+EST 66737 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 23 Jaén;;;Total;Total;2024;539.598
+EST 66741 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 24 León;;;Total;Total;2024;403.433
+EST 66745 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 25 Lleida;;;Total;Total;2024;388.796
+EST 66749 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 27 Lugo;;;Total;Total;2024;292.854
+EST 66753 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 28 Madrid;;;Total;Total;2024;6.053.698
+EST 66757 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 29 Málaga;;;Total;Total;2024;1.526.030
+EST 66761 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 30 Murcia;;;Total;Total;2024;1.322.172
+EST 66765 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 31 Navarra;;;Total;Total;2024;581.627
+EST 66769 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 32 Ourense;;;Total;Total;2024;275.905
+EST 66773 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 34 Palencia;;;Total;Total;2024;141.043
+EST 66777 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 35 Palmas, Las;;;Total;Total;2024;1.026.115
+EST 66781 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 36 Pontevedra;;;Total;Total;2024;839.199
+EST 66785 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 26 Rioja, La;;;Total;Total;2024;280.947
+EST 66789 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 37 Salamanca;;;Total;Total;2024;292.974
+EST 66793 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 38 Santa Cruz de Tenerife;;;Total;Total;2024;956.386
+EST 66797 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 40 Segovia;;;Total;Total;2024;137.594
+EST 66801 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 41 Sevilla;;;Total;Total;2024;1.682.576
+EST 66805 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 42 Soria;;;Total;Total;2024;79.442
+EST 66809 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 43 Tarragona;;;Total;Total;2024;738.569
+EST 66813 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 44 Teruel;;;Total;Total;2024;118.207
+EST 66817 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 45 Toledo;;;Total;Total;2024;631.813
+EST 66821 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 46 Valencia/València;;;Total;Total;2024;2.349.381
+EST 66825 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 47 Valladolid;;;Total;Total;2024;461.892
+EST 66829 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 49 Zamora;;;Total;Total;2024;151.491
+EST 66833 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 50 Zaragoza;;;Total;Total;2024;858.581
+EST 66837 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 51 Ceuta;;;Total;Total;2024;68.576
+EST 66841 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 52 Melilla;;;Total;Total;2024;68.531

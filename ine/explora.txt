@@ -1,377 +1,320 @@
-== NOMEN https://www.ine.es/nomen2/ficheros.do -> 404
-  link: #
-  link: /
-  link: /buscar/?L=0
-  link: /buscar/?L=1
-  link: /buscar/searchResults.do
-  link: /dyngs/AYU/index.htm?cid=125
-  link: /dyngs/AYU/index.htm?cid=127
-  link: /dyngs/AYU/index.htm?cid=1303
-  link: /dyngs/CEL/index.htm?cid=41
-  link: /dyngs/DAB/es/index.htm?cid=1722
-  link: /dyngs/FYE/es/index.htm?cid=1802
-  link: /dyngs/FYE/index.htm?cid=166
-  link: /dyngs/FYE/index.htm?cid=1791
-  link: /dyngs/INE/index.htm?cid=401
-  link: /dyngs/INE/index.htm?cid=498
-  link: /dyngs/INE/index.htm?cid=542
-  link: /dyngs/INE/index.htm?cid=582
-  link: /dyngs/MYP/es/index.htm?cid=35
-  link: /dyngs/MYP/index.htm?cid=1
-  link: /dyngs/MYP/index.htm?cid=10
-  link: /dyngs/PUB/index.htm?cid=1440
-  link: /dyngs/Prensa/index.htm?cid=1608
-  link: /dyngs/SER/index.htm?cid=1391
-  link: /dyngs/SER/index.htm?cid=1550
-  link: /dyngs/explica/index.htm?cid=1693
-  link: /en/
-  link: /en/indexweb_en.htm
-  link: /indiceweb.htm
-  link: /infoine/
-  link: /menus/NC/status.js?L=0
-  link: /menus/_b/css/base.css?vnew=0
-  link: /menus/_b/css/bootstrapINE.min.css
-  link: /menus/_b/css/cabecera_pie.css
-  link: /menus/_b/css/cabecera_pie_print.css
-  link: /menus/_b/css/component/components.css?L=0&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
-  link: /menus/_b/css/iconos.css
-  link: /menus/_b/css/nav.css
-  link: /menus/_b/css/nav_print.css
-  link: /menus/_b/fonts/fontAwesome/css/all.min.css
-  link: /menus/_b/img/LogoINE.svg
-  link: /menus/_b/img/LogoINESiglasMini.svg
-  link: /menus/_b/js/cabecera.js?v=1&qz=0
-  link: /menus/_b/js/component/components.js?L=0&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
-  link: /menus/_b/js/component/ine.js?L=0
-  link: /menus/_b/js/general.js?L=0&fp=0
-  link: /menus/img/favicon.ico
-  link: /menus/js/cookie.js
-  link: /menus/lib/bootstrap/4.4.1/js/bootstrap.min.js
-  link: /menus/lib/jqplot/1.0.9/jquery.jqplot.min.css
-  link: /menus/lib/jqplot/1.0.9/jquery.jqplot.min.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.barRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasAxisLabelRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasAxisTickRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasOverlay.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.canvasTextRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.categoryAxisRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.cursor.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.dateAxisRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.enhancedLegendRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.highlighter.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.json2.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.logAxisRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.pieRenderer.js
-  link: /menus/lib/jqplot/1.0.9/plugins/jqplot.pointLabels.js
-  link: /menus/lib/jquery-ui/1.12.1/jquery-ui.css
-  link: /menus/lib/jquery-ui/1.12.1/jquery-ui.js
-  link: /menus/lib/jquery.js
-  link: /menus/plantillas/buscar/js/liveSearch.js
-  link: https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1
-  link: https://github.com/es-ine
-  link: https://sede.ine.gob.es
-  link: https://twitter.com/es_ine
-  link: https://www.ine.es/
-  link: https://www.instagram.com/es_ine_/
-  link: https://www.linkedin.com/company/ine-es
-  link: https://www.youtube.com/INEDifusion
-  txt: .loaderFCP { background-size: cover; width: 35px; height: 35px; transform: rotate(0deg); animation: rotationLoader 1s linear infinite; display: block; border: 2px solid white; border-radius: 100px; border-color: white white transparent white; }
-== NOMEN https://www.ine.es/nomen2/index.do -> 200
-  link: #shareClipboard
-  link: #shareFacebook
-  link: #shareLinkedin
-  link: #shareMail
-  link: #shareTwitter
-  link: #shareWhatsapp
-  link: /
-  link: /buscar/searchResults.do
-  link: /dyngs/AYU/index.htm?cid=125
-  link: /dyngs/AYU/index.htm?cid=127
-  link: /dyngs/AYU/index.htm?cid=1303
-  link: /dyngs/CEL/index.htm?cid=41
-  link: /dyngs/DAB/es/index.htm?cid=1722
-  link: /dyngs/FYE/es/index.htm?cid=1802
-  link: /dyngs/FYE/index.htm?cid=166
-  link: /dyngs/FYE/index.htm?cid=1791
-  link: /dyngs/INE/index.htm?cid=401
-  link: /dyngs/INE/index.htm?cid=498
-  link: /dyngs/INE/index.htm?cid=542
-  link: /dyngs/INE/index.htm?cid=582
-  link: /dyngs/INEbase/categoria.htm?c=Estadistica_P&amp;cid=1254734710984
-  link: /dyngs/INEbase/categoria.htm?c=Estadistica_P&amp;cid=1254735572981
-  link: /dyngs/INEbase/listaoperaciones.htm
-  link: /dyngs/INEbase/operacion.htm?c=Estadistica_C&amp;cid=1254736177010&amp;menu=resultados&amp;idp=1254735572981#_tabs-1254736195517
-  link: /dyngs/MYP/es/index.htm?cid=35
-  link: /dyngs/MYP/index.htm?cid=1
-  link: /dyngs/MYP/index.htm?cid=10
-  link: /dyngs/PUB/index.htm?cid=1440
-  link: /dyngs/Prensa/index.htm?cid=1608
-  link: /dyngs/SER/index.htm?cid=1391
-  link: /dyngs/SER/index.htm?cid=1550
-  link: /dyngs/explica/index.htm?cid=1693
-  link: /indiceweb.htm
-  link: /infoine/
-  link: /menus/NC/status.js?L=0
-  link: /menus/_b/css/base.css?vnew=1
-  link: /menus/_b/css/cabecera_pie.css
-  link: /menus/_b/css/cabecera_pie_print.css
-  link: /menus/_b/css/cesta.css
-  link: /menus/_b/css/component/components.css?L=0&amp;cddm=1&amp;cbar=1&amp;cs=1&amp;fxtbl=1&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
-  link: /menus/_b/css/iconos.css
-  link: /menus/_b/css/nav.css
-  link: /menus/_b/css/nav_print.css
-  link: /menus/_b/img/LogoINE.svg
-  link: /menus/_b/img/LogoINESiglasMini.svg
-  link: /menus/_b/js/cabecera.js?v=1&qz=0
-  link: /menus/_b/js/component/components.js?L=0&amp;cddm=1&amp;cbar=1&amp;cs=1&amp;fxtbl=1&amp;ilp=1&amp;pnls=1&amp;smap=1&amp;emap=1&amp;sv=1
-  link: /menus/_b/js/component/ine.js?L=0
-  link: /menus/_b/js/general.js?L=0&fp=0&chars=UTF-8
-  link: /menus/_b/js/social.js
-  link: /menus/img/apple-touch-icon-114x114-precomposed.png
-  link: /menus/img/apple-touch-icon-120x120-precomposed.png
-  link: /menus/img/apple-touch-icon-144x144-precomposed.png
-  link: /menus/img/apple-touch-icon-152x152-precomposed.png
-  link: /menus/img/apple-touch-icon-160x160-precomposed.png
-  link: /menus/img/apple-touch-icon-180x180-precomposed.png
-  link: /menus/img/apple-touch-icon-57x57-precomposed.png
-  link: /menus/img/apple-touch-icon-60x60-precomposed.png
-  link: /menus/img/apple-touch-icon-72x72-precomposed.png
-  link: /menus/img/apple-touch-icon-76x76-precomposed.png
-  link: /menus/img/favicon-128x128.png
-  link: /menus/img/favicon-160x160.png
-  link: /menus/img/favicon-16x16.png
-  link: /menus/img/favicon-192x192.png
-  link: /menus/img/favicon-32x32.png
-  link: /menus/img/favicon-96x96.png
-  link: /menus/img/favicon.ico
-  link: /menus/img/favicon.png
-  link: /menus/js/cookie.js
-  link: /menus/js/thickboxINE.js
-  link: /menus/plantillas/buscar/js/liveSearch.js
-  link: /menus/plantillas/nomen/css/nomen.css
-  link: /menus/plantillas/nomen/js/nomen.js
-  link: /menus/plantillas/nomen/js/tabla.js
-  link: /nomen2/ruxitagentjs_ICA7NVfgqrux_10349261020121938.js
-  link: /ua/urlcorta.js
-  link: https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1
-  link: https://github.com/es-ine
-  link: https://sede.ine.gob.es
-  link: https://twitter.com/es_ine
-  link: https://www.ine.es/
-  link: https://www.ine.es/menus/img/logoinebase.svg
-  link: https://www.instagram.com/es_ine_/
-  link: https://www.linkedin.com/company/ine-es
-  link: https://www.youtube.com/INEDifusion
-  link: index.htm?L=1
-  link: javascript:void(0)
-  link: tabla.do
-  txt: .loaderFCP { background-size: cover; width: 35px; height: 35px; transform: rotate(0deg); animation: rotationLoader 1s linear infinite; display: block; border: 2px solid white; border-radius: 100px; border-color: white white transparent white; }
-  txt: <p>Señalar que hasta el año 2002, para algunos municipios el INE no ha dispuesto de los correspondientes ficheros padronales, por lo que para éstos no se ha podido obtener la población a nivel inferior al municipal.</p>
-== ADRH fonts 30825 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30825.csv
+FORM <form name="Menu_cabeceraBuscador" id="Menu_cabeceraBuscador"
+						  action="/buscar/searchResults.do" accept-charset="UTF-8"
+						  onsubmit="return Buscador_Valida();" method="get" class="">
+FORM <form method="post" name="formIndexRapida" action="tabla.do" class="nCols">
+FORM <form class="nCols" method="post" name="formIndexAvanzada" action="tabla.do">
+CAMP <input tabindex="0" placeholder='Escriba el texto para buscar' aria-label='Escriba el texto para buscar' class="Menu_searchString" id="searchString" name="searchString" value="" autocomplete="off" typ
+CAMP <button name="Menu_botonBuscador" id="Menu_botonBuscador" aria-label='Acci&#243;n de buscar en el sitio web'>
+CAMP <input name="searchType" id="searchType" value="DEF_SEARCH" type="hidden">
+CAMP <input name="startat" id="startat" value="0" type="hidden">
+CAMP <input name="L"  value="0" type="hidden">
+CAMP <button type="button" title="Visualizar Miga">
+CAMP <input type="hidden" name="accion" value="busquedaRapida">
+CAMP <input type="text" name="nombrePoblacion" id="nombrePoblacion" aria-labelledby="labelNombrePob" value="">
+CAMP <select name="desagregacionRapida" id="desagregacionRapida" aria-label="Elija sobre qué variable quiere consultar los datos">
+CAMP <option value="S" >
+CAMP <option value="E" >
+CAMP <option value="N" >
+CAMP <select multiple name="aniosRapida" id="aniosRapida" class="customize summarized" 
+		        					aria-label="Seleccione los años de los que desea consultar datos">
+CAMP <option selected 
+			                    			value="2025">
+CAMP <option  
+			                    			value="2024">
+CAMP <option  
+			                    			value="2023">
+CAMP <option  
+			                    			value="2022">
+CAMP <option  
+			                    			value="2021">
+CAMP <option  
+			                    			value="2020">
+CAMP <option  
+			                    			value="2019">
+CAMP <option  
+			                    			value="2018">
+CAMP <option  
+			                    			value="2017">
+CAMP <option  
+			                    			value="2016">
+CAMP <option  
+			                    			value="2015">
+CAMP <option  
+			                    			value="2014">
+CAMP <option  
+			                    			value="2013">
+CAMP <option  
+			                    			value="2012">
+CAMP <option  
+			                    			value="2011">
+CAMP <option  
+			                    			value="2010">
+CAMP <option  
+			                    			value="2009">
+CAMP <option  
+			                    			value="2008">
+CAMP <option  
+			                    			value="2007">
+CAMP <option  
+			                    			value="2006">
+CAMP <option  
+			                    			value="2005">
+CAMP <option  
+			                    			value="2004">
+CAMP <option  
+			                    			value="2003">
+CAMP <option  
+			                    			value="2002">
+CAMP <option  
+			                    			value="2001">
+CAMP <option  
+			                    			value="2000">
+CAMP <input type="submit" value="Consultar selección" 
+		            			title="Consultar selección de la búsqueda rápida" class="boton send">
+CAMP <input type="hidden" name="accion" value="busquedaAvanzada">
+CAMP <select name="entidad_amb" id="entidad_amb" aria-label="Seleccione las entidades de población que desa incluir en la búsqueda">
+CAMP <option selected value="T">
+CAMP <option  value="M">
+CAMP <option  value="EC">
+CAMP <option  value="ES">
+CAMP <option  value="N">
+CAMP <select name="comunidad" id="comunidad" aria-label="Seleccione una comunidad de las mostradas a continuación">
+CAMP <option value="00">
+CAMP <option  value="1">
+CAMP <option  value="2">
+CAMP <option  value="3">
+CAMP <option  value="4">
+CAMP <option  value="5">
+CAMP <option  value="6">
+CAMP <option  value="7">
+CAMP <option  value="8">
+CAMP <option  value="9">
+CAMP <option  value="10">
+CAMP <option  value="11">
+CAMP <option  value="12">
+CAMP <option  value="13">
+CAMP <option  value="14">
+CAMP <option  value="15">
+CAMP <option  value="16">
+CAMP <option  value="17">
+CAMP <option  value="18">
+CAMP <option  value="19">
+CAMP <button type="button" id="botonCargarProvincias" class="boton" title="Cargar provincias">
+CAMP <select multiple name="provincias" id="provincias" aria-label="Seleccione una o varias provincias de las mostradas a continuación">
+CAMP <button type="button" id="botonCargarMunicipios" class="boton" title="Cargar municipios">
+CAMP <select multiple name="municipios" id="municipios" aria-label="Seleccione uno o varios municipios de los mostrados a continuación">
+CAMP <button type="button" id="botonCargarECs" class="boton" title="Cargar entidades colectivas">
+CAMP <select multiple name="colectivas" id="colectivas" aria-label="Seleccione una o varias entidades colectivas de las mostradas a continuación">
+CAMP <button type="button" id="botonCargarESs" class="boton" title="Cargar entidades singulares">
+CAMP <select multiple name="singulares" id="singulares" aria-label="Seleccione una o varias entidades singulares de las mostradas a continuación">
+CAMP <button type="button" id="botonCargarNucleos" class="boton" title="Cargar núcleos y diseminados">
+CAMP <select multiple name="nucleos" id="nucleos" aria-label="Seleccione uno o varios núcleos y diseminados de los mostrados a continuación">
+CAMP <select name="desagregacion" id="desagregacion" aria-label="Elija sobre qué variable quiere consultar los datos">
+CAMP <option value="S" >
+CAMP <option value="E" >
+CAMP <option value="N" >
+CAMP <select name="poblacion_amb" id="poblacion_amb" aria-label="Seleccione la categoría de población que desea consultar">
+CAMP <option id="optT" selected value="T">
+CAMP <option id="optV"  value="V">
+CAMP <option id="optM"  value="M">
+CAMP <option id="optCC"  value="CC">
+CAMP <option id="optQS"  value="QS">
+CAMP <option id="optSM"  value="SM">
+CAMP <option id="optE"  value="E">
+CAMP <option id="optEX"  value="EX">
+CAMP <select name="poblacion_op" id="poblacion_op" aria-label="Seleccione la operación de búsqueda">
+CAMP <option selected value="I">
+CAMP <option  value="ME">
+CAMP <option  value="MA">
+CAMP <option  value="E">
+CAMP <input type="number" name="poblacion_txt" min="0" id="poblacion_txt" value="" aria-label="Introduzca el número de habitantes para filtrar la búsqueda">
+CAMP <input class="showBetween" type="number" name="poblacion_txt_max" min="0" id="poblacion_txt_max" value="" aria-label="Introduzca el número máximo de habitantes para filtrar la búsqueda">
+CAMP <select multiple name="anios" id="anios" class="customize summarized" 
+		        					aria-label="Seleccione los años de los que desea consultar datos">
+CAMP <option selected
+			                    			value="2025">
+CAMP <option 
+			                    			value="2024">
+CAMP <option 
+			                    			value="2023">
+CAMP <option 
+			                    			value="2022">
+CAMP <option 
+			                    			value="2021">
+CAMP <option 
+			                    			value="2020">
+CAMP <option 
+			                    			value="2019">
+CAMP <option 
+			                    			value="2018">
+CAMP <option 
+			                    			value="2017">
+CAMP <option 
+			                    			value="2016">
+CAMP <option 
+			                    			value="2015">
+CAMP <option 
+			                    			value="2014">
+CAMP <option 
+			                    			value="2013">
+CAMP <option 
+			                    			value="2012">
+CAMP <option 
+			                    			value="2011">
+CAMP <option 
+			                    			value="2010">
+CAMP <option 
+			                    			value="2009">
+CAMP <option 
+			                    			value="2008">
+CAMP <option 
+			                    			value="2007">
+CAMP <option 
+			                    			value="2006">
+CAMP <option 
+			                    			value="2005">
+CAMP <option 
+			                    			value="2004">
+CAMP <option 
+			                    			value="2003">
+CAMP <option 
+			                    			value="2002">
+CAMP <option 
+			                    			value="2001">
+CAMP <option 
+			                    			value="2000">
+CAMP <input type="submit" value="Consultar selección"
+	                       title="Consultar selección de la búsqueda avanzada"
+	                       class="boton send">
+CAMP <button class="ir-arriba" aria-label="Bot&#243;n para volver arriba" title="Volver arriba">
+JS  { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.ine.es/#WebSite", "name": "INE - Instituto Nacional de Estadística", "inLanguage": "es", "headline": "Instituto Nacional de Estadística", "description" : "El INE elabora y distribuye estadisticas de Espana. Este servidor contiene: Censos de Poblacion y Viviendas 2001, Informacion general, Productos de difusion, Espana en cifras, Datos coyunturales, Datos municipales, etc.. Q2016.es", "url": "https://www.ine.es/", "potentialAction": { "@type": "SearchAction", "target": "https://www.ine.es/buscar/searchResults.do?L=1&searchString={query}", "query" : "required", "query-input": "required name=query" } }
+COOKIES {'dtCookiec132n50s': 'v_4_srv_3_sn_5C6174B156454ECC9FE3E9114EE3F94D_perc_100000_ol_0_mul_1_app-3A50b3efb0f7e34fcb_0', 'INE_WEB_COOKIE': 'es', 'JSESSIONID': 'D26E74B5ADAD27FD4ACFB7A398423D2A.nomen203', 'TS01ff15c7': '018b1b3cc2a3d16edcfe8aaf51f284f48319bb1af1c9428f8ce72acace3bbcb227e93380c90901a13365d03d2efd92482734ae06f3', 'TS01c34874': '018b1b3cc2a3d16edcfe8aaf51f284f48319bb1af1c9428f8ce72acace3bbcb227e93380c90901a13365d03d2efd92482734ae06f3'}
+== ADRH demo 30832 (2024) https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv
   status 200
-  CAP: Municipios;Distritos;Secciones;Distribución por fuente de ingresos;Periodo;Total
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2024;61
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2023;61,9
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2022;61,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2021;58,9
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2020;58,6
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2019;62
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2018;61,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2017;61,9
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2016;61,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: salario;2015;59,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2024;19
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2023;18,8
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2022;19,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2021;18,6
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2020;19,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2019;18
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2018;18,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2017;19,4
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2016;20
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: pensiones;2015;20,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2024;2,1
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2023;2,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2022;2,4
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2021;4,1
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2020;6,5
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2019;2,4
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2018;2,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2017;2,6
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2016;2,8
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: prestaciones por desempleo;2015;3,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2024;4
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2023;4,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2022;3,9
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2021;3,6
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2020;4
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2019;3,6
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2018;3,6
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2017;3,3
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2016;3,2
-  M: 17022 Bisbal d'Empordà, La;;;Fuente de ingreso: otras prestaciones;2015;3
-  línies llegides: 914721
-== ADRH relatius 30829 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30829.csv
+  CAP: Municipios;Distritos;Secciones;Indicadores demográficos;Periodo;Total
+  M: 17022 Bisbal d'Empordà, La;;;Edad media de la población;2024;41,6
+  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población menor de 18 años;2024;19,9
+  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población de 65 y más años;2024;18,1
+  M: 17022 Bisbal d'Empordà, La;;;Tamaño medio del hogar;2024;2,7
+  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de hogares unipersonales;2024;27,1
+  M: 17022 Bisbal d'Empordà, La;;;Población;2024;11.614
+  M: 17022 Bisbal d'Empordà, La;;;Porcentaje de población española;2024;78,6
+== EST Girona 66717 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66717.csv
   status 200
-  CAP: Municipios;Distritos;Secciones;Sexo;Distribución de la renta por unidad de consumo;Periodo;Total
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;8,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2023;9,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2022;9,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2021;9,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2020;9,9
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2019;9,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2018;10,6
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2017;10,6
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2016;12,6
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2015;14,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2024;15,5
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2023;16,1
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2022;15,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2021;15,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2020;16,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2019;16,1
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2018;16,4
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2017;16,9
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2016;17,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2015;19,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2024;23,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2023;23,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2022;22,5
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2021;22,6
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2020;23,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2019;22,4
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2018;23,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2017;23,6
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2016;23,9
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2015;25,5
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2024;20,4
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2023;20
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2022;21,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2021;24
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2020;23,1
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2019;23,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2018;24,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2017;25,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2016;26,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2015;25,5
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2024;13,4
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2023;13,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2022;14,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2021;16,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2020;16,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2019;16
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2018;16,3
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2017;16,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2016;18,4
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2015;17,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2024;6,1
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2023;5,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2022;7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2021;8,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2020;7,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2019;7,7
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2018;7,8
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2017;7,9
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2016;9,2
-  M: 17022 Bisbal d'Empordà, La;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2015;9,3
-  línies llegides: 3292623
-== DIRCE 4721 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/4721.csv
+  CAP: Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Total;2024;9.739
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Total;2023;9.435
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Total;2022;9.211
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Total;2021;9.184
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación primaria e inferior;2024;1.719
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación primaria e inferior;2023;1.741
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación primaria e inferior;2022;1.757
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación primaria e inferior;2021;1.889
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Primera etapa de Educación Secundaria y similar;2024;3.515
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Primera etapa de Educación Secundaria y similar;2023;3.454
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Primera etapa de Educación Secundaria y similar;2022;3.407
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Primera etapa de Educación Secundaria y similar;2021;3.359
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior;2024;2.087
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior;2023;1.942
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior;2022;1.850
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior;2021;1.801
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación superior;2024;2.418
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación superior;2023;2.298
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación superior;2022;2.197
+  M: 17 Girona;17022 Bisbal d'Empordà, La;;Total;Educación superior;2021;2.135
+  M: 17 Girona;17205 Ullastret;;Total;Total;2024;230
+  M: 17 Girona;17205 Ullastret;;Total;Total;2023;227
+  M: 17 Girona;17205 Ullastret;;Total;Total;2022;216
+  M: 17 Girona;17205 Ullastret;;Total;Total;2021;223
+  M: 17 Girona;17205 Ullastret;;Total;Educación primaria e inferior;2024;7
+  M: 17 Girona;17205 Ullastret;;Total;Educación primaria e inferior;2023;9
+  M: 17 Girona;17205 Ullastret;;Total;Educación primaria e inferior;2022;7
+  M: 17 Girona;17205 Ullastret;;Total;Educación primaria e inferior;2021;8
+  M: 17 Girona;17205 Ullastret;;Total;Primera etapa de Educación Secundaria y similar;2024;74
+  M: 17 Girona;17205 Ullastret;;Total;Primera etapa de Educación Secundaria y similar;2023;79
+== CENS VIV 59531 Ullastret/Forallac/Cruïlles https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/59531.csv
   status 200
-  CAP: Totales Territoriales;Provincias;Municipios;Grupos CNAE;Periodo;Total
-  M: Total Nacional;17 Girona;17057 Corçà;Total;2025;131
-  M: Total Nacional;17 Girona;17057 Corçà;Industria;2025;11
-  M: Total Nacional;17 Girona;17057 Corçà;F Construcción;2025;21
-  M: Total Nacional;17 Girona;17057 Corçà;Comercio, transporte y hostelería;2025;38
-  M: Total Nacional;17 Girona;17057 Corçà;J Información y comunicaciones;2025;""
-  M: Total Nacional;17 Girona;17057 Corçà;K Actividades financieras y de seguros;2025;""
-  M: Total Nacional;17 Girona;17057 Corçà;L Actividades inmobiliarias;2025;""
-  M: Total Nacional;17 Girona;17057 Corçà;MN Actividades profesionales y técnicas;2025;""
-  M: Total Nacional;17 Girona;17057 Corçà;Educación, sanidad y servicios sociales;2025;""
-  M: Total Nacional;17 Girona;17057 Corçà;Otros servicios personales;2025;""
-  M: Total Nacional;17 Girona;17057 Corçà;Total servicios;2025;61
-  M: Total Nacional;17 Girona;17205 Ullastret;Total;2025;38
-  M: Total Nacional;17 Girona;17205 Ullastret;Industria;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;F Construcción;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;Comercio, transporte y hostelería;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;J Información y comunicaciones;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;K Actividades financieras y de seguros;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;L Actividades inmobiliarias;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;MN Actividades profesionales y técnicas;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;Educación, sanidad y servicios sociales;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;Otros servicios personales;2025;""
-  M: Total Nacional;17 Girona;17205 Ullastret;Total servicios;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Total;2025;119
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Industria;2025;8
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;F Construcción;2025;23
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Comercio, transporte y hostelería;2025;41
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;J Información y comunicaciones;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;K Actividades financieras y de seguros;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;L Actividades inmobiliarias;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;MN Actividades profesionales y técnicas;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Educación, sanidad y servicios sociales;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Otros servicios personales;2025;""
-  M: Total Nacional;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Total servicios;2025;47
-  M: Total Nacional;17 Girona;17902 Forallac;Total;2025;265
-  M: Total Nacional;17 Girona;17902 Forallac;Industria;2025;46
-  M: Total Nacional;17 Girona;17902 Forallac;F Construcción;2025;40
-  M: Total Nacional;17 Girona;17902 Forallac;Comercio, transporte y hostelería;2025;71
-  M: Total Nacional;17 Girona;17902 Forallac;J Información y comunicaciones;2025;""
-  M: Total Nacional;17 Girona;17902 Forallac;K Actividades financieras y de seguros;2025;""
-  M: Total Nacional;17 Girona;17902 Forallac;L Actividades inmobiliarias;2025;""
-  M: Total Nacional;17 Girona;17902 Forallac;MN Actividades profesionales y técnicas;2025;""
-  M: Total Nacional;17 Girona;17902 Forallac;Educación, sanidad y servicios sociales;2025;""
-  M: Total Nacional;17 Girona;17902 Forallac;Otros servicios personales;2025;""
-  M: Total Nacional;17 Girona;17902 Forallac;Total servicios;2025;108
-  línies llegides: 1263194
-EST 66637 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 04 Almería;;;Total;Total;2024;640.451
-EST 66641 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 01 Araba/Álava;;;Total;Total;2024;292.484
-EST 66645 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 02 Albacete;;;Total;Total;2024;337.879
-EST 66649 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 33 Asturias;;;Total;Total;2024;908.705
-EST 66653 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 05 Ávila;;;Total;Total;2024;142.335
-EST 66657 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 03 Alicante/Alacant;;;Total;Total;2024;1.724.420
-EST 66661 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 06 Badajoz;;;Total;Total;2024;578.445
-EST 66665 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 07 Balears, Illes;;;Total;Total;2024;1.064.979
-EST 66669 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 08 Barcelona;;;Total;Total;2024;5.086.578
-EST 66673 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 48 Bizkaia;;;Total;Total;2024;1.021.201
-EST 66677 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 09 Burgos;;;Total;Total;2024;316.938
-EST 66681 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 10 Cáceres;;;Total;Total;2024;344.362
-EST 66685 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 11 Cádiz;;;Total;Total;2024;1.084.902
-EST 66689 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 39 Cantabria;;;Total;Total;2024;521.450
-EST 66693 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 12 Castellón/Castelló;;;Total;Total;2024;530.885
-EST 66697 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 13 Ciudad Real;;;Total;Total;2024;428.700
-EST 66701 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 14 Córdoba;;;Total;Total;2024;671.761
-EST 66705 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 15 Coruña, A;;;Total;Total;2024;1.002.263
-EST 66709 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 16 Cuenca;;;Total;Total;2024;175.601
-EST 66713 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 20 Gipuzkoa;;;Total;Total;2024;635.943
-EST 66717 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 17 Girona;;;Total;Total;2024;700.754
-EST 66721 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 18 Granada;;;Total;Total;2024;811.527
-EST 66725 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 19 Guadalajara;;;Total;Total;2024;238.879
-EST 66729 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 21 Huelva;;;Total;Total;2024;461.352
-EST 66733 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 22 Huesca;;;Total;Total;2024;199.094
-EST 66737 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 23 Jaén;;;Total;Total;2024;539.598
-EST 66741 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 24 León;;;Total;Total;2024;403.433
-EST 66745 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 25 Lleida;;;Total;Total;2024;388.796
-EST 66749 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 27 Lugo;;;Total;Total;2024;292.854
-EST 66753 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 28 Madrid;;;Total;Total;2024;6.053.698
-EST 66757 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 29 Málaga;;;Total;Total;2024;1.526.030
-EST 66761 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 30 Murcia;;;Total;Total;2024;1.322.172
-EST 66765 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 31 Navarra;;;Total;Total;2024;581.627
-EST 66769 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 32 Ourense;;;Total;Total;2024;275.905
-EST 66773 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 34 Palencia;;;Total;Total;2024;141.043
-EST 66777 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 35 Palmas, Las;;;Total;Total;2024;1.026.115
-EST 66781 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 36 Pontevedra;;;Total;Total;2024;839.199
-EST 66785 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 26 Rioja, La;;;Total;Total;2024;280.947
-EST 66789 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 37 Salamanca;;;Total;Total;2024;292.974
-EST 66793 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 38 Santa Cruz de Tenerife;;;Total;Total;2024;956.386
-EST 66797 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 40 Segovia;;;Total;Total;2024;137.594
-EST 66801 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 41 Sevilla;;;Total;Total;2024;1.682.576
-EST 66805 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 42 Soria;;;Total;Total;2024;79.442
-EST 66809 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 43 Tarragona;;;Total;Total;2024;738.569
-EST 66813 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 44 Teruel;;;Total;Total;2024;118.207
-EST 66817 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 45 Toledo;;;Total;Total;2024;631.813
-EST 66821 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 46 Valencia/València;;;Total;Total;2024;2.349.381
-EST 66825 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 47 Valladolid;;;Total;Total;2024;461.892
-EST 66829 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 49 Zamora;;;Total;Total;2024;151.491
-EST 66833 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 50 Zaragoza;;;Total;Total;2024;858.581
-EST 66837 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 51 Ceuta;;;Total;Total;2024;68.576
-EST 66841 200 | Provincias;Municipios;Secciones;Sexo;Nivel de formación alcanzado;Periodo;Total | 52 Melilla;;;Total;Total;2024;68.531
+  CAP: Total Nacional;Comunidades y Ciudades Autónomas;Provincias;Municipios;Consumo eléctrico;Total
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas totales;782
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas vacías;172
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Mediana consumo anual;2.770
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con bajo consumo;15
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas de uso esporádico;57
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas de uso esporádico (entre 251 y 500 kwh);30
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas de uso esporádico (entre 501 y 750 kwh);27
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 751 y 1.000 kwh;30
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 1.001 y 2.000 kwh;120
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 2.001 y 3.000 kwh;113
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 3.001 y 4.000 kwh;90
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 4.001 y 5.000 kwh;53
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 5.001 y 6.000 kwh;41
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 6.001 y 7.000 kwh;22
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 7.001 y 8.000 kwh;17
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 8.001 y 9.000 kwh;17
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo entre 9.001 y 10.000 kwh;7
+  M: Total Nacional;09 Cataluña;17 Girona;17901 Cruïlles, Monells i Sant Sadurní de l'Heura;Viviendas con consumo mayor de 10.000 kwh;28
+  M: Total Nacional;09 Cataluña;17 Girona;17902 Forallac;Viviendas totales;1.052
+  M: Total Nacional;09 Cataluña;17 Girona;17902 Forallac;Viviendas vacías;172
+== ADRH agregats 53689 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/53689.csv
+  status 200
+  CAP: Total Nacional;Comunidades y Ciudades Autónomas;Provincias;Islas;Indicadores de renta media;Periodo;Total
+  M: Total Nacional;;;;Renta neta media por persona;2024;15.948
+  M: Total Nacional;;;;Renta neta media por hogar;2024;40.605
+  M: Total Nacional;;;;Media de la renta por unidad de consumo;2024;23.643
+  M: Total Nacional;;;;Mediana de la renta por unidad de consumo;2024;19.950
+  M: Total Nacional;;;;Renta bruta media por persona;2024;19.716
+  M: Total Nacional;;;;Renta bruta media por hogar;2024;50.201
+  M: Total Nacional;Cataluña;;;Renta neta media por persona;2024;17.282
+  M: Total Nacional;Cataluña;;;Renta neta media por hogar;2024;44.945
+  M: Total Nacional;Cataluña;;;Media de la renta por unidad de consumo;2024;25.731
+  M: Total Nacional;Cataluña;;;Mediana de la renta por unidad de consumo;2024;22.050
+  M: Total Nacional;Cataluña;;;Renta bruta media por persona;2024;21.984
+  M: Total Nacional;Cataluña;;;Renta bruta media por hogar;2024;57.176
+== ADRH agregats 53688 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/53688.csv
+  status 200
+  CAP: Total Nacional;Comunidades y Ciudades Autónomas;Provincias;Islas;Indicadores de renta media;Periodo;Total
+  M: Total Nacional;;;;Índice de Gini;2024;31,9
+  M: Total Nacional;;;;Distribución de la renta P80/P20;2024;2,6
+  M: Total Nacional;Cataluña;;;Índice de Gini;2024;31,6
+  M: Total Nacional;Cataluña;;;Distribución de la renta P80/P20;2024;2,7
+== ADRH agregats 53694 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/53694.csv
+  status 200
+  CAP: Total Nacional;Comunidades y Ciudades Autónomas;Provincias;Islas;Sexo;Distribución de la renta por unidad de consumo;Periodo;Total
+  M: Total Nacional;;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;8,9
+  M: Total Nacional;;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2024;13,9
+  M: Total Nacional;;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2024;20,2
+  M: Total Nacional;;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2024;27,4
+  M: Total Nacional;;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2024;19,9
+  M: Total Nacional;;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2024;10,6
+  M: Total Nacional;;;;Hombres;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;8,8
+  M: Total Nacional;;;;Hombres;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2024;13,7
+  M: Total Nacional;;;;Hombres;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2024;19,6
+  M: Total Nacional;;;;Hombres;Población con ingresos por unidad de consumo por encima 140% de la mediana;2024;28,3
+  M: Total Nacional;;;;Hombres;Población con ingresos por unidad de consumo por encima 160% de la mediana;2024;20,6
+  M: Total Nacional;;;;Hombres;Población con ingresos por unidad de consumo por encima 200% de la mediana;2024;11,0
+  M: Total Nacional;;;;Mujeres;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;9,1
+  M: Total Nacional;;;;Mujeres;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2024;14,2
+  M: Total Nacional;;;;Mujeres;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2024;20,8
+  M: Total Nacional;;;;Mujeres;Población con ingresos por unidad de consumo por encima 140% de la mediana;2024;26,6
+  M: Total Nacional;;;;Mujeres;Población con ingresos por unidad de consumo por encima 160% de la mediana;2024;19,3
+  M: Total Nacional;;;;Mujeres;Población con ingresos por unidad de consumo por encima 200% de la mediana;2024;10,2
+  M: Total Nacional;Cataluña;;;Total;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;7,6
+  M: Total Nacional;Cataluña;;;Total;Población con ingresos por unidad de consumo por debajo 50% de la mediana;2024;11,9
+  M: Total Nacional;Cataluña;;;Total;Población con ingresos por unidad de consumo por debajo 60% de la mediana;2024;17,0
+  M: Total Nacional;Cataluña;;;Total;Población con ingresos por unidad de consumo por encima 140% de la mediana;2024;33,3
+  M: Total Nacional;Cataluña;;;Total;Población con ingresos por unidad de consumo por encima 160% de la mediana;2024;24,3
+  M: Total Nacional;Cataluña;;;Total;Población con ingresos por unidad de consumo por encima 200% de la mediana;2024;13,0
+  M: Total Nacional;Cataluña;;;Hombres;Población con ingresos por unidad de consumo por debajo 40% de la mediana;2024;7,7
+== ADRH agregats 53687 https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/53687.csv
+  status 200
+  CAP: Total Nacional;Comunidades y Ciudades Autónomas;Provincias;Islas;Distribución por fuente de ingresos;Periodo;Total
+  M: Total Nacional;;;;Fuente de ingreso: salario;2024;60,0
+  M: Total Nacional;;;;Fuente de ingreso: pensiones;2024;20,0
+  M: Total Nacional;;;;Fuente de ingreso: prestaciones por desempleo;2024;1,9
+  M: Total Nacional;;;;Fuente de ingreso: otras prestaciones;2024;4,5
+  M: Total Nacional;;;;Fuente de ingreso: otros ingresos;2024;13,7
+  M: Total Nacional;Cataluña;;;Fuente de ingreso: salario;2024;62,5
+  M: Total Nacional;Cataluña;;;Fuente de ingreso: pensiones;2024;17,9
+  M: Total Nacional;Cataluña;;;Fuente de ingreso: prestaciones por desempleo;2024;1,4
+  M: Total Nacional;Cataluña;;;Fuente de ingreso: otras prestaciones;2024;4,2
+  M: Total Nacional;Cataluña;;;Fuente de ingreso: otros ingresos;2024;14,0

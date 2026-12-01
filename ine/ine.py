@@ -395,6 +395,33 @@ def neteja(h):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
 
 
+MINUSC = {"de", "del", "dels", "la", "les", "el", "els", "i", "d'", "l'", "a", "en"}
+
+
+def nom_ca(nom):
+    """«BORDETA (LA)» -> «La Bordeta»; «*DISEMINADO* X» -> disseminat; accents que l'INE perd."""
+    nom = nom.replace("*DISEMINADO*", "").strip()
+    nom = re.sub(r"\bCRUILLES\b", "CRUÏLLES", nom)
+    art = ""
+    m = re.match(r"^(.*?)\s*\((LA|EL|LES|ELS|L'|DE LA|DE LES|DEL|DELS|DE L')\)$", nom)
+    if m:
+        nom, art = m.group(1), m.group(2)
+    paraules = []
+    for i, w in enumerate(re.split(r"(\s+|(?<=')|-)", nom.lower())):
+        if not w or w.isspace() or w == "-":
+            paraules.append(w)
+            continue
+        paraules.append(w if (i and w in MINUSC) else w[:1].upper() + w[1:])
+    nom = "".join(paraules)
+    nom = re.sub(r"\bD'(\w)", lambda x: "d'" + x.group(1).upper(), nom) if not nom.startswith("D'") else nom
+    nom = re.sub(r"\(([^)]+)\)", lambda x: "(" + x.group(1)[:1].upper() + x.group(1)[1:] + ")", nom)
+    if art:
+        a = art.lower()
+        nom = (a if a.endswith("'") else a + " ") + nom
+        nom = nom[:1].upper() + nom[1:]
+    return nom
+
+
 def taula_nomen(html):
     """Files de la taula del Nomenclàtor: codi, nom, tipus i població per any."""
     i = html.find('id="tablaDatos"')
@@ -454,7 +481,7 @@ def nuclis():
     for c in MUNS:
         u = [f for f in fl if f["mun"] == c[2:]]
         if u:
-            sortida[c] = [{"codi": f["codi"], "nom": f["nom"], "tipus": f["tipus"], "poblacio": f["poblacio"]} for f in u]
+            sortida[c] = [{"codi": f["codi"], "nom": nom_ca(f["nom"]), "tipus": f["tipus"], "poblacio": f["poblacio"]} for f in u]
     p(f"  Nuclis: {sum(len(v) for v in sortida.values())} unitats en {len(sortida)} municipis")
     prova_f = ARREL / "ine" / "nomenclator-prova.json"
     if prova_f.exists():

@@ -431,6 +431,17 @@ def nuclis():
         if len({f["mun"] for f in fl}) >= 4 and len(fl) > 10:
             break
     else:
+        # Diagnosi: scripts del formulari i resposta de l'última prova
+        idx = s.get("https://www.ine.es/nomen2/index.do", timeout=120).text
+        prova["scripts"] = [m[:200] for m in re.findall(r"<script[^>]*src=[\"']([^\"']+)", idx)]
+        prova["inline"] = [re.sub(r"\s+", " ", m)[:4000] for m in re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", idx, re.S) if "schema.org" not in m]
+        for src in prova["scripts"]:
+            if "nomen" in src or src.startswith("js/") or src.startswith("/nomen2"):
+                try:
+                    prova.setdefault("js", {})[src] = re.sub(r"\s+", " ", s.get(requests.compat.urljoin("https://www.ine.es/nomen2/index.do", src), timeout=60).text)[:12000]
+                except Exception as e:
+                    prova.setdefault("js", {})[src] = str(e)
+        prova["resposta"] = neteja(re.sub(r"<script.*?</script>|<style.*?</style>", "", r.text, flags=re.S))[:3000]
         (ARREL / "ine" / "nomenclator-prova.json").write_text(json.dumps(prova, ensure_ascii=False, indent=1), encoding="utf-8")
         raise RuntimeError("el Nomenclàtor no ha tornat les unitats poblacionals")
     sortida = {}

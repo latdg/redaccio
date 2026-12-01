@@ -30,6 +30,7 @@ MUNICIPIS = {   # codi INE de 3 xifres dins la província -> codi de 5 i nom
 }
 # (tipus, any, mes, nom). 04 municipals, 02 Congrés, 07 Parlament Europeu.
 ELECCIONS = [
+    ("02", "2026", "11", "Congrés 2026"),   # 02.12.2026: el 29N, quan Interior en publiqui el fitxer mesa a mesa
     ("04", "2023", "05", "Municipals 2023"),
     ("02", "2023", "07", "Congrés 2023"),
     ("07", "2024", "06", "Europees 2024"),
@@ -374,6 +375,33 @@ def desa(eleccions):
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+PROVISIONALS = ARREL / "dades" / "eleccions-29n.json"
+
+
+def provisional_29n():
+    """02.12.2026: mentre ni el Ministeri ni la Generalitat no tinguin el 29N mesa a mesa,
+    s'agafen els resultats provisionals de la pàgina d'eleccions (dades/eleccions-29n.json),
+    per municipi i sense detall per secció."""
+    if not PROVISIONALS.exists():
+        return None
+    d = json.loads(PROVISIONALS.read_text(encoding="utf-8"))
+    municipis = {}
+    for codi, m in (d.get("municipis") or {}).items():
+        if not m.get("resultats"):
+            continue
+        municipis[codi] = {"nom": m["nom"], "cens": m.get("cens", 0), "votants": m.get("votants", 0),
+                           "participacio": m.get("participacio", 0), "blanc": m.get("blanc", 0),
+                           "nuls": m.get("nuls", 0), "valids": m.get("valids", 0), "regidors": None,
+                           "resultats": [{"sigles": r["sigles"], "nom": r["sigles"], "vots": r["vots"], "pct": r["pct"]}
+                                         for r in m["resultats"]],
+                           "seccions": []}
+    if not municipis:
+        return None
+    return {"id": "P202611", "tipus": "congres", "nom": "Congrés 2026", "data": "2026-11",
+            "font": "Ministeri de l'Interior, resultats provisionals (sense detall per secció)",
+            "provisional": True, "municipis": municipis}
+
+
 def main():
     anterior = {}
     if SORTIDA.exists():
@@ -395,7 +423,10 @@ def main():
                 desa(eleccions + [x for k, x in anterior.items() if k not in {y["id"] for y in eleccions}])
         except Exception as err:
             print("No s'ha pogut baixar", n, err)
-            errors.append(f"{n}: {type(err).__name__}: {err}")
+            if ident == "02202611" and ident not in anterior:
+                errors.append(f"{n}: el Ministeri encara no l'ha publicat mesa a mesa (es mostren els provisionals)")
+            else:
+                errors.append(f"{n}: {type(err).__name__}: {err}")
             if ident in anterior:
                 eleccions.append(anterior[ident])
     # 31.10.2026: si a una elecció del Ministeri hi falta algun municipi (per exemple,
@@ -445,6 +476,14 @@ def main():
                     eleccions.append(anterior[codi])
     except Exception as err:
         errors.append(f"Generalitat: {type(err).__name__}: {err}")
+    # 02.12.2026: el 29N provisional, només mentre no n'hi hagi l'oficial d'una font o l'altra.
+    if not any(e["tipus"] == "congres" and e["data"] == "2026-11" for e in eleccions):
+        try:
+            prov = provisional_29n()
+            if prov:
+                eleccions.append(prov)
+        except Exception as err:
+            errors.append(f"Congrés 2026 (provisionals): {type(err).__name__}: {err}")
     eleccions.sort(key=lambda e: e["data"], reverse=True)
     if pendents:
         errors.append("Pendents per a la tanda següent (temps esgotat): " + ", ".join(pendents))

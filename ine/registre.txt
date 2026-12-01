@@ -1,5 +1,4 @@
 == nuclis
-  Nomenclàtor ({m}): 200, 0 files
-  Nomenclàtor (17{m}): 200, 0 files
-  Nomenclàtor (17-{m}): 200, 0 files
+  Nomenclàtor: 221 municipis de Girona; identificadors {'17022': '4672', '17902': '4240', '17057': '4107', '17901': '4239', '17205': '4217'}
+  Nomenclàtor: 200, 0 files
   ERROR nuclis: el Nomenclàtor no ha tornat les unitats poblacionals

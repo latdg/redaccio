@@ -31,7 +31,7 @@ jobs:
       - run: pip install requests
       - name: Genera i desa
         run: |
-          python ine/ine.py
+          NOMES=nuclis python ine/ine.py
           git config user.name "La TdG (INE)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ine/registre.txt dades/ine.json; git add ine/nomenclator-prova.json 2>/dev/null || true

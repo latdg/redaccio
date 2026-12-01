@@ -18,6 +18,7 @@
 import csv
 import io
 import json
+import os
 import re
 import time
 import traceback
@@ -385,21 +386,63 @@ def empreses(pobl):
 
 
 # -----------------------------------------------------------------------------
-# NOMENCLÀTOR (provatura: es desa la resposta per veure'n el format)
+# NOMENCLÀTOR: població per unitat poblacional (formulari de nomen2, cerca avançada)
 # -----------------------------------------------------------------------------
+TIPUS_UP = {"M": "municipi", "EC": "entitat col·lectiva", "ES": "entitat singular", "NUC": "nucli", "DIS": "disseminat"}
+
+
+def neteja(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+
+
+def taula_nomen(html):
+    """Files de la taula del Nomenclàtor: codi, nom, tipus i població per any."""
+    i = html.find('id="tablaDatos"')
+    if i < 0:
+        return [], []
+    t = html[i:html.find("</table>", i)]
+    anys = re.findall(r'class="cabtab" id="(\d{4})"', t)
+    files_ = []
+    for tr in re.findall(r"<tr>(.*?)</tr>", t[t.find("<tbody"):], re.S):
+        ths = [neteja(x) for x in re.findall(r"<th[^>]*>(.*?)</th>", tr, re.S)]
+        tds = [num(neteja(x)) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if len(ths) < 5 or not tds:
+            continue
+        pobl = {a: tds[3 * k] for k, a in enumerate(anys) if 3 * k < len(tds)}
+        files_.append({"mun": ths[1][:3], "codi": ths[2].replace(" ", ""), "nom": ths[3], "tipus": ths[4], "poblacio": pobl})
+    return anys, files_
+
+
 def nuclis():
     s = requests.Session()
     s.headers.update(UA)
     s.get("https://www.ine.es/nomen2/index.do", timeout=120)
+    anys_ok = ["2025", "2024"]
     prova = {}
-    for nom in ("Forallac", "Ullastret"):
-        r = s.post("https://www.ine.es/nomen2/tabla.do", timeout=120,
-                   data={"accion": "busquedaRapida", "nombrePoblacion": nom, "desagregacionRapida": "S", "aniosRapida": "2025"})
-        txt = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", r.text, flags=re.S))
-        i = txt.find("<table")
-        prova[nom] = {"status": r.status_code, "taula": txt[i:i + 6000] if i >= 0 else txt[:3000]}
-    (ARREL / "ine" / "nomenclator-prova.json").write_text(json.dumps(prova, ensure_ascii=False, indent=1), encoding="utf-8")
-    raise RuntimeError("Nomenclàtor encara en prova (resposta desada a ine/nomenclator-prova.json)")
+    for fmt in ("{m}", "17{m}", "17-{m}"):
+        dades = [("accion", "busquedaAvanzada"), ("entidad_amb", "T"), ("comunidad", "09"), ("provincias", "17"),
+                 ("desagregacion", "S"), ("poblacion_amb", "T"), ("poblacion_op", ""), ("poblacion_txt", ""), ("poblacion_txt_max", "")]
+        dades += [("municipios", fmt.format(m=c[2:])) for c in MUNS]
+        dades += [("anios", a) for a in anys_ok]
+        r = s.post("https://www.ine.es/nomen2/tabla.do", data=dades, timeout=180)
+        anys, fl = taula_nomen(r.text)
+        prova[fmt] = {"status": r.status_code, "files": len(fl), "mostra": fl[:6]}
+        p(f"  Nomenclàtor ({fmt}): {r.status_code}, {len(fl)} files")
+        if len({f["mun"] for f in fl}) >= 4 and len(fl) > 10:
+            break
+    else:
+        (ARREL / "ine" / "nomenclator-prova.json").write_text(json.dumps(prova, ensure_ascii=False, indent=1), encoding="utf-8")
+        raise RuntimeError("el Nomenclàtor no ha tornat les unitats poblacionals")
+    sortida = {}
+    for c in MUNS:
+        u = [f for f in fl if f["mun"] == c[2:]]
+        if u:
+            sortida[c] = [{"codi": f["codi"], "nom": f["nom"], "tipus": f["tipus"], "poblacio": f["poblacio"]} for f in u]
+    p(f"  Nuclis: {sum(len(v) for v in sortida.values())} unitats en {len(sortida)} municipis")
+    prova_f = ARREL / "ine" / "nomenclator-prova.json"
+    if prova_f.exists():
+        prova_f.unlink()
+    return {"anys": [int(a) for a in anys], "municipis": sortida, "fonts": ["https://www.ine.es/nomen2/index.do"]}
 
 
 def main():
@@ -408,7 +451,12 @@ def main():
     except Exception:
         abans = {}
     nou = {"generat": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    nomes = [x for x in os.environ.get("NOMES", "").split(",") if x]
     for clau, fun in (("renda", renda), ("estudis", estudis), ("habitatges", habitatges), ("empreses", lambda: empreses(POBL)), ("nuclis", nuclis)):
+        if nomes and clau not in nomes:
+            if clau in abans:
+                nou[clau] = abans[clau]
+            continue
         p(f"== {clau}")
         try:
             nou[clau] = fun()

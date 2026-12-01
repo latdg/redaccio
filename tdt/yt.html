@@ -74,11 +74,31 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
     f.src = adreca(false);   // sense connexió amb el reproductor: es torna a obrir amb so (el clic ho permet)
   };
 
+  // 01.12.2026 (2): posa el so sense botó; si Chrome ho impedeix (atura el vídeo), torna sense so i queda el botó.
+  function provaSo(fet, noFet) {
+    if (!P || !P.unMute) return;
+    P.unMute(); P.setVolume(100); P.playVideo();
+    setTimeout(() => {
+      if (enMarxa() && !P.isMuted()) { so.hidden = true; if (fet) fet(); return; }
+      P.mute(); P.playVideo(); so.hidden = false; if (noFet) noFet();
+    }, 900);
+  }
+  let intentsCopia = 0;
+  function prenSoCopia() {
+    if (!P || soPropi) return;
+    if (!enMarxa()) { if (++intentsCopia < 5) setTimeout(prenSoCopia, 1000); else so.hidden = false; return; }
+    // La sala es calla abans perquè no se sentin dos sons; si no surt bé, hi torna.
+    if (canal) canal.postMessage({ ordre: "mut" });
+    provaSo(() => { soPropi = true; }, () => { if (canal) canal.postMessage({ ordre: "so" }); });
+  }
+
   window.onYouTubeIframeAPIReady = () => {
     P = new YT.Player("yt", {
       events: {
         onReady: () => {
-          if (copia) { P.mute(); P.playVideo(); setTimeout(() => { if (!enMarxa()) P.playVideo(); }, 1500); so.hidden = false; return; }
+          // 01.12.2026 (2): la finestra flotant prova de prendre el so tota sola (sense tocar cap botó); el botó
+          // només queda si Chrome no ho deixa.
+          if (copia) { P.mute(); P.playVideo(); setTimeout(() => { if (!enMarxa()) P.playVideo(); }, 1500); setTimeout(prenSoCopia, 1600); return; }
           setTimeout(assegura, 1200);
         },
         onStateChange: ev => {
@@ -88,14 +108,8 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
           if (P.isMuted && !P.isMuted()) { so.hidden = true; return; }
           // A la finestra flotant ha arrencat sense so: es prova de posar-hi so tot sol. Si Chrome no ho deixa
           // (atura el vídeo), es torna a engegar sense so i queda el botó.
-          if (pip && !provatSo) {
-            provatSo = true;
-            P.unMute(); P.setVolume(100);
-            setTimeout(() => {
-              if (enMarxa() && !P.isMuted()) { so.hidden = true; return; }
-              P.mute(); P.playVideo(); so.hidden = false;
-            }, 900);
-          }
+          // 01.12.2026 (2): també a la sala (no només a la finestra flotant).
+          if (!provatSo) { provatSo = true; provaSo(); }
         }
       }
     });
@@ -108,6 +122,8 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
     if (m.ordre === "play" && !enMarxa()) P.playVideo();
     if (m.ordre === "mut") P.mute();
     if (m.ordre === "so") { P.unMute(); P.setVolume(100); }
+    // 01.12.2026 (2): un clic en qualsevol lloc de la sala val com el botó (només si ha quedat sense so per Chrome).
+    if (m.ordre === "toc" && !so.hidden) provaSo();
   };
   if (canal && !copia) setInterval(() => {
     if (!P || !P.getCurrentTime) return;

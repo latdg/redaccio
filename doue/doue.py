@@ -1,0 +1,231 @@
+# Diari Oficial de la Unió Europea (DOUE) per a La TdG redacció · 04.12.2026
+# Busca els cinc municipis de referència (la Bisbal d'Empordà, Forallac, Corçà,
+# Cruïlles, Monells i Sant Sadurní de l'Heura, Ullastret) a:
+#   - les sèries L i C (EUR-Lex: vista diària i text de cada acte, en castellà);
+#   - la sèrie S, de contractació pública (API de TED).
+# Desa dades/doue.json. Cada acte de les sèries L i C es llegeix una sola vegada
+# (doue/vistos.json).
+import json, os, re, sys, time, datetime as dt
+import requests
+
+ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SORTIDA = os.path.join(ARREL, "dades", "doue.json")
+VISTOS = os.path.join(ARREL, "doue", "vistos.json")
+H = {"User-Agent": "Mozilla/5.0 (compatible; LaTdG-redaccio/1.0; +https://latdg.github.io/redaccio/)",
+     "Accept-Language": "es,ca;q=0.8,en;q=0.5"}
+AVUI = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
+DIES_ENRERE = int(os.environ.get("DOUE_DIES", "4"))
+
+# Municipis (codi INE) i com es poden escriure als textos.
+MUNICIPIS = [
+    ("17022", re.compile(r"Bisbal\s+(?:d['’]|de\s+l['’]|del\s+)(?:Empord[àa]|Ampurd[áa]n)", re.I)),
+    ("17902", re.compile(r"\bForallac\b", re.I)),
+    ("17057", re.compile(r"\bCor[çc][àa]\b", re.I)),
+    ("17901", re.compile(r"\bCru[ïi]lles\b|\bMonells\b|Sant\s+Sadurn[íi]\s+de\s+l['’]Heura", re.I)),
+    ("17205", re.compile(r"\bUllastret\b", re.I)),
+]
+# «Bisbal» sense «d'Empordà» (p. ex. «Ceràmica de la Bisbal»), si no és un altre Bisbal.
+BISBAL_SOL = re.compile(r"\bBisbal\b(?!\s+(?:del\s+Pened[èé]s|de\s+Falset))", re.I)
+
+
+def municipis_de(text):
+    codis = [c for c, rx in MUNICIPIS if rx.search(text)]
+    if "17022" not in codis and BISBAL_SOL.search(text):
+        codis.insert(0, "17022")
+    return codis
+
+
+def context(text, codis):
+    """Un tros del text al voltant de la primera menció, per saber de què va."""
+    for c, rx in MUNICIPIS:
+        if c in codis:
+            m = rx.search(text) or (BISBAL_SOL.search(text) if c == "17022" else None)
+            if m:
+                a, b = max(0, m.start() - 220), min(len(text), m.end() + 220)
+                return ("…" if a else "") + text[a:b].strip() + ("…" if b < len(text) else "")
+    return ""
+
+
+def llegeix_json(cami, defecte):
+    try:
+        with open(cami, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return defecte
+
+
+def net(html):
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = (t.replace("&nbsp;", " ").replace("&amp;", "&").replace("&#39;", "'")
+          .replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">"))
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def get(url, intents=3):
+    for i in range(intents):
+        try:
+            r = requests.get(url, headers=H, timeout=60)
+            if r.status_code == 200 and len(r.text) > 500:
+                return r.text
+            print(f"  {r.status_code} ({len(r.text)} B) {url}")
+        except Exception as e:
+            print(f"  error {e} {url}")
+        time.sleep(3 * (i + 1))
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Sèries L i C (EUR-Lex)
+# ---------------------------------------------------------------------------
+RX_ACTE = re.compile(r'href="[^"]*?uri=OJ:([LC]_\d{9,})[^"]*"[^>]*>(.*?)</a>', re.S | re.I)
+
+
+def actes_del_dia(serie, dia):
+    url = f"https://eur-lex.europa.eu/oj/daily-view/{serie}-series/default.html?ojDate={dia:%d%m%Y}"
+    html = get(url)
+    if html is None:
+        return None
+    actes = {}
+    for ident, titol in RX_ACTE.findall(html):
+        t = net(titol)
+        if ident not in actes or len(t) > len(actes[ident]):
+            actes[ident] = t
+    return actes
+
+
+def ref_oj(ident):
+    s, n = ident.split("_")          # C_202606413 → C/2026/6413
+    return f"{s}/{n[:4]}/{int(n[4:])}"
+
+
+def serie_lc(vistos, trobats, avisos):
+    revisats = 0
+    for d in range(DIES_ENRERE, -1, -1):
+        dia = AVUI - dt.timedelta(days=d)
+        if dia.weekday() >= 5:
+            continue
+        for serie in ("L", "C"):
+            actes = actes_del_dia(serie, dia)
+            if actes is None:
+                avisos.append(f"EUR-Lex no ha respost (sèrie {serie}, {dia:%d.%m.%Y}).")
+                continue
+            for ident, titol in actes.items():
+                if ident in vistos:
+                    continue
+                txt = get(f"https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:{ident}", intents=2)
+                if txt is None:
+                    continue           # es tornarà a provar la propera vegada
+                vistos[ident] = dia.isoformat()
+                revisats += 1
+                text = net(txt)
+                codis = municipis_de(titol + " " + text)
+                if codis:
+                    print(f"  TROBAT {ident}: {codis} — {titol[:90]}")
+                    trobats.append({
+                        "id": ident, "serie": serie, "ref": ref_oj(ident),
+                        "data": dia.isoformat(), "titol": titol or ref_oj(ident),
+                        "municipis": codis, "context": context(text, codis),
+                        "url": f"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=OJ:{ident}",
+                    })
+                time.sleep(0.4)
+    print(f"Sèries L i C: {revisats} actes nous revisats")
+
+
+# ---------------------------------------------------------------------------
+# Sèrie S (TED): contractació pública
+# ---------------------------------------------------------------------------
+TED = "https://api.ted.europa.eu/v3/notices/search"
+TERMES_TED = ["Bisbal", "Forallac", "Corçà", "Cruïlles", "Monells", "Ullastret"]
+CAMPS = ["publication-number", "publication-date", "notice-title", "buyer-name", "buyer-city", "place-of-performance-city-lot"]
+
+
+def tria_idioma(v):
+    if isinstance(v, dict):
+        for k in ("spa", "cat", "eng"):
+            if v.get(k):
+                return tria_idioma(v[k])
+        return tria_idioma(next(iter(v.values()), ""))
+    if isinstance(v, list):
+        return "; ".join(dict.fromkeys(tria_idioma(x) for x in v if x))
+    return str(v or "")
+
+
+def cerca_ted(terme):
+    desde = (AVUI - dt.timedelta(days=400)).strftime("%Y%m%d")
+    for camps in (CAMPS, ["publication-number", "publication-date", "notice-title", "buyer-name"]):
+        cos = {"query": f'FT="{terme}" AND publication-date>={desde} SORT BY publication-number DESC',
+               "fields": camps, "limit": 50, "page": 1, "scope": "ALL", "paginationMode": "PAGE_NUMBER"}
+        try:
+            r = requests.post(TED, json=cos, headers={"Accept": "application/json"}, timeout=60)
+            if r.status_code == 200:
+                return r.json().get("notices", [])
+            print(f"  TED {terme}: {r.status_code} {r.text[:300]}")
+        except Exception as e:
+            print(f"  TED {terme}: error {e}")
+    return None
+
+
+def serie_s(trobats, avisos):
+    vist = set()
+    for terme in TERMES_TED:
+        avisos_ted = cerca_ted(terme)
+        if avisos_ted is None:
+            avisos.append(f"TED no ha respost (cerca «{terme}»).")
+            continue
+        for n in avisos_ted:
+            pn = str(n.get("publication-number") or "")
+            if not pn or pn in vist:
+                continue
+            titol = tria_idioma(n.get("notice-title"))
+            qui = tria_idioma(n.get("buyer-name"))
+            llocs = " ".join(tria_idioma(n.get(k)) for k in ("buyer-city", "place-of-performance-city-lot"))
+            tot = " ".join([titol, qui, llocs])
+            codis = municipis_de(tot)
+            if not codis:
+                # La paraula surt en algun lloc de l'anunci, però no al títol ni al comprador:
+                # s'assigna pel terme buscat (si no és un altre Bisbal).
+                if re.search(r"Pened[èé]s|Falset", tot, re.I):
+                    continue
+                codis = municipis_de(terme if terme != "Bisbal" else "Bisbal")
+            vist.add(pn)
+            data = str(n.get("publication-date") or "")[:10]
+            trobats.append({
+                "id": "S_" + pn, "serie": "S", "ref": "S " + pn, "data": data,
+                "titol": titol or ("Anunci " + pn), "comprador": qui, "municipis": codis,
+                "url": f"https://ted.europa.eu/es/notice/-/detail/{pn}",
+            })
+    print(f"Sèrie S: {len(vist)} anuncis")
+
+
+def main():
+    vistos = llegeix_json(VISTOS, {})
+    abans = llegeix_json(SORTIDA, {})
+    anteriors = {x["id"]: x for x in abans.get("items", [])}
+    trobats, avisos = [], []
+
+    serie_lc(vistos, trobats, avisos)
+    serie_s(trobats, avisos)
+
+    avui = AVUI.isoformat()
+    for t in trobats:
+        t["trobat"] = anteriors.get(t["id"], {}).get("trobat", avui)
+        anteriors[t["id"]] = t
+    items = sorted(anteriors.values(), key=lambda x: (x.get("data", ""), x["id"]), reverse=True)
+
+    # Els actes revisats, només els darrers 60 dies (perquè el fitxer no creixi).
+    limit = (AVUI - dt.timedelta(days=60)).isoformat()
+    vistos = {k: v for k, v in vistos.items() if v >= limit}
+
+    ara = dt.datetime.now(dt.timezone(dt.timedelta(hours=1)))
+    sortida = {"generat": ara.strftime("%d.%m.%Y %H.%M"), "items": items, "avisos": avisos}
+    os.makedirs(os.path.dirname(SORTIDA), exist_ok=True)
+    with open(SORTIDA, "w", encoding="utf-8") as f:
+        json.dump(sortida, f, ensure_ascii=False, indent=1)
+    with open(VISTOS, "w", encoding="utf-8") as f:
+        json.dump(vistos, f, ensure_ascii=False)
+    print(f"{len(items)} elements desats; avisos: {avisos or 'cap'}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

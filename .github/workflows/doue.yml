@@ -1,0 +1,52 @@
+# Diari Oficial de la Unió Europea (DOUE) — La TdG · 04.12.2026
+# Els cinc municipis a les sèries L i C (EUR-Lex) i S (TED, contractació).
+# Desa dades/doue.json, que La TdG redacció mostra just a sobre del BOE.
+# Els dies feiners a les 10.23 i a les 16.23 (hora d'hivern); també a mà.
+name: DOUE (redacció)
+
+on:
+  schedule:
+    - cron: "23 9,15 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["doue/doue.py", ".github/workflows/doue.yml"]
+  workflow_dispatch:
+    inputs:
+      dies:
+        description: "Dies enrere que es revisen (sèries L i C)"
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: doue
+  cancel-in-progress: false
+
+jobs:
+  doue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Genera i desa
+        env:
+          # La primera vegada (en pujar el codi), deu dies enrere.
+          DOUE_DIES: ${{ github.event_name == 'push' && '14' || inputs.dies || '4' }}
+        run: |
+          python doue/doue.py 2>&1 | tee doue/registre.txt
+          git config user.name "La TdG (DOUE)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add doue/registre.txt doue/vistos.json dades/doue.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
+          git commit -qm "DOUE ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M'))"
+          for intent in 1 2 3 4 5 6; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((intent * 10))
+            git fetch -q origin main && git rebase -q origin/main || { git rebase --abort; exit 1; }
+          done
+          echo "No s'han pogut pujar els canvis"; exit 1

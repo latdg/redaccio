@@ -238,6 +238,7 @@ section.sobre h2.seguent{margin-top:24px;padding-top:20px;border-top:1px solid v
 
 <main>
   <div id="resum"><section class="resum"><h2>📰 Resum informatiu</h2><p class="buit">Carregant…</p></section></div>
+  <section id="doue"><h2>🇪🇺 Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
   <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
@@ -448,6 +449,8 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 // Si no es troba l'apartat de referència, van al final.
 const BLOCS_PROPIS = [
   { id: "loteries", nom: "Loteries", titol: "LOTERIES", primer: true },
+  // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
+  { id: "doue", nom: "DOUE", titol: "🇪🇺 DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
 ];
@@ -950,6 +953,56 @@ async function fitxesJSON(el, s, dia) {
 }
 
 // -----------------------------------------------------------------------------
+// 04.12.2026: DIARI OFICIAL DE LA UNIÓ EUROPEA (DOUE), just a sobre del BOE.
+// Dades: dades/doue.json (workflow doue.yml): els cinc municipis a les sèries L i C
+// (EUR-Lex) i S (TED, contractació). Una fitxa per municipi amb l'escut; és nou el
+// que s'ha trobat o publicat el dia triat, i la resta va plegada a «Anteriors».
+// -----------------------------------------------------------------------------
+const SERIES_DOUE = { L: "Sèrie L (legislació)", C: "Sèrie C (informació i comunicacions)", S: "Sèrie S (contractació pública)" };
+const ORDRE_MUN_DOUE = ["17022", "17902", "17057", "17901", "17205"];
+async function carregaDOUE(dia) {
+  const el = document.getElementById("doue");
+  let d;
+  try { d = await obtenir("dades/doue.json"); }
+  catch (e) { senseDades(["doue"], "Encara no hi ha cap revisió del DOUE desada."); return; }
+  // El que se sabia el dia triat.
+  const items = (d.items || []).filter(x => !x.trobat || x.trobat <= dia);
+  // Nou: publicat el dia triat, o trobat aquell dia i publicat la setmana abans (el que surt
+  // de cop la primera vegada, de mesos enrere, va a «Anteriors»).
+  const setmana = new Date(Date.parse(dia) - 7 * 864e5).toISOString().slice(0, 10);
+  const esNouDOUE = x => x.data === dia || (x.trobat === dia && (x.data || "") >= setmana);
+  const item = (x, ambData) => {
+    const qui = x.comprador ? `<br>Poder adjudicador: ${esc(x.comprador)}` : "";
+    const ctx = x.context ? `<br><span class="font">${esc(x.context)}</span>` : "";
+    return `<div class="item">${ambData && x.data ? `<b>${diaPunts(x.data)}</b> — ` : ""}` +
+      `${esc(SERIES_DOUE[x.serie] || "")} · ${esc(x.ref || "")}<br>` +
+      `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titol)}</a>${qui}${ctx}</div>`;
+  };
+  let totalNous = 0;
+  const html = ORDRE_MUN_DOUE.map(codi => {
+    const seus = items.filter(x => (x.municipis || []).includes(codi));
+    if (!seus.length) return "";
+    const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
+    totalNous += nous.length;
+    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi)}<b>${esc(nomFitxaEns(codi))}</b></span>` +
+      `<span>${nous.length ? `<span class="tdg-boleta-avui"></span>${nous.length} ${nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
+      ` · ${seus.length} en total</span></div>` +
+      nous.map(x => item(x, true)).join("") +
+      (vells.length ? `<details class="anteriors"><summary>Anteriors (${vells.length})</summary>${vells.map(x => item(x, true)).join("")}</details>` : "") +
+      `</div>`;
+  }).join("");
+  el.querySelectorAll(".targeta, p.buit, p.font, .fitxes-avisos").forEach(n => n.remove());
+  const caixa = document.createElement("div");
+  caixa.className = "fitxes-avisos";
+  caixa.innerHTML = (d.generat ? `<p class="font">Revisat el ${esc(quan(d.generat))} (sèries L, C i S)</p>` : "") +
+    (d.avisos || []).map(a => `<p class="buit">${esc(a)}</p>`).join("") +
+    `<p class="pista-plega">${totalNous ? `${totalNous} ${totalNous === 1 ? "novetat" : "novetats"} d'aquest dia. La resta, a «Anteriors».` :
+      html ? "Cap novetat aquest dia. La resta, a «Anteriors»." : "Cap dels cinc municipis no ha sortit al DOUE."}</p>` + html;
+  el.appendChild(caixa);
+  if (typeof normalitzaDates === "function") normalitzaDates(caixa);
+}
+
+// -----------------------------------------------------------------------------
 // ACTES DEL PLE DEL CONSELL COMARCAL dins de l'apartat 3 (Espai web de les
 // administracions), just després de les notícies del Consell Comarcal. El
 // resum i les actes arriben per separat: s'afegeixen quan hi ha totes dues coses.
@@ -1032,7 +1085,7 @@ async function inicia() {
 
   if (!dies.length) {
     document.getElementById("sub").textContent = "Encara no hi ha dades publicades.";
-    senseDades(["congres", "parlament", "loteries"], "");
+    senseDades(["doue", "congres", "parlament", "loteries"], "");
     document.getElementById("resum").innerHTML = "";
     return;
   }
@@ -1049,6 +1102,7 @@ async function inicia() {
   carregaJSON(dia, "extres.json", ["congres"], "extres");
   carregaJSON(dia, "parlament.json", ["parlament"]);
   carregaJSON(dia, "loteries.json", ["loteries"]);
+  carregaDOUE(dia);
 }
 // -----------------------------------------------------------------------------
 // PLENS (24.11.2026): l'eina és a plens/ (La TdG plens). Aquí només: l'avís de ple

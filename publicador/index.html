@@ -61,6 +61,12 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--fons);border:1px
 .resum td{padding:6px 8px;border-bottom:1px solid var(--linia);vertical-align:top}
 .resum td:first-child{width:28px;font-weight:700;text-align:center}
 .ok{color:var(--ok)} .ko{color:var(--ko)} .no{color:var(--suau)}
+/* 03.12.2026: pregunta de la neteja de la veu */
+#preguntaNeteja{border:1px solid var(--linia);border-radius:12px;padding:18px;max-width:min(420px,92vw);background:var(--targeta);color:var(--text)}
+#preguntaNeteja::backdrop{background:rgba(0,0,0,.35)}
+#preguntaNeteja p{margin:0 0 14px}
+#preguntaNeteja .botons{display:flex;flex-direction:column;gap:8px}
+#preguntaNeteja .botons button{padding:12px;font-size:1rem;font-weight:700}
 #clauBox{border-color:var(--accent)}
 /* 25.10.2026: editor amb format (el mateix de les notícies) per al text d'Actualitat */
 .eines{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
@@ -392,13 +398,39 @@ function netejaRegistre(t) {
     .replace(/^\[[^\]]+\]\s?/, "")).join("\n").trim();
 }
 
+// 03.12.2026: si hi ha algun àudio, es pregunta sempre si se'n neteja la veu.
+// Torna true (sí), false (no) o null (cancel·la).
+function preguntaNeteja() {
+  const d = $("preguntaNeteja");
+  return new Promise(resol => {
+    const tria = e => {
+      const b = e.target.closest("button[data-r]");
+      if (!b) return;
+      d.removeEventListener("click", tria);
+      d.removeEventListener("cancel", tanca);
+      d.close();
+      resol(b.dataset.r === "si" ? true : b.dataset.r === "no" ? false : null);
+    };
+    const tanca = () => { d.removeEventListener("click", tria); resol(null); };
+    d.addEventListener("click", tria);
+    d.addEventListener("cancel", tanca, { once: true });
+    d.showModal();
+  });
+}
+
 // --- Publicar ---
 async function publica() {
   const p = peticio(), err = valida(p);
   if (err) { $("estat").textContent = "⚠️ " + err; return; }
+  if (p.arxius.some(n => tipusArxiu(n) === "🔊")) {
+    const neteja = await preguntaNeteja();
+    if (neteja === null) return;
+    p.neteja = neteja;
+  }
   const on = p.plataformes.map(x => XARXES.find(y => y[0] === x)[1]).join("\n");
   const que = p.tipus === "EPISODI" ? "l'EPISODI\n" + p.urlEpisodi : "l'ACTUALITAT";
-  if (!confirm("Vols publicar " + que + "\n\na:\n" + on + (p.arxius.length ? "\n\namb " + p.arxius.length + " arxiu(s)" : "") + "?")) return;
+  if (!confirm("Vols publicar " + que + "\n\na:\n" + on + (p.arxius.length ? "\n\namb " + p.arxius.length + " arxiu(s)" : "") +
+    (p.neteja ? "\n\n🎧 amb la veu neta" : "") + "?")) return;
 
   const pr = prefs(); pr[MODE] = p.plataformes; escriu(PREFS, JSON.stringify(pr));
   bloqueja(true);
@@ -718,5 +750,14 @@ boto.onclick = async () => {
 };
 </script>
 <script src="../dates-ca.js?v=3"></script>
+<!-- 03.12.2026: abans de publicar àudio, es pregunta sempre si se'n neteja la veu -->
+<dialog id="preguntaNeteja">
+  <p><b>🎧 Vols netejar la veu?</b><br><span class="font">Inworld Voice Isolator treu el soroll i el so de fons i deixa només la veu. Pot fer trigar uns minuts més la publicació.</span></p>
+  <div class="botons">
+    <button type="button" data-r="si">🎧 Sí, neteja-la</button>
+    <button type="button" class="suau" data-r="no">No, tal com és</button>
+    <button type="button" class="suau" data-r="cancel">Cancel·la</button>
+  </div>
+</dialog>
 </body>
 </html>

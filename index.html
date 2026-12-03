@@ -960,13 +960,13 @@ async function fitxesJSON(el, s, dia) {
 // -----------------------------------------------------------------------------
 const SERIES_DOUE = { L: "Sèrie L (legislació)", C: "Sèrie C (informació i comunicacions)", S: "Sèrie S (contractació pública)" };
 const ORDRE_MUN_DOUE = ["17022", "17902", "17057", "17901", "17205"];
-async function carregaDOUE(dia) {
+async function carregaDOUE(dia, darrer) {
   const el = document.getElementById("doue");
   let d;
   try { d = await obtenir("dades/doue.json"); }
   catch (e) { senseDades(["doue"], "Encara no hi ha cap revisió del DOUE desada."); return; }
-  // El que se sabia el dia triat.
-  const items = (d.items || []).filter(x => !x.trobat || x.trobat <= dia);
+  // El que se sabia el dia triat (el dia més recent del panell, tot el que hi ha).
+  const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
   // Nou: publicat el dia triat, o trobat aquell dia i publicat la setmana abans (el que surt
   // de cop la primera vegada, de mesos enrere, va a «Anteriors»).
   const setmana = new Date(Date.parse(dia) - 7 * 864e5).toISOString().slice(0, 10);
@@ -1102,7 +1102,7 @@ async function inicia() {
   carregaJSON(dia, "extres.json", ["congres"], "extres");
   carregaJSON(dia, "parlament.json", ["parlament"]);
   carregaJSON(dia, "loteries.json", ["loteries"]);
-  carregaDOUE(dia);
+  carregaDOUE(dia, dia === dies[0]);
 }
 // -----------------------------------------------------------------------------
 // PLENS (24.11.2026): l'eina és a plens/ (La TdG plens). Aquí només: l'avís de ple

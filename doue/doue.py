@@ -62,16 +62,25 @@ def net(html):
     return re.sub(r"\s+", " ", t).strip()
 
 
-def get(url, intents=3):
+SESSIO = requests.Session()
+SESSIO.headers.update(H)
+NO_HI_ES = "no hi és"
+
+
+def get(url, intents=4):
+    """Text de la pàgina; NO_HI_ES si no existeix (404); None si no ha respost.
+    EUR-Lex respon 202 sense contingut quan se li demana massa de pressa: s'espera i es torna a provar."""
     for i in range(intents):
         try:
-            r = requests.get(url, headers=H, timeout=60)
+            r = SESSIO.get(url, timeout=60)
             if r.status_code == 200 and len(r.text) > 500:
                 return r.text
+            if r.status_code == 404:
+                return NO_HI_ES
             print(f"  {r.status_code} ({len(r.text)} B) {url}")
         except Exception as e:
             print(f"  error {e} {url}")
-        time.sleep(3 * (i + 1))
+        time.sleep(15 * (i + 1))
     return None
 
 
@@ -86,6 +95,8 @@ def actes_del_dia(serie, dia):
     html = get(url)
     if html is None:
         return None
+    if html == NO_HI_ES:
+        return {}
     actes = {}
     for ident, titol in RX_ACTE.findall(html):
         t = net(titol)
@@ -113,12 +124,14 @@ def serie_lc(vistos, trobats, avisos):
             for ident, titol in actes.items():
                 if ident in vistos:
                     continue
-                txt = get(f"https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:{ident}", intents=2)
+                txt = get(f"https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:{ident}")
+                if txt == NO_HI_ES:    # sense versió en castellà: en anglès
+                    txt = get(f"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:{ident}")
                 if txt is None:
                     continue           # es tornarà a provar la propera vegada
                 vistos[ident] = dia.isoformat()
                 revisats += 1
-                text = net(txt)
+                text = "" if txt == NO_HI_ES else net(txt)
                 codis = municipis_de(titol + " " + text)
                 if codis:
                     print(f"  TROBAT {ident}: {codis} — {titol[:90]}")
@@ -128,7 +141,7 @@ def serie_lc(vistos, trobats, avisos):
                         "municipis": codis, "context": context(text, codis),
                         "url": f"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=OJ:{ident}",
                     })
-                time.sleep(0.4)
+                time.sleep(2)
     print(f"Sèries L i C: {revisats} actes nous revisats")
 
 
@@ -136,6 +149,7 @@ def serie_lc(vistos, trobats, avisos):
 # Sèrie S (TED): contractació pública
 # ---------------------------------------------------------------------------
 TED = "https://api.ted.europa.eu/v3/notices/search"
+ALTRES_BISBALS = re.compile(r"Pened[èé]s|Vendrell|Falset|Priorat|Tarragon", re.I)
 TERMES_TED = ["Bisbal", "Forallac", "Corçà", "Cruïlles", "Monells", "Ullastret"]
 CAMPS = ["publication-number", "publication-date", "notice-title", "buyer-name", "buyer-city", "place-of-performance-city-lot"]
 
@@ -181,6 +195,9 @@ def serie_s(trobats, avisos):
             qui = tria_idioma(n.get("buyer-name"))
             llocs = " ".join(tria_idioma(n.get(k)) for k in ("buyer-city", "place-of-performance-city-lot"))
             tot = " ".join([titol, qui, llocs])
+            # Fora els anuncis de la Bisbal del Penedès i de la Bisbal de Falset (i el seu entorn).
+            if terme == "Bisbal" and ALTRES_BISBALS.search(tot) and not re.search(r"Empord|Ampurd", tot, re.I):
+                continue
             codis = municipis_de(tot)
             if not codis:
                 # La paraula surt en algun lloc de l'anunci, però no al títol ni al comprador:

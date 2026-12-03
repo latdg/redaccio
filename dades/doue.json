@@ -28,19 +28,6 @@
    "trobat": "2026-12-04"
   },
   {
-   "id": "S_684546-2026",
-   "serie": "S",
-   "ref": "S 684546-2026",
-   "data": "2026-10-05",
-   "titol": "España – Trabajos de paisajismo en jardines – Contrato mixto de las obras ordinarias y los servicios de dirección de ejecución y coordinación de seguridad y salud correspondientes al \"Proyecto ejecutivo modificado de urbanización de la zona verde del Parque del Botafoc\"",
-   "comprador": "Ayuntamiento del Vendrell",
-   "municipis": [
-    "17022"
-   ],
-   "url": "https://ted.europa.eu/es/notice/-/detail/684546-2026",
-   "trobat": "2026-12-04"
-  },
-  {
    "id": "S_592262-2026",
    "serie": "S",
    "ref": "S 592262-2026",
@@ -64,19 +51,6 @@
     "17022"
    ],
    "url": "https://ted.europa.eu/es/notice/-/detail/540033-2026",
-   "trobat": "2026-12-04"
-  },
-  {
-   "id": "S_419847-2026",
-   "serie": "S",
-   "ref": "S 419847-2026",
-   "data": "2026-06-18",
-   "titol": "España – Elaboración de proyectos y diseños, presupuestos – Redacción de los Planes integrales de los Sistemas de Saneamiento (PIGSS) correspondientes a los sistemas de saneamiento de la riera de la Bisbal (DVEN) y de Cubelles-Cunit (DCUB)",
-   "comprador": "Consell Comarcal del Baix Penedès",
-   "municipis": [
-    "17022"
-   ],
-   "url": "https://ted.europa.eu/es/notice/-/detail/419847-2026",
    "trobat": "2026-12-04"
   },
   {
@@ -145,19 +119,6 @@
    "trobat": "2026-12-04"
   },
   {
-   "id": "S_228547-2026",
-   "serie": "S",
-   "ref": "S 228547-2026",
-   "data": "2026-04-02",
-   "titol": "España – Trabajos de protección de riberas fluviales – Contrato mixto de las obras ordinarias y los servicios de dirección facultativa y coordinación de seguridad y salud correspondientes al proyecto de “Proyecto ejecutivo de renaturalización de la riera de la Bisbal y de los torrentes del Lluc y del Cullerer a su paso por la zona urbana de El Vendrell. Fase 1 [RENAT3R]”",
-   "comprador": "Ayuntamiento del Vendrell",
-   "municipis": [
-    "17022"
-   ],
-   "url": "https://ted.europa.eu/es/notice/-/detail/228547-2026",
-   "trobat": "2026-12-04"
-  },
-  {
    "id": "S_188684-2026",
    "serie": "S",
    "ref": "S 188684-2026",
@@ -210,13 +171,5 @@
    "trobat": "2026-12-04"
   }
  ],
- "avisos": [
-  "EUR-Lex no ha respost (sèrie L, 20.11.2026).",
-  "EUR-Lex no ha respost (sèrie C, 20.11.2026).",
-  "EUR-Lex no ha respost (sèrie L, 23.11.2026).",
-  "EUR-Lex no ha respost (sèrie C, 23.11.2026).",
-  "EUR-Lex no ha respost (sèrie L, 24.11.2026).",
-  "EUR-Lex no ha respost (sèrie L, 26.11.2026).",
-  "EUR-Lex no ha respost (sèrie C, 04.12.2026)."
- ]
+ "avisos": []
 }

@@ -178,6 +178,7 @@ let PIN = "", DIA = "", SHA = null, BRUT = false, DIES_AMB = [];
 // 31.10.2026: les notes es desen com un «dia» que el guió no arriba a llegir mai.
 const NOTES_DIA = "2099-12-31";
 let NOTES_SHA = null, NOTES_TEMPS = null, NOTES_DESANT = false, NOTES_PENDENT = false;
+const NOTES_TRETES = new Set();   // 03.12.2026: notes esborrades aquí, perquè no tornin en fusionar
 
 async function crida(cos) {
   const r = await fetch(WORKER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: PIN, ...cos }) });
@@ -631,8 +632,20 @@ async function desaNotes() {
   NOTES_DESANT = true;
   $("notesEstat").textContent = "Desant…";
   try {
-    const d = await crida({ accio: "noticies-desa", dia: NOTES_DIA, noticies: recullNotes(), sha: NOTES_SHA });
+    let d;
+    try {
+      d = await crida({ accio: "noticies-desa", dia: NOTES_DIA, noticies: recullNotes(), sha: NOTES_SHA });
+    } catch (e) {
+      // 03.12.2026: GitHub 409 = les notes s'han desat des d'una altra pantalla (un altre ordinador, el mòbil, una altra pestanya).
+      // Es torna a llegir la versió de GitHub, s'hi afegeixen les notes noves d'allà i es torna a desar sol.
+      if (!(e.conflicte || /\b409\b|but expected/.test(e.message))) throw e;
+      const srv = await crida({ accio: "noticies-llegeix", dia: NOTES_DIA });
+      const aqui = new Set(Array.from(document.querySelectorAll(".nota")).map(s => s.dataset.id));
+      srv.noticies.filter(n => !aqui.has(n.id) && !NOTES_TRETES.has(n.id)).reverse().forEach(n => afegeixNota(n, false));
+      d = await crida({ accio: "noticies-desa", dia: NOTES_DIA, noticies: recullNotes(), sha: srv.sha });
+    }
     NOTES_SHA = d.sha;
+    NOTES_TRETES.clear();
     $("notesEstat").textContent = "✅ Desades a les " + quan(d.actualitzat || new Date().toISOString()).split(" a les ")[1] + ".";
   } catch (e) {
     $("notesEstat").textContent = "❌ No s'han pogut desar: " + e.message + (e.conflicte ? " (s'han canviat des d'una altra pantalla: torna a carregar la pàgina)" : "");
@@ -667,7 +680,7 @@ $("notes").addEventListener("click", async e => {
   const s = b.closest(".nota");
   if (b.dataset.n === "treu") {
     if ((s.innerText || "").trim() && !confirm("Vols esborrar aquesta nota?")) return;
-    s.remove(); notesCanviades();
+    NOTES_TRETES.add(s.dataset.id); s.remove(); notesCanviades();
   }
   if (b.dataset.n === "dia") {
     const desti = prompt("A quin dia la vols passar com a notícia? (dd.mm.aaaa)", "");
@@ -682,7 +695,7 @@ $("notes").addEventListener("click", async e => {
       const altre = await crida({ accio: "noticies-llegeix", dia });
       await crida({ accio: "noticies-desa", dia, noticies: altre.noticies.concat([{ id: nouId(), text }]), sha: altre.sha });
       if (!DIES_AMB.includes(dia)) DIES_AMB.push(dia);
-      if (confirm("Passada al " + dataCa(dia) + ". Vols treure-la de les notes?")) { s.remove(); await desaNotes(); }
+      if (confirm("Passada al " + dataCa(dia) + ". Vols treure-la de les notes?")) { NOTES_TRETES.add(s.dataset.id); s.remove(); await desaNotes(); }
       if (dia === DIA) carregaDia(dia); else pintaDies();
     } catch (err) { alert("❌ " + err.message); }
   }

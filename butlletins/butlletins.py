@@ -213,6 +213,15 @@ def teu(avisos):
             continue
         dies_ok += 1
         revisats += len(anuncis)
+        if anuncis and not DIAGNOSI.get("teu-mostra"):
+            DIAGNOSI["teu-mostra"] = True
+            print("  MOSTRA del TEU:")
+            for a in anuncis[:4] + anuncis[len(anuncis) // 2:len(anuncis) // 2 + 3]:
+                print(f"    {a[0]} | {' › '.join(a[2])} | {a[1][:120]}")
+            from collections import Counter
+            print("  ENS MÉS FREQÜENTS: " + "; ".join(f"{k} ({v})" for k, v in Counter(a[2][-1] if a[2] else "?" for a in anuncis).most_common(25)))
+            locals_ = sorted({a[2][-1] for a in anuncis if a[2] and re.search(r"girona|gerona|empord|catalu", " ".join(a[2]), re.I)})
+            print("  ENS DE GIRONA/CATALUNYA: " + "; ".join(locals_[:60]))
         for ident, titol, avant, url in anuncis:
             ens = avant[-1] if avant else ""
             ambit = " › ".join(avant)

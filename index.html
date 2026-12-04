@@ -973,10 +973,13 @@ const SERIES_DOUE = { L: "Sèrie L (legislació)", C: "Sèrie C (informació i c
 // 04.12.2026: una fitxa per administració, encara que tinguin seu al mateix municipi: el que
 // contracta l'Ajuntament va a la seva (escut); el Consell Comarcal i el Consorci de les Gavarres,
 // a la seva (isotip), i la Generalitat, a part.
-const ORDRE_MUN_DOUE = ["17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres", "generalitat"];
+// La Bisbal, en dues fitxes: «Ajuntament de la Bisbal d'Empordà» (grius) i «La Bisbal d'Empordà» (escut).
+const ORDRE_MUN_DOUE = ["bisbal-ajunt", "17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres", "generalitat"];
 const ensDOUE = x => { if (/generalitat/i.test(x.comprador || "")) return "generalitat";
+  if (/^(ajuntament|ayuntamiento) de la bisbal/i.test(x.comprador || "")) return "bisbal-ajunt";
   const c = codiPerNom(x.comprador); return c === "ccbe" || c === "gavarres" ? c : null; };
 const nomFitxaDOUE = codi => codi === "generalitat" ? "Generalitat de Catalunya" :
+  codi === "bisbal-ajunt" ? "Ajuntament de la Bisbal d'Empordà" : codi === "17022" ? nomFitxaEns(codi) :
   NOMS_MUN[codi] ? nomAdmin(NOMS_MUN[codi]) : nomFitxaEns(codi);
 async function carregaDOUE(dia, darrer) {
   const el = document.getElementById("doue");
@@ -1002,7 +1005,7 @@ async function carregaDOUE(dia, darrer) {
     if (!seus.length) return "";
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
-    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi, nomFitxaDOUE(codi))}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
+    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi === "bisbal-ajunt" ? "17022" : codi, nomFitxaDOUE(codi))}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
       `<span>${nous.length ? `<span class="tdg-boleta-avui"></span>${nous.length} ${nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
       ` · ${seus.length} en total</span></div>` +
       nous.map(x => item(x, true)).join("") +

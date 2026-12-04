@@ -28,7 +28,7 @@ ARA = dt.datetime.now(dt.timezone(dt.timedelta(hours=1)))
 AVUI = ARA.date()
 DIES = int(os.environ.get("BUTLLETINS_DIES", "4"))      # dies enrere que es revisen
 CONSERVA = 120                                          # dies que es guarden els elements
-LIMIT_TEMPS = time.time() + 21 * 60                     # cada font, com a molt 21 minuts
+LIMIT_TEMPS = time.time() + (23 if "placsp" in sys.argv else 21) * 60   # temps màxim de cada font
 
 
 def temps_esgotat(avisos, font):
@@ -310,8 +310,21 @@ def local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
+ESTAT_PLACSP = os.path.join(ARREL, "butlletins", "placsp-estat.json")
+
+
 def placsp(avisos):
-    limit = (AVUI - dt.timedelta(days=DIES)).isoformat()
+    # El fil és molt gros i la Plataforma, lenta: cada revisió només llegeix fins al que ja va
+    # llegir l'anterior (la «marca», l'hora de la darrera entrada vista). La primera vegada, mig dia.
+    try:
+        with open(ESTAT_PLACSP, encoding="utf-8") as f:
+            marca = json.load(f).get("marca", "")
+    except Exception:
+        marca = ""
+    if not marca:
+        marca = (ARA - dt.timedelta(hours=12)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    limit = marca
+    nova_marca, complet = "", False
     url, pagines, entrades, trobats, vistos = PLACSP, 0, 0, [], set()
     while url and pagines < 40:
         if temps_esgotat(avisos, "Contractació de l'Estat"):
@@ -329,8 +342,11 @@ def placsp(avisos):
         mes_antiga = "9999"
         for e in arrel.findall(A + "entry"):
             entrades += 1
+            hora_utc = utc_iso(e.findtext(A + "updated") or "")
             actualitzat = (e.findtext(A + "updated") or "")[:10]
-            mes_antiga = min(mes_antiga, actualitzat or "9999")
+            if hora_utc:
+                mes_antiga = min(mes_antiga, hora_utc)
+                nova_marca = max(nova_marca, hora_utc)
             ident = (e.findtext(A + "id") or "").strip()
             titol = net(e.findtext(A + "title") or "")
             ciutats, ens, estat, tipus, imp = [], "", "", "", ""
@@ -367,13 +383,39 @@ def placsp(avisos):
             if l.get("rel") == "next":
                 seguent = l.get("href")
         if mes_antiga < limit:
+            complet = True
             break
         url = seguent
         time.sleep(1)
-    print(f"PLACSP: {pagines} pàgines, {entrades} entrades, {len(trobats)} dels nostres")
+    if not url:
+        complet = True
+    if complet and nova_marca:
+        with open(ESTAT_PLACSP, "w", encoding="utf-8") as f:
+            json.dump({"marca": nova_marca}, f)
+    elif nova_marca:
+        # No s'ha arribat a la marca: la propera vegada es comença de nou des de dalt,
+        # i el que quedi entremig es perd (ho diu l'avís).
+        with open(ESTAT_PLACSP, "w", encoding="utf-8") as f:
+            json.dump({"marca": nova_marca}, f)
+        avisos.append("Contractació de l'Estat: no s'ha pogut llegir tot el que s'ha publicat des de la revisió anterior.")
+    print(f"PLACSP: {pagines} pàgines, {entrades} entrades, {len(trobats)} dels nostres (marca {limit} → {nova_marca})")
     if pagines and not entrades:
         avisos.append("La Plataforma de Contractació ha respost sense cap entrada (cal revisar el format).")
     return trobats
+
+
+def utc_iso(t):
+    """«2026-12-04T11:02:03.123+01:00» → «2026-12-04T10:02:03» (UTC)."""
+    t = (t or "").strip()
+    if not t:
+        return ""
+    try:
+        d = dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    except Exception:
+        return ""
 
 
 ESTATS = {"PRE": "anunci previ", "PUB": "en termini", "EV": "en avaluació", "ADJ": "adjudicat",

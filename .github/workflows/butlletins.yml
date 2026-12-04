@@ -46,13 +46,14 @@ jobs:
         run: |
           set -o pipefail
           echo "=== ${{ matrix.font }} ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M')) ===" > butlletins/registre-${{ matrix.font }}.txt
-          timeout 25m python -u butlletins/butlletins.py "${{ matrix.font }}" 2>&1 | tee -a butlletins/registre-${{ matrix.font }}.txt || echo "  (ha fallat o s'ha aturat)" >> butlletins/registre-${{ matrix.font }}.txt
+          timeout 26m python -u butlletins/butlletins.py "${{ matrix.font }}" 2>&1 | tee -a butlletins/registre-${{ matrix.font }}.txt || echo "  (ha fallat o s'ha aturat)" >> butlletins/registre-${{ matrix.font }}.txt
       - name: Desa
         if: always()
         run: |
           git config user.name "La TdG (butlletins)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add butlletins/registre-${{ matrix.font }}.txt dades/${{ matrix.font }}.json 2>/dev/null || true
+          git add butlletins/placsp-estat.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
           git commit -qm "Butlletins: ${{ matrix.font }} ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M'))"
           for intent in 1 2 3 4 5 6 7 8; do

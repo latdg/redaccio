@@ -1,0 +1,3 @@
+=== placsp (04.12.2026 11.45) ===
+PLACSP: 13 pàgines, 6172 entrades, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: ["Contractació de l'Estat: s'ha aturat per temps; la resta, a la propera revisió."]

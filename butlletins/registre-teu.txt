@@ -1,4 +1,4 @@
-=== teu (04.12.2026 11.55) ===
+=== teu (04.12.2026 11.58) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -40,15 +40,57 @@
                 Personal técnico, de gestión y de administración y servicios
             III. Otras disposiciones [3]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-  MOSTRA del TEU:
-    BOE-N-2026-883170 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE JUSTICIA | PDF (BOE-N-2026-883170 - 2 págs. - 198 KB )
-    BOE-N-2026-883171 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE JUSTICIA | PDF (BOE-N-2026-883171 - 2 págs. - 194 KB )
-    BOE-N-2026-883172 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES | PDF (BOE-N-2026-883172 - 1 pág. - 187 KB )
-    BOE-N-2026-883173 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE HACIENDA | PDF (BOE-N-2026-883173 - 1 pág. - 188 KB )
-    BOE-N-2026-884783 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ADMINISTRACIÓN LOCAL › MURCIA | PDF (BOE-N-2026-884783 - 1 pág. - 187 KB )
-    BOE-N-2026-884784 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ADMINISTRACIÓN LOCAL › MURCIA | PDF (BOE-N-2026-884784 - 1 pág. - 187 KB )
-    BOE-N-2026-884785 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ADMINISTRACIÓN LOCAL › MURCIA | PDF (BOE-N-2026-884785 - 1 pág. - 186 KB )
-  ENS MÉS FREQÜENTS: REGISTROS DE LA PROPIEDAD, MERCANTILES Y DE BIENES MUEBLES (1143); MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES (224); MINISTERIO DEL INTERIOR (141); NOTARÍAS (111); VALENCIA (105); MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL (94); HUELVA (92); BARCELONA (79); ALICANTE (76); MURCIA (73); GRANADA (55); CÁDIZ (54); ILLES BALEARS (54); MADRID (48); COMUNIDAD AUTÓNOMA DE ANDALUCÍA (45); SANTA CRUZ DE TENERIFE (45); GIRONA (44); COMUNIDAD DE CASTILLA Y LEÓN (42); GIPUZKOA (39); ALMERÍA (30); NAVARRA (28); MÁLAGA (26); CANTABRIA (25); COMUNIDAD AUTÓNOMA DEL PRINCIPADO DE ASTURIAS (23); BIZKAIA (22)
-  ENS DE GIRONA/CATALUNYA: COMUNIDAD AUTÓNOMA DE CATALUÑA; GIRONA
-TEU: 14 dies, 47958 anuncis revisats, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: cap
+  DIAGNOSI https://www.boe.es/boe_n/dias/2026/11/19/index.php?l=N: 1682488 B, 3454 enllaços. Mostra:
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A09002970
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A12002994
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A01002820
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A03002951
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A06002853
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A17002943
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A14002961
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A10002983
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A02002834
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A08002880
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A05003638
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A15002917
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A11002926
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A04003003
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A13002908
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A07002862
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A19002898
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L15
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L02
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L03
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L04
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L01
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L33
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L05
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L06
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L08
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L48
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L09
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L10
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L11
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L39
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L12
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L13
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L14
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L16
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L20
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L17
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L18
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L19
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L21
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L22
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L07
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L23
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L26
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L35
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L24
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L25
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L27
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L28
+    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L29
+    TEXT:  COMUNIDAD AUTÓNOMA DE CANARIAS COMUNIDAD FORAL DE NAVARRA COMUNIDAD AUTÓNOMA DE EXTREMADURA COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS COMUNIDAD DE MADRID COMUNIDAD DE CASTILLA Y LEÓN CIUDAD DE MELILLA ADMINISTRACIÓN LOCAL A CORUÑA ALBACETE ALICANTE ALMERÍA ARABA/ÁLAVA ASTURIAS ÁVILA BADAJOZ BARCELONA BIZKAIA BURGOS CÁCERES CÁDIZ CANTABRIA CASTELLÓN CIUDAD REAL CÓRDOBA CUENCA GIPUZKOA GIRONA GRANADA GUADALAJARA HUELVA HUESCA ILLES BALEARS JAÉN LA RIOJA LAS PALMAS LEÓN LLEIDA LUGO MADRID MÁLAGA MURCIA NAVARRA OURENSE PALENCIA PONTEVEDRA SALAMANCA SANTA CRUZ DE TENERIFE SEGOVIA SEVILLA SORIA TARRAGONA TERUEL TOLEDO VALENCIA VALLADOLID ZAMORA ZARAGOZA OTROS ÓRGANOS Y ENTIDADES NOTARÍAS Y REGISTROS DE LA PROPIEDAD, MERCANTILES Y DE BIENES MUEBLES NOTARÍAS REGISTROS DE LA PROPIEDAD, MERCANTILES Y DE BIENES MUEBLES OTROS ENTES Notificaciones ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. Anuncio de notificación de 13 de noviembre de 2026 en procedimientos de baja de personas beneficiarias, tras haberse resuelto los correspondientes expedientes iniciados de oficio como consecuencia de la detección de la duplicidad indebida en el derecho a la asistencia sanitaria a través de dos regímenes de la Seguridad Social. PDF (BOE-N-2026-883170 - 2 págs. - 198 KB ) Anuncio de notificación de 13 de noviembre de 2026 en procedimientos de trámite de audiencia relativos a la baja de personas beneficiarias, tras haber detectado la duplicidad indebida en el derecho a la asistencia sanitaria a través de dos regímenes de Seguridad Social. PDF (BOE-N-2026-883171 - 2 págs. - 194 KB ) subir MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. Anuncio de notificación de 16 de noviembre de 2026 en procedimiento administrativo de recurso. PDF (BOE-N-2026-883172 - 1 pág. - 187 KB ) subir MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN TARRAGONA - SECRETARIA GENERAL. Anuncio de notificación de 13 de noviembre de 2026 en procedimiento de regularización registral. PDF (BOE-N-2026-883173 - 1 pág. - 188 KB ) SUBDIRECCIÓN GENERAL DE RECURSOS, RECLAMACIONES Y RELACIONES CON LA ADMINISTRACIÓN DE JUSTICIA. Anuncio de notificación de 12 de noviembre de 2026 en procedimiento de solicitud de nulidad de pleno derecho de la resolución de 11 de mayo de 2026, dictada por la Gerencia Regional del Catastro en Aragón. PDF (BOE-N-2026-883174 - 1 pág. - 192 KB ) subir MINISTERIO DEL INTERIOR JEFATURA CENTRAL DE TRÁFICO Anuncio de notificación de 13 de noviembre de 2026 en procedimiento relativo 
+TEU: 14 dies, 0 anuncis revisats, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: ["El BOE ha respost, però no s'hi ha trobat cap anunci del TEU (cal revisar el format)."]

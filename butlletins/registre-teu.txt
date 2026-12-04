@@ -1,4 +1,4 @@
-=== teu (04.12.2026 11.52) ===
+=== teu (04.12.2026 11.55) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -40,5 +40,15 @@
                 Personal técnico, de gestión y de administración y servicios
             III. Otras disposiciones [3]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+  MOSTRA del TEU:
+    BOE-N-2026-883170 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE JUSTICIA | PDF (BOE-N-2026-883170 - 2 págs. - 198 KB )
+    BOE-N-2026-883171 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE JUSTICIA | PDF (BOE-N-2026-883171 - 2 págs. - 194 KB )
+    BOE-N-2026-883172 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES | PDF (BOE-N-2026-883172 - 1 pág. - 187 KB )
+    BOE-N-2026-883173 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ESTADO › MINISTERIO DE HACIENDA | PDF (BOE-N-2026-883173 - 1 pág. - 188 KB )
+    BOE-N-2026-884783 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ADMINISTRACIÓN LOCAL › MURCIA | PDF (BOE-N-2026-884783 - 1 pág. - 187 KB )
+    BOE-N-2026-884784 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ADMINISTRACIÓN LOCAL › MURCIA | PDF (BOE-N-2026-884784 - 1 pág. - 187 KB )
+    BOE-N-2026-884785 | Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 › Notificaciones › ADMINISTRACIÓN LOCAL › MURCIA | PDF (BOE-N-2026-884785 - 1 pág. - 186 KB )
+  ENS MÉS FREQÜENTS: REGISTROS DE LA PROPIEDAD, MERCANTILES Y DE BIENES MUEBLES (1143); MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES (224); MINISTERIO DEL INTERIOR (141); NOTARÍAS (111); VALENCIA (105); MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL (94); HUELVA (92); BARCELONA (79); ALICANTE (76); MURCIA (73); GRANADA (55); CÁDIZ (54); ILLES BALEARS (54); MADRID (48); COMUNIDAD AUTÓNOMA DE ANDALUCÍA (45); SANTA CRUZ DE TENERIFE (45); GIRONA (44); COMUNIDAD DE CASTILLA Y LEÓN (42); GIPUZKOA (39); ALMERÍA (30); NAVARRA (28); MÁLAGA (26); CANTABRIA (25); COMUNIDAD AUTÓNOMA DEL PRINCIPADO DE ASTURIAS (23); BIZKAIA (22)
+  ENS DE GIRONA/CATALUNYA: COMUNIDAD AUTÓNOMA DE CATALUÑA; GIRONA
 TEU: 14 dies, 47958 anuncis revisats, 0 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: cap

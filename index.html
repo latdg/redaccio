@@ -832,7 +832,9 @@ function nomFitxaEns(codi) {
 function codiElement(text, capcalera) {
   const net = String(text || "").replace(/<[^>]+>/g, " ");
   const cita = net.match(/Cita:\s*([^\n]{1,120})/);
-  return (cita && codiPerNom(cita[1])) || codiPerNom(capcalera) || codiPerText(net.slice(0, 300));
+  // 04.12.2026: la capçalera «Baix Empordà» (la del DOGC, quan el text esmenta la comarca) és el Consell Comarcal.
+  const capCcbe = /^\s*baix empord[àa]\s*$/i.test(String(capcalera || "")) ? "ccbe" : null;
+  return (cita && codiPerNom(cita[1])) || capCcbe || codiPerNom(capcalera) || codiPerText(net.slice(0, 300));
 }
 // 04.12.2026: en un text lliure mana el primer ens que s'hi esmenta, i «les Gavarres» soles són el
 // massís, no el Consorci (abans «esmenta la Bisbal d'Empordà, les Gavarres» anava al Consorci).

@@ -238,7 +238,7 @@ section.sobre h2.seguent{margin-top:24px;padding-top:20px;border-top:1px solid v
 
 <main>
   <div id="resum"><section class="resum"><h2>📰 Resum informatiu</h2><p class="buit">Carregant…</p></section></div>
-  <section id="doue"><h2>🌍 Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
+  <section id="doue"><h2>Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
   <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
@@ -450,7 +450,7 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 const BLOCS_PROPIS = [
   { id: "loteries", nom: "Loteries", titol: "LOTERIES", primer: true },
   // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
-  { id: "doue", nom: "DOUE", titol: "🌍 DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
+  { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
 ];

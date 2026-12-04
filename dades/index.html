@@ -994,10 +994,12 @@ async function contractacioAny(sec) {
   const font = sec.querySelector(".font");
   if (font) font.textContent = "Actualitzat el " + quan(d.generat);
 
-  const totes = d.items.map(x => Object.assign({}, x, { dataObj: llegeixData(dataCa(x.data)) }));
+  // 04.12.2026: fora els contractes d'altres Bisbals (la Bisbal del Penedès, la Bisbal de Falset).
+  const altraBisbal = x => /bisbal\s+(del\s+pened|de\s+falset)/i.test((x.organ || "") + " " + (x.titol || ""));
+  const totes = d.items.filter(x => !altraBisbal(x)).map(x => Object.assign({}, x, { dataObj: llegeixData(dataCa(x.data)) }));
   // 04.12.2026: els contractes de l'Ajuntament de la Bisbal, en una fitxa pròpia (emblema dels grius);
   // els d'altres administracions a la Bisbal, a «La Bisbal d'Empordà» (escut de la ciutat).
-  totes.forEach(x => { if (codiPerNom(x.municipi) === "17022" && /^(ajuntament|ayuntamiento) de la bisbal/i.test(x.organ || "")) x.municipi = "Ajuntament de la Bisbal d'Empordà"; });
+  totes.forEach(x => { if (codiPerNom(x.municipi) === "17022" && /^(ajuntament|ayuntamiento) de la bisbal d['’]\s*empord/i.test(x.organ || "")) x.municipi = "Ajuntament de la Bisbal d'Empordà"; });
   const ESTAT = { mun: "", organ: "", vista: "recents", text: "", limit: 60 };
   const perMun = {};
   totes.forEach(x => { const m = perMun[x.municipi] || (perMun[x.municipi] = { total: 0, n: 0 }); m.total += x.import || 0; m.n++; });

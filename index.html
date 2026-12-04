@@ -964,7 +964,14 @@ async function fitxesJSON(el, s, dia) {
 // que s'ha trobat o publicat el dia triat, i la resta va plegada a «Anteriors».
 // -----------------------------------------------------------------------------
 const SERIES_DOUE = { L: "Sèrie L (legislació)", C: "Sèrie C (informació i comunicacions)", S: "Sèrie S (contractació pública)" };
-const ORDRE_MUN_DOUE = ["17022", "17902", "17057", "17901", "17205"];
+// 04.12.2026: una fitxa per administració, encara que tinguin seu al mateix municipi: el que
+// contracta l'Ajuntament va a la seva (escut); el Consell Comarcal i el Consorci de les Gavarres,
+// a la seva (isotip), i la Generalitat, a part.
+const ORDRE_MUN_DOUE = ["17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres", "generalitat"];
+const ensDOUE = x => { if (/generalitat/i.test(x.comprador || "")) return "generalitat";
+  const c = codiPerNom(x.comprador); return c === "ccbe" || c === "gavarres" ? c : null; };
+const nomFitxaDOUE = codi => codi === "generalitat" ? "Generalitat de Catalunya" :
+  NOMS_MUN[codi] ? nomAdmin(NOMS_MUN[codi]) : nomFitxaEns(codi);
 async function carregaDOUE(dia, darrer) {
   const el = document.getElementById("doue");
   let d;
@@ -985,11 +992,11 @@ async function carregaDOUE(dia, darrer) {
   };
   let totalNous = 0;
   const html = ORDRE_MUN_DOUE.map(codi => {
-    const seus = items.filter(x => (x.municipis || []).includes(codi));
+    const seus = items.filter(x => ensDOUE(x) ? ensDOUE(x) === codi : (x.municipis || []).includes(codi));
     if (!seus.length) return "";
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
-    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi)}<b>${esc(nomFitxaEns(codi))}</b></span>` +
+    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi)}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
       `<span>${nous.length ? `<span class="tdg-boleta-avui"></span>${nous.length} ${nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
       ` · ${seus.length} en total</span></div>` +
       nous.map(x => item(x, true)).join("") +
@@ -1002,7 +1009,7 @@ async function carregaDOUE(dia, darrer) {
   caixa.innerHTML = (d.generat ? `<p class="font">Revisat el ${esc(quan(d.generat))} (sèries L, C i S)</p>` : "") +
     (d.avisos || []).map(a => `<p class="buit">${esc(a)}</p>`).join("") +
     `<p class="pista-plega">${totalNous ? `${totalNous} ${totalNous === 1 ? "novetat" : "novetats"} d'aquest dia. La resta, a «Anteriors».` :
-      html ? "Cap novetat aquest dia. La resta, a «Anteriors»." : "Cap dels cinc municipis no ha sortit al DOUE."}</p>` + html;
+      html ? "Cap novetat aquest dia. La resta, a «Anteriors»." : "Cap dels cinc municipis ni de les seves administracions no ha sortit al DOUE."}</p>` + html;
   el.appendChild(caixa);
   if (typeof normalitzaDates === "function") normalitzaDates(caixa);
 }

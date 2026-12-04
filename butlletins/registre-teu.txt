@@ -1,4 +1,4 @@
-=== teu (04.12.2026 11.49) ===
+=== teu (04.12.2026 11.52) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -40,9 +40,5 @@
                 Personal técnico, de gestión y de administración y servicios
             III. Otras disposiciones [3]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-  DIAGNOSI https://www.boe.es/boe_n/dias/2026/11/19/index.php: 212018 B, 587 enllaços. Mostra:
-    /notificaciones
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N
-    TEXT: BOE.es - Sumario del día 19/11/2026 Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / English fr / Français Buscar Mi BOE Desconectado. Pulse para acceder al servicio 'Mi BOE' Menú Menú Diarios Oficiales BOE BORME Otros diarios oficiales Información Jurídica Todo el Derecho Biblioteca Jurídica Digital Otros servicios Notificaciones Edictos judiciales Portal de subastas Anunciantes Datos abiertos Está Vd. en Inicio BOE Calendario 19/11/2026 - Sumario anterior siguiente Boletín Oficial del Estado: jueves 19 de noviembre de 2026, Núm. 288 Disposiciones y Anuncios Notificaciones Edictos Judiciales Sumario BOE-S-2026-288 : PDF XML Secciones Todas I. Disposiciones generales II. Autoridades y personal II. A. Nombramientos, situaciones e incidencias II. B. Oposiciones y concursos III. Otras disposiciones V. Anuncios V. A. Contratación del Sector Público V. B. Otros anuncios oficiales Departamentos Todos ADMINISTRACIÓN LOCAL BANCO DE ESPAÑA COMISIÓN NACIONAL DEL MERCADO DE VALORES COMUNIDAD AUTÓNOMA DE CATALUÑA COMUNIDAD AUTÓNOMA DE EXTREMADURA COMUNIDAD DE MADRID MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES MINISTERIO DE CULTURA MINISTERIO DE DEFENSA MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA MINISTE
-TEU: 14 dies, 0 anuncis revisats, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: ["El BOE ha respost, però no s'hi ha trobat cap anunci del TEU (cal revisar el format)."]
+TEU: 14 dies, 47958 anuncis revisats, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: cap

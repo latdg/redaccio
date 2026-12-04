@@ -238,7 +238,7 @@ section.sobre h2.seguent{margin-top:24px;padding-top:20px;border-top:1px solid v
 
 <main>
   <div id="resum"><section class="resum"><h2>📰 Resum informatiu</h2><p class="buit">Carregant…</p></section></div>
-  <section id="doue"><h2>🇪🇺 Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
+  <section id="doue"><h2>🌍 Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
   <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
@@ -450,7 +450,7 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 const BLOCS_PROPIS = [
   { id: "loteries", nom: "Loteries", titol: "LOTERIES", primer: true },
   // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
-  { id: "doue", nom: "DOUE", titol: "🇪🇺 DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
+  { id: "doue", nom: "DOUE", titol: "🌍 DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
 ];
@@ -595,7 +595,12 @@ const BLOCS_NOVETATS = [/^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/
 let CLAUS_ABANS = null, DIA_RESUM = "";
 // La clau d'un element és la primera adreça web que porta (enllaç o text); si no en porta, el text.
 const RX_URL = /https?:\/\/[^\s"'<>]+/g;
-const netejaUrl = u => u.replace(/&amp;/g, "&").replace(/[).,;]+$/, "");
+// 04.12.2026: si una web s'ha llegit a través del traductor de Google (forallac-cat.translate.goog),
+// l'adreça es torna a la normal (forallac.cat): si no, el que ja hi era el dia abans sortia com a nou.
+const desTradueix = u => u.replace(/^(https?:\/\/)([^\/?#]+)\.translate\.goog(?=[\/?#]|$)/i,
+    (_, p, h) => p + h.replace(/--/g, "\u0000").replace(/-/g, ".").replace(/\u0000/g, "-"))
+  .replace(/([?&])_x_tr_[^=&#]*=[^&#]*/g, "$1").replace(/[?&]+(?=#|$)/, "").replace(/\?&+/, "?");
+const netejaUrl = u => desTradueix(u.replace(/&amp;/g, "&").replace(/[).,;]+$/, ""));
 const clauItem = h => {
   const m = String(h).match(RX_URL);
   return m ? netejaUrl(m[0]) : String(h).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();

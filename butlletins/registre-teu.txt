@@ -1,4 +1,4 @@
-=== teu (04.12.2026 11.58) ===
+=== teu (04.12.2026 12.02) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -40,57 +40,37 @@
                 Personal técnico, de gestión y de administración y servicios
             III. Otras disposiciones [3]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-  DIAGNOSI https://www.boe.es/boe_n/dias/2026/11/19/index.php?l=N: 1682488 B, 3454 enllaços. Mostra:
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A09002970
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A12002994
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A01002820
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A03002951
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A06002853
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A17002943
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A14002961
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A10002983
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A02002834
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A08002880
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A05003638
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A15002917
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A11002926
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A04003003
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A13002908
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A07002862
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=A19002898
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L15
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L02
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L03
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L04
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L01
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L33
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L05
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L06
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L08
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L48
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L09
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L10
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L11
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L39
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L12
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L13
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L14
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L16
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L20
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L17
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L18
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L19
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L21
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L22
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L07
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L23
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L26
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L35
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L24
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L25
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L27
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L28
-    ../../../../../boe_n/dias/2026/11/19/index.php?l=N&amp;e=L29
-    TEXT:  COMUNIDAD AUTÓNOMA DE CANARIAS COMUNIDAD FORAL DE NAVARRA COMUNIDAD AUTÓNOMA DE EXTREMADURA COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS COMUNIDAD DE MADRID COMUNIDAD DE CASTILLA Y LEÓN CIUDAD DE MELILLA ADMINISTRACIÓN LOCAL A CORUÑA ALBACETE ALICANTE ALMERÍA ARABA/ÁLAVA ASTURIAS ÁVILA BADAJOZ BARCELONA BIZKAIA BURGOS CÁCERES CÁDIZ CANTABRIA CASTELLÓN CIUDAD REAL CÓRDOBA CUENCA GIPUZKOA GIRONA GRANADA GUADALAJARA HUELVA HUESCA ILLES BALEARS JAÉN LA RIOJA LAS PALMAS LEÓN LLEIDA LUGO MADRID MÁLAGA MURCIA NAVARRA OURENSE PALENCIA PONTEVEDRA SALAMANCA SANTA CRUZ DE TENERIFE SEGOVIA SEVILLA SORIA TARRAGONA TERUEL TOLEDO VALENCIA VALLADOLID ZAMORA ZARAGOZA OTROS ÓRGANOS Y ENTIDADES NOTARÍAS Y REGISTROS DE LA PROPIEDAD, MERCANTILES Y DE BIENES MUEBLES NOTARÍAS REGISTROS DE LA PROPIEDAD, MERCANTILES Y DE BIENES MUEBLES OTROS ENTES Notificaciones ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. Anuncio de notificación de 13 de noviembre de 2026 en procedimientos de baja de personas beneficiarias, tras haberse resuelto los correspondientes expedientes iniciados de oficio como consecuencia de la detección de la duplicidad indebida en el derecho a la asistencia sanitaria a través de dos regímenes de la Seguridad Social. PDF (BOE-N-2026-883170 - 2 págs. - 198 KB ) Anuncio de notificación de 13 de noviembre de 2026 en procedimientos de trámite de audiencia relativos a la baja de personas beneficiarias, tras haber detectado la duplicidad indebida en el derecho a la asistencia sanitaria a través de dos regímenes de Seguridad Social. PDF (BOE-N-2026-883171 - 2 págs. - 194 KB ) subir MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. Anuncio de notificación de 16 de noviembre de 2026 en procedimiento administrativo de recurso. PDF (BOE-N-2026-883172 - 1 pág. - 187 KB ) subir MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN TARRAGONA - SECRETARIA GENERAL. Anuncio de notificación de 13 de noviembre de 2026 en procedimiento de regularización registral. PDF (BOE-N-2026-883173 - 1 pág. - 188 KB ) SUBDIRECCIÓN GENERAL DE RECURSOS, RECLAMACIONES Y RELACIONES CON LA ADMINISTRACIÓN DE JUSTICIA. Anuncio de notificación de 12 de noviembre de 2026 en procedimiento de solicitud de nulidad de pleno derecho de la resolución de 11 de mayo de 2026, dictada por la Gerencia Regional del Catastro en Aragón. PDF (BOE-N-2026-883174 - 1 pág. - 192 KB ) subir MINISTERIO DEL INTERIOR JEFATURA CENTRAL DE TRÁFICO Anuncio de notificación de 13 de noviembre de 2026 en procedimiento relativo 
-TEU: 14 dies, 0 anuncis revisats, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: ["El BOE ha respost, però no s'hi ha trobat cap anunci del TEU (cal revisar el format)."]
+  MOSTRA del TEU:
+    BOE-N-2026-883170 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 13 de noviembre de 2026 en procedimientos de baja de personas beneficiarias, tras haberse res
+    BOE-N-2026-883171 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 13 de noviembre de 2026 en procedimientos de trámite de audiencia relativos a la baja de pers
+    BOE-N-2026-883172 | MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. › E LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. | Anuncio de notificación de 16 de noviembre de 2026 en procedimiento administrativo de recurso.
+    BOE-N-2026-883173 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN TARRAGONA - SECRETARIA GENERAL. › IO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN TARRAGONA - SECRETARIA GENERAL. | Anuncio de notificación de 13 de noviembre de 2026 en procedimiento de regularización registral.
+    BOE-N-2026-884783 | AYUNTAMIENTO DE TOTANA | Anuncio de notificación de 17 de noviembre de 2026 en procedimiento Padrón Municipal de Habitantes (Exp. 7978/2026).
+    BOE-N-2026-884784 | AYUNTAMIENTO DE TOTANA | Anuncio de notificación de 17 de noviembre de 2026 en procedimiento Padrón Municipal de Habitantes (Exp. 7978/2026).
+    BOE-N-2026-884785 | AYUNTAMIENTO DE TOTANA | Anuncio de notificación de 17 de noviembre de 2026 en procedimiento Padrón Municipal de Habitantes (Exp. 7978/2026).
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (186); MINISTERIO DEL INTERIOR JEFATURA CENTRAL DE TRÁFICO (132); REGISTRO DE LA PROPIEDAD DE VILALBA. (82); AYUNTAMIENTO DE BONARES (81); REGISTRO DE LA PROPIEDAD DE CELANOVA. (68); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (53); AYUNTAMIENTO DE ALGECIRAS (46); AYUNTAMIENTO DE TOTANA (44); REGISTRO DE LA PROPIEDAD DE JÁVEA (XÀBIA) 2. (43); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (32); AYUNTAMIENTO DE GANDIA (31); AYUNTAMIENTO DE CHURRIANA DE LA VEGA (23); REGISTRO DE LA PROPIEDAD DE MADRIDEJOS. (23); AYUNTAMIENTO DE SANTA CRISTINA D'ARO (20); REGISTRO DE LA PROPIEDAD DE ICOD DE LOS VINOS. (20); REGISTRO DE LA PROPIEDAD DE HUÉRCAL-OVERA . (19); REGISTRO DE LA PROPIEDAD DE CALAMOCHA. (19); AGENCIA ESPAÑOLA DE PROTECCIÓN DE DATOS (17); REGISTRO DE LA PROPIEDAD DE NOIA. (17); OTROS ENTES (17); AYUNTAMIENTO DE ORDIZIA (16); AYUNTAMIENTO DE MONTSERRAT (16); REGISTRO DE LA PROPIEDAD DE LLANES. (16); REGISTRO DE LA PROPIEDAD DE SANTANDER 5. (16); COMUNIDAD AUTÓNOMA DEL PRINCIPADO DE ASTURIAS CONSEJERÍA DE MEDIO RURAL Y POLÍTICA AGRARIA (14)
+  ENS DE GIRONA/CATALUNYA: DIPUTACIÓN PROVINCIAL DE GIRONA SECRETARÍA GENERAL; DIRECCIÓN PROVINCIAL DEL SEPE DE GIRONA.; GIRONA REGISTRO DE LA PROPIEDAD DE FIGUERES.; MUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA DIRECCIÓ GENERAL D'ADMINISTRACIÓ DE SEGURETAT.; REGISTRO DE LA PROPIEDAD DE GIRONA 4.
+  TROBAT BOE-N-2026-894603: ['17022'] · Girona Registro de la Propiedad de la Bisbal d'Empordà. — Anuncio de notificación de 18 de noviembre de 2026 en procedimiento INMATRICULACIÓN 206 LH
+  TROBAT BOE-N-2026-897320: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Sancionador (Exp. 6242
+  TROBAT BOE-N-2026-897321: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Sancionador (Exp. 6468
+  TROBAT BOE-N-2026-897322: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Sancionador (Exp. 6577
+  TROBAT BOE-N-2026-902679: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Sancionador de Tráfico
+  TROBAT BOE-N-2026-902680: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Sancionador (Exp. 4210
+  TROBAT BOE-N-2026-902681: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Sancionador (Exp. 6236
+  TROBAT BOE-N-2026-904782: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
+  TROBAT BOE-N-2026-904783: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
+  TROBAT BOE-N-2026-904784: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
+  TROBAT BOE-N-2026-904785: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
+  TROBAT BOE-N-2026-904786: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
+  TROBAT BOE-N-2026-905378: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Embargo (Exp. 3721/202
+  TROBAT BOE-N-2026-908537: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
+  TROBAT BOE-N-2026-909834: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 25 de noviembre de 2026 en procedimientos de naturaleza tributa
+  TROBAT BOE-N-2026-913840: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6638
+  TROBAT BOE-N-2026-917132: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6238
+  TROBAT BOE-N-2026-917133: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6462
+  TROBAT BOE-N-2026-922803: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 30 de noviembre de 2026 en procedimiento Recaudación en Vía de 
+  TROBAT BOE-N-2026-925368: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Sancionador (Exp. 4848/
+  TROBAT BOE-N-2026-929796: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3766/
+  TROBAT BOE-N-2026-929797: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3771/
+TEU: 14 dies, 47958 anuncis revisats, 22 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 22 elements (22 trobats ara). Avisos: cap

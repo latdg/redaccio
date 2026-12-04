@@ -192,8 +192,7 @@ def teu(avisos):
                         print("    " + n)
         if not anuncis:
             # Si l'API no porta el suplement, l'índex del dia en HTML.
-            for adreca in (f"https://www.boe.es/boe_n/dias/{dia:%Y/%m/%d}/index.php",
-                           f"https://www.boe.es/boe_n/dias/{dia:%Y/%m/%d}/"):
+            for adreca in (f"https://www.boe.es/boe_n/dias/{dia:%Y/%m/%d}/index.php?l=N",):
                 r2 = get(adreca, intents=1)
                 if r2 is None:
                     continue
@@ -202,9 +201,11 @@ def teu(avisos):
                     DIAGNOSI["teu"] = True
                     hrefs = re.findall(r'href="([^"]+)"', r2.text)
                     print(f"  DIAGNOSI {adreca}: {len(r2.text)} B, {len(hrefs)} enllaços. Mostra:")
-                    for h in [h for h in hrefs if "boe_n" in h or "N-" in h or "notific" in h.lower()][:25]:
+                    for h in hrefs[60:110]:
                         print("    " + h)
-                    print("    TEXT: " + net(r2.text)[:1500])
+                    t = net(r2.text)
+                    i = t.find("ADMINISTRACI")
+                    print("    TEXT: " + t[max(0, i - 200):i + 2500])
                 if anuncis:
                     break
         if r is None and not anuncis:
@@ -433,6 +434,9 @@ def etauler_rss(font, ens_id, ens_nom, avisos, max_pagines=40):
             codis, organisme = es_nostre(titol + " " + desc)
             if not codis and not organisme:
                 continue
+            # Alguns anuncis només porten el número d'expedient com a títol: llavors, la descripció.
+            if desc and (len(titol) < 25 or re.fullmatch(r"[\d/ .\-]+", titol)):
+                titol = (titol + " · " if titol else "") + (desc if len(desc) < 300 else desc[:297] + "…")
             ident = re.sub(r"\W+", "", enllac.rsplit("/", 1)[-1].rsplit("=", 1)[-1])[-40:] or resum_hash(enllac)
             print(f"  TROBAT {ident}: {codis} — {titol[:90]}")
             el = element(font, ident, data, titol, ens_nom, codis, enllac, tipus="Anunci")

@@ -1,0 +1,3 @@
+=== teu (04.12.2026 11.45) ===
+TEU: 14 dies, 0 anuncis revisats, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 0 elements (0 trobats ara). Avisos: ["El BOE ha respost, però no s'hi ha trobat cap anunci del TEU (cal revisar el format)."]

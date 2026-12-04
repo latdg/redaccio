@@ -1031,10 +1031,11 @@ async function carregaDOUE(dia, darrer) {
       `${esc(SERIES_DOUE[x.serie] || "")} · ${esc(x.ref || "")}<br>` +
       `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titol)}</a>${qui}${ctx}</div>`;
   };
-  let totalNous = 0;
+  let totalNous = 0, algun = false;
   const html = ORDRE_MUN_DOUE.map(codi => {
     const seus = items.filter(x => ensDOUE(x) ? ensDOUE(x) === codi : (x.municipis || []).includes(codi));
-    if (!seus.length) return "";
+    if (!seus.length) return MUNS_BUT.includes(codi) ? fitxaBuidaBut(codi) : "";
+    algun = true;
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
     return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi === "bisbal-ajunt" ? "17022" : codi, nomFitxaDOUE(codi))}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
@@ -1050,7 +1051,7 @@ async function carregaDOUE(dia, darrer) {
   caixa.innerHTML = (d.generat ? `<p class="font">Revisat el ${esc(quan(d.generat))} (sèries L, C i S)</p>` : "") +
     (d.avisos || []).map(a => `<p class="buit">${esc(a)}</p>`).join("") +
     `<p class="pista-plega">${totalNous ? `${totalNous} ${totalNous === 1 ? "novetat" : "novetats"} d'aquest dia. La resta, a «Anteriors».` :
-      html ? "Cap novetat aquest dia. La resta, a «Anteriors»." : "Cap dels cinc municipis ni de les seves administracions no ha sortit al DOUE."}</p>` + html;
+      algun ? "Cap novetat aquest dia. La resta, a «Anteriors»." : "Cap dels cinc municipis ni de les seves administracions no ha sortit al DOUE."}</p>` + html;
   el.appendChild(caixa);
   if (typeof normalitzaDates === "function") normalitzaDates(caixa);
 }
@@ -1090,6 +1091,8 @@ function fitxesBut(x, perMunicipi) {
   if (t === "ccbe" || t === "gavarres" || t === "diputacio" || t === "generalitat") return [t];
   return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
 }
+const fitxaBuidaBut = k => `<div class="grup-nov sense-nou"><div class="cap"><span class="nom-grup">${escutPetit(k, nomFitxaBut(k))}` +
+  `<b>${esc(nomFitxaBut(k))}</b></span><span>Cap publicació</span></div></div>`;
 async function carregaButlleti(cfg, dia, darrer) {
   const el = document.getElementById(cfg.id);
   if (!el) return;
@@ -1103,10 +1106,12 @@ async function carregaButlleti(cfg, dia, darrer) {
     `${esc(x.tipus || "")}${x.ref ? " · " + esc(x.ref) : ""}<br>` +
     `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titol)}</a>` +
     (!cfg.perMunicipi && x.ens ? `<br>Publica: ${esc(x.ens)}` : "") + `</div>`;
-  let totalNous = 0;
+  let totalNous = 0, algun = false;
   const html = ORDRE_BUT.map(k => {
     const seus = items.filter(x => fitxesBut(x, cfg.perMunicipi).includes(k));
-    if (!seus.length) return "";
+    // 04.12.2026: els cinc municipis hi surten sempre, encara que no hi hagi res.
+    if (!seus.length) return MUNS_BUT.includes(k) ? fitxaBuidaBut(k) : "";
+    algun = true;
     const nous = seus.filter(esNou), vells = seus.filter(x => !esNou(x));
     totalNous += nous.length;
     const nom = nomFitxaBut(k);
@@ -1123,7 +1128,7 @@ async function carregaButlleti(cfg, dia, darrer) {
   caixa.innerHTML = (d.generat ? `<p class="font">Revisat el ${esc(quan(d.generat))} · Font: ${esc(cfg.font)}</p>` : "") +
     (d.avisos || []).map(a => `<p class="buit">${esc(a)}</p>`).join("") +
     `<p class="pista-plega">${totalNous ? `${totalNous} ${totalNous === 1 ? "novetat" : "novetats"} d'aquest dia. La resta, a «Anteriors».` :
-      html ? "Cap novetat aquest dia. La resta, a «Anteriors»." : esc(cfg.buit)}</p>` + html;
+      algun ? "Cap novetat aquest dia. La resta, a «Anteriors»." : esc(cfg.buit)}</p>` + html;
   el.appendChild(caixa);
   if (typeof normalitzaDates === "function") normalitzaDates(caixa);
 }

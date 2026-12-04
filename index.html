@@ -241,7 +241,12 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
 
 <main>
   <div id="resum"><section class="resum"><h2>📰 Resum informatiu</h2><p class="buit">Carregant…</p></section></div>
+  <section id="diputacio"><h2>Tauler de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
   <section id="doue"><h2>Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
+  <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
+  <section id="senat"><h2>Senat</h2><p class="buit">Carregant…</p></section>
+  <section id="etauler"><h2>Tauler de la Generalitat</h2><p class="buit">Carregant…</p></section>
+  <section id="placsp"><h2>Contractació de l'Estat</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
   <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
@@ -453,9 +458,18 @@ const RX_APARTATS_DADES = /^CONTRACTACI|^PUOSC|^BASE DE DATOS NACIONAL|RAISC|^SU
 const BLOCS_PROPIS = [
   { id: "loteries", nom: "Loteries", titol: "LOTERIES", primer: true },
   // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
+  // 04.12.2026: el tauler de la Diputació de Girona, després dels taulers d'anuncis.
+  { id: "diputacio", nom: "Diputació", titol: "TAULER DE LA DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
   { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
+  // 04.12.2026: el Tauler Edictal Únic (notificacions del BOE), després del BOE.
+  { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
+  { id: "senat", nom: "Senat", titol: "SENAT", abans: /^GENERALITAT/i },
+  // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
+  { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT", despres: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
+  // 04.12.2026: contractes de l'Estat (Plataforma de Contractació del Sector Públic), al final de la redacció.
+  { id: "placsp", nom: "Contractació Estat", titol: "CONTRACTACIÓ DE L'ESTAT", abans: /^CONTRACTACI/i },
 ];
 
 async function carregaResum(dia) {
@@ -1042,6 +1056,79 @@ async function carregaDOUE(dia, darrer) {
 }
 
 // -----------------------------------------------------------------------------
+// BUTLLETINS I TAULERS NOUS (04.12.2026): TEU, Senat, contractació de l'Estat (PLACSP),
+// tauler de la Diputació de Girona i tauler de la Generalitat. Dades: dades/<id>.json
+// (workflow butlletins.yml). Igual que el DOUE: una fitxa per administració (l'Ajuntament,
+// amb l'escut o els grius; el municipi, amb l'escut; el Consell Comarcal, el Consorci de les
+// Gavarres, la Diputació i la Generalitat, a part), les novetats a la vista i la resta a «Anteriors».
+// Als taulers de la Diputació i de la Generalitat (perMunicipi), tot és d'aquella administració:
+// les fitxes són dels municipis que s'hi esmenten.
+// -----------------------------------------------------------------------------
+const BUTLLETINS = [
+  { id: "teu", font: "Tauler Edictal Únic, suplement de notificacions del BOE",
+    buit: "Cap notificació dels cinc municipis ni de les seves administracions al TEU." },
+  { id: "senat", font: "Senat (dades obertes: iniciatives, preguntes i interpel·lacions)",
+    buit: "Cap iniciativa del Senat no esmenta els cinc municipis." },
+  { id: "diputacio", font: "tauler d'anuncis de la Diputació de Girona (e-Tauler)", perMunicipi: true,
+    buit: "Cap anunci de la Diputació no esmenta els cinc municipis." },
+  { id: "etauler", font: "tauler d'anuncis de la Generalitat de Catalunya (e-Tauler)", perMunicipi: true,
+    buit: "Cap anunci de la Generalitat no esmenta els cinc municipis." },
+  { id: "placsp", font: "Plataforma de Contractació del Sector Públic (Estat)",
+    buit: "Cap contracte de l'Estat als cinc municipis." },
+];
+const MUNS_BUT = ["17022", "17902", "17057", "17901", "17205"];
+const ORDRE_BUT = [...MUNS_BUT.flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres", "diputacio", "generalitat"];
+const nomFitxaBut = k => k.startsWith("aj-") ? nomAdmin(NOMS_MUN[k.slice(3)]) :
+  k === "diputacio" ? "Diputació de Girona" : k === "generalitat" ? "Generalitat de Catalunya" : nomFitxaEns(k);
+// Fitxes on va un element.
+function fitxesBut(x, perMunicipi) {
+  const muns = (x.municipis || []).filter(c => MUNS_BUT.includes(c));
+  const org = codiPerText((x.titol || "") + " " + (x.ens || ""));
+  if (perMunicipi) return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
+  const t = x.tipusEns;
+  if (t === "ajuntament") { const c = codiPerNom(x.ens); return MUNS_BUT.includes(c) ? ["aj-" + c] : muns; }
+  if (t === "ccbe" || t === "gavarres" || t === "diputacio" || t === "generalitat") return [t];
+  return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
+}
+async function carregaButlleti(cfg, dia, darrer) {
+  const el = document.getElementById(cfg.id);
+  if (!el) return;
+  let d;
+  try { d = await obtenir(`dades/${cfg.id}.json`); }
+  catch (e) { senseDades([cfg.id], "Encara no hi ha cap revisió desada."); return; }
+  const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
+  const setmana = new Date(Date.parse(dia) - 7 * 864e5).toISOString().slice(0, 10);
+  const esNou = x => x.data === dia || (x.trobat === dia && (x.data || "") >= setmana);
+  const item = x => `<div class="item">${x.data ? `<b>${diaPunts(x.data)}</b> — ` : ""}` +
+    `${esc(x.tipus || "")}${x.ref ? " · " + esc(x.ref) : ""}<br>` +
+    `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titol)}</a>` +
+    (!cfg.perMunicipi && x.ens ? `<br>Publica: ${esc(x.ens)}` : "") + `</div>`;
+  let totalNous = 0;
+  const html = ORDRE_BUT.map(k => {
+    const seus = items.filter(x => fitxesBut(x, cfg.perMunicipi).includes(k));
+    if (!seus.length) return "";
+    const nous = seus.filter(esNou), vells = seus.filter(x => !esNou(x));
+    totalNous += nous.length;
+    const nom = nomFitxaBut(k);
+    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(k.replace(/^aj-/, ""), nom)}<b>${esc(nom)}</b></span>` +
+      `<span>${nous.length ? `<span class="tdg-boleta-avui"></span>${nous.length} ${nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
+      ` · ${seus.length} en total</span></div>` +
+      nous.map(item).join("") +
+      (vells.length ? `<details class="anteriors"><summary>Anteriors (${vells.length})</summary>${vells.map(item).join("")}</details>` : "") +
+      `</div>`;
+  }).join("");
+  el.querySelectorAll(".targeta, p.buit, p.font, .fitxes-avisos").forEach(n => n.remove());
+  const caixa = document.createElement("div");
+  caixa.className = "fitxes-avisos";
+  caixa.innerHTML = (d.generat ? `<p class="font">Revisat el ${esc(quan(d.generat))} · Font: ${esc(cfg.font)}</p>` : "") +
+    (d.avisos || []).map(a => `<p class="buit">${esc(a)}</p>`).join("") +
+    `<p class="pista-plega">${totalNous ? `${totalNous} ${totalNous === 1 ? "novetat" : "novetats"} d'aquest dia. La resta, a «Anteriors».` :
+      html ? "Cap novetat aquest dia. La resta, a «Anteriors»." : esc(cfg.buit)}</p>` + html;
+  el.appendChild(caixa);
+  if (typeof normalitzaDates === "function") normalitzaDates(caixa);
+}
+
+// -----------------------------------------------------------------------------
 // ACTES DEL PLE DEL CONSELL COMARCAL dins de l'apartat 3 (Espai web de les
 // administracions), just després de les notícies del Consell Comarcal. El
 // resum i les actes arriben per separat: s'afegeixen quan hi ha totes dues coses.
@@ -1128,7 +1215,7 @@ async function inicia() {
 
   if (!dies.length) {
     document.getElementById("sub").textContent = "Encara no hi ha dades publicades.";
-    senseDades(["doue", "congres", "parlament", "loteries"], "");
+    senseDades(["doue", "congres", "parlament", "loteries", ...BUTLLETINS.map(b => b.id)], "");
     document.getElementById("resum").innerHTML = "";
     return;
   }
@@ -1146,6 +1233,7 @@ async function inicia() {
   carregaJSON(dia, "parlament.json", ["parlament"]);
   carregaJSON(dia, "loteries.json", ["loteries"]);
   carregaDOUE(dia, dia === dies[0]);
+  BUTLLETINS.forEach(cfg => carregaButlleti(cfg, dia, dia === dies[0]));
 }
 // -----------------------------------------------------------------------------
 // PLENS (24.11.2026): l'eina és a plens/ (La TdG plens). Aquí només: l'avís de ple

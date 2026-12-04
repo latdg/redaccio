@@ -290,6 +290,9 @@ header{padding-bottom:0}
 
 /* 04.12.2026: l'emblema de l'Ajuntament de la Bisbal és apaïsat: més ample que els escuts */
 img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.resum .cos .grup-nov img.escut-mun.escut-ajunt{max-width:96px}
+
+/* 04.12.2026: escut davant del municipi a les taules (atur i afiliació) */
+.mun-escut{display:inline-flex;align-items:center;gap:8px}.mun-escut img{height:24px;width:auto;flex:none}
 </style>
 <link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
@@ -440,14 +443,20 @@ async function carregaDiari() {
     seccio("📉 Atur i afiliació",
       ambAfiliacio
         ? taula(["Municipi", `Atur (${mesAtur})`, "Variació", `Afiliats (${mesAfil})`, "Variació", "Homes", "Dones"],
-            b.atur.municipis.map(m => [m.nom, num(m.valor), vari(m.variacio), num(m.afiliats), vari(m.variacioAfiliats), num(m.homes), num(m.dones)]))
+            b.atur.municipis.map(m => [munAmbEscut(m.nom), num(m.valor), vari(m.variacio), num(m.afiliats), vari(m.variacioAfiliats), num(m.homes), num(m.dones)]))
         : taula(["Municipi", `Atur (${mesAtur})`, "Variació"],
-            b.atur.municipis.map(m => [m.nom, num(m.valor), vari(m.variacio)])),
+            b.atur.municipis.map(m => [munAmbEscut(m.nom), num(m.valor), vari(m.variacio)])),
       "atur, Observatori del Treball i Model Productiu (Generalitat de Catalunya); afiliació a la Seguretat Social, Idescat");
   }
 
 
   if (h) posa("atur", h[0], h[1], h[2], ACTUALITZAT); else posa("atur", "", null);
+}
+// 04.12.2026: a la taula d'atur i afiliació, l'escut de cada municipi davant del nom (i el nom amb majúscula).
+function munAmbEscut(nom) {
+  const codi = codiPerNom(nom), f = codi && FITXER_ESCUT[codi];
+  const n = String(nom || "").replace(/^./, c => c.toUpperCase());
+  return { html: `<span class="mun-escut">${f ? `<img src="escuts/${f}" alt="" onerror="this.remove()">` : ""}${esc(n)}</span>` };
 }
 
 // --- Edat dels edificis ---

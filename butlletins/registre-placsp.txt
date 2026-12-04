@@ -1,3 +1,3 @@
-=== placsp (04.12.2026 12.30) ===
-PLACSP: 1 pàgines, 183 entrades, 0 dels nostres (marca 2026-12-03T23:30:38 → 2026-11-30T19:07:41)
+=== placsp (04.12.2026 20.54) ===
+PLACSP: 1 pàgines, 183 entrades, 0 dels nostres (marca 2026-11-30T19:07:41 → 2026-11-30T19:07:41)
 Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: cap

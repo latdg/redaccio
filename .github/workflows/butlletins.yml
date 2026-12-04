@@ -3,12 +3,12 @@
 # Diputació de Girona i tauler de la Generalitat (e-Tauler). Cada font desa
 # dades/<font>.json (butlletins/butlletins.py). Si una font falla, les altres continuen.
 # Cada font corre en paral·lel i desa el seu fitxer i el seu registre (butlletins/registre-<font>.txt).
-# Els dies feiners a les 8.47 i a les 15.47 (hora d'hivern); també a mà.
+# Cada tres hores, de les 6.47 a les 21.47 (hora d'hivern); també a mà.
 name: Butlletins (redacció)
 
 on:
   schedule:
-    - cron: "47 7,14 * * 1-6"
+    - cron: "47 5-20/3 * * *"
   push:
     branches: [main]
     paths: ["butlletins/butlletins.py", ".github/workflows/butlletins.yml"]

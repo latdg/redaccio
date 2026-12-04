@@ -1103,7 +1103,7 @@ function afegeixActesAlResum() {
 // -----------------------------------------------------------------------------
 // 27.10.2026: capçalera plegable amb l'escut i el nom del municipi.
 // 27.10.2026: tamb\u00e9 l'isotip (el logotip sense text) del Consell Comarcal i del Consorci de les Gavarres.
-const FITXER_ESCUT = { "17022": "17022-petit.png", "17057": "17057-petit.png", "17902": "17902-petit.png", "17901": "17901.png", "17205": "17205-petit.png", "ccbe": "ccbe.png", "gavarres": "gavarres.png" };
+const FITXER_ESCUT = { "17022": "17022-petit.png", "17057": "17057-petit.png", "17902": "17902-petit.png", "17901": "17901.png", "17205": "17205-petit.png", "ccbe": "ccbe.png", "gavarres": "gavarres.png", "generalitat": "generalitat.png" };   // 04.12.2026: Generalitat (DOUE)
 const codiPerNom = nom => {
   const t = String(nom || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return t.includes("consell comarcal") ? "ccbe" : t.includes("gavarres") ? "gavarres" :

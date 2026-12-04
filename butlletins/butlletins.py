@@ -85,6 +85,7 @@ def net(t):
     return re.sub(r"\s+", " ", htmlmod.unescape(t)).strip()
 
 
+DIAGNOSI = {}
 SESSIO = requests.Session()
 SESSIO.headers.update(H)
 
@@ -171,11 +172,41 @@ def teu(avisos):
                         recorre(v, avant)
             if arrel is not None:
                 recorre(arrel, [])
+                if not anuncis and not DIAGNOSI.get("teu-api"):
+                    DIAGNOSI["teu-api"] = True
+                    noms = []
+
+                    def noms_seccio(n, prof=0):
+                        if isinstance(n, dict):
+                            if isinstance(n.get("nombre"), str):
+                                noms.append(("  " * min(prof, 8)) + n["nombre"] + (f" [{n.get('codigo')}]" if n.get("codigo") else ""))
+                            for k, v in n.items():
+                                if k != "item":
+                                    noms_seccio(v, prof + 1)
+                        elif isinstance(n, list):
+                            for v in n:
+                                noms_seccio(v, prof)
+                    noms_seccio(arrel)
+                    print("  DIAGNOSI API: seccions i departaments (primers 40):")
+                    for n in noms[:40]:
+                        print("    " + n)
         if not anuncis:
             # Si l'API no porta el suplement, l'índex del dia en HTML.
-            r2 = get(f"https://www.boe.es/boe_n/dias/{dia:%Y/%m/%d}/")
-            if r2 is not None:
+            for adreca in (f"https://www.boe.es/boe_n/dias/{dia:%Y/%m/%d}/index.php",
+                           f"https://www.boe.es/boe_n/dias/{dia:%Y/%m/%d}/"):
+                r2 = get(adreca, intents=1)
+                if r2 is None:
+                    continue
                 anuncis = teu_html(r2.text)
+                if not anuncis and not DIAGNOSI.get("teu"):
+                    DIAGNOSI["teu"] = True
+                    hrefs = re.findall(r'href="([^"]+)"', r2.text)
+                    print(f"  DIAGNOSI {adreca}: {len(r2.text)} B, {len(hrefs)} enllaços. Mostra:")
+                    for h in [h for h in hrefs if "boe_n" in h or "N-" in h or "notific" in h.lower()][:25]:
+                        print("    " + h)
+                    print("    TEXT: " + net(r2.text)[:1500])
+                if anuncis:
+                    break
         if r is None and not anuncis:
             avisos.append(f"El BOE no ha respost ({dia:%d.%m.%Y}).")
             continue

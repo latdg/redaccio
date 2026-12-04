@@ -244,7 +244,6 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
   <section id="diputacio"><h2>Tauler de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
   <section id="doue"><h2>Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
-  <section id="senat"><h2>Senat</h2><p class="buit">Carregant…</p></section>
   <section id="etauler"><h2>Tauler de la Generalitat</h2><p class="buit">Carregant…</p></section>
   <section id="placsp"><h2>Contractació de l'Estat</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
@@ -464,7 +463,6 @@ const BLOCS_PROPIS = [
   // 04.12.2026: el Tauler Edictal Únic (notificacions del BOE), després del BOE.
   { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
-  { id: "senat", nom: "Senat", titol: "SENAT", abans: /^GENERALITAT/i },
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
   { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT", despres: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
@@ -1068,8 +1066,6 @@ async function carregaDOUE(dia, darrer) {
 const BUTLLETINS = [
   { id: "teu", font: "Tauler Edictal Únic, suplement de notificacions del BOE",
     buit: "Cap notificació dels cinc municipis ni de les seves administracions al TEU." },
-  { id: "senat", font: "Senat (dades obertes: iniciatives, preguntes i interpel·lacions)",
-    buit: "Cap iniciativa del Senat no esmenta els cinc municipis." },
   { id: "diputacio", font: "tauler d'anuncis de la Diputació de Girona (e-Tauler)", perMunicipi: true,
     buit: "Cap anunci de la Diputació no esmenta els cinc municipis." },
   { id: "etauler", font: "tauler d'anuncis de la Generalitat de Catalunya (e-Tauler)", perMunicipi: true,

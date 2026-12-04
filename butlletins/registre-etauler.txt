@@ -1,4 +1,4 @@
-=== etauler (04.12.2026 12.02) ===
+=== etauler (04.12.2026 12.06) ===
   TROBAT 662338: [] — Notificació de la Resolució de l’expedient SOC079/26/000035 del Programa Orienta 2026 (Con
 Generalitat de Catalunya: 800 anuncis revisats, 1 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/etauler.json: 1 elements (1 trobats ara). Avisos: cap

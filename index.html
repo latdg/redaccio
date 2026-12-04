@@ -202,6 +202,9 @@ section.sobre h2.seguent{margin-top:24px;padding-top:20px;border-top:1px solid v
 .ple-directe{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--targeta);border:1px solid var(--linia);border-left:4px solid #e53935;border-radius:12px;padding:10px 14px;margin:18px 0 6px}
 .ple-directe b{color:#e53935}
 .ple-directe a{font-size:.88rem;padding:4px 14px;border:1px solid var(--accent);border-radius:999px;text-decoration:none;white-space:nowrap}
+
+/* 04.12.2026: l'emblema de l'Ajuntament de la Bisbal és apaïsat: més ample que els escuts */
+img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.resum .cos .grup-nov img.escut-mun.escut-ajunt{max-width:96px}
 </style>
 <link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
@@ -736,7 +739,7 @@ function marcaGrup(nom, tipusPremsa) {
   const l = LOGOS_MITJANS.find(([rx]) => rx.test(t));
   // El logotip ja porta el nom del mitjà: si no es carrega, surt el nom escrit.
   if (l) return `<img class="logo-mitja" src="mitjans/${l[1]}" alt="${esc(nom)}" onerror="this.outerHTML='<b>${esc(nom).replace(/'/g, "&#39;")}</b>'">`;
-  return escutPetit(codiPerNom(nom)) + `<b>${esc(nom)}</b>`;
+  return escutPetit(codiPerNom(nom), nom) + `<b>${esc(nom)}</b>`;
 }
 function plegaNovetats(sec) {
   const cos = sec.querySelector(".cos");
@@ -901,7 +904,7 @@ function pintaFitxes(caixa, avui, nous, hist, notes) {
   const html = llista.map(g => {
     totalNous += g.nous.length;
     const total = g.nous.length + g.vells.length;
-    return `<div class="grup-nov${g.nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(g.codi)}<b>${esc(g.nom)}</b></span>` +
+    return `<div class="grup-nov${g.nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(g.codi, g.nom)}<b>${esc(g.nom)}</b></span>` +
       `<span>${g.nous.length ? `<span class="tdg-boleta-avui"></span>${g.nous.length} ${g.nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
       ` · ${total} en total</span></div>` +
       g.nous.map(x => `<div class="item">${x.html}</div>`).join("") +
@@ -996,7 +999,7 @@ async function carregaDOUE(dia, darrer) {
     if (!seus.length) return "";
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
-    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi)}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
+    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi, nomFitxaDOUE(codi))}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
       `<span>${nous.length ? `<span class="tdg-boleta-avui"></span>${nous.length} ${nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
       ` · ${seus.length} en total</span></div>` +
       nous.map(x => item(x, true)).join("") +
@@ -1082,7 +1085,11 @@ const codiPerNom = nom => {
   return t.includes("consell comarcal") ? "ccbe" : t.includes("gavarres") ? "gavarres" :
     t.includes("bisbal") ? "17022" : t.includes("corca") ? "17057" : t.includes("forallac") ? "17902" : t.includes("cruilles") ? "17901" : t.includes("ullastret") ? "17205" : null;
 };
-const escutPetit = codi => codi && FITXER_ESCUT[codi] ? `<img class="escut-mun" src="escuts/${FITXER_ESCUT[codi]}" alt="">` : "";
+// 04.12.2026: on hi diu «Ajuntament de la Bisbal d'Empordà», l'emblema del consistori (els dos
+// grius); on només surt el municipi, l'escut de la ciutat.
+const escutPetit = (codi, nom) => codi === "17022" && /^ajuntament/i.test(String(nom || "")) ?
+  `<img class="escut-mun escut-ajunt" src="escuts/17022-ajuntament.png" alt="">` :
+  codi && FITXER_ESCUT[codi] ? `<img class="escut-mun" src="escuts/${FITXER_ESCUT[codi]}" alt="">` : "";
 
 const NOMS_MUN = { "17022": "la Bisbal d'Empordà", "17057": "Corçà", "17902": "Forallac", "17901": "Cruïlles, Monells i Sant Sadurní de l'Heura", "17205": "Ullastret" };
 

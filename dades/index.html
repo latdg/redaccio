@@ -287,6 +287,9 @@ header{padding-bottom:0}
 .amp .xifres{grid-template-columns:none}
 .amp .xifra{background:none;border:0;border-radius:0;padding:0}
 #creditsEscuts{margin:0}
+
+/* 04.12.2026: l'emblema de l'Ajuntament de la Bisbal és apaïsat: més ample que els escuts */
+img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.resum .cos .grup-nov img.escut-mun.escut-ajunt{max-width:96px}
 </style>
 <link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
@@ -1672,10 +1675,14 @@ function activaEns(arrel, pinta) {
     try { pinta(d.dataset.ens, caixa); } catch (err) { console.error(err); caixa.innerHTML = '<p class="buit">No s\'han pogut mostrar les dades.</p>'; }
   }));
 }
-const escutPetit = codi => codi && FITXER_ESCUT[codi] ? `<img class="escut-mun" src="escuts/${FITXER_ESCUT[codi]}" alt="">` : "";
+// 04.12.2026: on hi diu «Ajuntament de la Bisbal d'Empordà», l'emblema del consistori (els dos
+// grius); on només surt el municipi, l'escut de la ciutat.
+const escutPetit = (codi, nom) => codi === "17022" && /^ajuntament/i.test(String(nom || "")) ?
+  `<img class="escut-mun escut-ajunt" src="escuts/17022-ajuntament.png" alt="">` :
+  codi && FITXER_ESCUT[codi] ? `<img class="escut-mun" src="escuts/${FITXER_ESCUT[codi]}" alt="">` : "";
 // 27.10.2026: darrere de l'escut, el nom comença sempre amb majúscula («La Bisbal d'Empordà»).
 const capPlegable = (nom, codi, detall) =>
-  `<summary>${escutPetit(codi)}<h3>${esc(String(nom || "").replace(/^./, c => c.toUpperCase()))}</h3>${detall ? `<span class="resum-mun">${detall}</span>` : ""}</summary>`;
+  `<summary>${escutPetit(codi, nom)}<h3>${esc(String(nom || "").replace(/^./, c => c.toUpperCase()))}</h3>${detall ? `<span class="resum-mun">${detall}</span>` : ""}</summary>`;
 const PISTA_PLEGA = '<p class="pista-plega">Clica el nom d\'un municipi per veure\'n el detall.</p>';
 
 function fitxaMunicipi(m) {

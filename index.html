@@ -832,7 +832,23 @@ function nomFitxaEns(codi) {
 function codiElement(text, capcalera) {
   const net = String(text || "").replace(/<[^>]+>/g, " ");
   const cita = net.match(/Cita:\s*([^\n]{1,120})/);
-  return (cita && codiPerNom(cita[1])) || codiPerNom(capcalera) || codiPerNom(net.slice(0, 300));
+  return (cita && codiPerNom(cita[1])) || codiPerNom(capcalera) || codiPerText(net.slice(0, 300));
+}
+// 04.12.2026: en un text lliure mana el primer ens que s'hi esmenta, i «les Gavarres» soles són el
+// massís, no el Consorci (abans «esmenta la Bisbal d'Empordà, les Gavarres» anava al Consorci).
+function codiPerText(text) {
+  const t = String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ens = [["ccbe", /consell comarcal/], ["gavarres", /consorci de les gavarres/], ["17022", /bisbal/], ["17057", /corca/],
+    ["17902", /forallac/], ["17901", /cruilles/], ["17205", /ullastret/]];
+  let millor = null, pos = Infinity;
+  ens.forEach(([codi, re]) => { const m = re.exec(t); if (m && m.index < pos) { pos = m.index; millor = codi; } });
+  return millor;
+}
+// Si l'element és de l'Ajuntament de la Bisbal: la «Cita» del BOE o el principi del text (qui el publica).
+function esDeLAjuntamentBisbal(text) {
+  const net = String(text || "").replace(/<[^>]+>/g, " ").replace(/&#39;|&rsquo;/g, "'");
+  const cita = net.match(/Cita:\s*([^\n]{1,120})/);
+  return /(ajuntament|ayuntamiento)\s+de\s+la\s+bisbal/i.test(cita ? cita[1] : net.slice(0, 160));
 }
 // Elements d'un apartat del resum (BOE, Generalitat, DOGC, BOP): els que comencen amb • o ▪.
 // La resta de línies (avui no hi ha DOGC, s'han revisat tants anuncis...) són notes.
@@ -884,7 +900,7 @@ function pintaFitxes(caixa, avui, nous, hist, notes) {
     const codi = codiElement(x.primera || x.html, x.cap);
     // 04.12.2026: el que és de l'Ajuntament de la Bisbal va a la seva fitxa (emblema dels grius);
     // la resta de la Bisbal, a «La Bisbal d'Empordà» (escut de la ciutat).
-    const ajunt = codi === "17022" && /(ajuntament|ayuntamiento)\s+de\s+la\s+bisbal/i.test(String(x.primera || x.html).replace(/<[^>]+>/g, " ") + " " + (x.cap || ""));
+    const ajunt = codi === "17022" && esDeLAjuntamentBisbal(x.primera || x.html);
     const nom = ajunt ? "Ajuntament de la Bisbal d'Empordà" : codi ? nomFitxaEns(codi) : (x.cap && !/^[🏛🍀]/u.test(x.cap) && x.cap.length < 60 ? x.cap : "Altres");
     const g = grups[nom] = grups[nom] || { nom, codi, nous: [], vells: [] };
     (nou ? g.nous : g.vells).push(x);

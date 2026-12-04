@@ -244,26 +244,32 @@ def teu(avisos):
 
 
 def teu_html(text):
-    """Índex del dia del TEU en HTML: cada enllaç a un BOE-N amb els encapçalaments de damunt."""
-    anuncis, encap = [], {}
-    for m in re.finditer(r"<h([2-5])[^>]*>(.*?)</h\1>|<a\b[^>]*href=\"([^\"]*BOE-N-\d{4}-\d+[^\"]*)\"[^>]*>(.*?)</a>|<p\b[^>]*>(.*?)</p>", text, re.S | re.I):
+    """Índex de notificacions del dia (index.php?l=N): cada anunci (li.dispo) amb el seu text
+    sencer i els encapçalaments de damunt (àmbit › província › ens)."""
+    anuncis, encap, vistos = [], {}, set()
+    for m in re.finditer(r"<h([2-6])\b[^>]*>(.*?)</h\1>|<li\b[^>]*class=\"[^\"]*dispo[^\"]*\"[^>]*>(.*?)</li>\s*(?=<li\b[^>]*dispo|</ul>)",
+                         text, re.S | re.I):
         if m.group(1):
             nivell = int(m.group(1))
             encap = {k: v for k, v in encap.items() if k < nivell}
             encap[nivell] = net(m.group(2))
-        elif m.group(3):
-            ident = re.search(r"BOE-N-\d{4}-\d+", m.group(3)).group(0)
-            if any(a[0] == ident for a in anuncis):
-                continue
-            titol = net(m.group(4))
-            if len(titol) < 15 and anuncis and anuncis[-1][0] is None:
-                titol = anuncis.pop()[1]
-            anuncis.append((ident, titol, [encap[k] for k in sorted(encap)], "https://www.boe.es" + m.group(3) if m.group(3).startswith("/") else m.group(3)))
-        elif m.group(5):
-            t = net(m.group(5))
-            if len(t) > 30:
-                anuncis.append((None, t, [], ""))
-    return [a for a in anuncis if a[0]]
+            continue
+        bloc = m.group(3)
+        mi = re.search(r"BOE-N-\d{4}-\d+", bloc)
+        if not mi or mi.group(0) in vistos:
+            continue
+        ident = mi.group(0)
+        vistos.add(ident)
+        p = re.search(r"<p\b[^>]*>(.*?)</p>", bloc, re.S | re.I)
+        titol = net(p.group(1)) if p else net(re.sub(r"<a\b.*?</a>", " ", bloc, flags=re.S))
+        href = re.search(r'href="([^"]*' + ident + r'[^"]*)"', bloc)
+        url = f"https://www.boe.es/diario_boe/txt.php?id={ident}"
+        if href:
+            h = htmlmod.unescape(href.group(1))
+            url = h if h.startswith("http") else "https://www.boe.es/" + re.sub(r"^(\.\./|/)+", "", h)
+        avant = [encap[k] for k in sorted(encap) if not re.match(r"Bolet[íi]n Oficial del Estado|Notificaciones$", encap[k], re.I)]
+        anuncis.append((ident, titol or ident, avant, url))
+    return anuncis
 
 
 NOMS = {"17022": "la Bisbal d'Empordà", "17902": "Forallac", "17057": "Corçà",

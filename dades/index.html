@@ -995,6 +995,9 @@ async function contractacioAny(sec) {
   if (font) font.textContent = "Actualitzat el " + quan(d.generat);
 
   const totes = d.items.map(x => Object.assign({}, x, { dataObj: llegeixData(dataCa(x.data)) }));
+  // 04.12.2026: els contractes de l'Ajuntament de la Bisbal, en una fitxa pròpia (emblema dels grius);
+  // els d'altres administracions a la Bisbal, a «La Bisbal d'Empordà» (escut de la ciutat).
+  totes.forEach(x => { if (codiPerNom(x.municipi) === "17022" && /^(ajuntament|ayuntamiento) de la bisbal/i.test(x.organ || "")) x.municipi = "Ajuntament de la Bisbal d'Empordà"; });
   const ESTAT = { mun: "", organ: "", vista: "recents", text: "", limit: 60 };
   const perMun = {};
   totes.forEach(x => { const m = perMun[x.municipi] || (perMun[x.municipi] = { total: 0, n: 0 }); m.total += x.import || 0; m.n++; });
@@ -1013,7 +1016,7 @@ async function contractacioAny(sec) {
   const cos = sec.querySelector(".cos");
   const ordreEns = Object.keys(perMun).sort((a, b) => rangEns(a) - rangEns(b) || perMun[b].n - perMun[a].n);
   cos.innerHTML = `<p style="margin:4px 0 0">Aquest any, <b>${totes.length}</b> contractes per valor de <b>${eurosCurt(totalAny)}</b>.</p>` + PISTA_PLEGA +
-    ordreEns.map(m => fitxaPlegadaEns(m, `${perMun[m].n} contractes · ${eurosCurt(perMun[m].total)}`, false)).join("") +
+    ordreEns.map(m => fitxaPlegadaEns(m, `${perMun[m].n} contractes · ${eurosCurt(perMun[m].total)}`, /^ajuntament/i.test(m))).join("") +
     `<p class="sv-nota">Font: Plataforma de Serveis de Contractació Pública (dades obertes de la Generalitat). Anuncis, adjudicacions, formalitzacions i contractes menors publicats des de l'1 de gener.` +
     (d.complet === false ? " Atenció: a la darrera actualització alguna consulta va fallar i pot faltar algun contracte." : "") + `</p>`;
   activaEns(cos, (mun, caixa) => contractesEns(mun, caixa));

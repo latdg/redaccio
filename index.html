@@ -882,7 +882,10 @@ function pintaFitxes(caixa, avui, nous, hist, notes) {
   const grups = {};
   const posa = (x, nou) => {
     const codi = codiElement(x.primera || x.html, x.cap);
-    const nom = codi ? nomFitxaEns(codi) : (x.cap && !/^[🏛🍀]/u.test(x.cap) && x.cap.length < 60 ? x.cap : "Altres");
+    // 04.12.2026: el que és de l'Ajuntament de la Bisbal va a la seva fitxa (emblema dels grius);
+    // la resta de la Bisbal, a «La Bisbal d'Empordà» (escut de la ciutat).
+    const ajunt = codi === "17022" && /(ajuntament|ayuntamiento)\s+de\s+la\s+bisbal/i.test(String(x.primera || x.html).replace(/<[^>]+>/g, " ") + " " + (x.cap || ""));
+    const nom = ajunt ? "Ajuntament de la Bisbal d'Empordà" : codi ? nomFitxaEns(codi) : (x.cap && !/^[🏛🍀]/u.test(x.cap) && x.cap.length < 60 ? x.cap : "Altres");
     const g = grups[nom] = grups[nom] || { nom, codi, nous: [], vells: [] };
     (nou ? g.nous : g.vells).push(x);
   };

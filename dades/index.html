@@ -997,6 +997,20 @@ async function contractacioAny(sec) {
   let d;
   try { d = await obtenir("dades/contractacio-any.json"); } catch (e) { return; }
   if (!d || !Array.isArray(d.items) || !d.items.length) return;
+  // 04.12.2026: amb els contractes de l'Estat (Plataforma de Contractació del Sector Públic),
+  // que desa el workflow butlletins.yml a dades/placsp.json.
+  try {
+    const e = await obtenir("dades/placsp.json");
+    const any = String(d.any || new Date().getFullYear());
+    const estat = (e.items || []).filter(x => String(x.data || "").startsWith(any)).map(x => {
+      const org = x.tipusEns === "ccbe" ? "Consell Comarcal del Baix Empordà" : x.tipusEns === "gavarres" ? "Consorci de les Gavarres" : "";
+      const mun = org || NOMS_LLARGS_MUN[(x.municipis || [])[0]] || "";
+      return mun ? { municipi: mun, ambit: org ? "organisme" : "municipi", organ: x.ens || "Administració General de l'Estat",
+        titol: x.titol, fase: x.fase || "", tipus: "Contractació de l'Estat", procediment: "", adjudicatari: "",
+        data: x.data, import: typeof x.import === "number" ? x.import : 0, tipusImport: "", link: x.url } : null;
+    }).filter(Boolean);
+    if (estat.length) d = Object.assign({}, d, { items: d.items.concat(estat), ambEstat: true });
+  } catch (e) { /* sense dades de l'Estat: només la Generalitat */ }
 
   const h2 = sec.querySelector("h2");
   if (h2) h2.textContent = h2.textContent.replace(/\(.*\)\s*$/, "").trim() + " (" + d.any + ")";
@@ -1028,7 +1042,9 @@ async function contractacioAny(sec) {
   const ordreEns = Object.keys(perMun).sort((a, b) => rangEns(a) - rangEns(b) || perMun[b].n - perMun[a].n);
   cos.innerHTML = `<p style="margin:4px 0 0">Aquest any, <b>${totes.length}</b> contractes per valor de <b>${eurosCurt(totalAny)}</b>.</p>` + PISTA_PLEGA +
     ordreEns.map(m => fitxaPlegadaEns(m, `${perMun[m].n} contractes · ${eurosCurt(perMun[m].total)}`, /^ajuntament/i.test(m))).join("") +
-    `<p class="sv-nota">Font: Plataforma de Serveis de Contractació Pública (dades obertes de la Generalitat). Anuncis, adjudicacions, formalitzacions i contractes menors publicats des de l'1 de gener.` +
+    `<p class="sv-nota">Font: Plataforma de Serveis de Contractació Pública (dades obertes de la Generalitat)` +
+    (d.ambEstat ? " i Plataforma de Contractació del Sector Públic (Estat)" : "") +
+    `. Anuncis, adjudicacions, formalitzacions i contractes menors publicats des de l'1 de gener.` +
     (d.complet === false ? " Atenció: a la darrera actualització alguna consulta va fallar i pot faltar algun contracte." : "") + `</p>`;
   activaEns(cos, (mun, caixa) => contractesEns(mun, caixa));
 

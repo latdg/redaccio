@@ -245,7 +245,6 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
   <section id="doue"><h2>Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
   <section id="etauler"><h2>Tauler de la Generalitat</h2><p class="buit">Carregant…</p></section>
-  <section id="placsp"><h2>Contractació de l'Estat</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
   <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
@@ -466,8 +465,6 @@ const BLOCS_PROPIS = [
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
   { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT", despres: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
-  // 04.12.2026: contractes de l'Estat (Plataforma de Contractació del Sector Públic), al final de la redacció.
-  { id: "placsp", nom: "Contractació Estat", titol: "CONTRACTACIÓ DE L'ESTAT", abans: /^CONTRACTACI/i },
 ];
 
 async function carregaResum(dia) {
@@ -1070,8 +1067,6 @@ const BUTLLETINS = [
     buit: "Cap anunci de la Diputació no esmenta els cinc municipis." },
   { id: "etauler", font: "tauler d'anuncis de la Generalitat de Catalunya (e-Tauler)", perMunicipi: true,
     buit: "Cap anunci de la Generalitat no esmenta els cinc municipis." },
-  { id: "placsp", font: "Plataforma de Contractació del Sector Públic (Estat)",
-    buit: "Cap contracte de l'Estat als cinc municipis." },
 ];
 const MUNS_BUT = ["17022", "17902", "17057", "17901", "17205"];
 const ORDRE_BUT = [...MUNS_BUT.flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres", "diputacio", "generalitat"];

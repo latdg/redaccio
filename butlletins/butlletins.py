@@ -233,7 +233,7 @@ def teu(avisos):
             if re.search(r"local", ambit, re.I) and mun_ens and not RX_CCBE.search(ens) \
                     and not RX_GAVARRES.search(ens) and not RX_AJUNT.search(ens):
                 ens = "Ajuntament de " + nom_mun(mun_ens[0])
-            ens = majuscules_a_frase(ens)
+            ens = majuscules_a_frase(re.sub(r"^(?:GIRONA|BARCELONA|TARRAGONA|LLEIDA)\s+", "", ens.strip(" .")))
             print(f"  TROBAT {ident}: {codis} · {ens} — {titol[:90]}")
             trobats.append(element("teu", ident, dia.isoformat(), titol, ens, codis,
                                    url or f"https://www.boe.es/diario_boe/txt.php?id={ident}",
@@ -358,6 +358,9 @@ def placsp(avisos):
             el = element("placsp", clau, actualitzat, titol, ens, codis, enllac,
                          tipus="Contracte" + (f" ({ESTATS.get(estat, estat)})" if estat else ""),
                          ref=(f"{float(imp):,.2f} €".replace(",", "X").replace(".", ",").replace("X", ".") if re.match(r"^[\d.]+$", imp) else ""))
+            # Per a la contractació de La TdG dades (amb la de la Generalitat).
+            el["fase"] = ESTATS.get(estat, estat).capitalize() if estat else ""
+            el["import"] = float(imp) if re.match(r"^[\d.]+$", imp) else None
             trobats.append(el)
         seguent = None
         for l in arrel.findall(A + "link"):

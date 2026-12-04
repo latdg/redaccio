@@ -28,6 +28,14 @@ ARA = dt.datetime.now(dt.timezone(dt.timedelta(hours=1)))
 AVUI = ARA.date()
 DIES = int(os.environ.get("BUTLLETINS_DIES", "4"))      # dies enrere que es revisen
 CONSERVA = 120                                          # dies que es guarden els elements
+LIMIT_TEMPS = time.time() + 21 * 60                     # cada font, com a molt 21 minuts
+
+
+def temps_esgotat(avisos, font):
+    if time.time() > LIMIT_TEMPS:
+        avisos.append(f"{font}: s'ha aturat per temps; la resta, a la propera revisió.")
+        return True
+    return False
 
 MUNICIPIS = [
     ("17022", re.compile(r"Bisbal\s+(?:d['’´]\s*|de\s+l['’´]\s*|del\s+)(?:Empord[àaá]|Ampurd[áa]n)", re.I)),
@@ -137,6 +145,8 @@ def teu(avisos):
         dia = AVUI - dt.timedelta(days=d)
         if dia.weekday() == 6:      # el BOE no surt els diumenges
             continue
+        if temps_esgotat(avisos, "TEU"):
+            break
         r = get(f"https://www.boe.es/datosabiertos/api/boe/sumario/{dia:%Y%m%d}", headers={"Accept": "application/json"})
         anuncis = []
         if r is not None:
@@ -237,7 +247,9 @@ def local(tag):
 def placsp(avisos):
     limit = (AVUI - dt.timedelta(days=DIES)).isoformat()
     url, pagines, entrades, trobats, vistos = PLACSP, 0, 0, [], set()
-    while url and pagines < 80:
+    while url and pagines < 40:
+        if temps_esgotat(avisos, "Contractació de l'Estat"):
+            break
         r = get(url)
         if r is None:
             avisos.append(f"La Plataforma de Contractació no ha respost (pàgina {pagines + 1}).")
@@ -309,6 +321,9 @@ def senat(avisos):
     trobats, total, respostes = [], 0, 0
     for legis in (16, 15):
         for tf, nom in TIPUS_SENAT.items():
+            if temps_esgotat(avisos, "Senat"):
+                break
+            print(f"  Senat: baixant tipoFich={tf} legis={legis}…")
             r = get(f"https://www.senado.es/web/ficopendataservlet?tipoFich={tf}&legis={legis}", intents=2)
             if r is None or len(r.content) < 200:
                 continue
@@ -358,6 +373,8 @@ def etauler_rss(font, ens_id, ens_nom, avisos, max_pagines=40):
     limit = (AVUI - dt.timedelta(days=max(DIES, 7))).isoformat()
     trobats, total, vistos = [], 0, set()
     for pagina in range(1, max_pagines + 1):
+        if temps_esgotat(avisos, ens_nom):
+            break
         r = get(f"https://tauler.seu-e.cat/api/rss?ens={ens_id}&locale=ca&page={pagina}")
         if r is None:
             if pagina == 1:

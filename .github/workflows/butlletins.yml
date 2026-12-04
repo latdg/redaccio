@@ -2,6 +2,7 @@
 # Tauler Edictal Únic (TEU), contractació de l'Estat (PLACSP), Senat, tauler de la
 # Diputació de Girona i tauler de la Generalitat (e-Tauler). Cada font desa
 # dades/<font>.json (butlletins/butlletins.py). Si una font falla, les altres continuen.
+# Cada font corre en paral·lel i desa el seu fitxer i el seu registre (butlletins/registre-<font>.txt).
 # Els dies feiners a les 8.47 i a les 15.47 (hora d'hivern); també a mà.
 name: Butlletins (redacció)
 
@@ -20,40 +21,43 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: butlletins
-  cancel-in-progress: false
-
 jobs:
-  butlletins:
+  font:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        font: [teu, senat, diputacio, etauler, placsp]
+    concurrency:
+      group: butlletins-${{ matrix.font }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Revisa les fonts
+      - name: Revisa la font
         env:
           # La primera vegada (en pujar el codi), quinze dies enrere.
           BUTLLETINS_DIES: ${{ github.event_name == 'push' && '15' || inputs.dies || '4' }}
         run: |
-          : > butlletins/registre.txt
-          for font in teu senat diputacio etauler placsp; do
-            echo "=== $font ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M')) ===" | tee -a butlletins/registre.txt
-            timeout 40m python butlletins/butlletins.py "$font" 2>&1 | tee -a butlletins/registre.txt || echo "  ($font ha fallat)" | tee -a butlletins/registre.txt
-          done
+          set -o pipefail
+          echo "=== ${{ matrix.font }} ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M')) ===" > butlletins/registre-${{ matrix.font }}.txt
+          timeout 25m python -u butlletins/butlletins.py "${{ matrix.font }}" 2>&1 | tee -a butlletins/registre-${{ matrix.font }}.txt || echo "  (ha fallat o s'ha aturat)" >> butlletins/registre-${{ matrix.font }}.txt
       - name: Desa
+        if: always()
         run: |
           git config user.name "La TdG (butlletins)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add butlletins/registre.txt dades/teu.json dades/placsp.json dades/senat.json dades/diputacio.json dades/etauler.json 2>/dev/null || true
+          git add butlletins/registre-${{ matrix.font }}.txt dades/${{ matrix.font }}.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
-          git commit -qm "Butlletins ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M'))"
-          for intent in 1 2 3 4 5 6; do
+          git commit -qm "Butlletins: ${{ matrix.font }} ($(TZ=Europe/Madrid date '+%d.%m.%Y %H.%M'))"
+          for intent in 1 2 3 4 5 6 7 8; do
             git push -q origin HEAD:main && exit 0
-            sleep $((intent * 10))
+            sleep $((intent * 7))
             git fetch -q origin main && git rebase -q origin/main || { git rebase --abort; exit 1; }
           done
           echo "No s'han pogut pujar els canvis"; exit 1

@@ -233,6 +233,7 @@ def teu(avisos):
             if re.search(r"local", ambit, re.I) and mun_ens and not RX_CCBE.search(ens) \
                     and not RX_GAVARRES.search(ens) and not RX_AJUNT.search(ens):
                 ens = "Ajuntament de " + nom_mun(mun_ens[0])
+            ens = majuscules_a_frase(ens)
             print(f"  TROBAT {ident}: {codis} · {ens} — {titol[:90]}")
             trobats.append(element("teu", ident, dia.isoformat(), titol, ens, codis,
                                    url or f"https://www.boe.es/diario_boe/txt.php?id={ident}",
@@ -243,33 +244,51 @@ def teu(avisos):
     return trobats
 
 
+RX_ENS_TEU = re.compile(r"((?:AYUNTAMIENTO|AJUNTAMENT|CONSELL COMARCAL|CONSEJO COMARCAL|CONSORCI|CONSORCIO|DIPUTACI[ÓO]N?|"
+                        r"MANCOMUNITAT|ORGANISMO AUT[ÓO]NOMO|XALOC)\b[^.]{0,120})", re.I)
+RX_INICI_ANUNCI = re.compile(r"\b(Anuncio|Edicto|Notificaci[óo]n|Resoluci[óo]n|Acuerdo|Anunci|Edicte)\b")
+
+
 def teu_html(text):
-    """Índex de notificacions del dia (index.php?l=N): cada anunci (li.dispo) amb el seu text
-    sencer i els encapçalaments de damunt (àmbit › província › ens)."""
-    anuncis, encap, vistos = [], {}, set()
-    for m in re.finditer(r"<h([2-6])\b[^>]*>(.*?)</h\1>|<li\b[^>]*class=\"[^\"]*dispo[^\"]*\"[^>]*>(.*?)</li>\s*(?=<li\b[^>]*dispo|</ul>)",
-                         text, re.S | re.I):
-        if m.group(1):
-            nivell = int(m.group(1))
-            encap = {k: v for k, v in encap.items() if k < nivell}
-            encap[nivell] = net(m.group(2))
-            continue
-        bloc = m.group(3)
-        mi = re.search(r"BOE-N-\d{4}-\d+", bloc)
-        if not mi or mi.group(0) in vistos:
-            continue
-        ident = mi.group(0)
-        vistos.add(ident)
-        p = re.search(r"<p\b[^>]*>(.*?)</p>", bloc, re.S | re.I)
-        titol = net(p.group(1)) if p else net(re.sub(r"<a\b.*?</a>", " ", bloc, flags=re.S))
-        href = re.search(r'href="([^"]*' + ident + r'[^"]*)"', bloc)
-        url = f"https://www.boe.es/diario_boe/txt.php?id={ident}"
-        if href:
-            h = htmlmod.unescape(href.group(1))
-            url = h if h.startswith("http") else "https://www.boe.es/" + re.sub(r"^(\.\./|/)+", "", h)
-        avant = [encap[k] for k in sorted(encap) if not re.match(r"Bolet[íi]n Oficial del Estado|Notificaciones$", encap[k], re.I)]
-        anuncis.append((ident, titol or ident, avant, url))
+    """Índex de notificacions del dia (index.php?l=N), llegit com a text: cada anunci acaba amb
+    «PDF (BOE-N-…)»; el que hi ha abans del text de l'anunci és qui el publica (es manté per als
+    anuncis següents del mateix ens)."""
+    enllacos = {}
+    for h in re.findall(r'href="([^"]*BOE-N-\d{4}-\d+[^"]*)"', text):
+        m = re.search(r"BOE-N-\d{4}-\d+", h)
+        h = htmlmod.unescape(h)
+        enllacos.setdefault(m.group(0), h if h.startswith("http") else "https://www.boe.es/" + re.sub(r"^(\.\./|/)+", "", h))
+    t = net(text)
+    inici = t.find("Notificaciones ESTADO")
+    t = t[inici + len("Notificaciones "):] if inici >= 0 else t
+    trossos = re.split(r"PDF \((BOE-N-\d{4}-\d+)[^)]*\)", t)
+    anuncis, context = [], ""
+    for k in range(1, len(trossos), 2):
+        ident = trossos[k]
+        seg = re.sub(r"\bsubir\b", " ", trossos[k - 1]).strip()
+        m = RX_INICI_ANUNCI.search(seg)
+        prefix, cos = (seg[:m.start()], seg[m.start():]) if m else ("", seg)
+        if prefix.strip():
+            context = prefix.strip()
+        ens_m = RX_ENS_TEU.findall(context)
+        ens = ens_m[-1].strip(" -.") if ens_m else context[-120:]
+        anuncis.append((ident, cos.strip() or ident, [context, ens] if ens != context else [context],
+                        enllacos.get(ident, f"https://www.boe.es/diario_boe/txt.php?id={ident}")))
     return anuncis
+
+
+PETITES = {"de", "del", "la", "les", "el", "els", "i", "y", "d", "l", "en", "a", "per", "las", "los"}
+
+
+def majuscules_a_frase(t):
+    """«AJUNTAMENT DE LA BISBAL D'EMPORDÀ» → «Ajuntament de la Bisbal d'Empordà»."""
+    if not t or t != t.upper():
+        return t
+    paraules = re.split(r"(\s+|['’])", t.lower())
+    sortida = []
+    for i, w in enumerate(paraules):
+        sortida.append(w if (w in PETITES and i > 0) or not w.strip() or w in "'’" else w[:1].upper() + w[1:])
+    return "".join(sortida)
 
 
 NOMS = {"17022": "la Bisbal d'Empordà", "17902": "Forallac", "17057": "Corçà",

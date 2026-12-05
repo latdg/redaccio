@@ -859,7 +859,10 @@ function reprodueix(i, perPassarella) {
   const m = media(); m.hidden = false;
   if (o.f === "m3u8") {
     if (window.Hls && Hls.isSupported()) {
-      HLS = new Hls({ maxBufferLength: 30, backBufferLength: 30 });
+      // 05.12.2026: la ràdio, en directe: es posa a un sol tros del moment actual de l'emissió (abans, a tres) i, si
+      // es queda enrere, s'atrapa sola accelerant una mica.
+      HLS = new Hls(actual.tipus === "tv" ? { maxBufferLength: 30, backBufferLength: 30 }
+        : { maxBufferLength: 30, backBufferLength: 30, liveSyncDurationCount: 1, liveMaxLatencyDurationCount: 4, maxLiveSyncPlaybackRate: 1.5 });
       const h = HLS; let reintents = 0;
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
       HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
@@ -1349,6 +1352,20 @@ document.getElementById("pip").onclick = () => {
     m.addEventListener("pause", () => { if (navigator.userActivation && navigator.userActivation.isActive) PAUSA_USUARI = true; });
     m.addEventListener("play", () => { PAUSA_USUARI = false; });
   }
+}
+// 05.12.2026: la ràdio va sempre en directe: si es reprèn després d'una pausa, torna al moment actual de
+// l'emissió (no continua des d'on s'havia aturat).
+{
+  const a = document.getElementById("audio"); let pausaDes = 0, saltant = false;
+  a.addEventListener("pause", () => { if (!saltant) pausaDes = Date.now(); });
+  a.addEventListener("play", () => {
+    const fa = pausaDes ? Date.now() - pausaDes : 0; pausaDes = 0;
+    if (saltant || fa < 2000) return;
+    if (HLS && HLS.media === a) { const v = HLS.liveSyncPosition; if (typeof v === "number" && isFinite(v)) { try { a.currentTime = v; } catch (e) {} } return; }
+    const u = a.getAttribute("src"); if (!u) return;
+    saltant = true; a.src = u;
+    a.play().catch(() => {}).finally(() => { saltant = false; });
+  });
 }
 // 05.12.2026: amb la finestra flotant oberta, el canal no s'ha d'aturar mai sol. Cada 2 s es mira: si s'ha posat
 // en pausa sense que l'hagis aturat tu, torna a engegar-se; si la imatge s'ha encallat més de 10 s, es torna a

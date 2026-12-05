@@ -808,6 +808,27 @@ UA_NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH
 FORMATS_PROVA = {"m3u8", "mp3", "aac", "stream"}
 
 
+def pistes_del_senyal(op, text):
+    """Marca al senyal «au» (els idiomes, si porta més d'un àudio) i «st» (si porta subtítols)."""
+    audios, subs = [], False
+    for l in text.splitlines():
+        if not l.startswith("#EXT-X-MEDIA:"):
+            continue
+        tipus = (re.search(r"TYPE=([A-Z-]+)", l) or [None, ""])[1]
+        if tipus == "AUDIO":
+            nom = (re.search(r'LANGUAGE="([^"]+)"', l) or re.search(r'NAME="([^"]+)"', l) or [None, ""])[1]
+            if nom and nom not in audios:
+                audios.append(nom)
+        elif tipus in ("SUBTITLES", "CLOSED-CAPTIONS"):
+            subs = True
+    op.pop("au", None)
+    op.pop("st", None)
+    if len(audios) > 1:
+        op["au"] = audios
+    if subs:
+        op["st"] = 1
+
+
 def senyal_viu(op, ref=None):
     """Torna "viu", "mort" (segur: no existeix, rebutja la connexió o no és vídeo/so) o "dubte"
     (no respon a temps o talla la connexió: pot ser un bloqueig per país)."""
@@ -830,6 +851,15 @@ def senyal_viu(op, ref=None):
                         break
                 if op["f"] == "m3u8":
                     if b"#EXT" in tros[:1024]:
+                        # 05.12.2026: àudio dual i subtítols declarats a la llista principal del senyal
+                        try:
+                            for bloc in r.iter_content(8192):
+                                tros += bloc
+                                if len(tros) >= 65536:
+                                    break
+                            pistes_del_senyal(op, tros.decode("utf-8", "replace"))
+                        except Exception:  # noqa: BLE001
+                            pass
                         return "viu"
                     return "mort" if b"<html" in tros[:1024].lower() or b"<!doctype" in tros[:1024].lower() else "dubte"
                 return "viu" if tros else "dubte"

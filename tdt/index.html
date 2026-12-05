@@ -127,6 +127,7 @@ button.power-gran:hover{background:#333}
 .tele-barra .grava-ic{color:#ef5a64}
 .tele-barra .grava-ic.actiu{animation:batec 1s infinite}
 .tele-barra .ic.on{background:#2c2c2c}
+.tele-barra .ic.no{opacity:.35}
 .tele-barra .ic:disabled{opacity:.35}
 .tele-barra .mut .creu{display:none}
 .tele-barra .mut.silenci .creu{display:inline}
@@ -224,8 +225,8 @@ button.power-gran:hover{background:#333}
           <button type="button" class="ic" id="canalSeg" title="Canal següent (tecla ↑)" aria-label="Canal següent"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
         </div>
         <button type="button" class="ic grava-ic" id="tecGrava" title="Grava ara aquest canal en aquest aparell (torna a prémer per aturar). Per programar-la o gravar a casa, a sota." aria-label="Grava"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></button>
-        <button type="button" class="ic" id="tecAudio" hidden title="Canvia l'idioma de l'àudio (tecla A)" aria-label="Àudio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9v7H8l-4 3z"/><path d="M11 15h5l4 3v-9h-4"/></svg></button>
-        <button type="button" class="ic" id="tecSub" hidden title="Subtítols del canal (tecla S)" aria-label="Subtítols"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14h4M13 14h4M7 10.5h10" stroke-linecap="round"/></svg></button>
+        <button type="button" class="ic no" id="tecAudio" title="Idioma de l'àudio, si el canal en porta més d'un (tecla A)" aria-label="Àudio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9v7H8l-4 3z"/><path d="M11 15h5l4 3v-9h-4"/></svg></button>
+        <button type="button" class="ic no" id="tecSub" title="Subtítols del canal, si en porta (tecla S)" aria-label="Subtítols"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14h4M13 14h4M7 10.5h10" stroke-linecap="round"/></svg></button>
         <button type="button" class="ic mut" id="tecSo" title="Treu o posa el so (tecla M)" aria-label="So"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ones" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="creu" d="M16 9l5 6M21 9l-5 6"/></svg></button>
         <button type="button" class="ic" id="tecPip" title="Finestra flotant" aria-label="Finestra flotant"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="13" width="9" height="7" rx="1.5"/></svg></button>
         <button type="button" class="ic" id="tecPle" title="Pantalla completa (tecla F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
@@ -526,12 +527,14 @@ const AMBITS_FAST = new Set(["Pluto TV", "Plex"]);
 // 05.12.2026: àmbits agrupats, com els filtres de SpainOS (estatals, autonòmiques, internacionals, països veïns).
 const VEINS = new Set(["cc:AD", "cc:FR", "cc:PT", "cc:MA"]);
 // 05.12.2026: sense «Autonòmiques»: cada cadena autonòmica és a la seva comunitat autònoma.
-const AMBITS_AGRUPATS = new Set(["*mon", "*fast"]);
+const AMBITS_AGRUPATS = new Set(["*mon", "*fast", "*subs", "*dual"]);
 function dinsAmbit(c, amb) {
   const k = clauAmbit(c);
   if (amb === "*tots") return true;
   if (amb === "*ES") return esDEspanya(c) && !AMBITS_FAST.has(k);
   if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k) && !AMBITS_FAST.has(k);
+  if (amb === "*subs") return c.o.some(o => o.st);
+  if (amb === "*dual") return c.o.some(o => o.au);
   if (amb === "*fast") return AMBITS_FAST.has(k) || (c.o || []).some(o => AMBITS_FAST.has(o.fs));
   if (AMBITS_FAST.has(amb)) return k === amb || (c.o || []).some(o => o.fs === amb);
   if (amb === "*mon") return !esDEspanya(c);
@@ -609,6 +612,11 @@ function omplAmbits() {
   if (paisos.length) opcio("*mon", "Internacionals, totes", gMon);
   for (const [cc, nom] of paisos) opcio("cc:" + cc, `${nom} (${ambits.get("cc:" + cc) || 0})`, gMon);
   if (paisos.length) sel.append(gMon);
+  // 05.12.2026: canals que porten subtítols o més d'un àudio (ho mira el workflow cada dia, des de fora d'Espanya)
+  const nSubs = ll.canals.filter(c => !c._amaga && !c.mort && c.o.some(o => o.st)).length;
+  const nDual = ll.canals.filter(c => !c._amaga && !c.mort && c.o.some(o => o.au)).length;
+  if (nSubs) opcio("*subs", `💬 Amb subtítols (${nSubs})`, sel);
+  if (nDual) opcio("*dual", `🗣 Amb àudio dual (${nDual})`, sel);
   if (caigudes) opcio("*caigudes", `💤 Caigudes avui (${caigudes})`, sel);
   if (amagades) opcio("*amagades", `🙈 Amagades (${amagades})`, sel);
   // 22.11.2026: la pàgina (i cada pestanya) s'obre a dins d'Espanya («Espanya, totes»).
@@ -687,6 +695,8 @@ function pinta() {
     const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = (pref.has(clauCanal(TIPUS, c)) ? "⭐ " : "") + c.n;
     if (q) { const sm = document.createElement("small"); sm.textContent = (c._t === "radio" ? "📻 Ràdio · " : "📺 Tele · ") + (esDEspanya(c) ? "Espanya · " + (clauAmbit(c) === "cc:ES" ? "altres" : nomAmbit(clauAmbit(c))) : nomPais(clauAmbit(c).slice(3))); nom.append(sm); }
     if (c.mort) { b.classList.add("web"); etiqueta = "💤 Caiguda a la revisió d'avui"; }
+    { const ex = [c.o.some(o => o.st) ? "💬 subtítols" : "", c.o.some(o => o.au) ? "🗣 àudio dual" : ""].filter(Boolean).join(" · ");
+      if (ex) { const sm = document.createElement("small"); sm.textContent = ex; nom.append(sm); } }
     if (etiqueta) { const sm = document.createElement("small"); sm.textContent = etiqueta; nom.append(sm); }
     const ara = araFa(c, c._t);
     if (ara) { const sm = document.createElement("small"); sm.className = "ara"; sm.textContent = "▶ " + ara.e[2]; nom.append(sm); b.title = `${c.n} · ara: ${ara.e[2]}`; }
@@ -987,6 +997,7 @@ function reprodueix(i, perPassarella) {
       const h = HLS; let reintents = 0;
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
       HLS.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => omplAudio());
+      HLS.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => setTimeout(aplicaSubtitolsCanal, 0));
       HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
       HLS.on(Hls.Events.ERROR, (ev, d) => {
         if (!d.fatal) return;
@@ -2803,6 +2814,9 @@ function pintaFitxa(c) {
   parts.push(esDEspanya(c) ? (a === "cc:ES" ? "Espanya" : nomAmbit(a)) : nomPais(a.slice(3)));
   const k = categoriaDe(c); if (t === "tv" && k !== "undefined" && !parts.includes(nomCategoria(k))) parts.push(nomCategoria(k));
   if ((c.x || []).includes("GEO")) parts.push("només es veu des d'Espanya");
+  if (c.o.some(o => o.st)) parts.push("porta subtítols");
+  const au = (c.o.find(o => o.au) || {}).au;
+  if (au) parts.push("àudio: " + au.map(l => nomLlengua(l) || l).join(", "));
   $("fitxaCanal").textContent = parts.join(" · ");
 }
 
@@ -2889,7 +2903,7 @@ $("tecGrava").onclick = () => {
 };
 // 05.12.2026: al comandament, els subtítols i l'àudio que porta el canal (només hi surten si en té).
 function commutaSubtitolsCanal() {
-  if (!pistesSub().length) { osd("Aquest canal no porta subtítols"); return; }
+  if ($("ccBox").hidden) { osd("Aquest canal no porta subtítols"); return; }
   $("cc").checked = !$("cc").checked; $("cc").onchange();
   osd($("cc").checked ? "💬 Subtítols del canal" : "Sense subtítols"); marcaBarra();
 }
@@ -2903,9 +2917,10 @@ $("tecSub").onclick = commutaSubtitolsCanal;
 $("tecAudio").onclick = seguentAudio;
 function marcaBarra() {
   $("tecGrava").classList.toggle("actiu", !!feinaDelCanal());
-  $("tecSub").hidden = !teleEngegada() || $("ccBox").hidden;
-  $("tecSub").classList.toggle("on", $("cc").checked);
-  $("tecAudio").hidden = !teleEngegada() || $("audioBox").hidden;
+  $("tecSub").hidden = $("tecAudio").hidden = false;
+  $("tecSub").classList.toggle("no", !teleEngegada() || $("ccBox").hidden);
+  $("tecSub").classList.toggle("on", !$("ccBox").hidden && $("cc").checked);
+  $("tecAudio").classList.toggle("no", !teleEngegada() || $("audioBox").hidden);
   const pp = document.getElementById("pip");
   $("tecPip").disabled = !teleEngegada() || !pp || pp.hidden;
   $("tecPip").classList.toggle("on", typeof pipActiu === "function" && pipActiu());
@@ -2944,8 +2959,10 @@ function aplicaSubtitolsCanal() {
   if (CC_APLICANT) return;
   CC_APLICANT = true;
   const pistes = pistesSub(), vol = llegeix("tdtSubCanal") === "1";
-  $("ccBox").hidden = !pistes.length;
+  const hlsSubs = HLS && HLS.subtitleTracks ? HLS.subtitleTracks.length : 0;
+  $("ccBox").hidden = !pistes.length && !hlsSubs;
   $("cc").checked = vol;
+  if (hlsSubs) { HLS.subtitleTrack = vol ? Math.max(0, HLS.subtitleTrack) : -1; }
   if (typeof marcaBarra === "function") marcaBarra();
   pistes.forEach((t, i) => { const m = vol && i === 0 ? "showing" : "disabled"; if (t.mode !== m) t.mode = m; });
   if (HLS && "subtitleDisplay" in HLS) HLS.subtitleDisplay = vol;

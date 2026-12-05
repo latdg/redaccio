@@ -221,7 +221,7 @@ button.power-gran:hover{background:#333}
           <button type="button" class="ic" id="canalSeg" title="Canal següent (tecla ↑)" aria-label="Canal següent"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
         </div>
         <button type="button" class="ic grava-ic" id="tecGrava" title="Grava ara aquest canal en aquest aparell (torna a prémer per aturar). Per programar-la o gravar a casa, a sota." aria-label="Grava"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></button>
-        <button type="button" class="ic" id="tecSub" title="Subtítols en català" aria-label="Subtítols"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14h4M13 14h4M7 10.5h10" stroke-linecap="round"/></svg></button>
+        <button type="button" class="ic" id="tecSub" hidden title="Subtítols en català" aria-label="Subtítols"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14h4M13 14h4M7 10.5h10" stroke-linecap="round"/></svg></button>
         <button type="button" class="ic mut" id="tecSo" title="Treu o posa el so (tecla M)" aria-label="So"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ones" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="creu" d="M16 9l5 6M21 9l-5 6"/></svg></button>
         <button type="button" class="ic" id="tecPip" title="Finestra flotant" aria-label="Finestra flotant"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="13" width="9" height="7" rx="1.5"/></svg></button>
         <button type="button" class="ic" id="tecPle" title="Pantalla completa (tecla F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
@@ -1424,7 +1424,8 @@ $("corOriginal").onclick = () => { const c = actual && actual.c; if (c) desaCorr
 // (el de l'estudi d'àudio, audio/transcriu/, i del bot de plens), molt més precís que Whisper en
 // aquestes llengües i tallat per frases; el castellà després es tradueix amb Apertium.
 const PAISOS_HISPANS = new Set(["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "UY", "CR", "PA", "DO", "CU", "GT", "HN", "SV", "NI", "PR", "GQ"]);
-const ambSubtitols = c => !!c;
+// 05.12.2026: subtítols desactivats per a tots els canals (triguen massa i no funcionen bé).
+const ambSubtitols = c => false;
 const SUB = { retards: new Map(), actiu: false, asr: null, carregant: null, ctx: null, fonts: new Map(), proc: null, mostres: [], total: 0, ocupat: false, linies: [], aina: null, ainaLlest: false, ainaCarregant: null, mode: "" };
 const usaAina = ll => (ll === "catalan" || ll === "spanish") && $("motorSub").value !== "whisper";
 // Al motor d'Aina se li passen trossos de 4 s (abans 6), i només quan ha acabat l'anterior: a la tele gairebé

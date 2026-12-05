@@ -249,7 +249,9 @@ def clau_nom(t):
 PAIS_CADENA = {"bloomberg europe": "GB", "ntn24 america": "CO", "tastemade": "US", "fashion tv": "FR",
                "miami tv": "US", "classic mr bean": "GB", "akc tv": "US", "earth tv": "DE", "servustv": "AT",
                "ufc": "US", "x games": "US", "pro padel league": "US", "tomorrowland": "BE", "chillhop": "NL",
-               "lofi hip hop": "FR", "v2beat": "IT"}
+               "lofi hip hop": "FR", "v2beat": "IT",
+               # ràdio
+               "cbn": "US", "radio exterior": "ES"}
 
 
 def pais_del_nom(nom):
@@ -403,7 +405,12 @@ def mon(ara, llistes):
                     afegeix_ee(c, k)
                 cc = cc or v.get("cc")
                 cat = cat or v.get("k")
-            if cc:
+            if cc == "ES" and nom == "radio":
+                # 05.12.2026: Radio Exterior (RNE) és espanyola: va amb les estatals d'Espanya
+                c["p"], c["a"] = "Spain", "Populares"
+                c.pop("cc", None)
+                reclassificades += 1
+            elif cc:
                 c["cc"] = cc
                 reclassificades += 1
             if cat:

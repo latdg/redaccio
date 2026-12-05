@@ -467,6 +467,10 @@ def mon(ara, llistes):
         print(f"❌ Món: només {len(sortida)} cadenes; es manté l'anterior")
         return False
     try:
+        sortida[:] = fusiona_espanyoles(llistes, sortida)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ fusió de les cadenes espanyoles: {e}")
+    try:
         fast(llistes, sortida)
     except Exception as e:  # noqa: BLE001
         print(f"⚠️ Pluto TV i Plex: {e}")
@@ -478,6 +482,83 @@ def mon(ara, llistes):
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ Món: {len(sortida)} cadenes")
     return True
+
+
+# ---------- Cadenes espanyoles repetides amb un altre nom · 05.12.2026 ----------
+# Moltes cadenes d'iptv-org ja són a TDTChannels amb el nom escrit diferent («Lleida Televisio» i «Lleida TV»,
+# «24 Horas Catalunya» i «24h Catalunya», «Urola Telebista» i «Urola TB»). Es comparen sense les paraules de
+# «televisió» i sense el que va entre parèntesis; si coincideixen (o un nom comença amb l'altre, dins la
+# mateixa comunitat, o el que sobra és el nom de la comunitat), el senyal d'iptv-org passa a la cadena de
+# TDTChannels com una font més i la d'iptv-org desapareix de la llista.
+PARAULES_TELE = {"tv", "television", "televisio", "televisao", "telebista", "tb", "rtv", "rtvc", "radio", "canal",
+                 "la", "el", "de", "del", "hd", "fhd", "sd", "tele", "teve"}
+NO_FUSIONAR = {"internacional", "international", "america", "europa", "english"}
+COMUNITATS_TDT = set(COMUNITATS.values())
+NOMS_COMUNITAT = {"Cataluña": "Catalunya", "C. Valenciana": "Valenciana", "País Vasco": "Euskadi", "Illes Balears": "Balears",
+                  "P. de Asturias": "Asturias", "R. de Murcia": "Murcia", "C. de Madrid": "Madrid", "C. Foral de Navarra": "Navarra"}
+
+
+def clau_es(n):
+    t = normalitza(re.sub(r"\(.*?\)", " ", n or ""))
+    t = re.sub(r"\b24 horas\b", "24h", t)
+    t = re.sub(r"\bplus\b", "mas", t)
+    return "".join(w for w in re.findall(r"[a-z0-9]+", t) if w not in PARAULES_TELE)
+
+
+def fusiona_espanyoles(llistes, sortida):
+    tdt = [c for c in llistes.get("tv", []) if c.get("p") == "Spain"]
+    per_clau = {}
+    for c in tdt:
+        if clau_es(c["n"]):
+            per_clau.setdefault(clau_es(c["n"]), []).append(c)
+    per_url = {o["u"]: c for c in tdt for o in c.get("o", []) if o.get("u")}
+    queden, fusionades = [], 0
+    for c in sortida:
+        k = clau_es(c["n"])
+        if c.get("cc") != "ES" or c.get("ca") in ("Pluto TV", "Plex"):
+            queden.append(c)
+            continue
+        ca = c.get("ca")
+        com = ca in COMUNITATS_TDT
+        # el mateix senyal ja és a una cadena de TDTChannels: és la mateixa cadena
+        cands = list({id(per_url[o["u"]]): per_url[o["u"]] for o in c["o"] if o.get("u") in per_url}.values())
+        if len(cands) > 1 and c["o"] and all(o.get("u") in per_url for o in c["o"]):
+            fusionades += 1      # tots els seus senyals ja són a cadenes de TDTChannels (p. ex. «7TV», un per província)
+            continue
+        if not cands and len(k) >= 3:
+            cands = per_clau.get(k) or []
+        if not cands and k:
+            parcials = []
+            for k2, cs in per_clau.items():
+                curt, llarg = sorted((k, k2), key=len)
+                if not llarg.startswith(curt) or not curt:
+                    continue
+                sobra = llarg[len(curt):]
+                if sobra.isdigit() or sobra in NO_FUSIONAR:
+                    continue
+                for d in cs:
+                    if com and d.get("a") == ca:
+                        bo = sobra == clau_es(ca) or sobra == clau_es(NOMS_COMUNITAT.get(ca, ""))
+                        if bo or len(curt) >= 3:     # «7TV» només amb «7TV Andalucía», no amb «7TV Almería»
+                            parcials.append((bo, d))
+                    elif not com and len(curt) >= 4:
+                        parcials.append((False, d))
+            exactes = [d for bo, d in parcials if bo]
+            cands = exactes if len(exactes) == 1 else [d for _, d in parcials] if len(parcials) == 1 else []
+        if len(cands) != 1:
+            queden.append(c)
+            continue
+        d = cands[0]
+        ja = {o["u"] for o in d["o"]}
+        d["o"] += [dict(o, fi=1) for o in c["o"] if o["u"] not in ja]
+        for kk in c.get("ee") or []:
+            afegeix_ee(d, kk)
+        for camp in ("l", "w"):
+            if c.get(camp) and not d.get(camp):
+                d[camp] = c[camp]
+        fusionades += 1
+    print(f"🇪🇸 {fusionades} cadenes d'iptv-org fusionades amb la de TDTChannels que té un altre nom")
+    return queden
 
 
 # ---------- Pluto TV i Plex · 05.12.2026 ----------

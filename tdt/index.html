@@ -321,7 +321,6 @@ button.power-gran:hover{background:#333}
           <button type="button" data-a="*ES">Espanya</button>
           <button type="button" data-a="*estatals">Estatals</button>
           <button type="button" data-a="Cataluña">Catalunya</button>
-          <button type="button" data-a="*autonomiques">Autonòmiques</button>
           <button type="button" data-a="Pluto TV">Pluto TV</button>
           <button type="button" data-a="Plex">Plex</button>
           <button type="button" data-a="*mon">Internacionals</button>
@@ -525,7 +524,8 @@ const esDEspanya = c => { const a = clauAmbit(c); return a.startsWith("cc:") ? a
 const AMBITS_FAST = new Set(["Pluto TV", "Plex"]);
 // 05.12.2026: àmbits agrupats, com els filtres de SpainOS (estatals, autonòmiques, internacionals, països veïns).
 const VEINS = new Set(["cc:AD", "cc:FR", "cc:PT", "cc:MA"]);
-const AMBITS_AGRUPATS = new Set(["*estatals", "*autonomiques", "*mon", "*veins", "*fast"]);
+// 05.12.2026: sense «Autonòmiques»: cada cadena autonòmica és a la seva comunitat autònoma.
+const AMBITS_AGRUPATS = new Set(["*estatals", "*mon", "*veins", "*fast"]);
 function dinsAmbit(c, amb) {
   const k = clauAmbit(c);
   if (amb === "*tots") return true;
@@ -533,7 +533,6 @@ function dinsAmbit(c, amb) {
   if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k) && !AMBITS_FAST.has(k);
   if (amb === "*fast") return AMBITS_FAST.has(k) || (c.o || []).some(o => AMBITS_FAST.has(o.fs));
   if (AMBITS_FAST.has(amb)) return k === amb || (c.o || []).some(o => o.fs === amb);
-  if (amb === "*autonomiques") return COMUNITATS.has(k);
   if (amb === "*mon") return !esDEspanya(c);
   if (amb === "*veins") return VEINS.has(k);
   return k === amb;
@@ -591,7 +590,6 @@ function omplAmbits() {
     const gEsp = document.createElement("optgroup"); gEsp.label = "Espanya";
     opcio("*ES", `Espanya, totes (${totalEsp})`, gEsp);
     opcio("*estatals", "   Estatals, totes", gEsp);
-    opcio("*autonomiques", "   Autonòmiques, totes", gEsp);
     if (tematics.length) { opcio("", "— Estatals —", gEsp).disabled = true; for (const a of tematics) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (comunitats.length) { opcio("", "— Comunitats autònomes —", gEsp).disabled = true; for (const a of comunitats) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (altresEsp) { opcio("", "— Altres —", gEsp).disabled = true; opcio("cc:ES", `   Altres cadenes espanyoles (${ambits.get("cc:ES") || 0})`, gEsp); }
@@ -667,7 +665,7 @@ function pinta() {
   const ordena = !q && !["*pref", "*caigudes", "*amagades"].includes(amb);
   if (ordena) llista = llista.map((c, i) => ({ c, i })).sort((a, b) => (a.c.nu || 1e9) - (b.c.nu || 1e9) || a.i - b.i).map(x => x.c);
   const ambGrup = c => { const k = clauAmbit(c); return esDEspanya(c) ? (k === "cc:ES" ? "Espanya" : nomAmbit(k)) : (nomPais(k.slice(3)) || "Internacional"); };
-  const titols = ordena && (amb === "*ES" || amb === "*tots" || amb === "*autonomiques" || amb === "*estatals" || amb === "*mon" || amb === "*veins");
+  const titols = ordena && (amb === "*ES" || amb === "*tots" || amb === "*estatals" || amb === "*mon" || amb === "*veins");
   const perGrup = new Map();
   if (titols) for (const c of llista) perGrup.set(ambGrup(c), (perGrup.get(ambGrup(c)) || 0) + 1);
   let grupAnt = null;

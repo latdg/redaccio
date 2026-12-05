@@ -2693,12 +2693,13 @@ $("pantalla").addEventListener("touchend", e => {
   if (Math.abs(dx) > 60 && Math.abs(dy) < 50) canviaCanal(dx < 0 ? 1 : -1);
 }, { passive: true });
 
-// En obrir la sala, la tele s'engega sola a l'últim canal, amb so (si el navegador no el deixa posar sol, al primer clic).
+// En obrir la sala, la tele espera el toc d'engegar (o un canal de la llista) i arrenca amb so.
 carregaLlistes().then(() => {
   if (actual) return;                       // ja s'ha obert un canal (p. ex. ?canal=ple)
   if (ENGEGA_PENDENT) { ENGEGA_PENDENT = false; engegaTele(false); return; }
+  // 05.12.2026: com abans, la tele no s'engega sola en obrir la pàgina: s'engega amb un toc (botó o canal de la llista),
+  // i aquest toc fa que soni d'entrada (els navegadors del mòbil no deixen sonar res sense un toc).
   textSegueix();
-  engegaTele(false);
 }).then(carregaEPG);
 recuperaProgramades();
 carregaCasa();

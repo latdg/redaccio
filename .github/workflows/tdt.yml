@@ -3,6 +3,7 @@
 # i còpia dels logotips nous a tdt/logos/ (els que ja hi són no es tornen a baixar).
 # 14.11.2026: i la programació (tdt/epg.json); a les altres hores, només la programació.
 # 22.11.2026: a la mateixa hora (04.17), també la llista del món d'iptv-org (tdt/mon.json).
+# 06.12.2026: i la llista EMix de l'Emili (Dropbox), filtrada per tdt/emix.py a tdt/emix.json.
 # 28.11.2026: i els vídeos del canal de YouTube de L'aguait TV (tdt/aguait.json), per a la Videoteca de L'aguait.
 name: La TdG sala de control audiovisual (llistes de TDT i ràdio)
 
@@ -30,13 +31,17 @@ jobs:
       - name: Baixa i desa
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          EMIX_URL: "https://www.dropbox.com/scl/fi/fz85x4xn5xeyj77fi1fl7/EMix.txt?rlkey=09to1s5zjpnab3csd4lv09rrf&dl=1"
         run: |
-          if [ "${{ inputs.nomes_aguait }}" = "1" ]; then python tdt/aguait.py; elif [ "${{ github.event.schedule }}" = "47 10,16,22 * * *" ]; then python tdt/actualitza.py epg; else python tdt/actualitza.py; python tdt/aguait.py; fi
+          # 06.12.2026: la llista EMix de l'Emili (Dropbox), cada dia; si no es pot baixar, es queda la d'ahir.
+          baixa_emix() { curl -sSL --fail -m 120 -o /tmp/EMix.txt "$EMIX_URL" && python tdt/emix.py /tmp/EMix.txt || echo "⚠️ EMix: no s'ha pogut baixar; es fa servir l'última"; }
+          if [ "${{ inputs.nomes_aguait }}" = "1" ]; then python tdt/aguait.py; elif [ "${{ github.event.schedule }}" = "47 10,16,22 * * *" ]; then python tdt/actualitza.py epg; else baixa_emix; python tdt/actualitza.py; python tdt/aguait.py; fi
           git config user.name "La TdG (TDT)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tdt/tv.json tdt/radio.json tdt/logos
           [ -f tdt/epg.json ] && git add tdt/epg.json
           [ -f tdt/mon.json ] && git add tdt/mon.json
+          [ -f tdt/emix.json ] && git add tdt/emix.json
           [ -f tdt/aguait.json ] && git add tdt/aguait.json
           [ -f tdt/numeros.json ] && git add tdt/numeros.json
           if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi

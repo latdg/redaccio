@@ -103,12 +103,35 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 .canal.vt img{width:64px;object-fit:cover}
 .inicials{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:.85rem}
 /* 05.12.2026: la tele com un comandament (a l'estil de SpainOS): engegar i apagar, canals numerats, tecles i lliscar */
-.tele-off{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-button.power{font-size:1.15rem;padding:12px 22px;border-radius:999px}
-.comandament{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.comandament button{min-width:44px}
+.tele{max-width:880px;width:100%;margin:0 auto;box-sizing:border-box;background:#0e0e0e;border:1px solid #2c2c2c;border-radius:24px;padding:10px 10px 6px;color:#f2f2f0}
+.tele-pantalla{margin-top:0;border-radius:16px;overflow:hidden;background:#0b0b0b;min-height:200px;aspect-ratio:16/9}
+.tele-pantalla.radio{aspect-ratio:auto;min-height:0;padding:12px;background:#151515}
+.tele-pantalla video{max-height:none;height:100%;border-radius:0}
+.tele-pantalla iframe.yt{border-radius:0;height:100%}
+.tele-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:#0e0e0e}
+.tele-off h3{margin:8px 0 0;font-size:1.5rem;font-weight:600}
+.tele-off p{margin:0;color:#b9b9b4}
+button.power-gran{width:92px;height:92px;border-radius:50%;background:#2a2a2a;border:1px solid #3a3a3a;color:#ef5a64;display:flex;align-items:center;justify-content:center;padding:0}
+button.power-gran:hover{background:#333}
+.tele-barra{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 4px 4px}
+.tele-barra .ic{background:transparent;border:0;color:#f2f2f0;padding:8px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.tele-barra .ic:hover{background:#222}
+.tele.encesa #apagaTele{color:#ef5a64}
+.tele-barra .canals{display:flex;align-items:center;gap:4px;background:#1f1f1f;border-radius:999px;padding:4px 10px;flex:1;max-width:330px;justify-content:space-between}
+.tele-barra .num{font:700 1.7rem/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.02em;min-width:3.2ch;text-align:center}
+.tele-barra .mut .creu{display:none}
+.tele-barra .mut.silenci .creu{display:inline}
+.tele-barra .mut.silenci .ones{display:none}
+.rotol{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;gap:14px;align-items:flex-start;padding:14px 18px 34px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0));color:#fff;pointer-events:none;transition:opacity .6s}
+.rotol b{font:700 1.7rem/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.rotol #rotolNom{font-size:1.45rem;font-weight:600;line-height:1.1}
+.rotol small{display:block;text-transform:uppercase;letter-spacing:.06em;color:#d8d8d4;font-size:.85rem;margin-top:4px}
+.directe{position:absolute;right:14px;top:14px;z-index:6;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.85rem;letter-spacing:.04em;pointer-events:none;display:flex;align-items:center;gap:8px;transition:opacity .6s}
+.directe i{width:10px;height:10px;border-radius:50%;background:#ef3b49}
+.fosa{opacity:0}
+@media (max-width:600px){.rotol b,.tele-barra .num{font-size:1.4rem}.rotol #rotolNom{font-size:1.15rem}.tele-barra .ic{padding:6px}}
 .fitxa-canal{color:var(--suau);font-size:.85rem;margin-top:4px}
-.osd{position:absolute;top:14px;right:16px;z-index:5;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem;font-weight:700;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.osd{position:absolute;bottom:16px;right:16px;z-index:5;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem;font-weight:700;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .osd b{font-size:1.6rem;margin-right:8px;font-variant-numeric:tabular-nums}
 .canal .num{flex-shrink:0;min-width:28px;text-align:center;font-weight:700;font-size:.8rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .xips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
@@ -164,11 +187,38 @@ button.power{font-size:1.15rem;padding:12px 22px;border-radius:999px}
 <main>
 
   <div id="panell" style="display:grid;gap:16px">
-    <!-- 05.12.2026: tele apagada: botó d'engegar -->
-    <section id="teleApagada" class="tele-off">
-      <button type="button" class="power" id="engegaTele">⏻ Engega la tele</button>
-      <p class="font" style="margin:0;flex:1;min-width:220px">Arrenca al canal 1 (La 1). Comandament: ↑ ↓ canvien de canal, els números van directament a un canal, M treu o posa el so, F pantalla completa; al mòbil, llisca de costat sobre la imatge.</p>
+    <!-- 05.12.2026: la tele, amb el disseny de la de SpainOS: pantalla i comandament (encesa/apagada, canal, so, finestra flotant, pantalla completa) -->
+    <section class="tele" id="tele">
+        <div class="pantalla tele-pantalla" id="pantalla">
+          <div class="osd" id="osd" hidden></div>
+          <div class="rotol" id="rotol" hidden><b id="rotolNum"></b><div><div id="rotolNom"></div><small id="rotolCat"></small></div></div>
+          <div class="directe" id="directe" hidden><i></i>DIRECTE</div>
+          <!-- tele apagada (05.12.2026, com la de SpainOS) -->
+          <div class="tele-off" id="teleApagada">
+            <button type="button" class="power-gran" id="engegaTele" aria-label="Engega la tele"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+            <h3>Engega la tele</h3>
+            <p id="segueix">Arrenca al canal 1, La 1.</p>
+          </div>
+          <video id="video" playsinline hidden></video>
+          <audio id="audio" controls hidden></audio>
+          <div class="subtitols" id="capaSub" hidden></div>
+          <button type="button" class="so-pip" id="activaSo" hidden>🔊 Activa el so</button>
+          <div class="tapa-pip" id="tapaPip" hidden>🗗 Es veu a la finestra flotant</div>
+          <iframe class="yt" id="yt" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      <div class="tele-barra" id="comandament">
+        <button type="button" class="ic" id="apagaTele" title="Engega o apaga la tele" aria-label="Engega o apaga la tele"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+        <div class="canals">
+          <button type="button" class="ic" id="canalAnt" title="Canal anterior (tecla ↓)" aria-label="Canal anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <span class="num" id="numCanal">---</span>
+          <button type="button" class="ic" id="canalSeg" title="Canal següent (tecla ↑)" aria-label="Canal següent"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+        </div>
+        <button type="button" class="ic mut" id="tecSo" title="Treu o posa el so (tecla M)" aria-label="So"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ones" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="creu" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+        <button type="button" class="ic" id="tecPip" title="Finestra flotant" aria-label="Finestra flotant"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="13" width="9" height="7" rx="1.5"/></svg></button>
+        <button type="button" class="ic" id="tecPle" title="Pantalla completa (tecla F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
+      </div>
     </section>
+    <p class="font" style="margin:-8px 4px 0">Llisca de costat sobre la pantalla per canviar de canal. Amb el teclat: ↑ ↓ canvien de canal, els números hi van directament, M és el so i F, la pantalla completa.</p>
     <!-- REPRODUCTOR -->
     <section id="reproductor" hidden>
       <div class="fila" style="justify-content:space-between">
@@ -201,22 +251,6 @@ button.power{font-size:1.15rem;padding:12px 22px;border-radius:999px}
       <div class="fila" style="margin-top:10px">
         <label class="fila" style="gap:6px;font-size:.9rem;color:var(--suau)">Senyal <select id="senyal"></select></label>
         <label class="fila" style="gap:6px;font-size:.9rem;color:var(--suau)" id="qualitatBox" hidden>Qualitat <select id="qualitat"></select></label>
-      </div>
-      <div class="comandament" id="comandament">
-        <button type="button" class="suau" id="apagaTele" title="Apaga la tele">⏻ Apaga</button>
-        <button type="button" class="suau" id="canalSeg" title="Canal següent (tecla ↑)">▲</button>
-        <button type="button" class="suau" id="canalAnt" title="Canal anterior (tecla ↓)">▼</button>
-        <button type="button" class="suau" id="tecSo" title="Treu o posa el so (tecla M)">🔇 So</button>
-        <button type="button" class="suau" id="tecPle" title="Pantalla completa (tecla F)">⛶ Pantalla completa</button>
-      </div>
-      <div class="pantalla" id="pantalla">
-        <div class="osd" id="osd" hidden></div>
-        <video id="video" controls playsinline hidden></video>
-        <audio id="audio" controls hidden></audio>
-        <div class="subtitols" id="capaSub" hidden></div>
-        <button type="button" class="so-pip" id="activaSo" hidden>🔊 Activa el so</button>
-        <div class="tapa-pip" id="tapaPip" hidden>🗗 Es veu a la finestra flotant</div>
-        <iframe class="yt" id="yt" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <div class="avis" id="avis" hidden></div>
       <div class="estat-sub" id="estatSub" hidden></div>
@@ -744,7 +778,7 @@ function obre(c) {
   const t = $("titolCanal"); t.innerHTML = ""; const b = document.createElement("b"); b.textContent = c.n; t.append(logo(c), b);
   $("webCanal").href = c.w || "#"; $("webCanal").hidden = !c.w;
   pintaFitxa(c);
-  $("teleApagada").hidden = true;
+  marcaTele(c);
   marcaPreferit();
   $("editorCanal").hidden = true;
   aturaSubtitols(); $("subtitols").hidden = !ambSubtitols(c); $("idiomaSub").hidden = !ambSubtitols(c); omplIdiomaSub(c);
@@ -2504,9 +2538,31 @@ function osd(html) {
 function obreNumero(n) {
   const l = numeracio(); if (!l.length) return;
   n = ((n - 1) % l.length + l.length) % l.length + 1;
-  const c = l[n - 1];
-  obre(c);
-  osd(`<b>${n}</b>${esc(c.n)}`);
+  obre(l[n - 1]);
+}
+// La tele encesa: número al comandament, rètol amb el número, el nom i la categoria (com en canviar de canal a la tele)
+// i «DIRECTE», que s'esvaeixen al cap d'uns segons. Es recorda l'últim canal numerat per tornar-hi.
+const tres = n => String(n).padStart(3, "0");
+let ROTOL_T = null;
+function marcaTele(c) {
+  const t = c._t || TIPUS, n = t === "tv" ? numCanal(c) : 0;
+  $("teleApagada").hidden = true;
+  $("tele").classList.add("encesa");
+  $("pantalla").classList.toggle("radio", t === "radio");
+  $("numCanal").textContent = n ? tres(n) : t === "radio" ? "📻" : "—";
+  if (n) escriu("tdtUltimCanal", String(n));
+  $("rotolNum").textContent = n ? tres(n) : "";
+  $("rotolNom").textContent = c.n;
+  const k = categoriaDe(c);
+  $("rotolCat").textContent = t === "radio" ? "Ràdio" : (esDEspanya(c) ? (clauAmbit(c) === "cc:ES" ? "Espanya" : nomAmbit(clauAmbit(c))) : nomPais(clauAmbit(c).slice(3))) + (k !== "undefined" && nomCategoria(k) !== nomAmbit(clauAmbit(c)) ? " · " + nomCategoria(k) : "");
+  for (const id of ["rotol", "directe"]) { $(id).hidden = false; $(id).classList.remove("fosa"); }
+  clearTimeout(ROTOL_T);
+  ROTOL_T = setTimeout(() => { $("rotol").classList.add("fosa"); $("directe").classList.add("fosa"); }, 4000);
+}
+function textSegueix() {
+  const n = +(llegeix("tdtUltimCanal") || 1), c = numeracio()[n - 1];
+  $("segueix").textContent = c ? `Segueix al ${tres(n)}, ${c.n}.` : "Arrenca al canal 001, La 1.";
+  $("numCanal").textContent = c ? tres(n) : "---";
 }
 function canviaCanal(pas) {
   const l = numeracio(); if (!l.length) return;
@@ -2516,11 +2572,14 @@ function canviaCanal(pas) {
 function teleEngegada() { return !!actual && !$("reproductor").hidden; }
 
 let ENGEGA_PENDENT = false;
-$("engegaTele").onclick = () => {
+function engegaTele(silenci) {
   // Si les llistes encara es carreguen, la tele s'engega sola quan arribin.
-  if (!numeracio().length) { ENGEGA_PENDENT = true; $("engegaTele").textContent = "⏳ Carregant els canals…"; return; }
-  obreNumero(1);
-};
+  if (!numeracio().length) { ENGEGA_PENDENT = true; $("segueix").textContent = "⏳ Carregant els canals…"; return; }
+  for (const id of ["video", "audio"]) $(id).muted = !!silenci;
+  marcaSo();
+  obreNumero(+(llegeix("tdtUltimCanal") || 1));
+}
+$("engegaTele").onclick = () => engegaTele(false);
 async function apagaTele() {
   if (pipActiu()) await tancaPip();
   aturaSubtitols(true);
@@ -2528,10 +2587,15 @@ async function apagaTele() {
   actual = null;
   $("reproductor").hidden = true;
   $("teleApagada").hidden = false;
-  $("engegaTele").textContent = "⏻ Engega la tele";
+  $("tele").classList.remove("encesa");
+  $("pantalla").classList.remove("radio");
+  for (const id of ["rotol", "directe"]) $(id).hidden = true;
+  textSegueix();
   pinta();
 }
-$("apagaTele").onclick = apagaTele;
+$("apagaTele").onclick = () => { if (teleEngegada()) apagaTele(); else engegaTele(false); };
+$("tecPip").onclick = () => { if (teleEngegada()) document.getElementById("pip").click(); };
+function marcaSo() { const m = actual ? media() : $("video"); $("tecSo").classList.toggle("silenci", !!(m && m.muted)); }
 $("canalSeg").onclick = () => canviaCanal(1);
 $("canalAnt").onclick = () => canviaCanal(-1);
 function commutaSo() {
@@ -2539,6 +2603,7 @@ function commutaSo() {
   if (actual.op && actual.op.f === "youtube") { osd("YouTube: el so es controla al seu reproductor"); return; }
   const m = media(); if (!m) return;
   m.muted = !m.muted; delete m.dataset.mutAuto; if (!m.muted) $("activaSo").hidden = true;
+  marcaSo();
   osd(m.muted ? "🔇 Sense so" : "🔊 Amb so");
 }
 function pantallaCompleta() {
@@ -2551,7 +2616,7 @@ function pantallaCompleta() {
 }
 $("tecSo").onclick = commutaSo;
 $("tecPle").onclick = pantallaCompleta;
-for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", ev => { if (ev.target === media()) $("tecSo").textContent = ev.target.muted ? "🔊 So" : "🔇 So"; });
+for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", marcaSo);
 
 // Tecles: ↑ ↓ canal, números (fins a tres xifres), M so, F pantalla completa. No actuen mentre s'escriu.
 let XIFRES = "", XIFRES_T = null;
@@ -2579,7 +2644,13 @@ $("pantalla").addEventListener("touchend", e => {
   if (Math.abs(dx) > 60 && Math.abs(dy) < 50) canviaCanal(dx < 0 ? 1 : -1);
 }, { passive: true });
 
-carregaLlistes().then(() => { if (ENGEGA_PENDENT) { ENGEGA_PENDENT = false; obreNumero(1); } }).then(carregaEPG);
+// En obrir la sala, la tele s'engega sola i en silenci a l'últim canal (com la de SpainOS); el so, amb el botó o la M.
+carregaLlistes().then(() => {
+  if (actual) return;                       // ja s'ha obert un canal (p. ex. ?canal=ple)
+  if (ENGEGA_PENDENT) { ENGEGA_PENDENT = false; engegaTele(false); return; }
+  textSegueix();
+  engegaTele(true);
+}).then(carregaEPG);
 recuperaProgramades();
 carregaCasa();
 $("buidaHistorial").onclick = () => { if (confirm("Vols esborrar de l'historial les gravacions d'aquest aparell (📱)? Els fitxers no s'esborren, i les de l'ordinador de casa (🏠) es queden.")) { escriu("tdtHistorial", ""); pintaHistorial(); } };

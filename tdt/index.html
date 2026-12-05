@@ -21,6 +21,8 @@
   - 22.11.2026: tdt/mon.json (llista oberta d'iptv-org, la de FreeTV), que el mateix workflow baixa
     cada dia a la mateixa hora que TDTChannels, s'afegeix a la llista de televisió: una sola llista
     amb filtres per àmbit (Espanya) o país (món) i per categoria; la cerca és global (tele i ràdio).
+  - 05.12.2026: Pluto TV i Plex (cadenes d'Espanya, de i.mjh.nz), fusionades amb les que ja hi eren com a senyal
+    triable; programació de Pluto TV i Plex (XMLTV de i.mjh.nz) i de les cadenes d'iptv-org (branca «guia», workflow guia.yml).
   - 30.11.2026: botó «🗗 Finestra flotant» (PiP). Chrome/Edge d'ordinador: la pantalla sencera (tele, ràdio,
     YouTube i subtítols) passa a una finestra flotant; mòbil: PiP del sistema per a la tele i, per a la
     ràdio, una finestreta amb el nom i el logo de l'emissora que governa el play/pausa.
@@ -319,6 +321,7 @@ button.power-gran:hover{background:#333}
           <button type="button" data-a="*estatals">Estatals</button>
           <button type="button" data-a="Cataluña">Catalunya</button>
           <button type="button" data-a="*autonomiques">Autonòmiques</button>
+          <button type="button" data-a="*fast">Pluto TV i Plex</button>
           <button type="button" data-a="*mon">Internacionals</button>
           <button type="button" data-a="*veins">Països veïns</button>
           <button type="button" data-a="*tots">Totes</button>
@@ -512,14 +515,18 @@ const COMUNITATS = new Set(["Andalucía", "Aragón", "P. de Asturias", "Illes Ba
   "Castilla-La Mancha", "Cataluña", "Ceuta", "Extremadura", "Galicia", "La Rioja", "C. de Madrid", "Melilla", "R. de Murcia",
   "C. Foral de Navarra", "País Vasco", "C. Valenciana"]);
 const esDEspanya = c => { const a = clauAmbit(c); return a.startsWith("cc:") ? a === "cc:ES" : true; };
+// 05.12.2026: Pluto TV i Plex (plataformes gratuïtes amb anuncis) tenen àmbit propi dins d'Espanya,
+// però no entren a «Espanya» ni a «Estatals» perquè no omplin la llista de TDT; tenen botó propi.
+const AMBITS_FAST = new Set(["Pluto TV", "Plex"]);
 // 05.12.2026: àmbits agrupats, com els filtres de SpainOS (estatals, autonòmiques, internacionals, països veïns).
 const VEINS = new Set(["cc:AD", "cc:FR", "cc:PT", "cc:MA"]);
-const AMBITS_AGRUPATS = new Set(["*estatals", "*autonomiques", "*mon", "*veins"]);
+const AMBITS_AGRUPATS = new Set(["*estatals", "*autonomiques", "*mon", "*veins", "*fast"]);
 function dinsAmbit(c, amb) {
   const k = clauAmbit(c);
   if (amb === "*tots") return true;
-  if (amb === "*ES") return esDEspanya(c);
-  if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k);
+  if (amb === "*ES") return esDEspanya(c) && !AMBITS_FAST.has(k);
+  if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k) && !AMBITS_FAST.has(k);
+  if (amb === "*fast") return AMBITS_FAST.has(k);
   if (amb === "*autonomiques") return COMUNITATS.has(k);
   if (amb === "*mon") return !esDEspanya(c);
   if (amb === "*veins") return VEINS.has(k);
@@ -566,11 +573,12 @@ function omplAmbits() {
   // 22.11.2026: Espanya primer; a dins, les temàtiques d'abast estatal (en l'ordre de TDTChannels),
   // les comunitats autònomes (Catalunya primer, la resta per ordre alfabètic) i les altres cadenes.
   const esp = [...new Set(ll.canals.map(clauAmbit).filter(a => !a.startsWith("cc:")))];
-  const tematics = esp.filter(a => !COMUNITATS.has(a));
+  const tematics = esp.filter(a => !COMUNITATS.has(a) && !AMBITS_FAST.has(a));
+  const fast = esp.filter(a => AMBITS_FAST.has(a)).sort();
   const comunitats = esp.filter(a => COMUNITATS.has(a))
     .sort((a, b) => (b === AMBIT_PER_DEFECTE) - (a === AMBIT_PER_DEFECTE) || nomAmbit(a).localeCompare(nomAmbit(b), "ca"));
   const altresEsp = ll.canals.some(c => clauAmbit(c) === "cc:ES");
-  const totalEsp = esp.reduce((n, a) => n + (ambits.get(a) || 0), 0) + (ambits.get("cc:ES") || 0);
+  const totalEsp = esp.filter(a => !AMBITS_FAST.has(a)).reduce((n, a) => n + (ambits.get(a) || 0), 0) + (ambits.get("cc:ES") || 0);
   if (esp.length || altresEsp) {
     const gEsp = document.createElement("optgroup"); gEsp.label = "Espanya";
     opcio("*ES", `Espanya, totes (${totalEsp})`, gEsp);
@@ -579,6 +587,11 @@ function omplAmbits() {
     if (tematics.length) { opcio("", "— Estatals —", gEsp).disabled = true; for (const a of tematics) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (comunitats.length) { opcio("", "— Comunitats autònomes —", gEsp).disabled = true; for (const a of comunitats) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (altresEsp) { opcio("", "— Altres —", gEsp).disabled = true; opcio("cc:ES", `   Altres cadenes espanyoles (${ambits.get("cc:ES") || 0})`, gEsp); }
+    if (fast.length) {
+      opcio("", "— Plataformes gratuïtes —", gEsp).disabled = true;
+      if (fast.length > 1) opcio("*fast", `   Pluto TV i Plex, totes (${fast.reduce((n, a) => n + (ambits.get(a) || 0), 0)})`, gEsp);
+      for (const a of fast) opcio(a, `   ${a} (${ambits.get(a) || 0})`, gEsp);
+    }
     sel.append(gEsp);
   }
   // La resta de països, per ordre alfabètic; «Internacional» (sense país), al final.
@@ -691,7 +704,88 @@ async function carregaEPG() {
   try { const r = await fetch(`epg.json?v=${Date.now()}`, { cache: "no-store" }); if (r.ok) EPG = await r.json(); } catch (e) {}
   pinta(); if (actual) { actual.epgIdx = null; pintaProgramacio(); }
 }
-const emissions = (c, t) => (EPG && c && c.e && EPG[t] && EPG[t][c.e]) || [];
+// 05.12.2026: programació que no és de TDTChannels. Cada canal porta a «ee» les seves claus: «PlutoTV/es#<id>» i
+// «Plex/es#<id>» es llegeixen dels fitxers XMLTV de i.mjh.nz; la resta són identificadors d'iptv-org, amb la guia
+// que baixa cada dia el workflow guia.yml a la branca «guia» (repartida en 64 trossos). Es baixen quan s'obre el canal.
+const MJH_XML = "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/";
+const GUIA_MON = "https://raw.githubusercontent.com/latdg/redaccio/guia/";
+const GUIA = new Map();   // fitxer → { estat, canals: {id: emissions}, font, actualitzat }
+const trosGuia = k => { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return String(h % 64).padStart(2, "0"); };
+const fitxerGuia = k => k.includes("#") ? k.split("#")[0] : "mon/" + trosGuia(k);
+const idGuia = k => k.includes("#") ? k.split("#")[1] : k;
+const desXML = t => t.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, e) =>
+  e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : +e.slice(1)) : { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[e.toLowerCase()]).trim();
+const horaXMLTV = (d, tz) => {
+  const ms = Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8), +d.slice(8, 10), +d.slice(10, 12), +d.slice(12, 14) || 0);
+  const m = /^([+-])(\d\d)(\d\d)$/.exec(tz || "+0000"), off = m ? (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + +m[3]) : 0;
+  return Math.round(ms / 1000) - off * 60;
+};
+// Només les emissions d'entre fa 3 hores i d'aquí a 2 dies, en el mateix format que epg.json.
+function llegeixXMLTV(xml) {
+  const canals = {}, ara = Date.now() / 1000, des = ara - 3 * 3600, fins = ara + 2 * 86400;
+  const re = /<programme\b([^>]*)>([\s\S]*?)<\/programme>/g, at = (a, k) => (new RegExp(`\\b${k}="([^"]*)"`).exec(a) || [])[1];
+  let m;
+  while ((m = re.exec(xml))) {
+    const a = m[1], ch = at(a, "channel"), ini = at(a, "start"), fi = at(a, "stop");
+    if (!ch || !ini) continue;
+    const [di, ti] = ini.split(" "), hi = horaXMLTV(di, ti);
+    const hf = fi ? horaXMLTV(...fi.split(" ")) : 0;
+    if (hi > fins || (hf && hf < des)) continue;
+    const camp = k => { const x = new RegExp(`<${k}\\b[^>]*>([\\s\\S]*?)</${k}>`).exec(m[2]); return x ? desXML(x[1]) : ""; };
+    const t = camp("title"); if (!t) continue;
+    (canals[ch] = canals[ch] || []).push([hi, hf, t, camp("desc"), camp("category")]);
+  }
+  for (const l of Object.values(canals)) l.sort((x, y) => x[0] - y[0]);
+  return canals;
+}
+async function carregaGuia(f) {
+  if (GUIA.has(f)) return GUIA.get(f).promesa;
+  const g = { estat: "carregant", canals: {} };
+  GUIA.set(f, g);
+  g.promesa = (async () => {
+    try {
+      if (f.startsWith("mon/")) {
+        const r = await fetch(`${GUIA_MON}${f}.json`);
+        if (!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        g.canals = d.canals || {}; g.font = "iptv-org"; g.actualitzat = d.actualitzat || null;
+      } else {
+        const r = await fetch(`${MJH_XML}${f}.xml.gz`);
+        if (!r.ok) throw new Error(r.status);
+        const b = new Uint8Array(await r.arrayBuffer());
+        // Si el navegador ja l'ha descomprimit, ja és text.
+        const xml = b[0] === 0x1f && b[1] === 0x8b
+          ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+          : new TextDecoder().decode(b);
+        g.canals = llegeixXMLTV(xml); g.font = f.startsWith("PlutoTV/") ? "Pluto TV" : "Plex";
+      }
+      g.estat = "ok";
+    } catch (e) { g.estat = "error"; }
+  })();
+  return g.promesa;
+}
+// Busca la programació d'un canal fora de TDTChannels: prova les seves claus una per una fins que en troba.
+async function buscaGuia(c, t) {
+  if (!c || !c.ee || !c.ee.length || (EPG && c.e && EPG[t] && (EPG[t][c.e] || []).length)) return;
+  for (const k of c.ee) {
+    await carregaGuia(fitxerGuia(k));
+    const g = GUIA.get(fitxerGuia(k));
+    if (g && (g.canals[idGuia(k)] || []).length) break;
+  }
+  if (actual && actual.c === c) { actual.epgIdx = null; pintaProgramacio(); }
+  pinta();
+}
+// Torna { l: emissions, font, actualitzat } de la primera font que en té.
+function programaDe(c, t) {
+  if (!c) return { l: [] };
+  if (EPG && c.e && EPG[t] && (EPG[t][c.e] || []).length) return { l: EPG[t][c.e], font: "TDTChannels", actualitzat: EPG.actualitzat };
+  for (const k of c.ee || []) {
+    const g = GUIA.get(fitxerGuia(k)), l = g && g.canals[idGuia(k)];
+    if (l && l.length) return { l, font: g.font, actualitzat: g.actualitzat };
+  }
+  return { l: [] };
+}
+const emissions = (c, t) => programaDe(c, t).l;
 const fiDe = (l, i) => l[i][1] || (l[i + 1] ? l[i + 1][0] : l[i][0] + 3600);
 function araFa(c, t) {
   const s = Date.now() / 1000, l = emissions(c, t);
@@ -758,8 +852,9 @@ function pintaProgramacio() {
     const actiu = ul.querySelector("li.actiu");
     if (actiu) requestAnimationFrame(() => { ul.scrollTop = actiu.offsetTop - ul.querySelector("li.dia").offsetHeight - 4; });
   }
-  const q = EPG && EPG.actualitzat ? EPG.actualitzat.split(" ") : null;
-  $("progPeu").textContent = "Programació de TDTChannels" + (q ? `, actualitzada ${elDia(q[0])} a les ${q[1] || ""} h` : "") + ". Toca un programa per llegir-ne la descripció sencera. Pot no coincidir amb el minut exacte de l'emissió.";
+  const pd = programaDe(actual.c, actual.tipus);
+  const q = pd.actualitzat ? pd.actualitzat.split(" ") : null;
+  $("progPeu").textContent = `Programació de ${pd.font || "TDTChannels"}` + (q ? `, actualitzada ${elDia(q[0])} a les ${q[1] || ""} h` : "") + ". Toca un programa per llegir-ne la descripció sencera. Pot no coincidir amb el minut exacte de l'emissió.";
 }
 // Cada minut es refresca el que s'emet; cada 3 hores, el fitxer de programació.
 setInterval(() => { if (!EPG) return; if (document.activeElement !== $("cerca")) pinta(); pintaProgramacio(); }, 60000);
@@ -792,12 +887,12 @@ function obre(c) {
   $("editorCanal").hidden = true;
   aturaSubtitols(); $("subtitols").hidden = !ambSubtitols(c); $("idiomaSub").hidden = !ambSubtitols(c); omplIdiomaSub(c);
   $("motorSub").hidden = !ambSubtitols(c) || !["catalan", "spanish"].includes($("idiomaSub").value);
-  actual.epgIdx = null; pintaProgramacio();
+  actual.epgIdx = null; pintaProgramacio(); buscaGuia(c, actual.tipus);
   const s = $("senyal"); s.innerHTML = "";
   ops.forEach((o, i) => {
     const op = document.createElement("option"); op.value = i;
-    // 05.12.2026: cada senyal diu de quina llista surt (TDTChannels o iptv-org), per triar-ne una altra si no es veu.
-    const fontSenyal = o.fi || c.p === "Món" ? "iptv-org" : c.ple || c.vt ? "" : "TDTChannels";
+    // 05.12.2026: cada senyal diu de quina llista surt (TDTChannels, iptv-org, Pluto TV o Plex), per triar-ne una altra si no es veu.
+    const fontSenyal = o.fs || (o.fi || c.p === "Món" ? "iptv-org" : c.ple || c.vt ? "" : "TDTChannels");
     op.textContent = `${i + 1}. ${o.f === "youtube" ? "YouTube" : o.f === "stream" ? "directe" : o.f.toUpperCase()}${fontSenyal ? " · " + fontSenyal : ""}${o.g ? " · " + (o.g === "CAT" ? "Catalunya" : o.g === "SP" ? "Espanya" : o.g) : ""}${o.r ? " · " + o.r : ""}${o.ll ? " · " + o.ll : ""}`;
     s.append(op);
   });

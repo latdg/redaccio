@@ -1,0 +1,54 @@
+# Guia de programació d'iptv-org per a la sala de control — La TdG · 05.12.2026
+# Un cop al dia, després de les llistes (tdt.yml, 04.17 UTC), baixa amb l'eina d'iptv-org (iptv-org/epg)
+# la programació d'avui i demà de les cadenes que no en tenen de TDTChannels, Pluto TV ni Plex
+# (tdt/guia.py) i la puja a la branca «guia» (sense historial: cada dia la substitueix sencera).
+# La pàgina tdt/index.html la llegeix d'allà quan s'obre un canal.
+name: Guia de programació d'iptv-org (sala de control)
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guia-iptv-org
+  cancel-in-progress: false
+
+jobs:
+  guia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Eina d'iptv-org
+        run: |
+          git clone -q --depth 1 https://github.com/iptv-org/epg.git "$RUNNER_TEMP/epg"
+          cd "$RUNNER_TEMP/epg" && npm ci --no-audit --no-fund
+      - name: Tria les cadenes i els webs
+        run: python tdt/guia.py prepara "$RUNNER_TEMP/epg" "$RUNNER_TEMP/epg/latdg"
+      - name: Baixa la guia (cada web per separat, 10 alhora; com a molt 12 min cada web i 100 min en total)
+        working-directory: ${{ runner.temp }}/epg
+        run: |
+          ls latdg/*.channels.xml | timeout 100m xargs -P 10 -I{} sh -c 'f="{}"; b="${f%.channels.xml}"; timeout 12m npm run grab --silent -- --channels="$f" --output="$b.guide.xml" --days=2 --maxConnections=4 --timeout=15000 > "$b.log" 2>&1 || echo "⚠️ $(basename "$b"): no ha acabat bé"' || echo "⚠️ s'ha arribat al temps màxim"
+          echo "Guies baixades: $(ls latdg/*.guide.xml 2>/dev/null | wc -l) de $(ls latdg/*.channels.xml | wc -l) webs"
+      - name: Desa i puja a la branca «guia»
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          python tdt/guia.py desa "$RUNNER_TEMP/epg/latdg" "$RUNNER_TEMP/guia"
+          cd "$RUNNER_TEMP/guia"
+          git init -q -b guia
+          git config user.name "La TdG (guia)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Guia de programació d'iptv-org"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" HEAD:guia

@@ -23,7 +23,16 @@ funcionen (404, servidor inexistent o que rebutja la connexió, pàgina en lloc 
 porten «mort»: 1 (la pàgina les amaga, però es poden veure a «Caigudes»); les d'iptv-org, no es desen.
 Les respostes «prohibit» (401, 403, 451) no compten com a caigudes: la prova es fa des de GitHub, fora
 d'Espanya, i moltes cadenes bloquegen per país. L'endemà es torna a provar tot.
+
+05.12.2026: Pluto TV i Plex. Les cadenes de les dues plataformes gratuïtes amb anuncis (FAST) que s'emeten a
+Espanya, de les llistes públiques de Matt Huisman (i.mjh.nz, les mateixes adreces jmp2.uk que fa servir
+iptv-org), entren al Món amb «cc» ES i àmbit propi («ca»: «Pluto TV» o «Plex»). Les que ja hi són (per adreça
+o pel nom d'una cadena espanyola) no es repeteixen: s'hi afegeixen com un senyal més, amb la font («fs»).
+Cada canal porta a «ee» les claus de programació que no són de TDTChannels: l'identificador d'iptv-org
+(la guia la baixa el workflow guia.yml) i, per a Pluto TV i Plex, «PlutoTV/<regió>#<id>» o «Plex/<regió>#<id>»
+(la pàgina llegeix la programació directament dels fitxers XMLTV de i.mjh.nz).
 """
+import gzip
 import hashlib
 import json
 import re
@@ -286,6 +295,7 @@ def mon(ara, llistes):
             for cid in per_nom.get(clau_nom(c["n"])) or []:
                 if (canals_iptv[cid].get("country") or "").upper() == "ES":
                     usats.add(cid)
+                    afegeix_ee(c, cid)
                     ja = {o["u"] for o in c["o"]}
                     nous = [dict(o) for o in senyals.get(cid, []) if o["u"] not in ja]
                     c["o"] += nous
@@ -294,6 +304,8 @@ def mon(ara, llistes):
             # iptv-org ha fallat avui: es mantenen els senyals seus de l'última llista bona.
             ja = {o["u"] for o in c["o"]}
             c["o"] += [o for o in vell[("tv", c["n"])].get("o", []) if o.get("fi") and o["u"] not in ja]
+            for k in vell[("tv", c["n"])].get("ee") or []:
+                afegeix_ee(c, k)
     print(f"🇪🇸 senyals d'iptv-org afegits a cadenes espanyoles de TDTChannels: {afegits_es}")
     reclassificades = 0
     for nom, canals in llistes.items():
@@ -305,6 +317,7 @@ def mon(ara, llistes):
             cid = troba(c["n"], cc) if nom == "tv" and dades else None
             if cid:
                 usats.add(cid)
+                afegeix_ee(c, cid)
                 ic = canals_iptv[cid]
                 cc = cc or ((ic.get("country") or "").upper().replace("UK", "GB") or None)
                 cat = cat or ((ic.get("categories") or [None])[0])
@@ -314,6 +327,8 @@ def mon(ara, llistes):
                 v = vell[(nom, c["n"])]
                 ja = {o["u"] for o in c["o"]}
                 c["o"] += [o for o in v.get("o", []) if o.get("fi") and o["u"] not in ja]
+                for k in v.get("ee") or []:
+                    afegeix_ee(c, k)
                 cc = cc or v.get("cc")
                 cat = cat or v.get("k")
             if cc:
@@ -346,7 +361,7 @@ def mon(ara, llistes):
         if cid in usats or not ops:
             continue
         ic = canals_iptv[cid]
-        canal = {"n": ic["name"], "a": "", "p": "Món", "cc": (ic.get("country") or "").upper().replace("UK", "GB"), "o": []}
+        canal = {"n": ic["name"], "a": "", "p": "Món", "cc": (ic.get("country") or "").upper().replace("UK", "GB"), "o": [], "ee": [cid]}
         for o in ops:
             o = dict(o)
             rf = o.pop("rf", None)
@@ -375,6 +390,10 @@ def mon(ara, llistes):
     if len(sortida) < 500:
         print(f"❌ Món: només {len(sortida)} cadenes; es manté l'anterior")
         return False
+    try:
+        fast(llistes, sortida)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ Pluto TV i Plex: {e}")
     sortida.sort(key=lambda c: normalitza(c["n"]))
     (CARPETA / "mon.json").write_text(json.dumps({
         "actualitzat": ara.strftime("%d.%m.%Y %H.%M"),
@@ -383,6 +402,143 @@ def mon(ara, llistes):
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ Món: {len(sortida)} cadenes")
     return True
+
+
+# ---------- Pluto TV i Plex · 05.12.2026 ----------
+MJH = ("https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/", "https://i.mjh.nz/")
+# servei a l'adreça jmp2.uk → (carpeta de i.mjh.nz, nom de la font)
+SERVEIS_FAST = {"plu": ("PlutoTV", "Pluto TV"), "plex": ("Plex", "Plex")}
+RE_FAST = re.compile(r"^https?://jmp2\.uk/(plu|plex)-([0-9a-f]+(?:-[0-9a-f]+)?)\.m3u8", re.I)
+# Grups de Pluto TV (en castellà) → categories de la sala.
+GRUPS_PLUTO = {"infantil": "kids", "anime": "animation", "cine": "movies", "series": "series", "policiacas": "series",
+               "crimen y misterio": "series", "comedia": "comedy", "entretenimiento": "entertainment", "reality": "entertainment",
+               "mtv en pluto tv": "entertainment", "podcasts": "entertainment", "cultura": "culture", "deportes": "sports",
+               "musica": "music", "noticias": "news"}
+# Plex no dona categoria: es dedueix del nom (si no, queda «Sense categoria» i es pot classificar a mà).
+NOMS_PLEX = [(r"\b(noticias|news|cnn|bloomberg|euronews|headlines)\b", "news"),
+             (r"\b(fifa|nfl|ufc|mma|tennis|sport|sports|deporte|deportes|futbol|football|kickboxing|racer|racing|surf|fuel|glory|poker|24 7|wrestling)\b", "sports"),
+             (r"\b(kids|infantil|masha|pitufo|toon|baby|junior|cartoon)\b", "kids"),
+             (r"\b(cine|movie|movies|film|films|western|hollywood|runtime|moviesphere)\b", "movies"),
+             (r"\b(series|novela|novelas|drama|pasion|thriller|crimen|crimenes|forense|forenses)\b", "series"),
+             (r"\b(music|musica)\b", "music"),
+             (r"\b(historia|documental|documentales|nature|naturaleza|earth|planet)\b", "documentary"),
+             (r"\b(cocina|food|chef|kitchen)\b", "cooking")]
+
+
+def afegeix_ee(c, k):
+    """Afegeix una clau de programació que no és de TDTChannels (iptv-org, Pluto TV o Plex) al canal."""
+    ll = c.setdefault("ee", [])
+    if k not in ll:
+        ll.append(k)
+
+
+def baixa_mjh(cami):
+    """Torna el JSON (comprimit amb gzip) de i.mjh.nz, o None."""
+    for base in MJH:
+        try:
+            r = requests.get(base + cami, timeout=120, headers={"User-Agent": "LaTdG-redaccio/1.0"})
+            r.raise_for_status()
+            try:
+                cos = gzip.decompress(r.content)
+            except OSError:
+                cos = r.content
+            d = json.loads(cos)
+            if isinstance(d, dict):
+                return d
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ {base}{cami}: {e}")
+    return None
+
+
+def categoria_fast(serv, ch):
+    if serv == "plu":
+        return GRUPS_PLUTO.get(normalitza(ch.get("group")))
+    n = normalitza(ch.get("name"))
+    for patro, k in NOMS_PLEX:
+        if re.search(patro, n):
+            return k
+    return None
+
+
+def fast(llistes, sortida):
+    """Pluto TV i Plex: marca la font dels senyals que ja hi són, els hi afegeix la clau de programació,
+    i suma les cadenes d'Espanya que falten (al Món, «cc» ES, àmbit «Pluto TV» o «Plex»), fusionant-les
+    amb les cadenes espanyoles del mateix nom."""
+    regions, info = {"plu": {}, "plex": {}}, {"plu": {}, "plex": {}}
+    pluto = baixa_mjh("PlutoTV/.channels.json.gz")
+    for reg, rd in ((pluto or {}).get("regions") or {}).items():
+        for cid, ch in ((rd or {}).get("channels") or {}).items():
+            regions["plu"].setdefault(cid, []).append(reg)
+            if reg == "es" or cid not in info["plu"]:
+                info["plu"][cid] = ch
+    plex = baixa_mjh("Plex/.channels.json.gz")
+    for cid, ch in ((plex or {}).get("channels") or {}).items():
+        regions["plex"][cid] = [r for r in (ch.get("regions") or []) if isinstance(r, str)]
+        info["plex"][cid] = ch
+    if not regions["plu"] and not regions["plex"]:
+        print("❌ Pluto TV i Plex: no s'han pogut llegir les llistes")
+        return
+
+    def clau(serv, cid, cc):
+        regs = regions[serv].get(cid) or []
+        if not regs:
+            return None
+        pref = (cc or "").lower()
+        reg = pref if pref in regs else "es" if "es" in regs else "us" if "us" in regs else regs[0]
+        return f"{SERVEIS_FAST[serv][0]}/{reg}#{cid}"
+
+    totes = list(llistes.get("tv", [])) + sortida
+    vistos, marcats = set(), 0
+    for c in totes:
+        for o in c.get("o", []):
+            m = RE_FAST.match(o.get("u") or "")
+            if not m:
+                continue
+            serv, cid = m.group(1).lower(), m.group(2).lower()
+            vistos.add((serv, cid))
+            o["fs"] = SERVEIS_FAST[serv][1]
+            k = clau(serv, cid, c.get("cc") or ("ES" if c.get("p") == "Spain" else None))
+            if k:
+                afegeix_ee(c, k)
+                marcats += 1
+    # Cadenes espanyoles per nom, per fusionar-hi les de Pluto TV i Plex que es diuen igual.
+    per_nom = {}
+    for c in totes:
+        if (c.get("p") == "Spain" or c.get("cc") == "ES") and clau_nom(c["n"]):
+            per_nom.setdefault(clau_nom(c["n"]), []).append(c)
+    nous = fusionats = 0
+    for serv in ("plu", "plex"):
+        carpeta, font = SERVEIS_FAST[serv]
+        for cid in sorted(regions[serv]):
+            if "es" not in regions[serv][cid] or (serv, cid) in vistos:
+                continue
+            ch = info[serv].get(cid) or {}
+            nom = " ".join(str(ch.get("name") or "").split())
+            if not nom:
+                continue
+            vistos.add((serv, cid))
+            op = {"f": "m3u8", "u": f"https://jmp2.uk/{serv}-{cid}.m3u8", "fi": 1, "fs": font}
+            k = f"{carpeta}/es#{cid}"
+            cands = per_nom.get(clau_nom(nom)) or []
+            if len(cands) == 1:
+                c = cands[0]
+                if all(o["u"] != op["u"] for o in c["o"]):
+                    c["o"].append(op)
+                afegeix_ee(c, k)
+                fusionats += 1
+                continue
+            c = {"n": nom, "a": "", "p": "Món", "cc": "ES", "ca": font, "o": [op], "ee": [k]}
+            cat = categoria_fast(serv, ch)
+            if cat:
+                c["k"] = cat
+            if ch.get("logo"):
+                c["l"] = ch["logo"]
+            c["w"] = f"https://pluto.tv/es/live-tv/{cid}" if serv == "plu" else "https://watch.plex.tv/es/live-tv"
+            sortida.append(c)
+            if clau_nom(nom):
+                per_nom.setdefault(clau_nom(nom), []).append(c)
+            nous += 1
+    print(f"📺 Pluto TV i Plex: {nous} cadenes noves, {fusionats} fusionades amb una cadena del mateix nom, {marcats} senyals que ja hi eren")
 
 
 # ---------- Senyals caiguts · 22.11.2026 ----------
@@ -431,7 +587,7 @@ def senyal_viu(op, ref=None):
 
 def prova_senyals(canals, etiqueta, nomes_segurs=False):
     """Treu de cada canal els senyals caiguts. Amb nomes_segurs, només els que segur que no funcionen."""
-    feines = [(c, o) for c in canals for o in c.get("o", []) if o.get("f") in FORMATS_PROVA and o.get("u")]
+    feines = [(c, o) for c in canals for o in c.get("o", []) if o.get("f") in FORMATS_PROVA and o.get("u") and not o.get("fs")]
     with ThreadPoolExecutor(96) as ex:
         resultats = list(ex.map(lambda co: senyal_viu(co[1], co[0].get("ref") or co[1].get("rf")), feines))
     caigut = {"mort"} if nomes_segurs else {"mort", "dubte"}

@@ -38,6 +38,7 @@ jobs:
           [ -f tdt/epg.json ] && git add tdt/epg.json
           [ -f tdt/mon.json ] && git add tdt/mon.json
           [ -f tdt/aguait.json ] && git add tdt/aguait.json
+          [ -f tdt/numeros.json ] && git add tdt/numeros.json
           if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
           git commit -qm "Llistes i programació de TDT i ràdio"
           for intent in 1 2 3 4 5 6; do

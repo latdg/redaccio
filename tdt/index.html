@@ -994,14 +994,23 @@ function reprodueix(i, perPassarella) {
       // es queda enrere, s'atrapa sola accelerant una mica.
       HLS = new Hls(actual.tipus === "tv" ? { maxBufferLength: 30, backBufferLength: 30, subtitleDisplay: llegeix("tdtSubCanal") === "1" }
         : { maxBufferLength: 30, backBufferLength: 30, liveSyncDurationCount: 1, liveMaxLatencyDurationCount: 4, maxLiveSyncPlaybackRate: 1.5 });
-      const h = HLS; let reintents = 0;
+      const h = HLS; let reintents = 0, recuperacions = 0;
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
       HLS.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => omplAudio());
       HLS.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => setTimeout(aplicaSubtitolsCanal, 0));
       HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
       HLS.on(Hls.Events.ERROR, (ev, d) => {
         if (!d.fatal) return;
-        if (d.type === Hls.ErrorTypes.MEDIA_ERROR) { HLS.recoverMediaError(); return; }
+        // 05.12.2026: si l'aparell no sap descodificar el senyal (p. ex. TV3 HD/UHD, en H.265/HEVC, que el mòbil
+        // descodifica però el portàtil no), abans es reintentava sense fi i la pantalla es quedava negra: ara, si el
+        // format no és compatible o el reintent no l'arregla, es passa sol al senyal següent (p. ex. TV3 1080p).
+        if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          const codec = d.details === Hls.ErrorDetails.MANIFEST_INCOMPATIBLE_CODECS_ERROR || d.details === Hls.ErrorDetails.BUFFER_ADD_CODEC_ERROR;
+          if (!codec && recuperacions < 2) { recuperacions++; HLS.recoverMediaError(); return; }
+          if (provaSeguent(i)) return;
+          avis("❌ Aquest aparell no pot descodificar aquest senyal (format de vídeo no compatible)." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
+          return;
+        }
         // 05.12.2026: si el canal ja es veia, un tall de xarxa no el para (abans es tornava a obrir el senyal i la
         // finestra flotant es tancava o es quedava aturada): es torna a demanar el senyal, fins a 6 vegades seguides.
         if (d.type === Hls.ErrorTypes.NETWORK_ERROR && actual && actual.sonaOp === o && reintents < 6) {

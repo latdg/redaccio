@@ -520,7 +520,10 @@ def fast(llistes, sortida):
             vistos.add((serv, cid))
             op = {"f": "m3u8", "u": f"https://jmp2.uk/{serv}-{cid}.m3u8", "fi": 1, "fs": font}
             k = f"{carpeta}/es#{cid}"
-            cands = per_nom.get(clau_nom(nom)) or []
+            # 05.12.2026: Pluto TV i Plex són orígens diferents: un canal de Plex no es fusiona mai amb un de
+            # Pluto TV (ni a l'inrevés); sí amb les cadenes de TDTChannels i d'iptv-org que es diuen igual.
+            altra = SERVEIS_FAST["plex" if serv == "plu" else "plu"][1]
+            cands = [x for x in per_nom.get(clau_nom(nom)) or [] if x.get("ca") != altra and all(o.get("fs") != altra for o in x["o"])]
             if len(cands) == 1:
                 c = cands[0]
                 if all(o["u"] != op["u"] for o in c["o"]):

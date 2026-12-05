@@ -1105,7 +1105,8 @@ for (const id of ["video", "audio"]) $(id).addEventListener("playing", ev => { i
 // «Àudio» per triar-lo; la tria es recorda per a cada canal.
 let NOMS_LLENGUA = null;
 try { NOMS_LLENGUA = new Intl.DisplayNames(["ca"], { type: "language" }); } catch (e) {}
-const nomLlengua = l => { if (!l) return ""; try { const n = NOMS_LLENGUA && NOMS_LLENGUA.of(l); return n ? n[0].toUpperCase() + n.slice(1) : l; } catch (e) { return l; } };
+const LLENGUES_ESPECIALS = { qaa: "Versió original", qad: "Audiodescripció", ads: "Audiodescripció", aud: "Audiodescripció", mis: "Altres", und: "" };
+const nomLlengua = l => { if (!l) return ""; if ((l = l.toLowerCase()) in LLENGUES_ESPECIALS) return LLENGUES_ESPECIALS[l]; try { const n = NOMS_LLENGUA && NOMS_LLENGUA.of(l); return n ? n[0].toUpperCase() + n.slice(1) : l; } catch (e) { return l; } };
 function pistesAudio() {
   if (HLS && HLS.audioTracks && HLS.audioTracks.length) return HLS.audioTracks.map((t, i) => ({ i, nom: t.name, l: t.lang, actiu: i === HLS.audioTrack, hls: true }));
   const v = $("video"), at = v && v.audioTracks;   // Safari (HLS natiu)

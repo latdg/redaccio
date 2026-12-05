@@ -303,7 +303,7 @@ def nom_mun(codi):
 # ---------------------------------------------------------------------------
 # PLACSP: contractes del sector públic estatal (sindicació ATOM 643)
 # ---------------------------------------------------------------------------
-PLACSP = "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+PLACSP = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
 A = "{http://www.w3.org/2005/Atom}"
 
 
@@ -352,7 +352,13 @@ def placsp(avisos):
             avisos.append(f"Resposta il·legible de la Plataforma de Contractació ({e}).")
             break
         if pagines == 1:
-            print(f"  Capçalera: actualitzada {arrel.findtext(A + 'updated')}, {len(arrel.findall(A + 'entry'))} entrades")
+            capcalera = arrel.findtext(A + "updated") or ""
+            print(f"  Capçalera: actualitzada {capcalera}, {len(arrel.findall(A + 'entry'))} entrades")
+            # La Plataforma publica cada dia els canvis del dia anterior; si fa més de dos dies que no
+            # s'actualitza, és una incidència seva (n'hi ha hagut d'altres, p. ex. al setembre del 2026).
+            dc = data_iso(capcalera)
+            if dc and dc < (AVUI - dt.timedelta(days=2)).isoformat():
+                avisos.append(f"La Plataforma de Contractació no actualitza les dades obertes des del {dc[8:10]}.{dc[5:7]}.{dc[:4]}.")
         for e in arrel.findall(A + "entry"):
             entrades += 1
             actualitzat = (e.findtext(A + "updated") or "")[:10]

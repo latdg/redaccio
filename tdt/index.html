@@ -2877,6 +2877,27 @@ function pantallaCompleta() {
 $("tecSo").onclick = commutaSo;
 $("tecPle").onclick = pantallaCompleta;
 for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", marcaSo);
+// 05.12.2026: alguns canals (p. ex. Historia) porten els subtítols per partida doble: una pista de subtítols i els
+// incrustats al vídeo (CEA-608), o la mateixa frase repetida. Només se'n mostra una pista i cada frase un cop.
+function unaPistaSubtitols() {
+  const pistes = [...$("video").textTracks].filter(t => t.kind === "subtitles" || t.kind === "captions")
+    .sort((a, b) => (a.kind !== "subtitles") - (b.kind !== "subtitles"));
+  let vista = false;
+  for (const t of pistes) if (t.mode === "showing") { if (vista) t.mode = "disabled"; vista = true; }
+}
+function senseFrasesRepetides(ev) {
+  const t = ev.target, ac = t.activeCues; if (!ac || ac.length < 2) return;
+  const vistes = new Map();
+  for (const c of [...ac]) {
+    const k = (c.text || "").replace(/\s+/g, " ").trim();
+    if (vistes.has(k)) { try { t.removeCue(c); } catch (e) {} } else vistes.set(k, c);
+  }
+}
+$("video").textTracks.addEventListener("addtrack", e => {
+  if (e.track) e.track.addEventListener("cuechange", senseFrasesRepetides);
+  setTimeout(unaPistaSubtitols, 0);
+});
+$("video").textTracks.addEventListener("change", unaPistaSubtitols);
 
 // Tecles: ↑ ↓ canal, números (fins a tres xifres), M so, F pantalla completa. No actuen mentre s'escriu.
 let XIFRES = "", XIFRES_T = null;

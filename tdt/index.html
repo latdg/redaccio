@@ -263,6 +263,7 @@ button.power-gran:hover{background:#333}
       <div class="fila" style="margin-top:10px">
         <label class="fila" style="gap:6px;font-size:.9rem;color:var(--suau)">Senyal <select id="senyal"></select></label>
         <label class="fila" style="gap:6px;font-size:.9rem;color:var(--suau)" id="qualitatBox" hidden>Qualitat <select id="qualitat"></select></label>
+        <label class="fila" style="gap:6px;font-size:.9rem;color:var(--suau)" id="audioBox" hidden title="Idiomes d'àudio que porta el canal (dual)">Àudio <select id="audioPista"></select></label>
         <label class="fila" style="gap:6px;font-size:.9rem;color:var(--suau)" id="ccBox" hidden title="Subtítols que porta el mateix canal"><input type="checkbox" id="cc"> Subtítols del canal</label>
       </div>
       <div class="avis" id="avis" hidden></div>
@@ -911,6 +912,7 @@ function obre(c) {
   $("motorSub").hidden = !ambSubtitols(c) || !["catalan", "spanish"].includes($("idiomaSub").value);
   actual.epgIdx = null; pintaProgramacio(); buscaGuia(c, actual.tipus);
   $("ccBox").hidden = true;   // torna a sortir si el canal nou porta subtítols
+  $("audioBox").hidden = true; // i l'àudio, si en porta més d'un
   const s = $("senyal"); s.innerHTML = "";
   ops.forEach((o, i) => {
     const op = document.createElement("option"); op.value = i;
@@ -983,6 +985,7 @@ function reprodueix(i, perPassarella) {
         : { maxBufferLength: 30, backBufferLength: 30, liveSyncDurationCount: 1, liveMaxLatencyDurationCount: 4, maxLiveSyncPlaybackRate: 1.5 });
       const h = HLS; let reintents = 0;
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
+      HLS.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => omplAudio());
       HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
       HLS.on(Hls.Events.ERROR, (ev, d) => {
         if (!d.fatal) return;
@@ -1086,6 +1089,43 @@ document.addEventListener("keydown", tocSo, true);
 for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", ev => { if (!ev.target.muted && !ev.target.paused) { delete ev.target.dataset.mutAuto; $("activaSo").hidden = true; } });
 for (const id of ["video", "audio"]) $(id).addEventListener("playing", ev => { if (!ev.target.muted) $("activaSo").hidden = true; });
 
+// 05.12.2026: àudio dual. Si el canal porta més d'un àudio (idioma original, castellà, audiodescripció…), surt
+// «Àudio» per triar-lo; la tria es recorda per a cada canal.
+let NOMS_LLENGUA = null;
+try { NOMS_LLENGUA = new Intl.DisplayNames(["ca"], { type: "language" }); } catch (e) {}
+const nomLlengua = l => { if (!l) return ""; try { const n = NOMS_LLENGUA && NOMS_LLENGUA.of(l); return n ? n[0].toUpperCase() + n.slice(1) : l; } catch (e) { return l; } };
+function pistesAudio() {
+  if (HLS && HLS.audioTracks && HLS.audioTracks.length) return HLS.audioTracks.map((t, i) => ({ i, nom: t.name, l: t.lang, actiu: i === HLS.audioTrack, hls: true }));
+  const v = $("video"), at = v && v.audioTracks;   // Safari (HLS natiu)
+  if (!at || !at.length) return [];
+  return [...at].map((t, i) => ({ i, nom: t.label, l: t.language, actiu: t.enabled }));
+}
+function omplAudio() {
+  const ps = pistesAudio(), sel = $("audioPista");
+  $("audioBox").hidden = ps.length < 2;
+  if (ps.length < 2 || !actual) return;
+  sel.innerHTML = "";
+  ps.forEach(p => {
+    const o = document.createElement("option"); o.value = p.i;
+    const ll = nomLlengua(p.l), nom = (p.nom || "").trim();
+    o.textContent = ll && nom && nom.toLowerCase() !== (p.l || "").toLowerCase() && !nom.toLowerCase().includes(ll.toLowerCase()) ? `${ll} · ${nom}` : (ll || nom || `Àudio ${p.i + 1}`);
+    sel.append(o);
+  });
+  const desat = llegeix("tdtAudio|" + clauCanal(actual.tipus, actual.c));
+  const tria = desat && ps.find(p => (p.l || p.nom) === desat);
+  if (tria && !tria.actiu) posaAudio(tria.i);
+  else sel.value = (ps.find(p => p.actiu) || ps[0]).i;
+}
+function posaAudio(i) {
+  if (HLS && HLS.audioTracks && HLS.audioTracks.length) HLS.audioTrack = i;
+  else { const at = $("video").audioTracks; if (at) [...at].forEach((t, k) => { t.enabled = k === i; }); }
+  $("audioPista").value = i;
+}
+$("audioPista").onchange = () => {
+  const i = +$("audioPista").value, p = pistesAudio()[i];
+  posaAudio(i);
+  if (actual && p) escriu("tdtAudio|" + clauCanal(actual.tipus, actual.c), p.l || p.nom || "");
+};
 function omplQualitat(levels) {
   const s = $("qualitat"); s.innerHTML = '<option value="-1">Automàtica</option>';
   levels.forEach((l, i) => { if (!l.height && !l.bitrate) return; const o = document.createElement("option"); o.value = i; o.textContent = l.height ? `${l.height}p` : `${Math.round(l.bitrate / 1000)} kbps`; s.append(o); });
@@ -2909,6 +2949,7 @@ $("video").textTracks.addEventListener("addtrack", e => {
 });
 $("video").textTracks.addEventListener("removetrack", () => setTimeout(aplicaSubtitolsCanal, 0));
 $("video").textTracks.addEventListener("change", () => setTimeout(aplicaSubtitolsCanal, 0));
+if ($("video").audioTracks) $("video").audioTracks.addEventListener("addtrack", () => setTimeout(omplAudio, 0));
 $("cc").onchange = () => { escriu("tdtSubCanal", $("cc").checked ? "1" : ""); aplicaSubtitolsCanal(); };
 
 // Tecles: ↑ ↓ canal, números (fins a tres xifres), M so, F pantalla completa. No actuen mentre s'escriu.

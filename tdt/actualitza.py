@@ -194,7 +194,13 @@ LLOCS_ORDENATS = sorted(((l.strip(), ca) for ca, ll in LLOCS_COMUNITAT.items() f
 NO_LLOC = re.compile(r"\b(real madrid|atletico de madrid|rayo vallecano|tve|rne|antena 3|clan|congreso|senado)\b")
 # Cadenes espanyoles sense comunitat → àmbit estatal de TDTChannels segons la categoria d'iptv-org.
 CAT_AMBIT_ES = {"news": "Informativos", "legislative": "Informativos", "business": "Informativos",
-                "sports": "Deportivos", "kids": "Infantiles", "animation": "Infantiles"}
+                "sports": "Deportivos", "kids": "Infantiles", "animation": "Infantiles",
+                # 05.12.2026: perquè no en quedi cap a «Altres cadenes espanyoles»
+                "movies": "Cine y series", "series": "Cine y series", "classic": "Cine y series", "comedy": "Cine y series",
+                "religious": "Religiosos", "music": "Musicales",
+                "documentary": "Cultura y documentales", "culture": "Cultura y documentales", "education": "Cultura y documentales",
+                "science": "Cultura y documentales", "travel": "Cultura y documentales", "outdoor": "Cultura y documentales",
+                "lifestyle": "Cultura y documentales", "cooking": "Cultura y documentales", "auto": "Cultura y documentales"}
 ESTATALS_ES = re.compile(r"\b(tve|rne|clan|antena 3|la 1|la 2|telecinco|cuatro|lasexta|24h)\b")
 
 
@@ -212,7 +218,7 @@ def ambit_es(nom, cat):
     """Àmbit estatal (de TDTChannels) d'una cadena espanyola que no és de cap comunitat."""
     if ESTATALS_ES.search(normalitza(nom)):
         return "Generalistas"
-    return CAT_AMBIT_ES.get(cat)
+    return CAT_AMBIT_ES.get(cat) or "Temáticos"
 
 
 def comunitat(subdivisio):
@@ -771,6 +777,100 @@ def programacio(ara):
     return True
 
 
+# ---------- Números de canal · 05.12.2026 ----------
+# Cada cadena (tele i ràdio) té un número fix, com en una tele, que es desa a tdt/numeros.json i no canvia
+# quan la llista s'actualitza: les cadenes noves agafen el primer número lliure del seu bloc.
+# Tele (blocs de 100): 1-99 estatals principals (Generalistes, Informatius, Infantils, Esports, en l'ordre de
+# TDTChannels), 100-199 Catalunya (TV3 = 100), 200-1999 la resta de comunitats (Andalusia 200, Aragó 300…),
+# 2000-2999 la resta d'estatals, 3000-3999 Pluto TV, 4000-4999 Plex, 10000-29999 la resta de països.
+# Ràdio: igual però amb blocs de 200 (la resta d'estatals, 4000-4999). Si el bloc d'un àmbit d'Espanya s'omple,
+# el número va al de la resta d'estatals; si també és ple, a partir del 30000.
+ESTATALS_PRINCIPALS = ["Generalistas", "Populares", "Informativos", "Infantiles", "Deportivos", "Deportivas"]
+# Comunitats per ordre alfabètic del nom en català (com al desplegable de la sala).
+ORDRE_COMUNITATS = ["Andalucía", "Aragón", "P. de Asturias", "Illes Balears", "Canarias", "Cantabria", "Castilla y León",
+                    "Castilla-La Mancha", "Ceuta", "Extremadura", "Galicia", "La Rioja", "C. de Madrid", "Melilla",
+                    "R. de Murcia", "C. Foral de Navarra", "País Vasco", "C. Valenciana"]
+
+
+def clau_numero(c):
+    return f'{c.get("p")}|{c.get("cc") or ""}|{c["n"]}'
+
+
+def ambit_numero(c, correccions):
+    a = (correccions.get(f'{c.get("p")}|{c["n"]}') or {}).get("ambit")
+    if a:
+        return a
+    if c.get("p") == "Spain":
+        return c.get("a") or ""
+    return c.get("ca") or "cc:" + (c.get("cc") or "")
+
+
+def bloc_numero(amb, mida):
+    """(primer, darrer, ordre dins el bloc) del bloc d'un àmbit."""
+    if amb in ESTATALS_PRINCIPALS:
+        return 1, mida - 1, ESTATALS_PRINCIPALS.index(amb)
+    if amb == "Cataluña":
+        return mida, 2 * mida - 1, 0
+    if amb in ORDRE_COMUNITATS:
+        i = ORDRE_COMUNITATS.index(amb)
+        return (2 + i) * mida, (3 + i) * mida - 1, 0
+    if amb == "Pluto TV":
+        return 3000, 3999, 0
+    if amb == "Plex":
+        return 4000, 4999, 0
+    if amb.startswith("cc:") and amb != "cc:ES":
+        return 10000, 29999, amb
+    return 2000, 2999, amb
+
+
+def numera(llistes, mon_canals):
+    """Posa el número fix («nu») a totes les cadenes de la tele (TDTChannels i món) i de la ràdio."""
+    fitxer = CARPETA / "numeros.json"
+    try:
+        desats = json.loads(fitxer.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        desats = {}
+    try:
+        correccions = json.loads((CARPETA / "correccions.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        correccions = {}
+    for tipus, canals, mida in (("tv", llistes.get("tv", []) + mon_canals, 100), ("radio", llistes.get("radio", []), 200)):
+        if not canals:
+            continue
+        nums = desats.setdefault(tipus, {})
+        usats = set(nums.values())
+        corr = correccions.get(tipus) or {}
+        pendents = []
+        for i, c in enumerate(canals):
+            k = clau_numero(c)
+            if k in nums:
+                c["nu"] = nums[k]
+                continue
+            primer, darrer, ordre = bloc_numero(ambit_numero(c, corr), mida)
+            # La ràdio no té Pluto TV ni Plex; el bloc de la resta d'estatals de la ràdio és el 4000-4999.
+            if tipus == "radio" and primer == 2000:
+                primer, darrer = 4000, 4999
+            pendents.append(((primer, str(ordre), i), primer, darrer, c, k))
+        pendents.sort(key=lambda x: x[0])
+        nous = 0
+        for _, primer, darrer, c, k in pendents:
+            n = primer
+            while n in usats and n <= darrer:
+                n += 1
+            if n > darrer and primer < 2000:
+                # bloc ple: primer, el de la resta d'estatals (tele 2000-2999, ràdio 4000-4999)
+                n, darrer = (2000, 2999) if tipus == "tv" else (4000, 4999)
+                while n in usats and n <= darrer:
+                    n += 1
+            if n > darrer:
+                n = max([30000] + [u + 1 for u in usats if u >= 30000])
+            usats.add(n)
+            nums[k] = c["nu"] = n
+            nous += 1
+        print(f"🔢 {tipus}: {nous} números nous ({len(nums)} en total)")
+    fitxer.write_text(json.dumps(desats, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+
+
 def main():
     ara = datetime.now(ZoneInfo("Europe/Madrid"))
     if sys.argv[1:] == ["epg"]:
@@ -801,6 +901,15 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ prova de senyals de TDTChannels: {e}")
         logos_locals(llistes.values())
+        # 05.12.2026: número fix de cada cadena (també les del món, que són a mon.json).
+        try:
+            fm = CARPETA / "mon.json"
+            dm = json.loads(fm.read_text(encoding="utf-8")) if fm.exists() else None
+            numera(llistes, (dm or {}).get("canals") or [])
+            if dm:
+                fm.write_text(json.dumps(dm, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ números de canal: {e}")
     for nom, canals in llistes.items():
         sortida = {
             "actualitzat": ara.strftime("%d.%m.%Y %H.%M"),

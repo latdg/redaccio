@@ -329,7 +329,7 @@ button.power-gran:hover{background:#333}
         </div>
         <select id="ambit"></select>
         <select id="categoria" hidden></select>
-        <input type="search" id="cerca" placeholder="Cerca a totes les cadenes i emissores">
+        <input type="search" id="cerca" placeholder="Cerca per nom o número a totes les cadenes i emissores">
       </div>
       <div class="graella" id="graella"></div>
       <button type="button" class="suau" id="mesCanals" hidden style="margin-top:10px">Mostra'n més</button>
@@ -416,7 +416,9 @@ const AMBITS_CA = { "Cataluña": "Catalunya", "Generalistas": "Generalistes", "P
   "C. de Madrid": "Madrid", "Canarias": "Canàries", "Cantabria": "Cantàbria", "Castilla y León": "Castella i Lleó",
   "Castilla-La Mancha": "Castella-la Manxa", "Ceuta": "Ceuta", "Extremadura": "Extremadura", "Galicia": "Galícia",
   "Illes Balears": "Illes Balears", "La Rioja": "La Rioja", "Melilla": "Melilla", "P. de Asturias": "Astúries",
-  "País Vasco": "País Basc", "R. de Murcia": "Múrcia" };
+  "País Vasco": "País Basc", "R. de Murcia": "Múrcia",
+  // 05.12.2026: àmbits estatals per a les cadenes espanyoles d'iptv-org que no són de cap comunitat
+  "Cine y series": "Cinema i sèries", "Religiosos": "Religiosos", "Cultura y documentales": "Cultura i documentals", "Temáticos": "Temàtics" };
 const nomAmbit = a => AMBITS_CA[a] || a;
 const PREF = "tdtPreferits";
 const preferits = () => { try { return new Set(JSON.parse(llegeix(PREF) || "[]")); } catch (e) { return new Set(); } };
@@ -646,7 +648,9 @@ function pinta() {
     const totes = [...(LLISTES[TIPUS].canals || []), ...((LLISTES[TIPUS === "tv" ? "radio" : "tv"] || {}).canals || [])];
     const net = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const nq = net(q);
-    llista = totes.filter(c => !c._amaga && net(c.n).includes(nq));
+    // 05.12.2026: si s'escriu un número, el canal amb aquest número (i els que hi comencen), de la tele i la ràdio.
+    if (/^\d+$/.test(q)) llista = totes.filter(c => !c._amaga && c.nu && String(c.nu).startsWith(q)).sort((a, b) => (a.nu !== +q) - (b.nu !== +q) || a.nu - b.nu);
+    else llista = totes.filter(c => !c._amaga && net(c.n).includes(nq));
   } else llista = ll.canals.filter(c => {
     if (amb === "*amagades") return !!c._amaga;
     if (c._amaga) return false;
@@ -671,7 +675,7 @@ function pinta() {
     if (etiqueta) { const sm = document.createElement("small"); sm.textContent = etiqueta; nom.append(sm); }
     const ara = araFa(c, c._t);
     if (ara) { const sm = document.createElement("small"); sm.className = "ara"; sm.textContent = "▶ " + ara.e[2]; nom.append(sm); b.title = `${c.n} · ara: ${ara.e[2]}`; }
-    const nCanal = c._t === "tv" ? numCanal(c) : 0;
+    const nCanal = numCanal(c);
     if (nCanal) { const sn = document.createElement("span"); sn.className = "num"; sn.textContent = nCanal; sn.title = `Canal ${nCanal}`; b.append(sn); }
     b.append(logo(c), nom);
     b.onclick = () => obre(c);
@@ -2718,27 +2722,26 @@ async function gestionaACasa(cos) {
 }
 
 // ---------- Comandament (05.12.2026, a l'estil de la tele de SpainOS) ----------
-// Les cadenes espanyoles de TDTChannels que es poden mirar aquí porten un número fix, com en una tele:
-// generalistes (1 = La 1), Catalunya, informatius, esports, infantils, la resta d'estatals i les altres comunitats.
-let NUMS = null, NUMS_CLAU = "";
-const RANG_AMBIT = { "Generalistas": 0, "Populares": 0, "Cataluña": 1, "Informativos": 2, "Deportivos": 3, "Deportivas": 3, "Infantiles": 4 };
-function numeracio() {
-  const ll = LLISTES.tv; if (!ll || ll.error) return [];
-  const clau = ll.canals.length + "|" + Object.keys(CORRECCIONS.tv || {}).length;
-  if (NUMS && NUMS_CLAU === clau) return NUMS;
-  const rang = c => { const a = clauAmbit(c); return a in RANG_AMBIT ? RANG_AMBIT[a] : COMUNITATS.has(a) ? 6 : 5; };
-  NUMS = ll.canals.map((c, i) => ({ c, i }))
-    .filter(({ c }) => espanyola(c) && !clauAmbit(c).startsWith("cc:") && !c._amaga && !c.mort && !c.vt && !c.ple && c.o.some(o => reproduible(o, "tv")))
-    .sort((a, b) => rang(a.c) - rang(b.c) || (rang(a.c) === 6 ? nomAmbit(clauAmbit(a.c)).localeCompare(nomAmbit(clauAmbit(b.c)), "ca") : 0) || a.i - b.i)
-    .map(x => x.c);
-  NUMS_CLAU = clau;
-  return NUMS;
+// 05.12.2026: totes les cadenes (tele i ràdio, també les del món, Pluto TV i Plex) porten un número fix («nu»)
+// que posa el workflow (tdt/numeros.json) i no canvia quan la llista s'actualitza: 1-99 estatals (1 = La 1),
+// 100-199 Catalunya (100 = TV3), 200-1999 la resta de comunitats (de cent en cent), 2000-2999 la resta
+// d'estatals, 3000 Pluto TV, 4000 Plex i del 10000 endavant els altres països. A la ràdio, blocs de 200.
+// Amb el comandament (o el teclat) es va al número; si aquell no es pot mirar, al següent que sí.
+const NUMS = {};
+function numeracio(t = "tv") {
+  const ll = LLISTES[t]; if (!ll || ll.error) return [];
+  const clau = ll.canals.length + "|" + Object.keys(CORRECCIONS[t] || {}).length;
+  if (NUMS[t] && NUMS[t].clau === clau) return NUMS[t].l;
+  const l = ll.canals.filter(c => c.nu && !c._amaga && !c.mort && !c.vt && !c.ple && c.o.some(o => reproduible(o, t)))
+    .sort((a, b) => a.nu - b.nu);
+  NUMS[t] = { clau, l };
+  return l;
 }
-const numCanal = c => { const i = numeracio().indexOf(c); return i < 0 ? 0 : i + 1; };
+const numCanal = c => (c && c.nu) || 0;
 
 // Fitxa curta del canal sota el nom: número, àmbit, categoria i si només es veu des d'Espanya.
 function pintaFitxa(c) {
-  const t = c._t || TIPUS, n = t === "tv" ? numCanal(c) : 0, a = clauAmbit(c), parts = [];
+  const t = c._t || TIPUS, n = numCanal(c), a = clauAmbit(c), parts = [];
   if (n) parts.push(`Canal ${n}`);
   parts.push(t === "radio" ? "Ràdio" : "Televisió");
   parts.push(esDEspanya(c) ? (a === "cc:ES" ? "Espanya" : nomAmbit(a)) : nomPais(a.slice(3)));
@@ -2754,22 +2757,24 @@ function osd(html) {
   o.innerHTML = html; o.hidden = false;
   clearTimeout(OSD_T); OSD_T = setTimeout(() => { o.hidden = true; }, 2500);
 }
-function obreNumero(n) {
-  const l = numeracio(); if (!l.length) return;
-  n = ((n - 1) % l.length + l.length) % l.length + 1;
-  obre(l[n - 1]);
+// El canal amb aquest número o, si no n'hi ha (o no es pot mirar), el següent (amunt) o l'anterior (avall).
+function obreNumero(n, pas = 1, t = actual ? actual.tipus : "tv") {
+  const l = numeracio(t); if (!l.length) return;
+  let c = pas >= 0 ? l.find(x => x.nu >= n) : [...l].reverse().find(x => x.nu <= n);
+  if (!c) c = pas >= 0 ? l[0] : l[l.length - 1];
+  obre(c);
 }
 // La tele encesa: número al comandament, rètol amb el número, el nom i la categoria (com en canviar de canal a la tele)
 // i «DIRECTE», que s'esvaeixen al cap d'uns segons. Es recorda l'últim canal numerat per tornar-hi.
 const tres = n => String(n).padStart(3, "0");
 let ROTOL_T = null;
 function marcaTele(c) {
-  const t = c._t || TIPUS, n = t === "tv" ? numCanal(c) : 0;
+  const t = c._t || TIPUS, n = numCanal(c);
   $("teleApagada").hidden = true;
   $("tele").classList.add("encesa");
   $("pantalla").classList.toggle("radio", t === "radio");
   $("numCanal").textContent = n ? tres(n) : t === "radio" ? "📻" : "—";
-  if (n) escriu("tdtUltimCanal", String(n));
+  if (n && t === "tv") escriu("tdtUltimCanal", String(n));
   $("rotolNum").textContent = n ? tres(n) : "";
   $("rotolNom").textContent = c.n;
   const k = categoriaDe(c);
@@ -2779,14 +2784,14 @@ function marcaTele(c) {
   ROTOL_T = setTimeout(() => { $("rotol").classList.add("fosa"); $("directe").classList.add("fosa"); }, 4000);
 }
 function textSegueix() {
-  const n = +(llegeix("tdtUltimCanal") || 1), c = numeracio()[n - 1];
+  const n = +(llegeix("tdtUltimCanal") || 1), c = numeracio().find(x => x.nu === n);
   $("segueix").textContent = c ? `Segueix al ${tres(n)}, ${c.n}.` : "Arrenca al canal 001, La 1.";
   $("numCanal").textContent = c ? tres(n) : "---";
 }
 function canviaCanal(pas) {
-  const l = numeracio(); if (!l.length) return;
+  const t = actual ? actual.tipus : "tv", l = numeracio(t); if (!l.length) return;
   const n = actual ? numCanal(actual.c) : 0;
-  obreNumero(n ? n + pas : 1);
+  obreNumero(n ? n + pas : 1, pas, t);
 }
 function teleEngegada() { return !!actual && !$("reproductor").hidden; }
 
@@ -2873,7 +2878,7 @@ document.addEventListener("keydown", e => {
   else if (e.key === "m" || e.key === "M") commutaSo();
   else if (e.key === "f" || e.key === "F") pantallaCompleta();
   else if (/^[0-9]$/.test(e.key)) {
-    XIFRES = (XIFRES + e.key).slice(-3);
+    XIFRES = (XIFRES + e.key).slice(-5);
     osd(`<b>${XIFRES}</b>…`);
     clearTimeout(XIFRES_T);
     XIFRES_T = setTimeout(() => { const n = +XIFRES; XIFRES = ""; if (n) obreNumero(n); }, 1200);

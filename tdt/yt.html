@@ -121,7 +121,8 @@ p{color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px;margin:0}
     if (m.ordre === "pausa" && enMarxa()) P.pauseVideo();
     if (m.ordre === "play" && !enMarxa()) P.playVideo();
     if (m.ordre === "mut") P.mute();
-    if (m.ordre === "so") { P.unMute(); P.setVolume(100); }
+    // 05.12.2026: en tancar la finestra flotant, el de la sala torna amb so i, si Chrome l'havia aturat, en marxa.
+    if (m.ordre === "so") { P.unMute(); P.setVolume(100); if (!enMarxa()) P.playVideo(); }
     // 01.12.2026 (2): un clic en qualsevol lloc de la sala val com el botó (només si ha quedat sense so per Chrome).
     if (m.ordre === "toc" && !so.hidden) provaSo();
   };

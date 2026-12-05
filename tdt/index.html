@@ -860,18 +860,27 @@ function reprodueix(i, perPassarella) {
   if (o.f === "m3u8") {
     if (window.Hls && Hls.isSupported()) {
       HLS = new Hls({ maxBufferLength: 30, backBufferLength: 30 });
+      const h = HLS; let reintents = 0;
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
+      HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
       HLS.on(Hls.Events.ERROR, (ev, d) => {
         if (!d.fatal) return;
         if (d.type === Hls.ErrorTypes.MEDIA_ERROR) { HLS.recoverMediaError(); return; }
+        // 05.12.2026: si el canal ja es veia, un tall de xarxa no el para (abans es tornava a obrir el senyal i la
+        // finestra flotant es tancava o es quedava aturada): es torna a demanar el senyal, fins a 6 vegades seguides.
+        if (d.type === Hls.ErrorTypes.NETWORK_ERROR && actual && actual.sonaOp === o && reintents < 6) {
+          reintents++;
+          setTimeout(() => { if (HLS === h) { try { h.startLoad(); } catch (e) {} } }, 1000 * reintents);
+          return;
+        }
         if (!perPassarella && !actual.c.ref) { reprodueix(i, true); avis("Aquesta cadena no es deixa veure directament des d'aquí: es prova per la passarel·la de La TdG."); return; }
         if (provaSeguent(i)) return;
         avis("❌ No es pot reproduir aquest senyal des d'aquí (pot estar geobloquejat, caigut o no deixar-se veure en altres webs)." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
       });
       actual.urlHls = perPassarella || actual.c.ref ? via(o.u, actual.c.ref) : o.u;
-      // 30.11.2026: els canals .m3u8 surten ja d'entrada uns segons enrere del directe; així, quan s'engeguen
-      // els subtítols, ja hi ha marge perquè vagin alhora amb la imatge i no cal fer cap salt.
-      m.addEventListener("playing", () => retardInicial(m), { once: true });
+      // 05.12.2026: sense subtítols, el canal va en directe, tal com arriba (cap retard). Només si els subtítols
+      // ja estan engegats en canviar de canal, la imatge comença uns segons enrere perquè hi vagin alhora.
+      m.addEventListener("playing", () => { if (SUB.actiu) retardInicial(m); }, { once: true });
       HLS.loadSource(actual.urlHls); HLS.attachMedia(m);
     } else if (m.canPlayType("application/vnd.apple.mpegurl")) {
       m.src = o.u;
@@ -895,6 +904,8 @@ function reprodueix(i, perPassarella) {
   if (!PIP.mode || (PIPW && !PIPW.closed)) engegaMedia(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
   // 05.12.2026: si al cap de 6 s el canal encara no s'ha engegat (navegador que no deixa reproduir sol), botó per engegar-lo.
   const opAra = o;
+  PAUSA_USUARI = false;
+  m.addEventListener("playing", () => { if (actual && actual.op === opAra) actual.sonaOp = opAra; }, { once: true });
   setTimeout(() => {
     if (!actual || actual.op !== opAra || !m.paused || !$("activaSo").hidden || !$("avis").hidden && /❌/.test($("avis").textContent)) return;
     $("activaSo").textContent = "▶ Toca per veure-la"; $("activaSo").hidden = false;
@@ -984,7 +995,8 @@ function pipActiu() { return !!(PIPW && !PIPW.closed) || pipVideoActiu(); }
 function pipPossible() {
   if (!actual || !actual.op) return false;
   if (docPip()) return true;
-  if (actual.op.f === "youtube") return false;
+  // 05.12.2026: al mòbil, YouTube va a la finestra flotant del sistema des de la pantalla completa.
+  if (actual.op.f === "youtube") return pipYTMobilPossible();
   if (actual.tipus === "tv") {
     const v = $("video");
     return !!((document.pictureInPictureEnabled && !v.disablePictureInPicture) || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture")));
@@ -1120,7 +1132,7 @@ async function obreRadioFinestra() {
     estat.textContent = m.paused ? "En pausa · La TdG" : "En directe · La TdG";
     vol.value = m.muted ? 0 : m.volume;
   };
-  bt.onclick = () => { const m = $("audio"); if (m.paused) m.play().catch(() => {}); else m.pause(); };
+  bt.onclick = () => { const m = $("audio"); PAUSA_USUARI = !m.paused; if (m.paused) m.play().catch(() => {}); else m.pause(); };
   vol.oninput = () => { const m = $("audio"); m.volume = +vol.value; m.muted = +vol.value === 0; };
   const evs = ["play", "pause", "playing", "volumechange", "emptied"];
   for (const ev of evs) a.addEventListener(ev, pinta);
@@ -1171,9 +1183,11 @@ async function obreCapturaPip() {
     try { const f = v.captureStream(); if (f.getVideoTracks().length) { try { flux.getTracks().forEach(t => t.stop()); } catch (e) {} flux = f; pv.srcObject = f; pv.play().catch(() => {}); } } catch (e) {}
   };
   v.addEventListener("loadeddata", recaptura);
+  PIP.recaptura = recaptura;
   // Clicar la imatge de la finestra fa pausa / continua al reproductor de la sala.
-  pv.addEventListener("click", () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+  pv.addEventListener("click", () => { PAUSA_USUARI = !v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); });
   w.addEventListener("pagehide", () => {
+    PIP.recaptura = null;
     v.removeEventListener("loadeddata", recaptura);
     try { flux.getTracks().forEach(t => t.stop()); } catch (e) {}
     PIPW = null; PIP.mode = null;
@@ -1244,7 +1258,7 @@ async function obreRadioPip() {
     document.body.append(v);
     // El play/pausa de la finestreta mana sobre el so de l'emissora.
     v.addEventListener("play", () => { const a = $("audio"); if (pipVideoActiu() && a.paused) a.play().catch(() => {}); });
-    v.addEventListener("pause", () => { const a = $("audio"); if (document.pictureInPictureElement === v && !a.paused) a.pause(); });
+    v.addEventListener("pause", () => { const a = $("audio"); if (document.pictureInPictureElement === v && !a.paused) { PAUSA_USUARI = true; a.pause(); } });
     v.addEventListener("leavepictureinpicture", () => { clearInterval(PIP.timer); PIP.timer = null; v.pause(); marcaPip(); });
     v.addEventListener("enterpictureinpicture", marcaPip);
     const a = $("audio");
@@ -1260,8 +1274,28 @@ async function obreRadioPip() {
   if ($("audio").paused) $("audio").play().catch(() => {});
 }
 
+// 05.12.2026: al mòbil cap navegador deixa que una web posi ella mateixa un vídeo de YouTube a la finestra
+// flotant (la de Chrome d'ordinador sí). El que sí fan Chrome i Brave d'Android: si YouTube és a pantalla
+// completa i surts a l'inici del mòbil, el passen sols a la finestra flotant, i hi continua sonant.
+function pipYTMobilPossible() {
+  const f = document.getElementById("yt");
+  return !!(f && (f.requestFullscreen || f.webkitRequestFullscreen) && matchMedia("(pointer: coarse)").matches);
+}
+function obreYTMobil() {
+  const f = document.getElementById("yt");
+  if (!f || f.hidden) throw new Error("YouTube encara no ha començat");
+  const p = f.requestFullscreen ? f.requestFullscreen({ navigationUI: "hide" }) : f.webkitRequestFullscreen();
+  const gira = () => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} };
+  if (p && p.then) p.then(gira).catch(() => {}); else gira();
+  avis("🗗 Finestra flotant de YouTube: amb el vídeo a pantalla completa, ves a l'inici del mòbil (botó o gest de casa) i continuarà en una finestra flotant, amb so. Si no hi passa, al navegador cal tenir permesa la «Imatge sobre imatge» (Picture-in-picture).");
+}
 async function obrePip() {
   if (!actual || !actual.op) return;
+  // Ha d'anar abans de cap espera: la pantalla completa només es pot demanar dins del mateix toc.
+  if (actual.op.f === "youtube" && !docPip()) {
+    try { obreYTMobil(); } catch (e) { avis("No s'ha pogut obrir la finestra flotant: " + (e && e.message ? e.message : e) + "."); }
+    return;
+  }
   try {
     // 30.11.2026: la tele (senyals de vídeo propis) va sempre amb el PiP del navegador: el vídeo no es mou de
     // lloc, no es talla i no s'atura. La finestra flotant de Chrome queda per a YouTube i la ràdio.
@@ -1304,7 +1338,45 @@ document.getElementById("pip").onclick = () => {
   for (const ev of ["enterpictureinpicture", "leavepictureinpicture", "webkitpresentationmodechanged"]) v.addEventListener(ev, marcaPip);
   // Chrome pot obrir la finestra flotant sol quan canvies de pestanya mentre sona alguna cosa.
   if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("enterpictureinpicture", () => { if (!pipActiu() && pipPossible()) obrePip(); }); } catch (e) {} }
+  // 05.12.2026: el play i la pausa de la finestra flotant passen per aquí: així se sap quan la pausa és teva.
+  if ("mediaSession" in navigator) {
+    const ordreYT = o => { try { const c = new BroadcastChannel("latdg-yt"); c.postMessage({ ordre: o }); c.close(); } catch (e) {} };
+    try { navigator.mediaSession.setActionHandler("pause", () => { PAUSA_USUARI = true; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("pausa"); return; } const m = actual && media(); if (m) m.pause(); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler("play", () => { PAUSA_USUARI = false; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("play"); return; } const m = actual && media(); if (m) m.play().catch(() => {}); }); } catch (e) {}
+  }
+  for (const id of ["video", "audio"]) {
+    const m = document.getElementById(id);
+    m.addEventListener("pause", () => { if (navigator.userActivation && navigator.userActivation.isActive) PAUSA_USUARI = true; });
+    m.addEventListener("play", () => { PAUSA_USUARI = false; });
+  }
 }
+// 05.12.2026: amb la finestra flotant oberta, el canal no s'ha d'aturar mai sol. Cada 2 s es mira: si s'ha posat
+// en pausa sense que l'hagis aturat tu, torna a engegar-se; si la imatge s'ha encallat més de 10 s, es torna a
+// demanar el senyal i es va al directe; i si la còpia de la finestra de Chrome s'ha quedat sense imatge, es refà.
+var PAUSA_USUARI = false;
+var VIGILA = { t: -1, des: 0 };
+function vigilaPip() {
+  if (!actual || !actual.op || actual.op.f === "youtube" || !pipActiu()) { VIGILA.des = 0; return; }
+  const m = media(); if (!m || (!m.getAttribute("src") && !(HLS && HLS.media === m))) return;
+  if (PIP.mode === "captura" && PIPW && !PIPW.closed) {
+    const pv = PIPW.document.getElementById("pipVid"), f = pv && pv.srcObject;
+    if (pv && (!f || !f.getVideoTracks().some(t => t.readyState === "live"))) { if (PIP.recaptura) PIP.recaptura(); }
+    else if (pv && pv.paused) pv.play().catch(() => {});
+  }
+  if (m.paused) { VIGILA.des = 0; if (!PAUSA_USUARI) m.play().catch(() => {}); return; }
+  if (m.currentTime !== VIGILA.t || !VIGILA.des) { VIGILA.t = m.currentTime; VIGILA.des = Date.now(); return; }
+  if (Date.now() - VIGILA.des < 10000) return;
+  VIGILA.des = Date.now();
+  if (HLS && HLS.media === m) {
+    try { HLS.startLoad(); } catch (e) {}
+    const viu = HLS.liveSyncPosition;
+    if (typeof viu === "number" && isFinite(viu)) {
+      try { m.currentTime = Math.max(m.seekable.length ? m.seekable.start(0) + 0.5 : 0, viu - (SINC.actiu ? SINC.D : 0)); } catch (e) {}
+    }
+  } else { try { m.load(); } catch (e) {} }
+  m.play().catch(() => {});
+}
+setInterval(vigilaPip, 2000);
 
 // ---------- Preferits ----------
 function marcaPreferit() {
@@ -1694,7 +1766,10 @@ async function engegaSincro() {
 }
 function aturaSincro(tornaDirecte) {
   if (!SINC || !SINC.actiu) return;
+  const eraRetardRadio = SINC.retard;
   SINC.actiu = false; SINC.retard = false;
+  // 05.12.2026: la ràdio deixa de passar pel retard (torna al directe).
+  if (eraRetardRadio && tornaDirecte) { try { for (const dl of SUB.retards.values()) dl.delayTime.setValueAtTime(0, SUB.ctx.currentTime); } catch (e) {} }
   clearInterval(SINC.timer); SINC.timer = null;
   for (const c of SINC.cua) mostraSub(c.text);
   SINC.cua = [];
@@ -1704,8 +1779,8 @@ function aturaSincro(tornaDirecte) {
   $("alhora").textContent = "⏱ Subtítols alhora"; $("alhora").classList.remove("actiu");
   // Els subtítols tornen a escoltar el reproductor de la sala.
   if (SUB.actiu && SUB.proc && media()) { try { fontDe(media()).connect(SUB.proc); } catch (e) {} SUB.mostres = []; SUB.total = 0; }
-  if (tornaDirecte && HLS && typeof HLS.liveSyncPosition === "number" && isFinite(HLS.liveSyncPosition)) {
-    try { media().currentTime = HLS.liveSyncPosition; } catch (e) {}
+  if (tornaDirecte && HLS && HLS.media && typeof HLS.liveSyncPosition === "number" && isFinite(HLS.liveSyncPosition)) {
+    try { HLS.media.currentTime = HLS.liveSyncPosition; } catch (e) {}
   }
 }
 $("alhora").onclick = () => { if (SINC.actiu) { aturaSincro(true); estatSub("💬 Subtítols actius · de nou en directe"); } else engegaSincro(); };
@@ -1809,7 +1884,8 @@ function aturaSubtitols(silenci) {
   if (SUB.proc) for (const f of SUB.fonts.values()) { try { f.disconnect(SUB.proc); } catch (e) {} }
   $("subtitols").textContent = "💬 Subtítols"; $("subtitols").classList.remove("actiu");
   $("capaSub").hidden = true; $("capaSub").innerHTML = "";
-  aturaSincro(false); $("alhora").hidden = true;   // la imatge es queda enrere: sense salts
+  // 05.12.2026: en treure els subtítols es treu també el retard: la imatge i el so tornen al directe, tal com arriben.
+  aturaSincro(true); $("alhora").hidden = true;
   if (!silenci) estatSub("");
 }
 $("subtitols").onclick = () => { if (SUB.actiu) aturaSubtitols(); else engegaSubtitols(); };

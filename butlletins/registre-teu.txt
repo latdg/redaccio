@@ -1,4 +1,4 @@
-=== teu (05.12.2026 07.09) ===
+=== teu (05.12.2026 07.14) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               CORTES GENERALES [1220]

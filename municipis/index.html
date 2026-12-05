@@ -218,7 +218,7 @@ function grafLinia(titol, series, fmt, opts = {}) {
   const x = i => mL + (etiq.length < 2 ? (W - mL - mR) / 2 : i * (W - mL - mR) / (etiq.length - 1));
   const y = v => mT + (1 - (v - lo) / (hi - lo)) * (H - mT - mB);
   let g = "";
-  for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3; g += `<line x1="${mL}" x2="${W - mR}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e1db"/><text x="${mL - 6}" y="${y(v) + 4}" text-anchor="end">${esc(fmt(v, true))}</text>`; }
+  for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3; g += `<line x1="${mL}" x2="${W - mR}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e1db"/><text x="${mL - 6}" y="${y(v) + 4}" text-anchor="end">${esc(fmt(v, (hi - lo) >= 6))}</text>`; }
   const pas = Math.max(1, Math.ceil(etiq.length / Math.max(3, Math.floor((W - mL - mR) / 60))));
   etiq.forEach((e, i) => { if (i % pas === 0 || i === etiq.length - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(opts.etiqueta ? opts.etiqueta(e) : e)}</text>`; });
   for (const s of series) {

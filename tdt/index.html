@@ -736,9 +736,9 @@ const esHD = o => {
 
 function obre(c) {
   const ops = c.o.filter(o => reproduible(o, c._t)).map((o, i) => ({ ...o, i }))
-    .sort((a, b) => (a.f === "youtube") - (b.f === "youtube") || esHD(b) - esHD(a) || (ORDRE_GEO[a.g] ?? 2) - (ORDRE_GEO[b.g] ?? 2) || a.i - b.i);
+    .sort((a, b) => (a.f === "youtube") - (b.f === "youtube") || esHD(b) - esHD(a) || !!a.fi - !!b.fi || (ORDRE_GEO[a.g] ?? 2) - (ORDRE_GEO[b.g] ?? 2) || a.i - b.i);
   pipCanvi(c._t || TIPUS);
-  actual = { c, tipus: c._t || TIPUS, ops, op: null };
+  actual = { c, tipus: c._t || TIPUS, ops, op: null, provats: new Set() };
   $("reproductor").hidden = false;
   const t = $("titolCanal"); t.innerHTML = ""; const b = document.createElement("b"); b.textContent = c.n; t.append(logo(c), b);
   $("webCanal").href = c.w || "#"; $("webCanal").hidden = !c.w;
@@ -752,7 +752,9 @@ function obre(c) {
   const s = $("senyal"); s.innerHTML = "";
   ops.forEach((o, i) => {
     const op = document.createElement("option"); op.value = i;
-    op.textContent = `${i + 1}. ${o.f === "youtube" ? "YouTube" : o.f === "stream" ? "directe" : o.f.toUpperCase()}${o.g ? " · " + (o.g === "CAT" ? "Catalunya" : o.g === "SP" ? "Espanya" : o.g) : ""}${o.r ? " · " + o.r : ""}${o.ll ? " · " + o.ll : ""}`;
+    // 05.12.2026: cada senyal diu de quina llista surt (TDTChannels o iptv-org), per triar-ne una altra si no es veu.
+    const fontSenyal = o.fi || c.p === "Món" ? "iptv-org" : c.ple || c.vt ? "" : "TDTChannels";
+    op.textContent = `${i + 1}. ${o.f === "youtube" ? "YouTube" : o.f === "stream" ? "directe" : o.f.toUpperCase()}${fontSenyal ? " · " + fontSenyal : ""}${o.g ? " · " + (o.g === "CAT" ? "Catalunya" : o.g === "SP" ? "Espanya" : o.g) : ""}${o.r ? " · " + o.r : ""}${o.ll ? " · " + o.ll : ""}`;
     s.append(op);
   });
   s.parentElement.hidden = ops.length < 2;
@@ -794,6 +796,7 @@ function reprodueix(i, perPassarella) {
   const eraPip = document.pictureInPictureElement && document.pictureInPictureElement === $("video");
   aturaReproduccio(); avis("");
   const o = actual.ops[i]; actual.op = o; $("senyal").value = i;
+  actual.provats.add(i);
   pintaOrdres();
   if (o.f === "youtube") {
     if (document.pictureInPictureElement === $("video")) document.exitPictureInPicture().catch(() => {});
@@ -818,6 +821,7 @@ function reprodueix(i, perPassarella) {
         if (!d.fatal) return;
         if (d.type === Hls.ErrorTypes.MEDIA_ERROR) { HLS.recoverMediaError(); return; }
         if (!perPassarella && !actual.c.ref) { reprodueix(i, true); avis("Aquesta cadena no es deixa veure directament des d'aquí: es prova per la passarel·la de La TdG."); return; }
+        if (provaSeguent(i)) return;
         avis("❌ No es pot reproduir aquest senyal des d'aquí (pot estar geobloquejat, caigut o no deixar-se veure en altres webs)." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
       });
       actual.urlHls = perPassarella || actual.c.ref ? via(o.u, actual.c.ref) : o.u;
@@ -836,6 +840,7 @@ function reprodueix(i, perPassarella) {
     m.src = perPassarella ? via(o.u, actual.c.ref) : o.u;
     m.onerror = () => {
       if (!perPassarella) { reprodueix(i, true); return; }
+      if (provaSeguent(i)) return;
       avis("❌ No es pot reproduir aquest senyal ara mateix." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
     };
     if (SUB.actiu && SUB.fonts.has(m)) engegaRetardRadio();
@@ -851,6 +856,16 @@ function reprodueix(i, perPassarella) {
   controlsGravacio(); marcaPip();
 }
 
+// 05.12.2026: si un senyal no es veu, es passa sol al següent que encara no s'ha provat (d'una altra llista, si n'hi ha).
+function provaSeguent(i) {
+  if (!actual) return false;
+  const j = actual.ops.findIndex((o, k) => !actual.provats.has(k) && o.f !== "youtube");
+  if (j < 0) return false;
+  const c = actual.c;
+  reprodueix(j);
+  if (actual && actual.c === c) avis(`El senyal ${i + 1} no es veia: ara es prova el ${j + 1}${actual.ops[j].fi ? " (llista d'iptv-org)" : ""}. Es pot canviar a «Senyal».`);
+  return true;
+}
 // 30.11.2026: el canal ha de començar sempre en marxa. Si el navegador no deixa engegar-lo amb so
 // (passa sovint a la finestra flotant), comença sense so i surt «🔊 Activa el so».
 function engega(m) {

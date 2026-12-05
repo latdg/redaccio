@@ -229,7 +229,7 @@ def mon(ara, llistes):
     for nom in llistes:
         try:
             for c in json.loads((CARPETA / f"{nom}.json").read_text(encoding="utf-8"))["canals"]:
-                if c.get("p") == "International":
+                if c.get("p") in ("International", "Spain"):
                     vell[(nom, c["n"])] = c
         except Exception:  # noqa: BLE001
             pass
@@ -276,11 +276,25 @@ def mon(ara, llistes):
 
     usats = set()
     # Les de TDTChannels que ja són a Espanya no es repeteixen al Món.
+    # 05.12.2026: però els seus senyals d'iptv-org s'afegeixen a la cadena de TDTChannels (marcats «fi»),
+    # perquè des de dins del canal es pugui triar una altra font si la de TDTChannels no es veu.
+    afegits_es = 0
     for c in llistes.get("tv", []):
-        if c.get("p") == "Spain":
+        if c.get("p") != "Spain":
+            continue
+        if dades:
             for cid in per_nom.get(clau_nom(c["n"])) or []:
                 if (canals_iptv[cid].get("country") or "").upper() == "ES":
                     usats.add(cid)
+                    ja = {o["u"] for o in c["o"]}
+                    nous = [dict(o) for o in senyals.get(cid, []) if o["u"] not in ja]
+                    c["o"] += nous
+                    afegits_es += len(nous)
+        elif ("tv", c["n"]) in vell:
+            # iptv-org ha fallat avui: es mantenen els senyals seus de l'última llista bona.
+            ja = {o["u"] for o in c["o"]}
+            c["o"] += [o for o in vell[("tv", c["n"])].get("o", []) if o.get("fi") and o["u"] not in ja]
+    print(f"🇪🇸 senyals d'iptv-org afegits a cadenes espanyoles de TDTChannels: {afegits_es}")
     reclassificades = 0
     for nom, canals in llistes.items():
         for c in canals:

@@ -593,7 +593,7 @@ function omplAmbits() {
   if (esp.length || altresEsp) {
     const gEsp = document.createDocumentFragment(); // 05.12.2026: sense el títol «Espanya» sol; n'hi ha prou amb «Espanya, totes»
     opcio("*ES", `Espanya, totes (${totalEsp})`, gEsp);
-    if (tematics.length) { opcio("", "— Estatals —", gEsp).disabled = true; for (const a of tematics) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
+    if (tematics.length) { opcio("", "— Per temes —", gEsp).disabled = true; for (const a of tematics) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (comunitats.length) { opcio("", "— Per comunitats —", gEsp).disabled = true; for (const a of comunitats) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (altresEsp) { opcio("", "— Altres —", gEsp).disabled = true; opcio("cc:ES", `   Altres cadenes espanyoles (${ambits.get("cc:ES") || 0})`, gEsp); }
     if (fast.length) {

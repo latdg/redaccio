@@ -296,12 +296,6 @@
 "u": "https://cloudvideo.servers10.com:8081/8022/index.m3u8"
 },
 {
-"n": "Canal Doñana",
-"g": "tdt",
-"f": "m3u8",
-"u": "https://secure5.todostreaming.es/live/division-alm.m3u8"
-},
-{
 "n": "Diez TV Ubeda",
 "g": "tdt",
 "f": "m3u8",
@@ -432,6 +426,12 @@
 "g": "tdt",
 "f": "m3u8",
 "u": "https://limited12.todostreaming.es/live/ptvcantabria-livestream.m3u8"
+},
+{
+"n": "Imas TV",
+"g": "tdt",
+"f": "m3u8",
+"u": "https://secure3.todostreaming.es/live/imastv-livestream.m3u8"
 },
 {
 "n": "Alcarria TV",

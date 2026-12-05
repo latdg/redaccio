@@ -160,6 +160,61 @@ PROVINCIES = {"AN": "AL CA CO GR H J MA SE", "AR": "HU TE Z", "AS": "O", "IB": "
 PROVINCIA_COMUNITAT = {p: ca for ca, ps in PROVINCIES.items() for p in ps.split()}
 
 
+# 05.12.2026: comunitat pel nom de la cadena o de la ciutat (quan iptv-org no dona la zona).
+LLOCS_COMUNITAT = {
+    "Cataluña": "catalunya, cataluna, barcelona, bcn, girona, lleida, tarragona, reus, mataro, sabadell, terrassa, badalona, "
+                "cardedeu, tvreus, vic, manresa, igualada, olot, figueres, emporda, maresme, penedes, osona, garrotxa, tortosa, "
+                "granollers, vilanova, sitges, hospitalet, cornella, sant cugat, vilafranca, berga, solsona, balaguer, tremp, "
+                "puigcerda, banyoles, palafrugell, blanes, televisio de catalunya, tv3",
+    "C. Valenciana": "comunitat valenciana, valencia, valenciana, alacant, alicante, castello, castellon, elx, elche, alcoi, "
+                     "alcoy, gandia, benidorm, xativa, ontinyent, torrevieja, orihuela, vila real, villarreal, sagunt, sagunto, "
+                     "la vall, apunt, a punt",
+    "Andalucía": "andalucia, malaga, marbella, mijas, manilva, sevilla, granada, cordoba, almeria, cadiz, jerez, huelva, jaen, "
+                 "estepona, fuengirola, algeciras, motril, ronda, torremolinos, benalmadena, antequera, linares, ubeda, guadix",
+    "C. de Madrid": "comunidad de madrid, madrid, alcala de henares, getafe, mostoles, fuenlabrada, leganes, alcorcon",
+    "Galicia": "galicia, galega, galego, coruna, vigo, santiago de compostela, ourense, lugo, pontevedra, ferrol",
+    "País Vasco": "pais vasco, euskadi, bilbao, donostia, gipuzkoa, bizkaia, araba, vitoria, gasteiz, hamaika, eitb",
+    "Canarias": "canarias, canaria, tenerife, lanzarote, fuerteventura, las palmas, la palma, gomera, el hierro",
+    "Illes Balears": "illes balears, mallorca, menorca, eivissa, ibiza, formentera, balears, baleares",
+    "Aragón": "aragon, zaragoza, huesca, teruel",
+    "P. de Asturias": "asturias, oviedo, gijon, aviles",
+    "Cantabria": "cantabria, santander, torrelavega",
+    "Castilla y León": "castilla y leon, valladolid, leon, burgos, salamanca, segovia, soria, avila, zamora, palencia, ponferrada",
+    "Castilla-La Mancha": "castilla la mancha, toledo, albacete, ciudad real, cuenca, talavera, puertollano",
+    "Extremadura": "extremadura, badajoz, caceres, merida, plasencia",
+    "R. de Murcia": "region de murcia, murcia, cartagena, lorca",
+    "C. Foral de Navarra": "navarra, nafarroa, pamplona, iruna",
+    "La Rioja": "la rioja, rioja, logrono",
+    "Ceuta": "ceuta", "Melilla": "melilla",
+}
+# Els llocs de més d'una paraula, primer («la palma» abans que «palma», «castilla la mancha» abans que «mancha»).
+LLOCS_ORDENATS = sorted(((l.strip(), ca) for ca, ll in LLOCS_COMUNITAT.items() for l in ll.split(",") if l.strip()),
+                        key=lambda x: -len(x[0]))
+# Noms que tenen un lloc però no són de la comunitat (equips, cadenes estatals).
+NO_LLOC = re.compile(r"\b(real madrid|atletico de madrid|rayo vallecano|tve|rne|antena 3|clan|congreso|senado)\b")
+# Cadenes espanyoles sense comunitat → àmbit estatal de TDTChannels segons la categoria d'iptv-org.
+CAT_AMBIT_ES = {"news": "Informativos", "legislative": "Informativos", "business": "Informativos",
+                "sports": "Deportivos", "kids": "Infantiles", "animation": "Infantiles"}
+ESTATALS_ES = re.compile(r"\b(tve|rne|clan|antena 3|la 1|la 2|telecinco|cuatro|lasexta|24h)\b")
+
+
+def comunitat_del_nom(*textos):
+    t = " ".join(normalitza(x) for x in textos if x)
+    if not t or NO_LLOC.search(t):
+        return None
+    for lloc, ca in LLOCS_ORDENATS:
+        if re.search(rf"\b{lloc}\b", t):
+            return ca
+    return None
+
+
+def ambit_es(nom, cat):
+    """Àmbit estatal (de TDTChannels) d'una cadena espanyola que no és de cap comunitat."""
+    if ESTATALS_ES.search(normalitza(nom)):
+        return "Generalistas"
+    return CAT_AMBIT_ES.get(cat)
+
+
 def comunitat(subdivisio):
     codi = str(subdivisio or "").upper().removeprefix("ES-")
     return COMUNITATS.get(codi) or COMUNITATS.get(PROVINCIA_COMUNITAT.get(codi, ""))
@@ -183,8 +238,19 @@ def clau_nom(t):
     return re.sub(r"\s+", "", t)
 
 
+# 05.12.2026: internacionals de TDTChannels que són d'un país però no ho diuen ni el nom ni el web.
+# Les que són de debò internacionals (Euronews, CNN Internacional, ONU, FIBA, Eurovisió…) queden sense país.
+PAIS_CADENA = {"bloomberg europe": "GB", "ntn24 america": "CO", "tastemade": "US", "fashion tv": "FR",
+               "miami tv": "US", "classic mr bean": "GB", "akc tv": "US", "earth tv": "DE", "servustv": "AT",
+               "ufc": "US", "x games": "US", "pro padel league": "US", "tomorrowland": "BE", "chillhop": "NL",
+               "lofi hip hop": "FR", "v2beat": "IT"}
+
+
 def pais_del_nom(nom):
     n = normalitza(nom)
+    for cad in sorted(PAIS_CADENA, key=len, reverse=True):
+        if re.search(rf"\b{cad}\b", n):
+            return PAIS_CADENA[cad]
     for pais in sorted(PAISOS_NOM, key=len, reverse=True):
         if re.search(rf"\b{pais}\b", n):
             return PAISOS_NOM[pais]
@@ -368,11 +434,14 @@ def mon(ara, llistes):
             if rf and not canal.get("ref"):
                 canal["ref"] = rf
             canal["o"].append(o)
+        cats = [k for k in (ic.get("categories") or []) if isinstance(k, str)]
         if canal["cc"] == "ES":
-            ca = comunitat(ic.get("subdivision")) or comunitat_feed.get(cid)
+            # 05.12.2026: si iptv-org no dona la comunitat, pel nom de la cadena o de la ciutat; si no és de
+            # cap comunitat, l'àmbit estatal segons la categoria (Informativos, Deportivos, Infantiles…).
+            ca = (comunitat(ic.get("subdivision")) or comunitat_feed.get(cid) or comunitat_del_nom(ic["name"], ic.get("city"))
+                  or ambit_es(ic["name"], cats[0] if cats else None))
             if ca:
                 canal["ca"] = ca
-        cats = [k for k in (ic.get("categories") or []) if isinstance(k, str)]
         if cats:
             canal["k"] = cats[0]
         if cid in logos:
@@ -501,12 +570,27 @@ def fast(llistes, sortida):
             if k:
                 afegeix_ee(c, k)
                 marcats += 1
+    # Cadenes del Món que només són senyals de Pluto TV o Plex d'Espanya (iptv-org en posa algunes en un altre
+    # país): passen a Espanya, a l'àmbit de la plataforma.
+    a_espanya = 0
+    for c in sortida:
+        ms = [RE_FAST.match(o.get("u") or "") for o in c.get("o", [])]
+        if c.get("cc") == "ES" or not ms or not all(ms):
+            continue
+        if all("es" in (regions[m.group(1).lower()].get(m.group(2).lower()) or []) for m in ms):
+            c["cc"], c["ca"] = "ES", SERVEIS_FAST[ms[0].group(1).lower()][1]
+            c["ee"] = [k.replace(k.split("#")[0], k.split("#")[0].split("/")[0] + "/es") if "#" in k else k for k in c.get("ee") or []]
+            a_espanya += 1
     # Cadenes espanyoles (i internacionals sense país) per nom, per fusionar-hi les de Pluto TV i Plex que es diuen igual.
     per_nom = {}
     for c in totes:
         # també les internacionals sense país (FIFA+, Red Bull TV…): són la mateixa cadena arreu
         if (c.get("p") == "Spain" or c.get("cc") in ("ES", "", None, "INT")) and clau_nom(c["n"]):
             per_nom.setdefault(clau_nom(c["n"]), []).append(c)
+    per_mon = {}
+    for c in sortida:
+        if c.get("cc") not in ("ES", "", None, "INT") and clau_nom(c["n"]):
+            per_mon.setdefault(clau_nom(c["n"]), []).append(c)
     nous = fusionats = 0
     for serv in ("plu", "plex"):
         carpeta, font = SERVEIS_FAST[serv]
@@ -520,10 +604,12 @@ def fast(llistes, sortida):
             vistos.add((serv, cid))
             op = {"f": "m3u8", "u": f"https://jmp2.uk/{serv}-{cid}.m3u8", "fi": 1, "fs": font}
             k = f"{carpeta}/es#{cid}"
-            # 05.12.2026: Pluto TV i Plex són orígens diferents: un canal de Plex no es fusiona mai amb un de
-            # Pluto TV (ni a l'inrevés); sí amb les cadenes de TDTChannels i d'iptv-org que es diuen igual.
-            altra = SERVEIS_FAST["plex" if serv == "plu" else "plu"][1]
-            cands = [x for x in per_nom.get(clau_nom(nom)) or [] if x.get("ca") != altra and all(o.get("fs") != altra for o in x["o"])]
+            # 05.12.2026: una sola cadena per a cada canal, amb totes les fonts (TDTChannels, iptv-org, Pluto TV,
+            # Plex) per triar des de dins. Primer, la cadena espanyola (o sense país) del mateix nom; si no n'hi
+            # ha, l'única cadena del món que es diu igual.
+            cands = per_nom.get(clau_nom(nom)) or []
+            if not cands and len(per_mon.get(clau_nom(nom)) or []) == 1:
+                cands = per_mon[clau_nom(nom)]
             if len(cands) == 1:
                 c = cands[0]
                 if all(o["u"] != op["u"] for o in c["o"]):
@@ -542,7 +628,7 @@ def fast(llistes, sortida):
             if clau_nom(nom):
                 per_nom.setdefault(clau_nom(nom), []).append(c)
             nous += 1
-    print(f"📺 Pluto TV i Plex: {nous} cadenes noves, {fusionats} fusionades amb una cadena del mateix nom, {marcats} senyals que ja hi eren")
+    print(f"📺 Pluto TV i Plex: {nous} cadenes noves, {fusionats} fusionades amb una cadena del mateix nom, {marcats} senyals que ja hi eren, {a_espanya} passades a Espanya")
 
 
 # ---------- Senyals caiguts · 22.11.2026 ----------

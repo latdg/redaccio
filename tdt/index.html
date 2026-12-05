@@ -321,7 +321,8 @@ button.power-gran:hover{background:#333}
           <button type="button" data-a="*estatals">Estatals</button>
           <button type="button" data-a="Cataluña">Catalunya</button>
           <button type="button" data-a="*autonomiques">Autonòmiques</button>
-          <button type="button" data-a="*fast">Pluto TV i Plex</button>
+          <button type="button" data-a="Pluto TV">Pluto TV</button>
+          <button type="button" data-a="Plex">Plex</button>
           <button type="button" data-a="*mon">Internacionals</button>
           <button type="button" data-a="*veins">Països veïns</button>
           <button type="button" data-a="*tots">Totes</button>
@@ -515,8 +516,9 @@ const COMUNITATS = new Set(["Andalucía", "Aragón", "P. de Asturias", "Illes Ba
   "Castilla-La Mancha", "Cataluña", "Ceuta", "Extremadura", "Galicia", "La Rioja", "C. de Madrid", "Melilla", "R. de Murcia",
   "C. Foral de Navarra", "País Vasco", "C. Valenciana"]);
 const esDEspanya = c => { const a = clauAmbit(c); return a.startsWith("cc:") ? a === "cc:ES" : true; };
-// 05.12.2026: Pluto TV i Plex (plataformes gratuïtes amb anuncis) tenen àmbit propi dins d'Espanya,
-// però no entren a «Espanya» ni a «Estatals» perquè no omplin la llista de TDT; tenen botó propi.
+// 05.12.2026: Pluto TV i Plex (plataformes gratuïtes amb anuncis) són dos orígens diferents, amb àmbit i botó
+// propis; no entren a «Espanya» ni a «Estatals» perquè no omplin la llista de TDT. Cada cadena hi és una sola
+// vegada: a «Pluto TV» o a «Plex» surten també les cadenes que són a una altra llista però en tenen senyal.
 const AMBITS_FAST = new Set(["Pluto TV", "Plex"]);
 // 05.12.2026: àmbits agrupats, com els filtres de SpainOS (estatals, autonòmiques, internacionals, països veïns).
 const VEINS = new Set(["cc:AD", "cc:FR", "cc:PT", "cc:MA"]);
@@ -526,7 +528,8 @@ function dinsAmbit(c, amb) {
   if (amb === "*tots") return true;
   if (amb === "*ES") return esDEspanya(c) && !AMBITS_FAST.has(k);
   if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k) && !AMBITS_FAST.has(k);
-  if (amb === "*fast") return AMBITS_FAST.has(k);
+  if (amb === "*fast") return AMBITS_FAST.has(k) || (c.o || []).some(o => AMBITS_FAST.has(o.fs));
+  if (AMBITS_FAST.has(amb)) return k === amb || (c.o || []).some(o => o.fs === amb);
   if (amb === "*autonomiques") return COMUNITATS.has(k);
   if (amb === "*mon") return !esDEspanya(c);
   if (amb === "*veins") return VEINS.has(k);
@@ -555,7 +558,7 @@ function omplAmbits() {
   if (caigudes) valids.add("*caigudes");
   const hiHaEsp = ll.canals.some(esDEspanya);
   const ara = sel.value;
-  const abans = (ara === "*tots" || AMBITS_AGRUPATS.has(ara) || (ara === "*ES" && hiHaEsp) || (ara === "*pref" && hiHaPref) || (ara && valids.has(ara))) ? ara : hiHaEsp ? "*ES" : "*tots";
+  const abans = (ara === "*tots" || AMBITS_AGRUPATS.has(ara) || (AMBITS_FAST.has(ara) && TIPUS === "tv") || (ara === "*ES" && hiHaEsp) || (ara === "*pref" && hiHaPref) || (ara && valids.has(ara))) ? ara : hiHaEsp ? "*ES" : "*tots";
   const tv = TIPUS === "tv";
   cs.hidden = !tv;
   const catTriada = tv && abansCat && abansCat !== "*totes" ? abansCat : null;
@@ -574,7 +577,9 @@ function omplAmbits() {
   // les comunitats autònomes (Catalunya primer, la resta per ordre alfabètic) i les altres cadenes.
   const esp = [...new Set(ll.canals.map(clauAmbit).filter(a => !a.startsWith("cc:")))];
   const tematics = esp.filter(a => !COMUNITATS.has(a) && !AMBITS_FAST.has(a));
-  const fast = esp.filter(a => AMBITS_FAST.has(a)).sort();
+  // Pluto TV i Plex, per l'origen dels senyals (també les cadenes d'una altra llista que en tenen senyal).
+  const compta = a => ll.canals.filter(c => !c._amaga && !c.mort && (catTriada ? categoriaDe(c) === catTriada : !c.vt) && dinsAmbit(c, a)).length;
+  const fast = tv ? [...AMBITS_FAST].map(a => [a, compta(a)]).filter(x => x[1]) : [];
   const comunitats = esp.filter(a => COMUNITATS.has(a))
     .sort((a, b) => (b === AMBIT_PER_DEFECTE) - (a === AMBIT_PER_DEFECTE) || nomAmbit(a).localeCompare(nomAmbit(b), "ca"));
   const altresEsp = ll.canals.some(c => clauAmbit(c) === "cc:ES");
@@ -589,8 +594,8 @@ function omplAmbits() {
     if (altresEsp) { opcio("", "— Altres —", gEsp).disabled = true; opcio("cc:ES", `   Altres cadenes espanyoles (${ambits.get("cc:ES") || 0})`, gEsp); }
     if (fast.length) {
       opcio("", "— Plataformes gratuïtes —", gEsp).disabled = true;
-      if (fast.length > 1) opcio("*fast", `   Pluto TV i Plex, totes (${fast.reduce((n, a) => n + (ambits.get(a) || 0), 0)})`, gEsp);
-      for (const a of fast) opcio(a, `   ${a} (${ambits.get(a) || 0})`, gEsp);
+      if (fast.length > 1) opcio("*fast", `   Pluto TV i Plex, totes (${compta("*fast")})`, gEsp);
+      for (const [a, n] of fast) opcio(a, `   ${a} (${n})`, gEsp);
     }
     sel.append(gEsp);
   }

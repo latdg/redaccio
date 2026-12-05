@@ -471,6 +471,10 @@ def mon(ara, llistes):
     except Exception as e:  # noqa: BLE001
         print(f"⚠️ fusió de les cadenes espanyoles: {e}")
     try:
+        sortida[:] = fusiona_paisos(llistes, sortida)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ fusió de les cadenes repetides dels països: {e}")
+    try:
         fast(llistes, sortida)
     except Exception as e:  # noqa: BLE001
         print(f"⚠️ Pluto TV i Plex: {e}")
@@ -558,6 +562,44 @@ def fusiona_espanyoles(llistes, sortida):
                 d[camp] = c[camp]
         fusionades += 1
     print(f"🇪🇸 {fusionades} cadenes d'iptv-org fusionades amb la de TDTChannels que té un altre nom")
+    return queden
+
+
+
+def clau_pais(n):
+    """Més estricta que clau_es: «ATV+» no és «ATV», ni «Omroep Brabant Radio» és «Omroep Brabant»."""
+    t = normalitza(re.sub(r"\(.*?\)", " ", n or ""))
+    clau = "".join(w for w in re.findall(r"[a-z0-9]+", t) if w not in {"tv", "television", "hd", "fhd", "sd", "uhd", "4k"})
+    return clau + "".join(x for x in "+!" if x in (n or ""))
+
+
+def fusiona_paisos(llistes, sortida):
+    """05.12.2026: dins de cada país (França, Portugal, Andorra i la resta), una sola cadena per nom: les que
+    es diuen igual (sense «TV», «HD»…) s'ajunten en una, amb tots els senyals com a fonts. Mana la de
+    TDTChannels (internacionals) si n'hi ha."""
+    primeres, queden, fusionades = {}, [], 0
+    for c in llistes.get("tv", []):
+        if c.get("p") == "International" and c.get("cc") and len(clau_pais(c["n"])) >= 3:
+            primeres.setdefault((c["cc"], clau_pais(c["n"])), c)
+    for c in sortida:
+        k = (c.get("cc"), clau_pais(c["n"]))
+        if not c.get("cc") or c.get("cc") == "ES" or len(k[1]) < 3:
+            queden.append(c)
+            continue
+        d = primeres.get(k)
+        if d is None:
+            primeres[k] = c
+            queden.append(c)
+            continue
+        ja = {o["u"] for o in d["o"]}
+        d["o"] += [dict(o, fi=1) for o in c["o"] if o["u"] not in ja]
+        for kk in c.get("ee") or []:
+            afegeix_ee(d, kk)
+        for camp in ("l", "w", "k"):
+            if c.get(camp) and not d.get(camp):
+                d[camp] = c[camp]
+        fusionades += 1
+    print(f"🌍 {fusionades} cadenes repetides dins del mateix país, ajuntades en una")
     return queden
 
 

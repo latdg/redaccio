@@ -4,6 +4,8 @@
 name: Riscos (accidents i zones inundables)
 
 on:
+  schedule:
+    - cron: "23 5 3 * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -30,3 +32,18 @@ jobs:
       - name: Diagnosi
         if: ${{ github.event.inputs.mode == 'diagnosi' }}
         run: python riscos/diagnosi.py
+      - name: Genera i desa
+        if: ${{ github.event.inputs.mode != 'diagnosi' }}
+        run: |
+          python riscos/riscos.py
+          git config user.name "La TdG (riscos)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dades/accidents.json
+          if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
+          git commit -qm "Accidents de trànsit ($(TZ=Europe/Madrid date '+%d.%m.%Y'))"
+          for intent in 1 2 3 4 5 6; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((intent * 10))
+            git fetch -q origin main && git rebase -q origin/main || { git rebase --abort; exit 1; }
+          done
+          echo "No s'han pogut pujar els canvis"; exit 1

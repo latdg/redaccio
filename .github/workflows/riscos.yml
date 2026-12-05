@@ -1,0 +1,32 @@
+# Riscos i seguretat viària — La TdG · 05.12.2026
+# Accidents amb víctimes per municipi (microdades de la DGT) i zones inundables (SNCZI, MITECO)
+# per als cinc municipis de referència (dades/riscos.json).
+name: Riscos (accidents i zones inundables)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "diagnosi o genera"
+        default: "genera"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: riscos
+  cancel-in-progress: false
+
+jobs:
+  riscos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas openpyxl pyogrio shapely pyproj
+      - name: Diagnosi
+        if: ${{ github.event.inputs.mode == 'diagnosi' }}
+        run: python riscos/diagnosi.py

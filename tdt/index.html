@@ -388,7 +388,7 @@ const CATEGORIES_CA = { animation: "Animació", auto: "Motor", business: "Econom
   family: "Família", general: "Generalistes", interactive: "Interactius", kids: "Infantils", legislative: "Parlaments",
   lifestyle: "Estil de vida", movies: "Cinema", music: "Música", news: "Informatius", outdoor: "Natura i aventura",
   public: "Públiques", relax: "Relax", religious: "Religioses", science: "Ciència", series: "Sèries", shop: "Teletenda",
-  sports: "Esports", travel: "Viatges", weather: "Temps", laguait: "📼 Videoteca de L'aguait", undefined: "Sense categoria" };
+  sports: "Esports", travel: "Viatges", weather: "Temps", webcam: "Càmeres", laguait: "📼 Videoteca de L'aguait", undefined: "Sense categoria" };
 // 28.11.2026: categories creades a mà des de «✏️ Classifica». Es desen a correccions.json com a
 // entrades «*categoria|<nom>» → {k: <clau>} (les llegeix carregaCorreccions).
 let CATS_PROPIES = {};
@@ -413,7 +413,7 @@ async function carregaMon() {
 }
 const AMBIT_PER_DEFECTE = "Cataluña";
 // Noms dels àmbits de TDTChannels, en català.
-const AMBITS_CA = { "Cataluña": "Catalunya", "Generalistas": "Generalistes", "Populares": "Generalistes", "Informativos": "Informatius",
+const AMBITS_CA = { "Càmeres": "📹 Càmeres en directe", "Cataluña": "Catalunya", "Generalistas": "Generalistes", "Populares": "Generalistes", "Informativos": "Informatius",
   "Deportivos": "Esports", "Deportivas": "Esports", "Infantiles": "Infantils", "Eventuales": "Eventuals", "Musicales": "Musicals",
   "Streaming": "Streaming", "Andalucía": "Andalusia", "Aragón": "Aragó", "C. Foral de Navarra": "Navarra", "C. Valenciana": "País Valencià",
   "C. de Madrid": "Madrid", "Canarias": "Canàries", "Cantabria": "Cantàbria", "Castilla y León": "Castella i Lleó",
@@ -927,7 +927,7 @@ function obre(c) {
   const s = $("senyal"); s.innerHTML = "";
   ops.forEach((o, i) => {
     const op = document.createElement("option"); op.value = i;
-    // 05.12.2026: cada senyal diu de quina llista surt (TDTChannels, iptv-org, Pluto TV o Plex), per triar-ne una altra si no es veu.
+    // 05.12.2026: cada senyal diu de quina llista surt (TDTChannels, iptv-org, Pluto TV, Plex, Samsung TV Plus o EMix), per triar-ne una altra si no es veu.
     const fontSenyal = o.fs || (o.fi || c.p === "Món" ? "iptv-org" : c.ple || c.vt ? "" : "TDTChannels");
     op.textContent = `${i + 1}. ${o.f === "youtube" ? "YouTube" : o.f === "stream" ? "directe" : o.f.toUpperCase()}${fontSenyal ? " · " + fontSenyal : ""}${o.g ? " · " + (o.g === "CAT" ? "Catalunya" : o.g === "SP" ? "Espanya" : o.g) : ""}${o.r ? " · " + o.r : ""}${o.ll ? " · " + o.ll : ""}`;
     s.append(op);

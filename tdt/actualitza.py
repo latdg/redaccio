@@ -485,6 +485,10 @@ def mon(ara, llistes):
         fast(llistes, sortida)
     except Exception as e:  # noqa: BLE001
         print(f"⚠️ Pluto TV i Plex: {e}")
+    try:
+        emix(llistes, sortida)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ EMix: {e}")
     sortida.sort(key=lambda c: normalitza(c["n"]))
     (CARPETA / "mon.json").write_text(json.dumps({
         "actualitzat": ara.strftime("%d.%m.%Y %H.%M"),
@@ -838,6 +842,104 @@ def fast(llistes, sortida):
     print(f"📺 Pluto TV, Plex i Samsung TV Plus: {nous} cadenes noves, {fusionats} fusionades amb una cadena del mateix nom, {marcats} senyals que ja hi eren, {a_espanya} passades a Espanya")
 
 
+# ---------- EMix (llista de l'Emili) · 06.12.2026 ----------
+# tdt/emix.json el fa tdt/emix.py a partir de la llista EMix.txt, només amb els senyals oberts. Cada senyal va
+# a la cadena del mateix nom (com una font més, «EMix»); si no n'hi ha cap, és una cadena nova d'Espanya, a la
+# seva comunitat si el nom la diu. Les càmeres en directe tenen àmbit propi («Càmeres»).
+# Noms de l'EMix que a les llistes es diuen d'una altra manera.
+ALIES_EMIX = {"super 3": "SX3", "sport 3": "Esport3", "la 1 cataluna": "La 1 Catalunya", "la 2 cat": "La 2Cat"}
+COMUNITAT_EMIX = {"8 tv": "Cataluña", "canal sur cine andaluz": "Andalucía"}
+PAIS_EMIX = {"servus tv": "AT"}
+CATEGORIA_EMIX = {"music": "music", "kids": "kids", "documentary": "documentary", "runtime": "movies", "cam": "webcam"}
+
+
+def emix(llistes, sortida, prova=True):
+    try:
+        senyals = json.loads((CARPETA / "emix.json").read_text(encoding="utf-8"))["senyals"]
+    except Exception:  # noqa: BLE001
+        return
+    totes = list(llistes.get("tv", [])) + sortida
+    urls = {o.get("u") for c in totes for o in c.get("o", [])}
+    per_nom = {}
+    for c in totes:
+        if (c.get("p") == "Spain" or c.get("cc") in ("ES", "", None, "INT")) and clau_nom(c["n"]):
+            per_nom.setdefault(clau_nom(c["n"]), []).append(c)
+    nous, afegits = {}, []
+
+
+    exactes = {}
+    for c in totes:
+        if c.get("p") == "Spain" or c.get("cc") in ("ES", "", None, "INT"):
+            exactes.setdefault(normalitza(c["n"]).replace(" ", ""), []).append(c)
+
+    def tria(cands):
+        """Una sola cadena; si n'hi ha més d'una, la de TDTChannels (si només n'hi ha una)."""
+        if len(cands) > 1:
+            cands = [c for c in cands if c.get("p") == "Spain"]
+        return cands[0] if len(cands) == 1 else None
+
+    def troba(nom):
+        """La cadena del mateix nom; si no n'hi ha, prova traient paraules del final («La 1 HD 2H CAT» → «La 1»)."""
+        nom = ALIES_EMIX.get(normalitza(nom), nom)
+        c = tria(exactes.get(normalitza(nom).replace(" ", "")) or [])
+        if c:
+            return c, ""
+        paraules = nom.split()
+        for i in range(len(paraules), 0, -1):
+            k = clau_nom(" ".join(paraules[:i]))
+            if len(k) < 2:
+                break
+            cands = per_nom.get(k) or []
+            if cands:
+                c = tria(cands)
+                return (c, " ".join(paraules[i:])) if c else (None, "")
+        return None, ""
+
+    for e in senyals:
+        if e["u"] in urls:
+            continue
+        urls.add(e["u"])
+        op = {"f": e["f"], "u": e["u"], "fi": 1, "fs": "EMix"}
+        c, resta = (None, "") if e["g"] == "cam" else troba(e["n"])
+        nota = ", ".join(x for x in (resta, e.get("nt")) if x)
+        if nota:
+            op["ll"] = nota
+        if c is None:
+            clau = (e["g"] == "cam", clau_nom(e["n"]) or e["n"])
+            c = nous.get(clau)
+            if c is None:
+                if e["g"] == "cam":
+                    c = {"n": e["n"], "a": "", "p": "Món", "cc": "ES", "ca": "Càmeres", "o": []}
+                elif e["g"] == "tdt":
+                    # la comunitat del nom (les basques, per «telebista», «kanala», «ETB»)
+                    nn = normalitza(e["n"])
+                    ca = (COMUNITAT_EMIX.get(nn) or comunitat_del_nom(e["n"])
+                          or ("País Vasco" if re.search(r"\b(telebista|kanala|etb|gitb)\b", nn) else ""))
+                    c = {"n": e["n"], "a": "", "p": "Món", "cc": "ES", "ca": ca, "o": []}
+                    if PAIS_EMIX.get(nn):
+                        c["cc"] = PAIS_EMIX[nn]
+                        del c["ca"]
+                else:
+                    # les cadenes de plataformes (Rakuten, Stingray, FIFA+…) són internacionals
+                    c = {"n": e["n"], "a": "", "p": "Món", "cc": "", "o": []}
+                if CATEGORIA_EMIX.get(e["g"]):
+                    c["k"] = CATEGORIA_EMIX[e["g"]]
+                nous[clau] = c
+        c["o"].append(op)
+        afegits.append((c, op))
+    morts = set()
+    if prova and afegits:
+        with ThreadPoolExecutor(64) as ex:
+            res = list(ex.map(lambda co: senyal_viu(co[1]), afegits))
+        morts = {id(op) for (c, op), r in zip(afegits, res) if r == "mort"}
+        for c, op in afegits:
+            c["o"] = [o for o in c["o"] if id(o) not in morts]
+    nous_vius = [c for c in nous.values() if c["o"]]
+    sortida.extend(nous_vius)
+    print(f"📺 EMix: {len(afegits) - len(morts)} senyals afegits ({len(morts)} caiguts fora); "
+          f"{len(nous_vius)} cadenes noves, de les quals {sum(c.get('ca') == 'Càmeres' for c in nous_vius)} càmeres")
+
+
 # ---------- Senyals caiguts · 22.11.2026 ----------
 UA_NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 FORMATS_PROVA = {"m3u8", "mp3", "aac", "stream"}
@@ -1014,7 +1116,8 @@ def programacio(ara):
 # d'àmbit (també si es reclassifica a mà) en pren un del bloc nou.
 # Tele (blocs de 100): 1-99 estatals principals (Generalistes, Informatius, Infantils, Esports, en l'ordre de
 # TDTChannels), 100-199 Catalunya (TV3 = 100), 200-1999 la resta de comunitats (Andalusia 200, Aragó 300…),
-# 2000-2999 la resta d'estatals, 3000-3999 Pluto TV, 4000-4999 Plex, 5000-5999 Samsung TV Plus (05.12.2026), 10000-29999 la resta de països.
+# 2000-2999 la resta d'estatals, 3000-3999 Pluto TV, 4000-4999 Plex, 5000-5999 Samsung TV Plus (05.12.2026), 6000-6999 càmeres en directe
+# (EMix, 06.12.2026), 10000-29999 la resta de països.
 # Ràdio: igual però amb blocs de 200 (la resta d'estatals, 4000-4999). Si el bloc d'un àmbit d'Espanya s'omple,
 # el número va al de la resta d'estatals; si també és ple, a partir del 30000.
 ESTATALS_PRINCIPALS = ["Generalistas", "Populares", "Informativos", "Infantiles", "Deportivos", "Deportivas"]
@@ -1052,6 +1155,8 @@ def bloc_numero(amb, mida):
         return 4000, 4999, 0
     if amb == "Samsung TV Plus":
         return 5000, 5999, 0
+    if amb == "Càmeres":
+        return 6000, 6999, 0
     if amb.startswith("cc:") and amb != "cc:ES":
         return 10000, 29999, amb
     return 2000, 2999, amb

@@ -1,4 +1,4 @@
-=== placsp (05.12.2026 15.43) ===
+=== placsp (05.12.2026 23.01) ===
   Capçalera: actualitzada 2026-11-30T20:15:26.312+01:00, 183 entrades
 PLACSP: 1 fitxers, 183 entrades, 0 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: ['La Plataforma de Contractació no actualitza les dades obertes des del 30.11.2026.']

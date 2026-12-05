@@ -209,7 +209,8 @@ def teu(avisos):
                 if anuncis:
                     break
         if r is None and not anuncis:
-            avisos.append(f"El BOE no ha respost ({dia:%d.%m.%Y}).")
+            if dia != AVUI:      # el d'avui potser encara no ha sortit
+                avisos.append(f"El BOE no ha respost ({dia:%d.%m.%Y}).")
             continue
         dies_ok += 1
         revisats += len(anuncis)
@@ -314,24 +315,35 @@ ESTAT_PLACSP = os.path.join(ARREL, "butlletins", "placsp-estat.json")
 
 
 def placsp(avisos):
-    # El fil és molt gros i la Plataforma, lenta: cada revisió només llegeix fins al que ja va
-    # llegir l'anterior (la «marca», l'hora de la darrera entrada vista). La primera vegada, mig dia.
+    # El fil de la Plataforma és un fitxer de capçalera amb els darrers canvis i, enllaçats amb
+    # «next», fitxers arxivats (que ja no canvien). Cada revisió llegeix la capçalera i els arxivats
+    # nous, fins a trobar-ne un que ja havia llegit (estat: butlletins/placsp-estat.json).
+    # La primera vegada, com a molt 8 fitxers.
     try:
         with open(ESTAT_PLACSP, encoding="utf-8") as f:
-            marca = json.load(f).get("marca", "")
+            estat = json.load(f)
     except Exception:
-        marca = ""
-    if not marca:
-        marca = (ARA - dt.timedelta(hours=12)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-    limit = marca
-    nova_marca, complet = "", False
+        estat = {}
+    llegits = estat.get("llegits", [])
+    pendent = estat.get("pendent")        # on es va aturar l'anterior, si no va acabar
+    primera = not llegits
+    nous_llegits, complet = [], False
     url, pagines, entrades, trobats, vistos = PLACSP, 0, 0, [], set()
-    while url and pagines < 40:
+    while url and pagines < 60:
+        if url != PLACSP and url in llegits:
+            if pendent and pendent not in llegits and pendent not in nous_llegits:
+                url, pendent = pendent, None      # el que va quedar per llegir la vegada anterior
+                continue
+            complet = True
+            break
+        if primera and pagines >= 8:
+            complet = True
+            break
         if temps_esgotat(avisos, "Contractació de l'Estat"):
             break
         r = get(url)
         if r is None:
-            avisos.append(f"La Plataforma de Contractació no ha respost (pàgina {pagines + 1}).")
+            avisos.append(f"La Plataforma de Contractació no ha respost (fitxer {pagines + 1}).")
             break
         pagines += 1
         try:
@@ -339,14 +351,11 @@ def placsp(avisos):
         except ET.ParseError as e:
             avisos.append(f"Resposta il·legible de la Plataforma de Contractació ({e}).")
             break
-        mes_antiga = "9999"
+        if pagines == 1:
+            print(f"  Capçalera: actualitzada {arrel.findtext(A + 'updated')}, {len(arrel.findall(A + 'entry'))} entrades")
         for e in arrel.findall(A + "entry"):
             entrades += 1
-            hora_utc = utc_iso(e.findtext(A + "updated") or "")
             actualitzat = (e.findtext(A + "updated") or "")[:10]
-            if hora_utc:
-                mes_antiga = min(mes_antiga, hora_utc)
-                nova_marca = max(nova_marca, hora_utc)
             ident = (e.findtext(A + "id") or "").strip()
             titol = net(e.findtext(A + "title") or "")
             ciutats, ens, estat, tipus, imp = [], "", "", "", ""
@@ -382,23 +391,17 @@ def placsp(avisos):
         for l in arrel.findall(A + "link"):
             if l.get("rel") == "next":
                 seguent = l.get("href")
-        if mes_antiga < limit:
-            complet = True
-            break
+        if url != PLACSP:
+            nous_llegits.append(url)
         url = seguent
         time.sleep(1)
     if not url:
         complet = True
-    if complet and nova_marca:
-        with open(ESTAT_PLACSP, "w", encoding="utf-8") as f:
-            json.dump({"marca": nova_marca}, f)
-    elif nova_marca:
-        # No s'ha arribat a la marca: la propera vegada es comença de nou des de dalt,
-        # i el que quedi entremig es perd (ho diu l'avís).
-        with open(ESTAT_PLACSP, "w", encoding="utf-8") as f:
-            json.dump({"marca": nova_marca}, f)
-        avisos.append("Contractació de l'Estat: no s'ha pogut llegir tot el que s'ha publicat des de la revisió anterior.")
-    print(f"PLACSP: {pagines} pàgines, {entrades} entrades, {len(trobats)} dels nostres (marca {limit} → {nova_marca})")
+    with open(ESTAT_PLACSP, "w", encoding="utf-8") as f:
+        json.dump({"llegits": (nous_llegits + llegits)[:300], "pendent": None if complet else url}, f, indent=0)
+    if not complet and not primera:
+        avisos.append("Contractació de l'Estat: no s'ha pogut llegir tot el que s'ha publicat des de la revisió anterior; continua a la propera.")
+    print(f"PLACSP: {pagines} fitxers, {entrades} entrades, {len(trobats)} dels nostres")
     if pagines and not entrades:
         avisos.append("La Plataforma de Contractació ha respost sense cap entrada (cal revisar el format).")
     return trobats

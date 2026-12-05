@@ -84,6 +84,7 @@ details.taula td:first-child,details.taula th:first-child{text-align:left}
 table.llista{border-collapse:collapse;width:100%;font-size:.88rem}
 table.llista td,table.llista th{border-bottom:1px solid var(--linia);padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
 table.llista td:first-child,table.llista th:first-child{text-align:left}
+.detall{font-size:.82rem;color:var(--suau);margin:-4px 0 10px}
 footer{color:var(--suau);font-size:.8rem;padding-bottom:32px}
 </style>
 </head>
@@ -189,6 +190,8 @@ const INDICADORS = [
   { k: "edif", nom: "Any mitjà de construcció (mediana)", f: m => ((D.edificis || {}).municipis || {})[m]?.mediana ?? null, fmt: v => String(v), font: () => "Direcció General del Cadastre" },
   { k: "sel", nom: "Recollida selectiva (%)", f: m => ideV("f368", m), fmt: v => pct(v), font: () => "Idescat, residus municipals" },
   { k: "ent", nom: "Entitats per 1.000 habitants", f: m => { const e = ((D.entitats || {}).municipis || {})[m], p = pob(m); return e && p ? e.total / p * 1000 : null; }, fmt: v => nf(v, 1), font: () => "Registre d'entitats de Catalunya" },
+  { k: "fact", nom: "Facturació de les empreses (€ per habitant)", f: m => { const e = D.empreses?.edicions; if (!e) return null; const k = Object.keys(e).sort().pop(); return e[k].municipis?.[m]?.perCapita ?? null; }, fmt: v => eur(v), font: () => "Diputació de Girona, Estructura empresarial" },
+  { k: "hotel", nom: "Places d'allotjament turístic (hotels, càmpings i turisme rural)", f: m => { const a = ["f216", "f218", "f220"].map(id => ideV(id, m)); return a.every(x => x == null) ? null : a.reduce((s, x) => s + (x || 0), 0); }, fmt: v => nf(v), font: () => "Idescat" },
   { k: "part", nom: "Participació a les darreres eleccions al Congrés (%)", f: m => ultimesEleccions("congres")?.municipis?.[m]?.participacio ?? null, fmt: v => pct(v, 2), font: () => `Ministeri de l'Interior · ${ultimesEleccions("congres")?.nom || ""}` },
 ];
 
@@ -284,43 +287,63 @@ function grafColumnes(titol, punts, fmt, opts = {}) {
   g += `<text class="valor" x="${mL + (punts.length - 0.5) * bw}" y="${mT + (H - mT - mB) - (H - mT - mB) * uv / max - 4}" text-anchor="middle">${esc(fmt(uv))}</text>`;
   return `<div class="grafic"><p class="tit">${esc(titol)}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titol)}">${g}</svg>${taulaHTML(["", "Valor"], punts.map(([e, v]) => [opts.etiqueta ? opts.etiqueta(e) : e, fmt(v)]))}${opts.font ? `<p class="font">${esc(opts.font)}</p>` : ""}</div>`;
 }
-const xifra = (v, e, c) => `<div class="xifra"><div class="v">${v}</div><div class="e">${esc(e)}</div>${c ? `<div class="c">${esc(c)}</div>` : ""}</div>`;
+// Una xifra sense dada (el municipi és massa petit o la font no la publica) no es mostra.
+const xifra = (v, e, c) => /^(—|NaN)/.test(String(v)) ? "" : `<div class="xifra"><div class="v">${v}</div><div class="e">${esc(e)}</div>${c ? `<div class="c">${esc(c)}</div>` : ""}</div>`;
 const compara = (com, cat, fmt) => [com != null ? `Comarca: ${fmt(com)}` : "", cat != null ? `Catalunya: ${fmt(cat)}` : ""].filter(Boolean).join(" · ");
 const SERIES3 = (nomMun) => [{ nom: nomMun, color: "var(--accent)" }, { nom: "Baix Empordà", color: "var(--com)" }, { nom: "Catalunya", color: "var(--cat)" }];
-const sec = (id, titol, cos) => cos ? `<section id="${id}"><h2>${titol}</h2>${cos}</section>` : "";
+// Cada apartat porta enllaços al detall de La TdG dades, amb la fitxa del municipi ja oberta.
+const DETALL = {
+  "m-pob": [["idescat", "Idescat"], ["nuclis-ine", "Nuclis"], ["estudis-ine", "Estudis"]],
+  "m-renda": [["renda-ine", "Renda i desigualtat"], ["renda", "Renda garantida"]],
+  "m-ajunt": [["dades-municipals", "Deute, pressupost i liquidació"]],
+  "m-eco": [["empreses", "Empreses i facturació"], ["empreses-ine", "Empreses per activitat"], ["turisme", "Turistes"]],
+  "m-hab": [["habitatge", "Lloguer i habitatges buits"], ["habitatges-ine", "Habitatges buits (INE)"], ["hut", "Habitatges d'ús turístic"], ["edificis", "Edat dels edificis"]],
+  "m-serv": [["escoles", "Escoles"], ["entitats", "Entitats"], ["residus", "Residus"], ["aigua", "Aigua"], ["cpnl", "Cursos de català"]],
+  "m-energia": [["energia", "Energia"]],
+  "m-agr": [["ramaderia", "Explotacions ramaderes"]],
+  "m-mob": [["vehicles", "Matriculacions"]],
+  "m-contr": [["contractacio", "Contractació pública"]],
+  "m-seg": [["seguretat", "Seguretat i emergències"]],
+  "m-elec": [["eleccions", "Resultats electorals mesa a mesa"]],
+};
+const detall = id => (DETALL[id] || []).length ? `<p class="detall">Detall a La TdG dades: ${DETALL[id].map(([b, t]) => `<a href="../dades/#${b}?mun=${ACTUAL}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(" · ")}</p>` : "";
+const sec = (id, titol, cos) => cos ? `<section id="${id}"><h2>${titol}</h2>${detall(id)}${cos}</section>` : "";
 
 // ---------- Mapa ----------
 let MAPA = null, CAPA = null, GEO = null;
 function preparaMapa() {
   MAPA = L.map("mapa", { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, attribution: "© OpenStreetMap · © CARTO" }).addTo(MAPA);
+  // El mateix fons d'OpenStreetMap que fan servir els altres mapes de La TdG (sense clau), fins a nivell de carrer.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(MAPA);
   CAPA = L.geoJSON(GEO, {
     style: () => ({ color: "#ffffff", weight: 2, fillOpacity: 0.85 }),
     onEachFeature: (f, l) => {
       const m = f.properties.municipi;
       l.on("click", () => tria(m));
+      // En passar-hi per sobre només canvia la vora d'aquell municipi (sense tornar a ordenar les capes, perquè el clic no es perdi).
       l.on("mouseover", () => l.setStyle({ weight: 3, color: "#1d1d1b" }));
-      l.on("mouseout", () => pintaMapa());
+      l.on("mouseout", () => l.setStyle({ color: m === ACTUAL ? "#1d1d1b" : "#ffffff", weight: m === ACTUAL ? 3 : 2 }));
       l.bindTooltip(MUN[m] ? MUN[m].nom : m, { permanent: true, direction: "center", className: "etiqueta" });
     },
   }).addTo(MAPA);
   MAPA.fitBounds(CAPA.getBounds(), { padding: [8, 8] });
   window.addEventListener("resize", () => MAPA.invalidateSize());
 }
+const valorInd = (ind, m) => { try { const v = ind.f(m); return v == null || isNaN(v) ? null : v; } catch (e) { return null; } };
 function indicador() { return INDICADORS.find(i => i.k === $("indicador").value) || INDICADORS[0]; }
 function pintaMapa() {
   const ind = indicador();
-  const vals = MUNS.map(m => [m.ine, ind.f(m.ine)]).filter(([, v]) => v != null);
+  const vals = MUNS.map(m => [m.ine, valorInd(ind, m.ine)]).filter(([, v]) => v != null);
   const lo = Math.min(...vals.map(v => v[1])), hi = Math.max(...vals.map(v => v[1]));
   const t = v => hi === lo ? 0.6 : (v - lo) / (hi - lo);
   if (CAPA) CAPA.eachLayer(l => {
-    const m = l.feature.properties.municipi, v = ind.f(m);
+    const m = l.feature.properties.municipi, v = valorInd(ind, m);
     l.setStyle({ fillColor: v == null ? "#dddddd" : barreja(0.08 + t(v) * 0.92), color: m === ACTUAL ? "#1d1d1b" : "#ffffff", weight: m === ACTUAL ? 3 : 2 });
     l.setTooltipContent(`${esc(MUN[m].nom)}<br><span style="font-weight:600">${esc(v == null ? "—" : ind.fmt(v))}</span>`);
     if (m === ACTUAL) l.bringToFront();
   });
   $("llegenda").innerHTML = vals.length ? `<span>${esc(ind.fmt(lo))}</span><span class="escala">${[0, .25, .5, .75, 1].map(k => `<span style="background:${barreja(0.08 + k * 0.92)}"></span>`).join("")}</span><span>${esc(ind.fmt(hi))}</span>` : "";
-  const ord = [...MUNS].map(m => ({ m, v: ind.f(m.ine) })).sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
+  const ord = [...MUNS].map(m => ({ m, v: valorInd(ind, m.ine) })).sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
   $("ranquing").innerHTML = ord.map(({ m, v }, i) => `<button type="button" data-m="${m.ine}" class="${m.ine === ACTUAL ? "actiu" : ""}"><img src="${m.escut}" alt=""><span>${esc(m.nom)}</span><b>${esc(v == null ? "—" : ind.fmt(v))}</b><span class="barra"><span style="width:${v == null || !hi ? 0 : Math.max(3, v / hi * 100)}%"></span></span></button>`).join("");
   $("fontIndicador").textContent = "Font: " + ind.font();
 }
@@ -349,10 +372,11 @@ function pintaFitxa() {
       ${xifra(nf(nuclis.length || null), nuclis.length === 1 ? "nucli de població" : "nuclis de població", "INE, Nomenclàtor")}
       ${xifra(nf(ideV("f385", m), 1), "índex socioeconòmic", "Catalunya = 100 · comarca: " + nf(ideCom("f385"), 1))}
     </div>
-    <nav class="index-fitxa">${[["m-pob", "Població"], ["m-renda", "Renda i feina"], ["m-hab", "Habitatge"], ["m-serv", "Serveis i medi ambient"], ["m-mob", "Mobilitat"], ["m-seg", "Emergències"], ["m-elec", "Eleccions"]].map(([a, t]) => `<a href="#${a}">${t}</a>`).join("")}</nav></section>`;
+    <nav class="index-fitxa">${[["m-pob", "Població"], ["m-renda", "Renda i feina"], ["m-ajunt", "Ajuntament"], ["m-eco", "Economia i turisme"], ["m-hab", "Habitatge"], ["m-serv", "Serveis i medi ambient"], ["m-energia", "Energia"], ["m-agr", "Agricultura"], ["m-mob", "Mobilitat"], ["m-contr", "Contractació"], ["m-seg", "Emergències"], ["m-elec", "Eleccions"]].map(([a, t]) => `<a href="#${a}">${t}</a>`).join("")}</nav></section>`;
 
+  const bloc = (nomBloc, f) => { try { f(); } catch (e) { console.error(nomBloc, e); } };
   // Població
-  {
+  bloc("població", () => {
     let c = `<div class="xifres">
       ${xifra(pct(raoIde("f184", "f263", m)), "població estrangera", compara(raoCom("f184", "f263"), raoCat("f184", "f263"), v => pct(v)))}
       ${xifra(nf(ideV("f330", m), 2), "naixements per 1.000 hab.", compara(ideCom("f330"), ideCat("f330"), v => nf(v, 2)))}
@@ -377,10 +401,10 @@ function pintaFitxa() {
       c += `<h3>Població per nuclis</h3><table class="llista"><tr><th>Nucli</th>${anys.map(a => `<th>${a}</th>`).join("")}</tr>${nuclis.sort((a, b) => (b.poblacio[anys[0]] || 0) - (a.poblacio[anys[0]] || 0)).map(n => `<tr><td>${esc(n.nom)}</td>${anys.map(a => `<td>${nf(n.poblacio[a])}</td>`).join("")}</tr>`).join("")}</table><p class="font">Font: INE, Nomenclàtor (padró a 1 de gener)</p>`;
     }
     h += sec("m-pob", "👥 POBLACIÓ", c);
-  }
+  });
 
   // Renda i feina
-  {
+  bloc("renda", () => {
     let c = "";
     if (R) {
       c += `<div class="xifres">
@@ -415,15 +439,54 @@ function pintaFitxa() {
     if (RG && RG.length) c += grafColumnes("Renda garantida de ciutadania: persones titulars", RG.slice(-24).map(x => [x.mes, x.titulars]), v => nf(v), { etiqueta: nomMes, font: "Font: Departament de Drets Socials" });
     c += `</div>`;
     h += sec("m-renda", "💶 RENDA I FEINA", c);
-  }
+  });
+
+  // Ajuntament: deute, pressupost i tributs
+  bloc("ajuntament", () => {
+    const DM = (D.extres?.seccions || []).find(x => x.id === "dades-municipals")?.dades?.municipis || [];
+    const net = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const A = DM.find(x => net(x.nom) === net(M.nom));
+    if (!A) return;
+    const deute = A.deute || [], dd = deute[deute.length - 1], pr = A.pressupost;
+    let c = `<div class="xifres">
+      ${dd ? xifra(dd.deute ? eur(dd.deute) : "Sense deute", `deute viu a 31.12.${dd.any}`, dd.deute && dd.cens ? `${eur(dd.deute / dd.cens)} per habitant` : "") : ""}
+      ${pr ? xifra(eur(pr.totalDE), `pressupost ${pr.any}`, `${eur(pr.totalDE / (pr.poblacio || p || 1))} per habitant${pr.totalDEant ? " · " + (pr.totalDE >= pr.totalDEant ? "+" : "") + nf((pr.totalDE - pr.totalDEant) / pr.totalDEant * 100, 1) + " % respecte al " + (pr.any - 1) : ""}`) : ""}
+      ${pr?.ibi ? xifra(nf(pr.ibi.tipus, 3).replace(/0+$/, "").replace(/,$/, "") + " %", "tipus de l'IBI urbà", String(pr.ibi.any)) : ""}
+    </div><div class="dos">`;
+    if (deute.length > 1) c += grafLinia("Deute viu a 31 de desembre", [{ nom, color: "var(--accent)", punts: deute.map(x => [x.any, x.deute]) }], (v, curt) => curt ? nf(v / 1e6, 1) + " M€" : eur(v), { zero: true, font: "Font: Ministeri d'Hisenda, deute viu de les entitats locals" });
+    if (pr?.despeses?.length) c += grafBarresH(`Pressupost ${pr.any}: despeses per capítols`, pr.despeses.filter(x => x.imp > 0).map(x => ({ nom: x.nom, valor: x.imp })).sort((a, b) => b.valor - a.valor), v => eur(v), { mL: 170, font: "Font: Ministeri d'Hisenda (CONPREL)" });
+    if (pr?.tributs?.length) c += grafBarresH(`Principals tributs previstos (${pr.any})`, pr.tributs.map(x => ({ nom: x.nom, valor: x.imp })).sort((a, b) => b.valor - a.valor).slice(0, 8), v => eur(v), { mL: 190, font: "Font: Ministeri d'Hisenda (CONPREL)" });
+    c += `</div>`;
+    const titolAj = m === "17022" ? `<img src="../escuts/17022-ajuntament.png" alt="" style="width:22px;height:22px;object-fit:contain;vertical-align:-5px"> AJUNTAMENT` : "🏛️ AJUNTAMENT";
+    h += sec("m-ajunt", titolAj, c);
+  });
+  // Economia i turisme
+  bloc("economia", () => {
+    const E = D.empreses?.edicions, ed = E ? Object.keys(E).sort().pop() : null, EM = ed ? E[ed].municipis?.[m] : null;
+    const llista = ed ? (E[ed].empreses || []).filter(x => x.municipi === m) : [];
+    let c = `<div class="xifres">
+      ${EM ? xifra(nf(EM.facturacio, 1) + " M€", "facturació de les empreses", `${nf(EM.pes, 1)} % de la comarca · lloc ${EM.lloc} de ${E[ed].municipisComarca}`) : ""}
+      ${EM ? xifra(eur(EM.perCapita), "facturació per habitant", `lloc ${EM.llocPerCapita} de ${E[ed].municipisComarca} a la comarca`) : ""}
+      ${xifra(eur(ideV("f3", m)), "PIB per habitant", compara(ideCom("f3"), ideCat("f3"), v => eur(v)) + " · " + idePer("f3", m))}
+      ${xifra(nf(ideV("f215", m)), "hotels", `${nf(ideV("f216", m))} places · ${idePer("f215", m)}`)}
+      ${xifra(nf(ideV("f217", m)), "càmpings", `${nf(ideV("f218", m))} places`)}
+      ${xifra(nf(ideV("f219", m)), "establiments de turisme rural", `${nf(ideV("f220", m))} places`)}
+    </div><div class="dos">`;
+    const T = D.turisme?.taules?.nacionals;
+    const TS = T && T.municipis ? T.municipis[m]?.serie : null;
+    if (TS && TS.length) c += grafColumnes("Turistes de la resta de l'Estat que hi arriben cada mes", TS.slice(-24), v => nf(v), { etiqueta: nomMes, font: "Font: INE, mesura del turisme a partir de la telefonia mòbil (estadística experimental)" });
+    c += `</div>`;
+    if (llista.length) c += `<h3>Empreses amb més facturació (${ed})</h3><table class="llista"><tr><th>Empresa</th><th>Facturació</th><th>Lloc a la comarca</th></tr>${llista.sort((a, b) => b.facturacio - a.facturacio).map(x => `<tr><td>${esc(x.nom)}</td><td>${nf(x.facturacio, 1)} M€</td><td>${nf(x.llocComarca)}</td></tr>`).join("")}</table><p class="font">Font: Diputació de Girona, «Estructura empresarial de la demarcació de Girona» (Registre Mercantil)</p>`;
+    h += sec("m-eco", "🏭 ECONOMIA I TURISME", c);
+  });
 
   // Habitatge
-  {
+  bloc("habitatge", () => {
     const HB = (ine.habitatges || {}).municipis?.[m], HU = ((D.hut || {}).municipis || {})[m], ED = ((D.edificis || {}).municipis || {})[m];
     let c = `<div class="xifres">
       ${xifra(eur(ideV("f407", m)), "lloguer mitjà al mes", compara(ideCom("f407"), ideCat("f407"), v => eur(v)) + " · " + idePer("f407", m))}
-      ${HB ? xifra(pct(HB.consum.pctBuits), "habitatges buits", "INE, segons el consum elèctric (2021)") : ""}
-      ${HB ? xifra(pct(HB.principals.pctNoPrincipals), "habitatges no principals", "segones residències i altres (2021)") : ""}
+      ${HB?.consum ? xifra(pct(HB.consum.pctBuits), "habitatges buits", "INE, segons el consum elèctric (2021)") : ""}
+      ${HB?.principals ? xifra(pct(HB.principals.pctNoPrincipals), "habitatges no principals", "segones residències i altres (2021)") : ""}
       ${xifra(pct(ideV("f401", m)), "llars de lloguer", compara(ideCom("f401"), ideCat("f401"), v => pct(v)))}
       ${HU ? xifra(nf(HU.hut), "habitatges d'ús turístic", `${nf(HU.places)} places · ${nf(HU.hut / (p || 1) * 1000, 1)} per 1.000 hab.`) : ""}
       ${ED ? xifra(String(ED.mediana), "any mitjà de construcció", `${nf(ED.edificis)} edificis · Cadastre`) : ""}
@@ -438,10 +501,10 @@ function pintaFitxa() {
     if (ED) c += grafBarresH("Habitatges segons l'any de construcció", ED.epoques.map(e => ({ nom: e.epoca, valor: e.habitatges })), v => nf(v), { mL: 120, font: `Font: Direcció General del Cadastre (${dataCurta(ED.actualitzatCadastre)})` });
     c += `</div>`;
     h += sec("m-hab", "🏠 HABITATGE", c);
-  }
+  });
 
   // Serveis i medi ambient
-  {
+  bloc("serveis", () => {
     const sv = D.serveis || {}, AI = sv.aigua?.municipis?.[m], AU = sv.autoconsum?.municipis?.[m], EN = ((D.entitats || {}).municipis || {})[m];
     const RS = ((D.obertes || {}).residus || {}).municipis?.[m];
     const esc_ = (((D.obertes || {}).escoles || {}).centres || []).filter(x => x.mun === m);
@@ -452,6 +515,8 @@ function pintaFitxa() {
       ${ultAigua ? xifra(eur(ultAigua.preu, 2) + "/m³", "preu de l'aigua", `${ultAigua.any} · ${ultAigua.gestora || ""}`) : ""}
       ${AU ? xifra(nf(AU.n), "instal·lacions d'autoconsum", `${nf(AU.kw)} kW`) : ""}
       ${xifra(pct(ideV("f368", m)), "recollida selectiva", compara(ideCom("f368"), ideCat("f368"), v => pct(v)))}
+      ${xifra(nf(ideV("f300", m)), "espais esportius", idePer("f300", m))}
+      ${xifra(pct(raoIde("f92", "f96", m)), "sap parlar català", compara(raoCom("f92", "f96"), raoCat("f92", "f96"), v => pct(v)) + " · cens " + idePer("f96", m))}
       ${xifra(nf(ideV("f366", m), 2) + " kg", "residus per habitant i dia", compara(ideCom("f366"), ideCat("f366"), v => nf(v, 2) + " kg"))}
     </div><div class="dos">`;
     if (RS && RS.length) c += grafLinia("Recollida selectiva (% dels residus)", [{ nom, color: "var(--accent)", punts: RS.map(x => [x.any, x.selectiva]) }], (v, curt) => pct(v, curt ? 0 : 1), { font: "Font: Agència de Residus de Catalunya" });
@@ -461,10 +526,32 @@ function pintaFitxa() {
     c += `</div>`;
     if (esc_.length) c += `<h3>Centres educatius</h3><table class="llista"><tr><th>Centre</th><th>Titularitat</th><th>Alumnes</th></tr>${esc_.sort((a, b) => (b.alumnes || 0) - (a.alumnes || 0)).map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.naturalesa || "")}</td><td>${nf(x.alumnes)}</td></tr>`).join("")}</table><p class="font">Font: Departament d'Educació (curs ${esc(((D.obertes || {}).escoles || {}).curs || "")})</p>`;
     h += sec("m-serv", "🏫 SERVEIS I MEDI AMBIENT", c);
-  }
+  });
 
+  // Energia
+  bloc("energia", () => {
+    const CO = D.serveis?.consum?.municipis?.[m];
+    if (!Array.isArray(CO) || !CO.length) return;
+    const ult = CO[CO.length - 1];
+    const NOMS = { "PRIMARI": "Sector primari", "INDUSTRIAL": "Indústria", "CONSTRUCCIO I OBRES PUBLIQUES": "Construcció i obra pública", "SERVEIS": "Serveis", "USOS DOMESTICS": "Usos domèstics" };
+    let c = `<div class="xifres">${xifra(nf(ult.total / 1000) + " MWh", "consum elèctric anual", `${ult.any} · ${nf(ult.total / (p || 1)) } kWh per habitant`)}</div><div class="dos">`;
+    c += grafLinia("Consum elèctric total (MWh)", [{ nom, color: "var(--accent)", punts: CO.map(x => [x.any, x.total / 1000]) }], v => nf(v), { font: "Font: Institut Català d'Energia (ICAEN)" });
+    c += grafBarresH(`Consum elèctric per sectors (${ult.any}, MWh)`, Object.entries(ult.sectors || {}).map(([k, v]) => ({ nom: NOMS[k] || k, valor: v / 1000 })).sort((a, b) => b.valor - a.valor), v => nf(v), { mL: 160, font: "Font: ICAEN" });
+    c += `</div>`;
+    h += sec("m-energia", "⚡ ENERGIA", c);
+  });
+  // Agricultura i ramaderia
+  bloc("agricultura", () => {
+    const R = D.obertes?.ramaderia?.municipis?.[m];
+    let c = `<div class="xifres">
+      ${xifra(nf(ideV("f345", m)) + " ha", "superfície agrícola utilitzada", `${nf(ideV("f396", m))} explotacions · cens agrari ${idePer("f345", m)}`)}
+      ${R ? xifra(nf(R.explotacions), "explotacions ramaderes", "registre actual") : ""}
+    </div>`;
+    if (R && R.especies?.length) c += grafBarresH("Places de bestiar per espècie", R.especies.map(x => ({ nom: x.especie, valor: x.places })).sort((a, b) => b.valor - a.valor), v => nf(v), { mL: 160, font: "Font: Departament d'Agricultura, registre d'explotacions ramaderes" });
+    h += sec("m-agr", "🌾 AGRICULTURA I RAMADERIA", c);
+  });
   // Mobilitat
-  {
+  bloc("mobilitat", () => {
     const V = D.vehicles; let c = "";
     const tur = ideV("f19", m);
     c += `<div class="xifres">${xifra(nf(tur), "turismes", `${nf(tur / (p || 1) * 1000)} per 1.000 habitants · ${idePer("f19", m)}`)}${xifra(nf(ideV("f163", m)), "vehicles en total", "parc de vehicles · Idescat")}</div>`;
@@ -480,20 +567,32 @@ function pintaFitxa() {
       c += `</div>`;
     }
     h += sec("m-mob", "🚗 MOBILITAT", c);
-  }
+  });
 
+  // Contractació pública de l'any (Generalitat i Ajuntament)
+  bloc("contractacio", () => {
+    const CA = D.contractacio;
+    if (!CA || !Array.isArray(CA.items)) return;
+    const net = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const items = CA.items.filter(x => net(x.municipi) === net(M.nom));
+    if (!items.length) return;
+    const total = items.reduce((s, x) => s + (x.import || 0), 0);
+    let c = `<div class="xifres">${xifra(nf(items.length), `publicacions de contractes el ${CA.any}`, "Plataforma de serveis de contractació pública")}${xifra(eur(total), "import de les publicacions", "pressupostos i adjudicacions sumats")}</div>`;
+    c += `<table class="llista"><tr><th>Data</th><th>Contracte</th><th>Fase</th><th>Import</th></tr>${items.sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 12).map(x => { const d = String(x.data || "").split("-"); return `<tr><td>${d.length === 3 ? `${d[2]}.${d[1]}.${d[0]}` : ""}</td><td style="text-align:left">${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titol)}</a>` : esc(x.titol)}<br><small style="color:var(--suau)">${esc(x.organ || "")}</small></td><td>${esc(x.fase || "")}</td><td>${eur(x.import)}</td></tr>`; }).join("")}</table><p class="font">Els 12 més recents. La llista completa és a La TdG dades.</p>`;
+    h += sec("m-contr", "📑 CONTRACTACIÓ PÚBLICA", c);
+  });
   // Emergències
-  {
+  bloc("emergencies", () => {
     const sg = D.seguretat || {}, B = sg.bombers?.municipis?.[m], E = sg.e112?.municipis?.[m];
     let c = `<div class="dos">`;
     if (B && B.serie) c += grafColumnes("Actuacions dels Bombers cada mes", B.serie.slice(-24), v => nf(v), { etiqueta: nomMes, font: `Font: Bombers de la Generalitat (dades obertes, ${dataCurta(sg.bombers.actualitzat)})` });
     if (E && E.serie) c += grafColumnes("Trucades al 112 cada mes", E.serie.slice(-24), v => nf(v), { etiqueta: nomMes, font: `Font: CAT112 (dades obertes, ${dataCurta(sg.e112.actualitzat)})` });
     c += `</div>`;
     h += sec("m-seg", "🚒 EMERGÈNCIES", c.length > 30 ? c : "");
-  }
+  });
 
   // Eleccions
-  {
+  bloc("eleccions", () => {
     const tots = (D.eleccions || {}).eleccions || [];
     let c = `<div class="dos">`;
     for (const tipus of ["municipals", "congres"]) {
@@ -506,7 +605,7 @@ function pintaFitxa() {
     if (ordenades.length > 2) c += grafLinia("Participació a les eleccions al Congrés (%)", [{ nom, color: "var(--accent)", punts: ordenades }], (v, curt) => pct(v, curt ? 0 : 2), { etiqueta: e => String(e).slice(0, 4), font: "Font: Ministeri de l'Interior" });
     c += `</div>`;
     h += sec("m-elec", "🗳️ ELECCIONS", c);
-  }
+  });
 
   $("fitxa").innerHTML = h;
 }
@@ -520,7 +619,9 @@ function pintaFitxa() {
     llegeix("hut", DADES + "hut.json"), llegeix("entitats", DADES + "entitats.json"), llegeix("seguretat", DADES + "seguretat.json"),
     llegeix("eleccions", DADES + "eleccions.json"), llegeix("darrer", TAULER + "darrer.json"), llegeix("serveis", TAULER + "serveis.json"),
     llegeix("vehicles", TAULER + "vehicles.json"), llegeix("edificis", TAULER + "edificis.json"),
+    llegeix("empreses", DADES + "empreses.json"), llegeix("turisme", TAULER + "turisme.json"), llegeix("contractacio", DADES + "contractacio-any.json"),
   ]);
+  try { const dies = await json(DADES + "dies.json"); const dia = Array.isArray(dies) ? dies[0] : null; if (dia) D.extres = await json(DADES + dia + "/extres.json"); } catch (e) { D.extres = null; }
   indexaIdescat();
   $("indicador").innerHTML = INDICADORS.map(i => `<option value="${i.k}">${esc(i.nom)}</option>`).join("");
   $("indicador").onchange = pintaMapa;

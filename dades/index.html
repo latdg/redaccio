@@ -2995,6 +2995,36 @@ async function inicia() {
 }
 inicia();
 
+// 05.12.2026: enllaços des de La TdG municipis (municipis/): «dades/#entitats?mun=17022» o «?bloc=entitats&mun=17022».
+// Quan el bloc ja s'ha carregat, s'hi va, s'obre la fitxa del municipi i es marca un moment.
+(() => {
+  const h = location.hash.slice(1).split("?"), q = new URLSearchParams(h[1] || location.search);
+  const bloc = q.get("bloc") || h[0], mun = q.get("mun");
+  if (!bloc) return;
+  const NOMS = { "17022": "bisbal d'emporda", "17902": "forallac", "17057": "corca", "17901": "cruilles", "17205": "ullastret" };
+  const net = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  let intents = 0;
+  const prova = () => {
+    const el = document.querySelector(`[data-clau="${bloc}"]`) || document.getElementById(bloc);
+    const llest = el && !el.closest("#resum") && !/Carregant/.test(el.textContent.slice(0, 400));
+    if (!llest) { if (++intents < 60) setTimeout(prova, 500); return; }
+    let fitxa = null;
+    if (mun) {
+      const ds = [...el.querySelectorAll("details")];
+      fitxa = ds.find(d => [d.dataset.mun, d.dataset.plega, d.dataset.codi].includes(mun)) ||
+              ds.find(d => { const s = d.querySelector("summary"); return s && net(s.textContent).includes(NOMS[mun] || "@"); });
+      if (fitxa) { fitxa.open = true; let p = fitxa.parentElement.closest("details"); while (p) { p.open = true; p = p.parentElement.closest("details"); } }
+    }
+    const desti = fitxa || el;
+    setTimeout(() => {
+      window.scrollTo({ top: desti.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+      desti.style.transition = "box-shadow .4s"; desti.style.boxShadow = "0 0 0 3px #b4462c";
+      setTimeout(() => { desti.style.boxShadow = ""; }, 2500);
+    }, 300);
+  };
+  prova();
+})();
+
 // Crèdits dels escuts (abans dins dels resultats electorals).
 fetch("escuts/credits.json?v=" + Date.now()).then(r => r.json()).then(c => {
   const esc = s => String(s ?? "").replace(/[&<>"]/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));

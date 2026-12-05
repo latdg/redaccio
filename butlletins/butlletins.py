@@ -303,7 +303,7 @@ def nom_mun(codi):
 # ---------------------------------------------------------------------------
 # PLACSP: contractes del sector públic estatal (sindicació ATOM 643)
 # ---------------------------------------------------------------------------
-PLACSP = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+PLACSP = "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
 A = "{http://www.w3.org/2005/Atom}"
 
 

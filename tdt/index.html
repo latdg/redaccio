@@ -892,7 +892,7 @@ function reprodueix(i, perPassarella) {
   // 30.11.2026: a la sala, com sempre; només a la finestra flotant de Chrome hi ha el pla B (sense so + botó).
   // 05.12.2026: sempre amb so; si el navegador no ho deixa (p. ex. en obrir la pàgina), comença sense so i
   // el primer clic o tecla a qualsevol lloc el posa («🔊 Activa el so»).
-  if (!PIP.mode || (PIPW && !PIPW.closed)) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
+  if (!PIP.mode || (PIPW && !PIPW.closed)) engegaMedia(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
   // 05.12.2026: si al cap de 6 s el canal encara no s'ha engegat (navegador que no deixa reproduir sol), botó per engegar-lo.
   const opAra = o;
   setTimeout(() => {
@@ -920,7 +920,9 @@ function provaSeguent(i) {
 }
 // 30.11.2026: el canal ha de començar sempre en marxa. Si el navegador no deixa engegar-lo amb so
 // (passa sovint a la finestra flotant), comença sense so i surt «🔊 Activa el so».
-function engega(m) {
+// 05.12.2026: abans es deia engega(m), igual que la funció que engega les gravacions (engega(job)), i la
+// de les gravacions la tapava: el canal no s'engegava. Ara té nom propi.
+function engegaMedia(m) {
   $("activaSo").hidden = true;
   if (m.dataset.mutAuto) { m.muted = false; delete m.dataset.mutAuto; }
   const p = m.play();

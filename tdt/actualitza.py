@@ -1077,6 +1077,29 @@ def numera(llistes, mon_canals):
     fitxer.write_text(json.dumps(desats, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
 
+def fusiona_mateixa_web(llistes):
+    """05.12.2026: una internacional de TDTChannels amb la mateixa pàgina de directe que una cadena espanyola és la
+    mateixa cadena (TV3 CAT és TV3; Euronews Internacional és Euronews): els seus senyals hi passen com a fonts,
+    amb el nom de la versió («TDTChannels · TV3 CAT»), i ella desapareix de la llista."""
+    tv = llistes.get("tv") or []
+    per_web = {}
+    for c in tv:
+        if c.get("p") == "Spain" and c.get("w"):
+            per_web.setdefault(c["w"].rstrip("/"), []).append(c)
+    queden, n = [], 0
+    for c in tv:
+        cs = per_web.get((c.get("w") or "").rstrip("/")) if c.get("p") != "Spain" else None
+        if not cs or len(cs) != 1 or not c.get("o"):
+            queden.append(c)
+            continue
+        d = cs[0]
+        ja = {o["u"] for o in d["o"]}
+        d["o"] += [dict(o, fi=1, fs=o.get("fs") or f"TDTChannels · {c['n']}") for o in c["o"] if o["u"] not in ja]
+        n += 1
+    llistes["tv"] = queden
+    print(f"🔗 {n} internacionals de TDTChannels que són la mateixa cadena que una d'espanyola, ajuntades")
+
+
 def main():
     ara = datetime.now(ZoneInfo("Europe/Madrid"))
     if sys.argv[1:] == ["epg"]:
@@ -1096,6 +1119,10 @@ def main():
             continue
         llistes[nom] = canals
     if llistes:
+        try:
+            fusiona_mateixa_web(llistes)
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ fusió per web: {e}")
         try:
             mon(ara, llistes)
         except Exception as e:  # noqa: BLE001

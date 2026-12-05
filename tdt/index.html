@@ -70,7 +70,7 @@ button:disabled{opacity:.5;cursor:default}
 .subtitols.radio{position:static;margin-top:8px}
 button.suau.actiu{background:var(--accent);color:#fff}
 /* 30.11.2026: si el navegador no deixa engegar amb so, el canal comença sense so i surt aquest botó */
-.so-pip{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.so-pip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;font-size:1.05rem;padding:10px 18px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .so-pip[hidden]{display:none}
 /* 30.11.2026: mentre la tele és a la finestra flotant, la sala no la mostra (el reproductor segueix, tapat, perquè dona la imatge i el so) */
 .tapa-pip{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#000;color:#c9c9c4;border-radius:8px;font-size:1.1rem;text-align:center;padding:16px}
@@ -893,6 +893,12 @@ function reprodueix(i, perPassarella) {
   // 05.12.2026: sempre amb so; si el navegador no ho deixa (p. ex. en obrir la pàgina), comença sense so i
   // el primer clic o tecla a qualsevol lloc el posa («🔊 Activa el so»).
   if (!PIP.mode || (PIPW && !PIPW.closed)) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
+  // 05.12.2026: si al cap de 6 s el canal encara no s'ha engegat (navegador que no deixa reproduir sol), botó per engegar-lo.
+  const opAra = o;
+  setTimeout(() => {
+    if (!actual || actual.op !== opAra || !m.paused || !$("activaSo").hidden || !$("avis").hidden && /❌/.test($("avis").textContent)) return;
+    $("activaSo").textContent = "▶ Toca per veure-la"; $("activaSo").hidden = false;
+  }, 6000);
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
     m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
   }
@@ -922,7 +928,10 @@ function engega(m) {
   p.catch(e => {
     if (!e || e.name !== "NotAllowedError") return;
     m.muted = true; m.dataset.mutAuto = "1";
-    m.play().then(() => { $("activaSo").hidden = false; }).catch(() => {});
+    m.play().then(() => { $("activaSo").textContent = "🔊 Activa el so"; $("activaSo").hidden = false; })
+      // 05.12.2026: hi ha navegadors (Brave al mòbil, per exemple) que no deixen engegar res sol, ni sense so:
+      // la pantalla es quedava aturada sense cap botó. Ara surt «▶ Toca per veure-la» i qualsevol toc l'engega amb so.
+      .catch(() => { delete m.dataset.mutAuto; m.muted = false; $("activaSo").textContent = "▶ Toca per veure-la"; $("activaSo").hidden = false; });
   });
 }
 $("activaSo").onclick = () => {
@@ -934,11 +943,14 @@ $("activaSo").onclick = () => {
 // (no cal anar a buscar el botó). Al YouTube, el pont (yt.html) només ho fa si ha quedat sense so per Chrome.
 function tocSo() {
   if (!$("activaSo").hidden) $("activaSo").onclick();
+  // Si el canal ha quedat aturat (el navegador no l'ha deixat engegar), el toc l'engega.
+  else if (actual && actual.op && actual.op.f !== "youtube") { const m = media(); if (m && m.paused && m.src) m.play().catch(() => {}); }
   if (!$("yt").hidden && PIP.mode !== "yt") { try { const c = new BroadcastChannel("latdg-yt"); c.postMessage({ ordre: "toc" }); c.close(); } catch (e) {} }
 }
 document.addEventListener("pointerdown", tocSo, true);
 document.addEventListener("keydown", tocSo, true);
-for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", ev => { if (!ev.target.muted) { delete ev.target.dataset.mutAuto; $("activaSo").hidden = true; } });
+for (const id of ["video", "audio"]) $(id).addEventListener("volumechange", ev => { if (!ev.target.muted && !ev.target.paused) { delete ev.target.dataset.mutAuto; $("activaSo").hidden = true; } });
+for (const id of ["video", "audio"]) $(id).addEventListener("playing", ev => { if (!ev.target.muted) $("activaSo").hidden = true; });
 
 function omplQualitat(levels) {
   const s = $("qualitat"); s.innerHTML = '<option value="-1">Automàtica</option>';

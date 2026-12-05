@@ -1,61 +1,62 @@
-=== teu (04.12.2026 20.54) ===
+=== teu (05.12.2026 03.40) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Tabaco. Regulación y control
-              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
-                Energía eléctrica
+                  Organización
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
+              PRESIDENCIA DEL GOBIERNO [7786]
+                Ceses
+              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Situaciones
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Destinos
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
                 Nombramientos
                 Situaciones
-              MINISTERIO DE DEFENSA [6110]
-                Ceses
-              MINISTERIO DE HACIENDA [5140]
-                Destinos
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Ceses y nombramientos
-              MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA [9593]
+              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
                 Destinos
               MINISTERIO DE SANIDAD [4335]
                 Destinos
-              MINISTERIO DE DERECHOS SOCIALES, CONSUMO Y AGENDA 2030 [9588]
-                Nombramientos
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Destinos
               MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
                 Nombramientos
-                Destinos
+              MINISTERIO FISCAL [4510]
+                Ceses
+                Ceses y nombramientos
+                Nombramientos
               UNIVERSIDADES [310]
                 Nombramientos
+                Integraciones
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Procedimientos de libre designación
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Cuerpo de Auxilio Judicial de la Administración de Justicia
+                Cuerpo de Gestión Procesal y Administrativa de la Administración de Justicia
+                Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia
+                Procedimientos de libre designación
               MINISTERIO DE DEFENSA [6110]
-                Cuerpos y escalas de las Fuerzas Armadas
+                Personal estatutario de los servicios de salud
               MINISTERIO DE HACIENDA [5140]
                 Procedimientos de libre designación
               MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
                 Procedimientos de libre designación
-              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
-                Cuerpo de Diplomados en Meteorología del Estado
-                Cuerpo Superior de Meteorólogos del Estado
-              MINISTERIO DE CULTURA [4110]
-                Personal laboral
   MOSTRA del TEU:
-    BOE-N-2026-911185 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. › ACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-911186 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-911187 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE BURGOS. | Anuncio de notificación de 25 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-911188 | MINISTERIO DE HACIENDA SECRETARIA DE ESTADO DE HACIENDA AGENCIA ESTATAL DE ADMINISTRACIÓN TRIBUTARIA. | Anuncio de notificación de 27 de noviembre de 2026 en procedimientos tramitados por la Agencia Estatal de Administración
-    BOE-N-2026-913208 | LUGO DIPUTACIÓN PROVINCIAL DE LUGO › DIPUTACIÓN PROVINCIAL DE LUGO | Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Notificación de Apremio.
-    BOE-N-2026-913209 | LUGO DIPUTACIÓN PROVINCIAL DE LUGO › DIPUTACIÓN PROVINCIAL DE LUGO | Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Notificación de Apremio.
-    BOE-N-2026-913210 | LUGO DIPUTACIÓN PROVINCIAL DE LUGO › DIPUTACIÓN PROVINCIAL DE LUGO | Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Notificación de Apremio.
-  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (176); AYUNTAMIENTO DE MOGUER (109); SUBDELEGACIÓN DEL GOBIERNO EN ALMERIA - SUBDELEGACIÓN. (93); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (77); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 3. (77); AYUNTAMIENTO DE LUCENA DEL PUERTO (51); AYUNTAMIENTO DE TORREVIEJA (47); AYUNTAMIENTO DE ALGECIRAS (38); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (38); REGISTRO DE LA PROPIEDAD DE PEÑARANDA DE BRACAMONTE. (38); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (37); SUBDELEGACIÓN DEL GOBIERNO EN TOLEDO - SUBDELEGACIÓN. (37); REGISTRO DE LA PROPIEDAD DE VILALBA. (35); AYUNTAMIENTO DE TOTANA (31); REGISTRO DE LA PROPIEDAD DE INCA 2. (30); REGISTRO DE LA PROPIEDAD DE CALAMOCHA. (30); INSTITUTO MURCIANO DE ACCIÓN SOCIAL (IMAS). (27); DIPUTACIÓN PROVINCIAL DE LUGO (25); REGISTRO DE LA PROPIEDAD DE PURCHENA. (25); REGISTRO DE LA PROPIEDAD DE SEGOVIA 3 Y MERCANTIL Y BIENES MUEBLES. (25); SUBDELEGACIÓN DEL GOBIERNO EN MADRID. (21); AYUNTAMIENTO DE VÍCAR (21); REGISTRO DE LA PROPIEDAD DE ILLESCAS 2. (21); DELEGACIÓN DEL GOBIERNO EN LA COMUNIDAD VALENCIANA. (20); SUBDELEGACIÓN DEL GOBIERNO EN ALICANTE - SUBDELEGACIÓN. (20)
-  ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; AYUNTAMIENTO DE ANGLÈS; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA; CONSELL COMARCAL DEL BAIX EMPORDÀ; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; GIRONA REGISTRO DE LA PROPIEDAD DE RIPOLL.; JEFATURA PROVINCIAL DE TRÁFICO DE GIRONA.
-  TROBAT BOE-N-2026-913840: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6638
+    BOE-N-2026-915232 | ESTADO CONSEJO GENERAL DEL PODER JUDICIAL | Anuncio de notificación de 24 de noviembre de 2026 en procedimiento sancionador num. 1/2026.
+    BOE-N-2026-915233 | MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 25 de noviembre de 2026 en procedimiento de reintegro de gastos de farmacia.
+    BOE-N-2026-915234 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. › ISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. | Anuncio de notificación de 25 de noviembre de 2026 en procedimiento Investigación Patrimonial.
+    BOE-N-2026-915235 | DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. | Anuncio de notificación de 25 de noviembre de 2026 en procedimiento Investigación Patrimonial.
+    BOE-N-2026-916767 | AYUNTAMIENTO DE REDONDELA | Anuncio de notificación de 27 de noviembre de 2026 en procedimiento Licencias de Actividad (Exp. 5397/2026).
+    BOE-N-2026-916768 | AYUNTAMIENTO DE REDONDELA | Anuncio de notificación de 27 de noviembre de 2026 en procedimiento Protección de la Legalidad Ambiental y de Actividade
+    BOE-N-2026-916769 | AYUNTAMIENTO DE SOUTOMAIOR | Anuncio de notificación de 27 de noviembre de 2026 en procedimiento Orden de Ejecución (Exp. 1714/2026).
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (66); REGISTRO DE LA PROPIEDAD DE BENAVENTE-PUEBLA DE SANABRIA. (51); AYUNTAMIENTO DE ALGECIRAS (46); AYUNTAMIENTO DE TORREVIEJA (42); AYUNTAMIENTO DE MOGUER (36); AYUNTAMIENTO DE ADEJE (36); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (33); AYUNTAMIENTO DE MARBELLA (33); REGISTRO DE LA PROPIEDAD DE BETANZOS. (33); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (25); REGISTRO DE LA PROPIEDAD DE BELMONTE. (25); S.M.S. - SERVICIO MURCIANO DE SALUD. (23); REGISTRO DE LA PROPIEDAD DE REDONDELA-PONTE CALDELAS. (23); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (22); DISTRITO DE TETUÁN. (22); AYUNTAMIENTO DE SORIA (21); REGISTRO DE LA PROPIEDAD DE JÁVEA (XÀBIA) 2. (20); AYUNTAMIENTO DE MOJONERA, LA (19); REGISTRO DE LA PROPIEDAD DE LA VECILLA-CISTIERNA. (19); AYUNTAMIENTO DE VIC (18); AYUNTAMIENTO DE BÉTERA (17); AYUNTAMIENTO DE GANDIA (17); REGISTRO DE LA PROPIEDAD DE CALAMOCHA. (17); REGISTRO DE LA PROPIEDAD DE LUGO 2 Y MERCANTIL Y BIENES MUEBLES. (16); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (15)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE ANGLÈS; AYUNTAMIENTO DE GIRONA; CONSELL COMARCAL DEL BAIX EMPORDÀ; DIRECCIÓN PROVINCIAL DEL SEPE DE GIRONA.; GIRONA REGISTRO DE LA PROPIEDAD DE GIRONA 1.; REGISTRO DE LA PROPIEDAD DE GIRONA 1.
   TROBAT BOE-N-2026-917132: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6238
   TROBAT BOE-N-2026-917133: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6462
   TROBAT BOE-N-2026-922803: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 30 de noviembre de 2026 en procedimiento Recaudación en Vía de 
   TROBAT BOE-N-2026-925368: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Sancionador (Exp. 4848/
   TROBAT BOE-N-2026-929796: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3766/
   TROBAT BOE-N-2026-929797: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3771/
-TEU: 5 dies, 19943 anuncis revisats, 7 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 22 elements (7 trobats ara). Avisos: cap
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261205
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/05/index.php?l=N
+TEU: 4 dies, 15896 anuncis revisats, 6 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 22 elements (6 trobats ara). Avisos: ['El BOE no ha respost (05.12.2026).']

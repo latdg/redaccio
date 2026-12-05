@@ -546,7 +546,7 @@ def fusiona_espanyoles(llistes, sortida):
     queden, fusionades = [], 0
     for c in sortida:
         k = clau_es(c["n"])
-        if c.get("cc") != "ES" and c.get("ca") not in ("Pluto TV", "Plex"):
+        if c.get("cc") != "ES" and c.get("ca") not in FONTS_FAST:
             # una versió en castellà («Euronews Spanish») d'una cadena que ja és a TDTChannels: hi va com a font
             sc = sense_castella(c["n"])
             d = (per_clau.get(clau_es(sc)) or [None])[0] if sc and len(per_clau.get(clau_es(sc)) or []) == 1 else None
@@ -559,7 +559,7 @@ def fusiona_espanyoles(llistes, sortida):
                 afegeix_ee(d, kk)
             fusionades += 1
             continue
-        if c.get("ca") in ("Pluto TV", "Plex"):
+        if c.get("ca") in FONTS_FAST:
             queden.append(c)
             continue
         ca = c.get("ca")
@@ -646,8 +646,28 @@ def fusiona_paisos(llistes, sortida):
 # ---------- Pluto TV i Plex · 05.12.2026 ----------
 MJH = ("https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/", "https://i.mjh.nz/")
 # servei a l'adreça jmp2.uk → (carpeta de i.mjh.nz, nom de la font)
-SERVEIS_FAST = {"plu": ("PlutoTV", "Pluto TV"), "plex": ("Plex", "Plex")}
-RE_FAST = re.compile(r"^https?://jmp2\.uk/(plu|plex)-([0-9a-f]+(?:-[0-9a-f]+)?)\.m3u8", re.I)
+# 05.12.2026: també Samsung TV Plus (prova). Els seus identificadors són en majúscules i l'adreça no porta «.m3u8»
+# (és la que dona i.mjh.nz: «stvp-<id>»); els canals amb DRM («license_url») no s'hi posen.
+SERVEIS_FAST = {"plu": ("PlutoTV", "Pluto TV"), "plex": ("Plex", "Plex"), "stvp": ("SamsungTVPlus", "Samsung TV Plus")}
+FONTS_FAST = {v[1] for v in SERVEIS_FAST.values()}
+RE_FAST = re.compile(r"^https?://jmp2\.uk/(?:(plu|plex)-([0-9a-f]+(?:-[0-9a-f]+)?)\.m3u8|(stvp)-([A-Za-z0-9]+)(?:\.m3u8)?$)", re.I)
+
+
+def fast_id(m):
+    """(servei, identificador) d'una adreça jmp2.uk; l'identificador de Samsung TV Plus manté les majúscules."""
+    if m.group(3):
+        return "stvp", m.group(4)
+    return m.group(1).lower(), m.group(2).lower()
+
+
+def url_fast(serv, cid):
+    return f"https://jmp2.uk/stvp-{cid}" if serv == "stvp" else f"https://jmp2.uk/{serv}-{cid}.m3u8"
+
+
+# Grups de Samsung TV Plus (en castellà) → categories de la sala.
+GRUPS_SAMSUNG = {"cine": "movies", "entretenimiento": "entertainment", "musica ambiente": "music", "ninos": "kids",
+                 "documentales": "documentary", "deporte": "sports", "noticias": "news", "serie": "series",
+                 "crimen": "series", "comedia": "comedy", "viajes y cocina": "cooking", "telenovela": "series"}
 # Grups de Pluto TV (en castellà) → categories de la sala.
 GRUPS_PLUTO = {"infantil": "kids", "anime": "animation", "cine": "movies", "series": "series", "policiacas": "series",
                "crimen y misterio": "series", "comedia": "comedy", "entretenimiento": "entertainment", "reality": "entertainment",
@@ -690,6 +710,8 @@ def baixa_mjh(cami):
 
 
 def categoria_fast(serv, ch):
+    if serv == "stvp":
+        return GRUPS_SAMSUNG.get(" ".join(normalitza(ch.get("group")).split()))
     if serv == "plu":
         return GRUPS_PLUTO.get(normalitza(ch.get("group")))
     n = normalitza(ch.get("name"))
@@ -703,20 +725,32 @@ def fast(llistes, sortida):
     """Pluto TV i Plex: marca la font dels senyals que ja hi són, els hi afegeix la clau de programació,
     i suma les cadenes d'Espanya que falten (al Món, «cc» ES, àmbit «Pluto TV» o «Plex»), fusionant-les
     amb les cadenes espanyoles del mateix nom."""
-    regions, info = {"plu": {}, "plex": {}}, {"plu": {}, "plex": {}}
-    pluto = baixa_mjh("PlutoTV/.channels.json.gz")
-    for reg, rd in ((pluto or {}).get("regions") or {}).items():
-        for cid, ch in ((rd or {}).get("channels") or {}).items():
-            regions["plu"].setdefault(cid, []).append(reg)
-            if reg == "es" or cid not in info["plu"]:
-                info["plu"][cid] = ch
+    regions, info = {k: {} for k in SERVEIS_FAST}, {k: {} for k in SERVEIS_FAST}
+    for serv in ("plu", "stvp"):
+        dades = baixa_mjh(f"{SERVEIS_FAST[serv][0]}/.channels.json.gz")
+        for reg, rd in ((dades or {}).get("regions") or {}).items():
+            for cid, ch in ((rd or {}).get("channels") or {}).items():
+                if serv == "stvp" and ch.get("license_url"):
+                    continue          # amb DRM: el navegador no el pot reproduir
+                regions[serv].setdefault(cid, []).append(reg)
+                if reg == "es" or cid not in info[serv]:
+                    info[serv][cid] = ch
     plex = baixa_mjh("Plex/.channels.json.gz")
     for cid, ch in ((plex or {}).get("channels") or {}).items():
         regions["plex"][cid] = [r for r in (ch.get("regions") or []) if isinstance(r, str)]
         info["plex"][cid] = ch
-    if not regions["plu"] and not regions["plex"]:
-        print("❌ Pluto TV i Plex: no s'han pogut llegir les llistes")
+    if not any(regions.values()):
+        print("❌ Pluto TV, Plex i Samsung TV Plus: no s'han pogut llegir les llistes")
         return
+    print("📺 canals d'Espanya: " + ", ".join(f"{SERVEIS_FAST[k][1]} {sum('es' in r for r in v.values())}" for k, v in regions.items()))
+    # Prova d'una adreça de Samsung TV Plus (només per veure al registre si jmp2.uk hi respon)
+    mostra = next((cid for cid, r in regions["stvp"].items() if "es" in r), None)
+    if mostra:
+        try:
+            r = requests.get(url_fast("stvp", mostra), timeout=20, allow_redirects=False, headers={"User-Agent": UA_NAVEGADOR})
+            print(f"🔎 Samsung TV Plus {mostra}: {r.status_code} → {str(r.headers.get('Location') or r.text[:120])[:160]}")
+        except Exception as e:  # noqa: BLE001
+            print(f"🔎 Samsung TV Plus {mostra}: {e}")
 
     def clau(serv, cid, cc):
         regs = regions[serv].get(cid) or []
@@ -733,7 +767,7 @@ def fast(llistes, sortida):
             m = RE_FAST.match(o.get("u") or "")
             if not m:
                 continue
-            serv, cid = m.group(1).lower(), m.group(2).lower()
+            serv, cid = fast_id(m)
             vistos.add((serv, cid))
             o["fs"] = SERVEIS_FAST[serv][1]
             k = clau(serv, cid, c.get("cc") or ("ES" if c.get("p") == "Spain" else None))
@@ -747,8 +781,8 @@ def fast(llistes, sortida):
         ms = [RE_FAST.match(o.get("u") or "") for o in c.get("o", [])]
         if c.get("cc") == "ES" or not ms or not all(ms):
             continue
-        if all("es" in (regions[m.group(1).lower()].get(m.group(2).lower()) or []) for m in ms):
-            c["cc"], c["ca"] = "ES", SERVEIS_FAST[ms[0].group(1).lower()][1]
+        if all("es" in (regions[fast_id(m)[0]].get(fast_id(m)[1]) or []) for m in ms):
+            c["cc"], c["ca"] = "ES", SERVEIS_FAST[fast_id(ms[0])[0]][1]
             c["ee"] = [k.replace(k.split("#")[0], k.split("#")[0].split("/")[0] + "/es") if "#" in k else k for k in c.get("ee") or []]
             a_espanya += 1
     # Cadenes espanyoles (i internacionals sense país) per nom, per fusionar-hi les de Pluto TV i Plex que es diuen igual.
@@ -762,7 +796,7 @@ def fast(llistes, sortida):
         if c.get("cc") not in ("ES", "", None, "INT") and clau_llengua(c["n"]):
             per_mon.setdefault(clau_llengua(c["n"]), []).append(c)
     nous = fusionats = 0
-    for serv in ("plu", "plex"):
+    for serv in SERVEIS_FAST:
         carpeta, font = SERVEIS_FAST[serv]
         for cid in sorted(regions[serv]):
             if "es" not in regions[serv][cid] or (serv, cid) in vistos:
@@ -772,7 +806,7 @@ def fast(llistes, sortida):
             if not nom:
                 continue
             vistos.add((serv, cid))
-            op = {"f": "m3u8", "u": f"https://jmp2.uk/{serv}-{cid}.m3u8", "fi": 1, "fs": font}
+            op = {"f": "m3u8", "u": url_fast(serv, cid), "fi": 1, "fs": font}
             k = f"{carpeta}/es#{cid}"
             # 05.12.2026: una sola cadena per a cada canal, amb totes les fonts (TDTChannels, iptv-org, Pluto TV,
             # Plex) per triar des de dins. Primer, la cadena espanyola (o sense país) del mateix nom; si no n'hi
@@ -795,12 +829,13 @@ def fast(llistes, sortida):
                 c["k"] = cat
             if ch.get("logo"):
                 c["l"] = ch["logo"]
-            c["w"] = f"https://pluto.tv/es/live-tv/{cid}" if serv == "plu" else "https://watch.plex.tv/es/live-tv"
+            c["w"] = (f"https://pluto.tv/es/live-tv/{cid}" if serv == "plu" else "https://watch.plex.tv/es/live-tv" if serv == "plex"
+                      else "https://www.samsung.com/es/tvs/smart-tv/samsung-tv-plus/")
             sortida.append(c)
             if clau_nom(nom):
                 per_nom.setdefault(clau_nom(nom), []).append(c)
             nous += 1
-    print(f"📺 Pluto TV i Plex: {nous} cadenes noves, {fusionats} fusionades amb una cadena del mateix nom, {marcats} senyals que ja hi eren, {a_espanya} passades a Espanya")
+    print(f"📺 Pluto TV, Plex i Samsung TV Plus: {nous} cadenes noves, {fusionats} fusionades amb una cadena del mateix nom, {marcats} senyals que ja hi eren, {a_espanya} passades a Espanya")
 
 
 # ---------- Senyals caiguts · 22.11.2026 ----------
@@ -979,7 +1014,7 @@ def programacio(ara):
 # d'àmbit (també si es reclassifica a mà) en pren un del bloc nou.
 # Tele (blocs de 100): 1-99 estatals principals (Generalistes, Informatius, Infantils, Esports, en l'ordre de
 # TDTChannels), 100-199 Catalunya (TV3 = 100), 200-1999 la resta de comunitats (Andalusia 200, Aragó 300…),
-# 2000-2999 la resta d'estatals, 3000-3999 Pluto TV, 4000-4999 Plex, 10000-29999 la resta de països.
+# 2000-2999 la resta d'estatals, 3000-3999 Pluto TV, 4000-4999 Plex, 5000-5999 Samsung TV Plus (05.12.2026), 10000-29999 la resta de països.
 # Ràdio: igual però amb blocs de 200 (la resta d'estatals, 4000-4999). Si el bloc d'un àmbit d'Espanya s'omple,
 # el número va al de la resta d'estatals; si també és ple, a partir del 30000.
 ESTATALS_PRINCIPALS = ["Generalistas", "Populares", "Informativos", "Infantiles", "Deportivos", "Deportivas"]
@@ -1015,6 +1050,8 @@ def bloc_numero(amb, mida):
         return 3000, 3999, 0
     if amb == "Plex":
         return 4000, 4999, 0
+    if amb == "Samsung TV Plus":
+        return 5000, 5999, 0
     if amb.startswith("cc:") and amb != "cc:ES":
         return 10000, 29999, amb
     return 2000, 2999, amb

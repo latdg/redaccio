@@ -326,6 +326,7 @@ button.power-gran:hover{background:#333}
           <button type="button" data-a="Cataluña">Catalunya</button>
           <button type="button" data-a="Pluto TV">Pluto TV</button>
           <button type="button" data-a="Plex">Plex</button>
+          <button type="button" data-a="Samsung TV Plus">Samsung TV Plus</button>
           <button type="button" data-a="*mon">Internacionals</button>
           <button type="button" data-a="*tots">Totes</button>
         </div>
@@ -523,7 +524,7 @@ const esDEspanya = c => { const a = clauAmbit(c); return a.startsWith("cc:") ? a
 // 05.12.2026: Pluto TV i Plex (plataformes gratuïtes amb anuncis) són dos orígens diferents, amb àmbit i botó
 // propis; no entren a «Espanya» ni a «Estatals» perquè no omplin la llista de TDT. Cada cadena hi és una sola
 // vegada: a «Pluto TV» o a «Plex» surten també les cadenes que són a una altra llista però en tenen senyal.
-const AMBITS_FAST = new Set(["Pluto TV", "Plex"]);
+const AMBITS_FAST = new Set(["Pluto TV", "Plex", "Samsung TV Plus"]);   // Samsung TV Plus: 05.12.2026
 // 05.12.2026: àmbits agrupats, com els filtres de SpainOS (estatals, autonòmiques, internacionals, països veïns).
 const VEINS = new Set(["cc:AD", "cc:FR", "cc:PT", "cc:MA"]);
 // 05.12.2026: sense «Autonòmiques»: cada cadena autonòmica és a la seva comunitat autònoma.
@@ -790,7 +791,7 @@ async function carregaGuia(f) {
         const xml = b[0] === 0x1f && b[1] === 0x8b
           ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
           : new TextDecoder().decode(b);
-        g.canals = llegeixXMLTV(xml); g.font = f.startsWith("PlutoTV/") ? "Pluto TV" : "Plex";
+        g.canals = llegeixXMLTV(xml); g.font = f.startsWith("PlutoTV/") ? "Pluto TV" : f.startsWith("SamsungTVPlus/") ? "Samsung TV Plus" : "Plex";
       }
       g.estat = "ok";
     } catch (e) { g.estat = "error"; }
@@ -2801,7 +2802,7 @@ async function gestionaACasa(cos) {
 // 05.12.2026: totes les cadenes (tele i ràdio, també les del món, Pluto TV i Plex) porten un número fix («nu»)
 // que posa el workflow (tdt/numeros.json) i no canvia quan la llista s'actualitza: 1-99 estatals (1 = La 1),
 // 100-199 Catalunya (100 = TV3), 200-1999 la resta de comunitats (de cent en cent), 2000-2999 la resta
-// d'estatals, 3000 Pluto TV, 4000 Plex i del 10000 endavant els altres països. A la ràdio, blocs de 200.
+// d'estatals, 3000 Pluto TV, 4000 Plex, 5000 Samsung TV Plus i del 10000 endavant els altres països. A la ràdio, blocs de 200.
 // Amb el comandament (o el teclat) es va al número; si aquell no es pot mirar, al següent que sí.
 const NUMS = {};
 function numeracio(t = "tv") {

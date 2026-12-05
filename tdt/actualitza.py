@@ -179,7 +179,7 @@ LLOCS_COMUNITAT = {
     "Aragón": "aragon, zaragoza, huesca, teruel",
     "P. de Asturias": "asturias, oviedo, gijon, aviles",
     "Cantabria": "cantabria, santander, torrelavega",
-    "Castilla y León": "castilla y leon, valladolid, leon, burgos, salamanca, segovia, soria, avila, zamora, palencia, ponferrada",
+    "Castilla y León": "castilla y leon, valladolid, leon, aranda, burgos, salamanca, segovia, soria, avila, zamora, palencia, ponferrada",
     "Castilla-La Mancha": "castilla la mancha, toledo, albacete, ciudad real, cuenca, talavera, puertollano",
     "Extremadura": "extremadura, badajoz, caceres, merida, plasencia",
     "R. de Murcia": "region de murcia, murcia, cartagena, lorca",
@@ -444,7 +444,8 @@ def mon(ara, llistes):
         if canal["cc"] == "ES":
             # 05.12.2026: si iptv-org no dona la comunitat, pel nom de la cadena o de la ciutat; si no és de
             # cap comunitat, l'àmbit estatal segons la categoria (Informativos, Deportivos, Infantiles…).
-            ca = (comunitat(ic.get("subdivision")) or comunitat_feed.get(cid) or comunitat_del_nom(ic["name"], ic.get("city"))
+            # el nom (ciutat o comarca) mana sobre la zona d'iptv-org, que de vegades s'equivoca (Television Aranda)
+            ca = (comunitat_del_nom(ic["name"], ic.get("city")) or comunitat(ic.get("subdivision")) or comunitat_feed.get(cid)
                   or ambit_es(ic["name"], cats[0] if cats else None))
             if ca:
                 canal["ca"] = ca

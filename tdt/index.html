@@ -95,6 +95,7 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 .filtres{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .filtres input[type=search]{flex:1;min-width:160px}
 .graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.graella .grup{grid-column:1/-1;font-weight:700;font-size:.95rem;color:var(--accent);border-bottom:1px solid currentColor;padding:8px 0 3px;margin-top:4px}
 .canal{display:flex;align-items:center;gap:8px;border:1px solid var(--linia);border-radius:10px;padding:8px;background:var(--targeta);color:var(--text);font-weight:500;text-align:left;cursor:pointer;min-width:0}
 .canal:hover{border-color:var(--accent)}
 .canal.actiu{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
@@ -661,7 +662,21 @@ function pinta() {
     if (c.vt && (!cat || cat === "*totes")) return false;
     return dinsAmbit(c, amb);
   });
+  // 05.12.2026: la llista va per ordre de número (com al comandament), i a les llistes que ajunten àmbits
+  // (Autonòmiques, Estatals, Espanya, Món…) cada comunitat o país té el seu títol.
+  const ordena = !q && !["*pref", "*caigudes", "*amagades"].includes(amb);
+  if (ordena) llista = llista.map((c, i) => ({ c, i })).sort((a, b) => (a.c.nu || 1e9) - (b.c.nu || 1e9) || a.i - b.i).map(x => x.c);
+  const ambGrup = c => { const k = clauAmbit(c); return esDEspanya(c) ? (k === "cc:ES" ? "Espanya" : nomAmbit(k)) : (nomPais(k.slice(3)) || "Internacional"); };
+  const titols = ordena && (amb === "*ES" || amb === "*tots" || amb === "*autonomiques" || amb === "*estatals" || amb === "*mon" || amb === "*veins");
+  const perGrup = new Map();
+  if (titols) for (const c of llista) perGrup.set(ambGrup(c), (perGrup.get(ambGrup(c)) || 0) + 1);
+  let grupAnt = null;
   for (const c of llista.slice(0, LIMIT)) {
+    if (titols && ambGrup(c) !== grupAnt) {
+      grupAnt = ambGrup(c);
+      const h = document.createElement("div"); h.className = "grup";
+      h.textContent = `${grupAnt} · ${perGrup.get(grupAnt)}`; g.append(h);
+    }
     const b = document.createElement("button"); b.type = "button"; b.className = "canal";
     const ops = c.o.filter(o => reproduible(o, c._t));
     let etiqueta = "";

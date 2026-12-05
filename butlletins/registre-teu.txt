@@ -1,4 +1,4 @@
-=== teu (05.12.2026 15.43) ===
+=== teu (05.12.2026 23.01) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]

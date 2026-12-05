@@ -780,7 +780,8 @@ def programacio(ara):
 
 # ---------- Números de canal · 05.12.2026 ----------
 # Cada cadena (tele i ràdio) té un número fix, com en una tele, que es desa a tdt/numeros.json i no canvia
-# quan la llista s'actualitza: les cadenes noves agafen el primer número lliure del seu bloc.
+# quan la llista s'actualitza: les cadenes noves agafen el primer número lliure del seu bloc, i la que canvia
+# d'àmbit (també si es reclassifica a mà) en pren un del bloc nou.
 # Tele (blocs de 100): 1-99 estatals principals (Generalistes, Informatius, Infantils, Esports, en l'ordre de
 # TDTChannels), 100-199 Catalunya (TV3 = 100), 200-1999 la resta de comunitats (Andalusia 200, Aragó 300…),
 # 2000-2999 la resta d'estatals, 3000-3999 Pluto TV, 4000-4999 Plex, 10000-29999 la resta de països.
@@ -842,15 +843,24 @@ def numera(llistes, mon_canals):
         usats = set(nums.values())
         corr = correccions.get(tipus) or {}
         pendents = []
+        resta = (2000, 2999) if tipus == "tv" else (4000, 4999)
+        canviats = 0
         for i, c in enumerate(canals):
             k = clau_numero(c)
-            if k in nums:
-                c["nu"] = nums[k]
-                continue
             primer, darrer, ordre = bloc_numero(ambit_numero(c, corr), mida)
             # La ràdio no té Pluto TV ni Plex; el bloc de la resta d'estatals de la ràdio és el 4000-4999.
             if tipus == "radio" and primer == 2000:
-                primer, darrer = 4000, 4999
+                primer, darrer = resta
+            if k in nums:
+                n = nums[k]
+                # El número es manté mentre sigui del bloc del seu àmbit (o del de desbordament); si la cadena
+                # ha canviat d'àmbit (a mà o perquè s'ha corregit la classificació), en pren un del bloc nou.
+                if primer <= n <= darrer or n >= 30000 or (primer < 2000 and resta[0] <= n <= resta[1]):
+                    c["nu"] = n
+                    continue
+                usats.discard(n)
+                del nums[k]
+                canviats += 1
             pendents.append(((primer, str(ordre), i), primer, darrer, c, k))
         pendents.sort(key=lambda x: x[0])
         nous = 0
@@ -868,7 +878,7 @@ def numera(llistes, mon_canals):
             usats.add(n)
             nums[k] = c["nu"] = n
             nous += 1
-        print(f"🔢 {tipus}: {nous} números nous ({len(nums)} en total)")
+        print(f"🔢 {tipus}: {nous} números nous, {canviats} per canvi d'àmbit ({len(nums)} en total)")
     fitxer.write_text(json.dumps(desats, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
 

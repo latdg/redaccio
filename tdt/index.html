@@ -591,7 +591,7 @@ function omplAmbits() {
   const altresEsp = ll.canals.some(c => clauAmbit(c) === "cc:ES");
   const totalEsp = esp.filter(a => !AMBITS_FAST.has(a)).reduce((n, a) => n + (ambits.get(a) || 0), 0) + (ambits.get("cc:ES") || 0);
   if (esp.length || altresEsp) {
-    const gEsp = document.createElement("optgroup"); gEsp.label = "Espanya";
+    const gEsp = document.createDocumentFragment(); // 05.12.2026: sense el títol «Espanya» sol; n'hi ha prou amb «Espanya, totes»
     opcio("*ES", `Espanya, totes (${totalEsp})`, gEsp);
     if (tematics.length) { opcio("", "— Estatals —", gEsp).disabled = true; for (const a of tematics) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }
     if (comunitats.length) { opcio("", "— Per comunitats —", gEsp).disabled = true; for (const a of comunitats) opcio(a, `   ${nomAmbit(a)} (${ambits.get(a) || 0})`, gEsp); }

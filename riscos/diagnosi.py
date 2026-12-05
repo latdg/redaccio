@@ -1,31 +1,29 @@
 """Diagnosi de fonts (05.12.2026): mira com són els fitxers abans d'escriure'n el lector. No desa res."""
-import io, zipfile, requests
-import pandas as pd
+import json, requests
 CAP = {"User-Agent": "Mozilla/5.0 (LaTdG-redaccio; https://latdg.github.io/redaccio/)"}
-BASE = "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/"
-for u in [BASE + "24h/Diccionario_Tabla_Accidentes.xlsx",
-          BASE + "publicaciones/Ficheros_microdatos_de_accidentalidad_con_victimas/TABLA_ACCIDENTES_24.XLSX"]:
+B = "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/"
+for a in ["19", "20", "21", "22", "23", "24", "25"]:
+    for cam in ["24h/", "publicaciones/Ficheros_microdatos_de_accidentalidad_con_victimas/"]:
+        for ext in ["XLSX", "xlsx"]:
+            u = f"{B}{cam}TABLA_ACCIDENTES_{a}.{ext}"
+            try:
+                r = requests.head(u, headers=CAP, timeout=60, allow_redirects=True)
+                if r.status_code == 200: print("DGT OK", a, u, r.headers.get("content-length"))
+            except Exception as e: print("ERR", u, e)
+API = "https://wmts.mapama.gob.es/sig-api/ogc/features/v1"
+try:
+    r = requests.get(API + "/collections?f=json", headers=CAP, timeout=120); print("API", r.status_code, r.headers.get("content-type"))
+    cols = r.json().get("collections", [])
+    print("total col·leccions", len(cols))
+    for c in cols:
+        t = (c.get("id", "") + " " + c.get("title", "")).lower()
+        if "lamina" in t or "inund" in t or "zi_" in t or "zim" in t: print("COL", c.get("id"), "|", c.get("title"))
+except Exception as e: print("ERR API", e)
+BBOX = "2.95,41.90,3.16,42.06"
+for col in ["ZI_LaminasQ100", "ZI_LaminasQ500", "ZIM_LaminasQ100", "ZIM_LaminasQ500", "zi_laminasq100", "ZI_LaminasQ10"]:
     try:
-        r = requests.get(u, headers=CAP, timeout=120); print("==", u, r.status_code, len(r.content))
-        x = pd.read_excel(io.BytesIO(r.content), sheet_name=None)
-        for nom, df in x.items():
-            print("-- full", nom, df.shape); print(df.head(40).to_string()[:6000])
-            for c in df.columns:
-                if "MUN" in str(c).upper() or "PROV" in str(c).upper(): print("COL", c, df[c].astype(str).head(5).tolist())
-            if "COD_MUNICIPIO" in df.columns or any("MUNICIPIO" in str(c).upper() for c in df.columns):
-                col = [c for c in df.columns if "MUNICIPIO" in str(c).upper()][0]
-                print("Girona mostra:", df[df[col].astype(str).str.startswith("17")].head(3).to_string()[:3000])
-    except Exception as e:
-        print("ERR", u, e)
-for anys in ["23", "22", "21", "25"]:
-    u = BASE + f"publicaciones/Ficheros_microdatos_de_accidentalidad_con_victimas/TABLA_ACCIDENTES_{anys}.XLSX"
-    try: r = requests.head(u, headers=CAP, timeout=60, allow_redirects=True); print("HEAD", anys, r.status_code, r.headers.get("content-length"))
-    except Exception as e: print("ERR head", anys, e)
-for f in ["laminasPB-q100.zip", "laminasPB-q500.zip"]:
-    u = "https://gis.miteco.gob.es/descargas/app/DescargaFichero?f=" + f
-    try:
-        r = requests.get(u, headers=CAP, timeout=600, stream=True); print("==", f, r.status_code, r.headers.get("content-type"), r.headers.get("content-length"))
-        dades = r.content; print("bytes", len(dades))
-        z = zipfile.ZipFile(io.BytesIO(dades)); print([ (i.filename, i.file_size) for i in z.infolist()][:30])
-    except Exception as e:
-        print("ERR", f, e)
+        r = requests.get(f"{API}/collections/{col}/items?f=json&bbox={BBOX}&limit=50", headers=CAP, timeout=120)
+        print("ITEMS", col, r.status_code, r.text[:300].replace("\n", " "))
+        if r.ok:
+            d = r.json(); fs = d.get("features", []); print("  nombre", len(fs), "matched", d.get("numberMatched"), "props", fs[0]["properties"] if fs else None, "tipus", fs[0]["geometry"]["type"] if fs else None)
+    except Exception as e: print("ERR", col, e)

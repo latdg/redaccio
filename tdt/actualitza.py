@@ -516,6 +516,26 @@ def clau_es(n):
     return "".join(w for w in re.findall(r"[a-z0-9]+", t) if w not in PARAULES_TELE)
 
 
+# 05.12.2026: la mateixa versió d'una cadena es diu diferent a cada llista segons l'idioma del nom
+# («Euronews Español» a Plex, «Euronews Spanish» a iptv-org; «Deutsch» i «German»): l'idioma es compara pel codi.
+LLENGUES_NOM = {"es": "espanol spanish castellano espana spain", "de": "deutsch german aleman alemania",
+                "fr": "francais french frances", "it": "italiano italian", "pt": "portugues portuguese",
+                "en": "english ingles", "ru": "russian ruso russkiy", "ar": "arabic arabe", "el": "greek griego",
+                "hu": "hungarian hungaro", "tr": "turkish turco", "pl": "polish polaco"}
+PARAULA_LLENGUA = {w: k for k, ws in LLENGUES_NOM.items() for w in ws.split()}
+
+
+def clau_llengua(n):
+    t = " ".join(PARAULA_LLENGUA.get(w, w) for w in normalitza(n).split())
+    return clau_nom(t)
+
+
+def sense_castella(n):
+    """El nom sense la paraula que diu que és la versió en castellà («Euronews Español» → «Euronews»)."""
+    t = " ".join(w for w in normalitza(n).split() if PARAULA_LLENGUA.get(w) != "es")
+    return t if t != normalitza(n) else ""
+
+
 def fusiona_espanyoles(llistes, sortida):
     tdt = [c for c in llistes.get("tv", []) if c.get("p") == "Spain"]
     per_clau = {}
@@ -526,7 +546,20 @@ def fusiona_espanyoles(llistes, sortida):
     queden, fusionades = [], 0
     for c in sortida:
         k = clau_es(c["n"])
-        if c.get("cc") != "ES" or c.get("ca") in ("Pluto TV", "Plex"):
+        if c.get("cc") != "ES" and c.get("ca") not in ("Pluto TV", "Plex"):
+            # una versió en castellà («Euronews Spanish») d'una cadena que ja és a TDTChannels: hi va com a font
+            sc = sense_castella(c["n"])
+            d = (per_clau.get(clau_es(sc)) or [None])[0] if sc and len(per_clau.get(clau_es(sc)) or []) == 1 else None
+            if d is None:
+                queden.append(c)
+                continue
+            ja = {o["u"] for o in d["o"]}
+            d["o"] += [dict(o, fi=1) for o in c["o"] if o["u"] not in ja]
+            for kk in c.get("ee") or []:
+                afegeix_ee(d, kk)
+            fusionades += 1
+            continue
+        if c.get("ca") in ("Pluto TV", "Plex"):
             queden.append(c)
             continue
         ca = c.get("ca")
@@ -726,8 +759,8 @@ def fast(llistes, sortida):
             per_nom.setdefault(clau_nom(c["n"]), []).append(c)
     per_mon = {}
     for c in sortida:
-        if c.get("cc") not in ("ES", "", None, "INT") and clau_nom(c["n"]):
-            per_mon.setdefault(clau_nom(c["n"]), []).append(c)
+        if c.get("cc") not in ("ES", "", None, "INT") and clau_llengua(c["n"]):
+            per_mon.setdefault(clau_llengua(c["n"]), []).append(c)
     nous = fusionats = 0
     for serv in ("plu", "plex"):
         carpeta, font = SERVEIS_FAST[serv]
@@ -745,8 +778,10 @@ def fast(llistes, sortida):
             # Plex) per triar des de dins. Primer, la cadena espanyola (o sense país) del mateix nom; si no n'hi
             # ha, l'única cadena del món que es diu igual.
             cands = per_nom.get(clau_nom(nom)) or []
-            if not cands and len(per_mon.get(clau_nom(nom)) or []) == 1:
-                cands = per_mon[clau_nom(nom)]
+            if not cands and sense_castella(nom):
+                cands = per_nom.get(clau_nom(sense_castella(nom))) or []
+            if not cands and len(per_mon.get(clau_llengua(nom)) or []) == 1:
+                cands = per_mon[clau_llengua(nom)]
             if len(cands) == 1:
                 c = cands[0]
                 if all(o["u"] != op["u"] for o in c["o"]):

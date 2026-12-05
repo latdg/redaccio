@@ -119,6 +119,12 @@ button.power-gran:hover{background:#333}
 .tele.encesa #apagaTele{color:#ef5a64}
 .tele-barra .canals{display:flex;align-items:center;gap:4px;background:#1f1f1f;border-radius:999px;padding:4px 10px;flex:1;max-width:330px;justify-content:space-between}
 .tele-barra .num{font:700 1.7rem/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.02em;min-width:3.2ch;text-align:center}
+/* 05.12.2026: la finestra flotant i els subtítols ja són al comandament de la tele; els botons de dalt només hi fan la feina */
+.al-comandament{display:none!important}
+.tele-barra .grava-ic{color:#ef5a64}
+.tele-barra .grava-ic.actiu{animation:batec 1s infinite}
+.tele-barra .ic.on{background:#2c2c2c}
+.tele-barra .ic:disabled{opacity:.35}
 .tele-barra .mut .creu{display:none}
 .tele-barra .mut.silenci .creu{display:inline}
 .tele-barra .mut.silenci .ones{display:none}
@@ -130,6 +136,7 @@ button.power-gran:hover{background:#333}
 .directe i{width:10px;height:10px;border-radius:50%;background:#ef3b49}
 .fosa{opacity:0}
 @media (max-width:600px){.rotol b,.tele-barra .num{font-size:1.4rem}.rotol #rotolNom{font-size:1.15rem}.tele-barra .ic{padding:6px}}
+@media (max-width:460px){.tele{padding:8px 6px 4px}.tele-barra{gap:0;padding:6px 0 2px}.tele-barra .ic{padding:5px}.tele-barra .ic svg{width:22px;height:22px}.tele-barra .canals{padding:2px 4px;min-width:0}.tele-barra .num{font-size:1.2rem}}
 .fitxa-canal{color:var(--suau);font-size:.85rem;margin-top:4px}
 .osd{position:absolute;bottom:16px;right:16px;z-index:5;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem;font-weight:700;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .osd b{font-size:1.6rem;margin-right:8px;font-variant-numeric:tabular-nums}
@@ -213,6 +220,8 @@ button.power-gran:hover{background:#333}
           <span class="num" id="numCanal">---</span>
           <button type="button" class="ic" id="canalSeg" title="Canal següent (tecla ↑)" aria-label="Canal següent"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
         </div>
+        <button type="button" class="ic grava-ic" id="tecGrava" title="Grava ara aquest canal en aquest aparell (torna a prémer per aturar). Per programar-la o gravar a casa, a sota." aria-label="Grava"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></button>
+        <button type="button" class="ic" id="tecSub" title="Subtítols en català" aria-label="Subtítols"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14h4M13 14h4M7 10.5h10" stroke-linecap="round"/></svg></button>
         <button type="button" class="ic mut" id="tecSo" title="Treu o posa el so (tecla M)" aria-label="So"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ones" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="creu" d="M16 9l5 6M21 9l-5 6"/></svg></button>
         <button type="button" class="ic" id="tecPip" title="Finestra flotant" aria-label="Finestra flotant"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="13" width="9" height="7" rx="1.5"/></svg></button>
         <button type="button" class="ic" id="tecPle" title="Pantalla completa (tecla F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
@@ -226,14 +235,14 @@ button.power-gran:hover{background:#333}
         <div class="fila">
           <button type="button" class="suau" id="preferit" title="Afegeix o treu dels preferits">☆ Preferit</button>
           <button type="button" class="suau" id="classifica" title="Canvia on surt a la llista (es manté encara que la llista s'actualitzi)">✏️ Classifica</button>
-          <button type="button" class="suau" id="subtitols" hidden title="Subtítols automàtics traduïts al català (Whisper al navegador i traductor de Softcatalà)">💬 Subtítols</button>
+          <button type="button" class="suau al-comandament" id="subtitols" hidden title="Subtítols automàtics traduïts al català (Whisper al navegador i traductor de Softcatalà)">💬 Subtítols</button>
           <button type="button" class="suau" id="alhora" hidden title="Endarrereix uns segons la imatge i el so perquè els subtítols hi vagin exactament a la par">⏱ Subtítols alhora</button>
           <select id="idiomaSub" hidden title="Llengua que es parla en aquesta cadena (per als subtítols)"></select>
           <select id="motorSub" hidden title="Per al català i el castellà: Aina és més precís però necessita un ordinador potent; Whisper és més ràpid i fa més errors">
             <option value="aina">Precís (Aina)</option>
             <option value="whisper">Ràpid (Whisper)</option>
           </select>
-          <button type="button" class="suau" id="pip" hidden title="Mira o escolta la cadena en una finestra petita flotant mentre fas altres coses">🗗 Finestra flotant</button>
+          <button type="button" class="suau al-comandament" id="pip" hidden title="Mira o escolta la cadena en una finestra petita flotant mentre fas altres coses">🗗 Finestra flotant</button>
           <a id="webCanal" target="_blank" rel="noopener">Web de la cadena ↗</a>
         </div>
       </div>
@@ -881,7 +890,9 @@ function reprodueix(i, perPassarella) {
     if (SUB.actiu && SUB.fonts.has(m)) engegaRetardRadio();
   }
   // 30.11.2026: a la sala, com sempre; només a la finestra flotant de Chrome hi ha el pla B (sense so + botó).
-  if (PIPW && !PIPW.closed && !PIP.mode) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
+  // 05.12.2026: sempre amb so; si el navegador no ho deixa (p. ex. en obrir la pàgina), comença sense so i
+  // el primer clic o tecla a qualsevol lloc el posa («🔊 Activa el so»).
+  if (!PIP.mode || (PIPW && !PIPW.closed)) engega(m); else { $("activaSo").hidden = true; m.play().catch(() => {}); }
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {
     m.addEventListener("loadedmetadata", () => { if (!document.pictureInPictureElement) m.requestPictureInPicture().catch(() => {}); }, { once: true });
   }
@@ -2594,6 +2605,30 @@ async function apagaTele() {
   pinta();
 }
 $("apagaTele").onclick = () => { if (teleEngegada()) apagaTele(); else engegaTele(false); };
+// 05.12.2026: gravar d'un toc des del comandament (ara mateix, en aquest aparell, fins que s'aturi).
+const feinaDelCanal = () => actual && FEINES.find(j => j.estat === "grava" && j.canal === actual.c);
+$("tecGrava").onclick = () => {
+  if (!teleEngegada() || !actual.op) return;
+  const j = feinaDelCanal();
+  if (j) { aturaFeina(j); osd("⏹ Gravació aturada"); marcaBarra(); return; }
+  if (actual.op.f === "youtube") { osd("YouTube no es pot gravar aquí: encarrega-ho a l'ordinador de casa, a sota"); return; }
+  const g = $("grava"); if (g.disabled || g.closest("[hidden]")) { osd("Aquest senyal no es pot gravar des d'aquí: mira les opcions de gravació, a sota"); return; }
+  $("on").value = "aqui"; $("inici").value = "ara"; $("durada").value = ""; if ($("disc")) $("disc").checked = false;
+  for (const id of ["on", "inici"]) $(id).dispatchEvent(new Event("change"));
+  $("grava").click();
+  osd("⏺ Gravant"); setTimeout(marcaBarra, 300);
+};
+$("tecSub").onclick = () => { const b = document.getElementById("subtitols"); if (teleEngegada() && b && !b.hidden) b.click(); else osd("Aquest canal no té subtítols"); setTimeout(marcaBarra, 300); };
+function marcaBarra() {
+  $("tecGrava").classList.toggle("actiu", !!feinaDelCanal());
+  const b = document.getElementById("subtitols");
+  $("tecSub").disabled = !teleEngegada() || !b || b.hidden;
+  $("tecSub").classList.toggle("on", !!(b && b.classList.contains("actiu")));
+  const pp = document.getElementById("pip");
+  $("tecPip").disabled = !teleEngegada() || !pp || pp.hidden;
+  $("tecPip").classList.toggle("on", typeof pipActiu === "function" && pipActiu());
+}
+setInterval(marcaBarra, 1000);
 $("tecPip").onclick = () => { if (teleEngegada()) document.getElementById("pip").click(); };
 function marcaSo() { const m = actual ? media() : $("video"); $("tecSo").classList.toggle("silenci", !!(m && m.muted)); }
 $("canalSeg").onclick = () => canviaCanal(1);
@@ -2644,12 +2679,12 @@ $("pantalla").addEventListener("touchend", e => {
   if (Math.abs(dx) > 60 && Math.abs(dy) < 50) canviaCanal(dx < 0 ? 1 : -1);
 }, { passive: true });
 
-// En obrir la sala, la tele s'engega sola i en silenci a l'últim canal (com la de SpainOS); el so, amb el botó o la M.
+// En obrir la sala, la tele s'engega sola a l'últim canal, amb so (si el navegador no el deixa posar sol, al primer clic).
 carregaLlistes().then(() => {
   if (actual) return;                       // ja s'ha obert un canal (p. ex. ?canal=ple)
   if (ENGEGA_PENDENT) { ENGEGA_PENDENT = false; engegaTele(false); return; }
   textSegueix();
-  engegaTele(true);
+  engegaTele(false);
 }).then(carregaEPG);
 recuperaProgramades();
 carregaCasa();

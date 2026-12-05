@@ -301,7 +301,7 @@ const DETALL = {
   "m-serv": [["escoles", "Escoles"], ["entitats", "Entitats"], ["residus", "Residus"], ["aigua", "Aigua"], ["cpnl", "Cursos de català"]],
   "m-energia": [["energia", "Energia"]],
   "m-agr": [["ramaderia", "Explotacions ramaderes"]],
-  "m-mob": [["vehicles", "Matriculacions"]],
+  "m-mob": [["vehicles", "Matriculacions"], ["accidents", "Accidents de trànsit"]],
   "m-contr": [["contractacio", "Contractació pública"]],
   "m-seg": [["seguretat", "Seguretat i emergències"]],
   "m-elec": [["eleccions", "Resultats electorals mesa a mesa"]],
@@ -566,6 +566,13 @@ function pintaFitxa() {
       c += grafBarresH(`Matriculacions dels darrers 12 mesos per energia (${nf(total)} en total)`, Object.entries(suma).map(([e, n]) => ({ nom: NOMS_E[e] || e, valor: n })).sort((a, b) => b.valor - a.valor), v => nf(v), { mL: 130, font: `Font: DGT (${nomMes(darrers[0])} – ${nomMes(darrers[darrers.length - 1])})` });
       c += `</div>`;
     }
+    // Accidents amb víctimes (DGT): només la Bisbal és identificada (5.000 habitants o més).
+    const AC = D.accidents?.bisbal?.anys;
+    if (m === "17022" && AC?.length) {
+      c += `<div class="dos">` + grafColumnes("Accidents de trànsit amb víctimes a la Bisbal d'Empordà", AC.map(x => [x.any, x.accidents]), v => nf(v), { font: `Font: DGT, microdades (${AC.reduce((s, x) => s + x.morts, 0)} morts i ${AC.reduce((s, x) => s + x.feritsGreus, 0)} ferits greus en ${AC.length} anys, a 30 dies)` }) + `</div>`;
+    } else if (D.accidents) {
+      c += `<p class="font">Accidents de trànsit: la DGT només identifica els municipis de 5.000 habitants o més. Els de les carreteres que hi passen són a La TdG dades, amb el quilòmetre.</p>`;
+    }
     h += sec("m-mob", "🚗 MOBILITAT", c);
   });
 
@@ -619,7 +626,7 @@ function pintaFitxa() {
     llegeix("hut", DADES + "hut.json"), llegeix("entitats", DADES + "entitats.json"), llegeix("seguretat", DADES + "seguretat.json"),
     llegeix("eleccions", DADES + "eleccions.json"), llegeix("darrer", TAULER + "darrer.json"), llegeix("serveis", TAULER + "serveis.json"),
     llegeix("vehicles", TAULER + "vehicles.json"), llegeix("edificis", TAULER + "edificis.json"),
-    llegeix("empreses", DADES + "empreses.json"), llegeix("turisme", TAULER + "turisme.json"), llegeix("contractacio", DADES + "contractacio-any.json"),
+    llegeix("empreses", DADES + "empreses.json"), llegeix("accidents", DADES + "accidents.json"), llegeix("turisme", TAULER + "turisme.json"), llegeix("contractacio", DADES + "contractacio-any.json"),
   ]);
   try { const dies = await json(DADES + "dies.json"); const dia = Array.isArray(dies) ? dies[0] : null; if (dia) D.extres = await json(DADES + dia + "/extres.json"); } catch (e) { D.extres = null; }
   indexaIdescat();

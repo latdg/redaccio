@@ -325,6 +325,7 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
     <section id="hut"><h2>🏠 Habitatges d'ús turístic</h2><p class="buit">Carregant…</p></section>
     <section id="turisme"><h2>🧳 Turistes que hi arriben</h2><p class="buit">Carregant…</p></section>
     <section id="vehicles"><h2>🚗 Vehicles nous matriculats</h2><p class="buit">Carregant…</p></section>
+    <section id="accidents"><h2>🚑 ACCIDENTS DE TRÀNSIT AMB VÍCTIMES (DGT)</h2><p class="buit">Carregant…</p></section>
     <section id="empreses"><h2>🏭 Empreses i facturació</h2><p class="buit">Carregant…</p></section>
     <section id="empreses-ine"><h2>🏪 EMPRESES PER ACTIVITAT (INE)</h2><p class="buit">Carregant…</p></section>
     <section id="seguretat"><h2>🚨 Seguretat i emergències</h2><p class="buit">Carregant…</p></section>
@@ -1449,6 +1450,7 @@ const BLOCS_PROPIS = [
   { id: "hut", nom: "Habitatges turístics", titol: "HABITATGES D'ÚS TURÍSTIC I ALTRES ALLOTJAMENTS" },
   { id: "turisme", nom: "Turistes", titol: "TURISTES QUE PERNOCTEN (TELEFONIA MÒBIL)" },
   { id: "vehicles", nom: "Vehicles", titol: "VEHICLES NOUS MATRICULATS" },
+  { id: "accidents", nom: "Accidents", titol: "ACCIDENTS DE TRÀNSIT AMB VÍCTIMES (DGT)" },
   { id: "empreses", nom: "Empreses", titol: "EMPRESES I FACTURACIÓ (REGISTRE MERCANTIL)" },
   { id: "habitatge", nom: "Lloguer i pisos buits", titol: "LLOGUER I HABITATGES BUITS" },
   { id: "aigua", nom: "Aigua potable", titol: "AIGUA POTABLE (ANALÍTIQUES DEL SINAC I DE LA MANCOMUNITAT)" },
@@ -1473,7 +1475,7 @@ const ORDRE = [
   // Treball; habitatge (edat dels edificis).
   "atur", "edificis",
   // 09.11.2026: empreses i facturació (Registre Mercantil), just després del treball.
-  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "aigua",
+  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "accidents", "aigua",
   // Aigua (preu, subterrània) i energia.
   "preu-aigua", "piezometres", "energia",
   // Residus, ramaderia, seguretat, escoles, entitats i, per acabar, les eleccions.
@@ -2658,6 +2660,43 @@ async function carregaTurisme() {
 // de les microdades mensuals de la DGT): per mes i municipi, el tipus de vehicle,
 // l'energia, nous o de segona mà importats i de particulars o d'empreses.
 // -----------------------------------------------------------------------------
+
+// -----------------------------------------------------------------------------
+// ACCIDENTS DE TRÀNSIT AMB VÍCTIMES (05.12.2026): microdades de la DGT (workflow
+// «Riscos», riscos/riscos.py → dades/accidents.json). La DGT només identifica els
+// municipis de 5.000 habitants o més: de la Bisbal hi ha la sèrie; de les carreteres
+// que passen pels nostres municipis, cada accident de la demarcació amb el seu km.
+// -----------------------------------------------------------------------------
+const TIPUS_ACC = { "Colisión frontal": "Xoc frontal", "Colisión fronto-lateral": "Xoc frontolateral", "Colisión lateral": "Xoc lateral",
+  "Alcance": "Encalç", "Colisión múltiple o en caravana": "Xoc múltiple o en cadena", "Colisión con obstáculo en la calzada": "Xoc amb un obstacle a la calçada",
+  "Atropello a persona": "Atropellament d'una persona", "Atropello a animal": "Atropellament d'un animal", "Vuelco": "Bolcada", "Caída": "Caiguda",
+  "Otro tipo de accidente": "Altres" };
+const tipusAcc = t => { t = String(t || "").trim(); if (TIPUS_ACC[t]) return TIPUS_ACC[t]; if (/^Salida de la v[ií]a/i.test(t)) return "Sortida de la via" + (/izquierda/i.test(t) ? " per l'esquerra" : /derecha/i.test(t) ? " per la dreta" : ""); return t; };
+async function carregaAccidents() {
+  const el = document.getElementById("accidents");
+  if (!el) return;
+  const titol = (el.dataset.numero ? el.dataset.numero + " " : "🚑 ") + "ACCIDENTS DE TRÀNSIT AMB VÍCTIMES (DGT)";
+  let A;
+  try { A = await obtenir("dades/accidents.json"); }
+  catch (e) { el.innerHTML = `<h2>${titol}</h2><p class="buit">Encara no s'han baixat les dades de la DGT.</p>`; return; }
+  try {
+    const anys = A.bisbal?.anys || [];
+    const MESOS_ACC = ["gen.", "febr.", "març", "abr.", "maig", "juny", "jul.", "ag.", "set.", "oct.", "nov.", "des."];
+    let h = `<h2>${titol}</h2><p class="font">Anys ${esc(String(A.anys[0]))}-${esc(String(A.anys[A.anys.length - 1]))} · revisat el ${dataIso(A.generat)} · Font: <a href="${esc(A.url)}" target="_blank" rel="noopener">${esc(A.font)}</a>. Morts i ferits computats a 30 dies.</p>`;
+    h += `<details class="fitxa plegable" open><summary><h3>La Bisbal d'Empordà</h3><span class="resum-mun">${anys.reduce((s, x) => s + x.accidents, 0)} accidents en ${anys.length} anys</span></summary>` +
+      `<div class="taula"><table><thead><tr><th>Any</th><th class="n">Accidents</th><th class="n">En via urbana</th><th class="n">En via interurbana</th><th class="n">Morts</th><th class="n">Ferits greus</th><th class="n">Ferits lleus</th></tr></thead><tbody>` +
+      [...anys].reverse().map(x => `<tr><td>${x.any}</td><td class="n">${x.accidents}</td><td class="n">${x.urbans}</td><td class="n">${x.interurbans}</td><td class="n">${x.morts}</td><td class="n">${x.feritsGreus}</td><td class="n">${x.feritsLleus}</td></tr>`).join("") +
+      `</tbody></table></div></details>`;
+    h += `<p class="nota">Forallac, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura i Ullastret no hi surten per separat: la DGT només dona el municipi quan té 5.000 habitants o més. Els accidents a les seves carreteres són a les fitxes de sota, amb el quilòmetre.</p>`;
+    for (const [c, v] of Object.entries(A.carreteres || {}).sort((a, b) => b[1].total - a[1].total)) {
+      h += `<details class="fitxa plegable"><summary><h3>${esc(c)}</h3><span class="resum-mun">${v.total} accidents a la demarcació</span></summary><div class="taula"><table><thead><tr><th>Mes</th><th class="n">Km</th><th>Municipi</th><th>Tipus</th><th class="n">Morts</th><th class="n">Greus</th><th class="n">Lleus</th></tr></thead><tbody>` +
+        v.accidents.map(x => `<tr><td>${MESOS_ACC[x.mes - 1] || ""} ${x.any}</td><td class="n">${x.km == null ? "—" : String(x.km).replace(".", ",")}</td><td>${/^\d+$/.test(x.municipi) ? "un altre de més de 5.000 hab." : esc(x.municipi)}</td><td>${esc(tipusAcc(x.tipus))}</td><td class="n">${x.morts || ""}</td><td class="n">${x.greus || ""}</td><td class="n">${x.lleus || ""}</td></tr>`).join("") +
+        `</tbody></table></div></details>`;
+    }
+    el.innerHTML = h;
+    if (typeof normalitzaDates === "function") normalitzaDates(el);
+  } catch (err) { console.error(err); el.innerHTML = `<h2>${titol}</h2><p class="buit">No s'han pogut mostrar les dades.</p>`; }
+}
 const TITOL_VEH = "VEHICLES NOUS MATRICULATS";
 const FONT_VEH = "https://raw.githubusercontent.com/latdg/tauler/main/dades/vehicles.json";
 let VEH = null;
@@ -2990,6 +3029,7 @@ async function inicia() {
   if (cal("idescat")) carregaIdescat();
   if (cal("turisme")) carregaTurisme();
   if (cal("vehicles")) carregaVehicles();
+  if (cal("accidents")) carregaAccidents();
   if (cal("empreses")) carregaEmpreses();
   if (cal(Object.keys(TITOLS_INE))) carregaIne();
 }

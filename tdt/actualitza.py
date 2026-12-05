@@ -501,10 +501,11 @@ def fast(llistes, sortida):
             if k:
                 afegeix_ee(c, k)
                 marcats += 1
-    # Cadenes espanyoles per nom, per fusionar-hi les de Pluto TV i Plex que es diuen igual.
+    # Cadenes espanyoles (i internacionals sense país) per nom, per fusionar-hi les de Pluto TV i Plex que es diuen igual.
     per_nom = {}
     for c in totes:
-        if (c.get("p") == "Spain" or c.get("cc") == "ES") and clau_nom(c["n"]):
+        # també les internacionals sense país (FIFA+, Red Bull TV…): són la mateixa cadena arreu
+        if (c.get("p") == "Spain" or c.get("cc") in ("ES", "", None, "INT")) and clau_nom(c["n"]):
             per_nom.setdefault(clau_nom(c["n"]), []).append(c)
     nous = fusionats = 0
     for serv in ("plu", "plex"):

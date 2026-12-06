@@ -111,28 +111,29 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 .tele-pantalla.radio{aspect-ratio:auto;min-height:0;padding:12px;background:#151515}
 .tele-pantalla video{max-height:none;height:100%;border-radius:0}
 .tele-pantalla iframe.yt{border-radius:0;height:100%}
-/* 06.12.2026: reproductor propi de la ràdio (en lloc de la barra blanca del navegador) */
-.radio-ui{display:flex;align-items:center;gap:16px;padding:48px 16px 16px;color:#f2f2f0}
+/* 06.12.2026: reproductor propi de la ràdio (en lloc de la barra blanca del navegador), d'una sola fila.
+   El número, el nom i «RÀDIO» ja surten al comandament i a la fitxa: a la ràdio no es repeteixen a la pantalla. */
+.tele-pantalla.radio{padding:10px}
+.tele-pantalla.radio .rotol,.tele-pantalla.radio .directe{display:none!important}
+.radio-ui{display:flex;align-items:center;gap:12px;color:#f2f2f0}
 .radio-ui[hidden]{display:none}
-.radio-ui .logo-r{width:84px;height:84px;border-radius:14px;overflow:hidden;background:#222;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.radio-ui .logo-r{width:52px;height:52px;border-radius:10px;overflow:hidden;background:#222;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .radio-ui .logo-r img{width:100%;height:100%;object-fit:contain}
-.radio-ui .logo-r .inicials{width:100%;height:100%;font-size:1.4rem;background:#222}
-.radio-ui .cos-r{flex:1;min-width:0;display:grid;gap:10px}
-.radio-ui .nom-r{font-size:1.2rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.radio-ui .estat-r{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#b9b9b4}
-.radio-ui .ones-r{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+.radio-ui .logo-r .inicials{width:100%;height:100%;font-size:1rem;background:#222}
+.radio-ui .nom-r{display:none}
+.radio-ui .play-r{width:46px;height:46px;border-radius:50%;padding:0;flex-shrink:0;background:var(--accent);border:0;color:#fff;display:flex;align-items:center;justify-content:center}
+.radio-ui .play-r:hover{filter:brightness(1.1)}
+.radio-ui .cos-r{flex:1;min-width:0;display:grid;gap:4px}
+.radio-ui .estat-r{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#b9b9b4;white-space:nowrap}
+.radio-ui .ones-r{display:inline-flex;align-items:flex-end;gap:3px;height:14px}
 .radio-ui .ones-r i{width:3px;height:4px;background:var(--accent);border-radius:2px}
 .radio-ui.sona .ones-r i{animation:onaR 1s ease-in-out infinite}
 .radio-ui.sona .ones-r i:nth-child(2){animation-delay:-.6s}
 .radio-ui.sona .ones-r i:nth-child(3){animation-delay:-.3s}
 .radio-ui.sona .ones-r i:nth-child(4){animation-delay:-.8s}
 .radio-ui.sona .ones-r i:nth-child(5){animation-delay:-.45s}
-@keyframes onaR{0%,100%{height:4px}50%{height:16px}}
-.radio-ui .ctrl-r{display:flex;align-items:center;gap:12px}
-.radio-ui .play-r{width:52px;height:52px;border-radius:50%;padding:0;flex-shrink:0;background:var(--accent);border:0;color:#fff;display:flex;align-items:center;justify-content:center}
-.radio-ui .play-r:hover{filter:brightness(1.1)}
-.radio-ui input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
-@media (max-width:480px){.radio-ui{gap:12px;padding:46px 8px 12px}.radio-ui .logo-r{width:64px;height:64px}.radio-ui .nom-r{font-size:1.05rem}}
+@keyframes onaR{0%,100%{height:4px}50%{height:14px}}
+.radio-ui input[type=range]{width:100%;min-width:0;margin:0;accent-color:var(--accent)}
 .tele-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:#0e0e0e}
 .tele-off h3{margin:8px 0 0;font-size:1.5rem;font-weight:600}
 .tele-off p{margin:0;color:#b9b9b4}
@@ -237,13 +238,11 @@ button.power-gran:hover{background:#333}
           <!-- 06.12.2026: reproductor propi de la ràdio (el <audio> sona, però ja no es veu) -->
           <div class="radio-ui" id="radioUi" hidden>
             <div class="logo-r" id="radioLogo"></div>
+            <button type="button" class="play-r" id="radioPlay" aria-label="Escolta o pausa"></button>
             <div class="cos-r">
               <div class="nom-r" id="radioNom"></div>
               <div class="estat-r"><span class="ones-r"><i></i><i></i><i></i><i></i><i></i></span><span id="radioEstat">En directe</span></div>
-              <div class="ctrl-r">
-                <button type="button" class="play-r" id="radioPlay" aria-label="Escolta o pausa"></button>
-                <input type="range" id="radioVol" min="0" max="1" step="0.05" aria-label="Volum" title="Volum">
-              </div>
+              <input type="range" id="radioVol" min="0" max="1" step="0.05" aria-label="Volum" title="Volum">
             </div>
           </div>
           <div class="subtitols" id="capaSub" hidden></div>
@@ -1086,7 +1085,8 @@ function reprodueix(i, perPassarella) {
   PAUSA_USUARI = false;
   m.addEventListener("playing", () => { if (actual && actual.op === opAra) actual.sonaOp = opAra; }, { once: true });
   setTimeout(() => {
-    if (!actual || actual.op !== opAra || !m.paused || !$("activaSo").hidden || !$("avis").hidden && /❌/.test($("avis").textContent)) return;
+    // 06.12.2026: si l'has posat en pausa tu, no cal el botó.
+    if (!actual || actual.op !== opAra || !m.paused || PAUSA_USUARI || !$("activaSo").hidden || !$("avis").hidden && /❌/.test($("avis").textContent)) return;
     $("activaSo").textContent = "▶ Toca per veure-la"; $("activaSo").hidden = false;
   }, 6000);
   if (eraPip && m === $("video") && document.pictureInPictureElement !== m) {

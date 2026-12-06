@@ -27,7 +27,7 @@
 //   el repositori latdg/redaccio amb permís «Actions: read and write».
 // 06.12.2026: GET /?llista=1&u=<adreça> torna una llista de canals (M3U o JSON) tal com és, per a les «Llistes pròpies».
 
-const ORIGENS = ["https://latdg.github.io"];
+const ORIGENS = ["https://latdg.github.io", "https://ignasicorney.github.io"];   // 06.12.2026: també la Bitàcola (llista de canals de la F1)
 const REPO = "https://api.github.com/repos/latdg/vigilant-plens/actions";
 const TIPUS_PERMESOS = /^(audio\/|video\/|application\/(vnd\.apple\.mpegurl|x-mpegurl|octet-stream|mp4|dash\+xml)|binary\/octet-stream)/i;
 

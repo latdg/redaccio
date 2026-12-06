@@ -1075,7 +1075,10 @@ const SERIES_DOUE = { L: "Sèrie L (legislació)", C: "Sèrie C (informació i c
 // La Bisbal, en dues fitxes: «Ajuntament de la Bisbal d'Empordà» (grius) i «La Bisbal d'Empordà» (escut).
 // 07.12.2026: com als altres blocs: fitxa «Ajuntament de…» només si contracta l'ajuntament; si contracta
 // una altra administració (la Generalitat, per exemple) i hi surt un municipi, va a la fitxa del municipi.
-const ORDRE_MUN_DOUE = [...["17022", "17902", "17057", "17901", "17205"].flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres"];
+// 07.12.2026: al DOUE, tots els municipis van amb «Ajuntament de…», excepte la Bisbal, que té dues fitxes:
+// «Ajuntament de la Bisbal d'Empordà» (grius) i «La Bisbal d'Empordà» (escut de la ciutat).
+const ORDRE_MUN_DOUE = ["aj-17022", "17022", "aj-17902", "aj-17057", "aj-17901", "aj-17205", "ccbe", "gavarres"];
+const fitxesDOUE = x => { const e = ensDOUE(x); return e ? [e] : (x.municipis || []).map(c => c === "17022" ? c : "aj-" + c); };
 const ensDOUE = x => {
   const comp = x.comprador || "";
   const c = codiPerNom(comp);
@@ -1088,7 +1091,7 @@ async function carregaDOUE(dia, darrer) {
   const el = document.getElementById("doue");
   let d;
   try { d = await obtenir("dades/doue.json"); }
-  catch (e) { senseDades(["doue"], "Encara no hi ha cap revisió del DOUE desada."); fitxesBuidesA("doue", nomFitxaDOUE); return; }
+  catch (e) { senseDades(["doue"], "Encara no hi ha cap revisió del DOUE desada."); fitxesBuidesA("doue", nomFitxaDOUE, ORDRE_MUN_DOUE); return; }
   // El que se sabia el dia triat (el dia més recent del panell, tot el que hi ha).
   const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
   // Nou: publicat el dia triat, o trobat aquell dia i publicat la setmana abans (el que surt
@@ -1104,8 +1107,8 @@ async function carregaDOUE(dia, darrer) {
   };
   let totalNous = 0, algun = false;
   const html = ORDRE_MUN_DOUE.map(codi => {
-    const seus = items.filter(x => ensDOUE(x) ? ensDOUE(x) === codi : (x.municipis || []).includes(codi));
-    if (!seus.length) return SEMPRE_FITXA.includes(codi) ? fitxaBuida(codi, nomFitxaDOUE(codi)) : "";
+    const seus = items.filter(x => fitxesDOUE(x).includes(codi));
+    if (!seus.length) return fitxaBuida(codi.replace(/^aj-/, ""), nomFitxaDOUE(codi));
     algun = true;
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
@@ -1269,12 +1272,12 @@ const escutPetit = (codi, nom) => codi === "17022" && /^ajuntament/i.test(String
 
 const SEMPRE_FITXA = ["17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres"];
 // Si un bloc no té dades (encara no revisat, o el dia no en té), també hi van les fitxes buides.
-function fitxesBuidesA(id, nom = nomFitxaEns) {
+function fitxesBuidesA(id, nom = nomFitxaEns, llista = SEMPRE_FITXA) {
   const el = document.getElementById(id);
   if (!el || el.querySelector(":scope > .fitxes-avisos")) return;
   const caixa = document.createElement("div");
   caixa.className = "fitxes-avisos";
-  caixa.innerHTML = SEMPRE_FITXA.map(c => fitxaBuida(c, nom(c))).join("");
+  caixa.innerHTML = llista.map(c => fitxaBuida(c.replace(/^aj-/, ""), nom(c))).join("");
   el.appendChild(caixa);
 }
 const fitxaBuida = (codi, nom) => `<div class="grup-nov sense-nou buida"><div class="cap"><span class="nom-grup">${escutPetit(codi, nom)}` +

@@ -1206,50 +1206,23 @@ let actesPle = null;
 function afegeixActesAlResum() {
   const bloc = Array.from(document.querySelectorAll("section.resum")).find(s =>
     /^(?:\S+\s+)?(?:ESPAIS? WEB|PREMSA DE LES ADMINISTRACIONS)/i.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
-
   if (!bloc || !actesPle || bloc.dataset.actes) return;
+  // 06.12.2026: com els plens de la Bisbal, una sola línia dins de la fitxa del Consell Comarcal
+  // (amb el seu logotip): l'última acta i l'enllaç a totes les actes dels plens.
+  const grup = [...bloc.querySelectorAll(".grup-nov")].find(g => /consell comarcal/i.test((g.querySelector(".nom-grup") || {}).textContent || ""));
+  if (!grup || grup.querySelector(".linia-actes")) return;
   bloc.dataset.actes = "fet";
-
-  const cos = bloc.querySelector(".cos");
-
-  const linies = (actesPle.items || []).slice(0, ACTES_PLE_A_MOSTRAR).map(it => {
-    const text = String(it.text || "");
-    const data = (text.match(/Ple del (\d{2}\.\d{2}\.\d{4})/) || [])[1] || "";
-    const tipus = (text.match(/^•\s*(.+)$/m) || [])[1] || "";
-    const url = (text.match(/Acta:\s*(\S+)/) || [])[1] || "";
-    return "• " + (data ? esc(data) + " — " : "") + "Acta del Ple" +
-      (tipus ? " (sessió " + esc(tipus.toLowerCase()) + ")" : "") +
-      (url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>` : "") + "<br><br>";
-  });
-
-  const html = "▶ Consell Comarcal del Baix Empordà (actes del ple):<br><br>" + (linies.length
-    ? linies.join("")
-    : '<span class="buit">No s\'ha trobat cap acta del Ple.</span><br><br>');
-
-  // 27.10.2026: si el bloc ja s'ha passat a novetats plegades, les actes s'afegeixen
-  // al text original (just abans del Consorci de les Gavarres) i es torna a plegar.
-  if (cos._original !== undefined) {
-    const o = cos._original, i = o.search(/▶\s*Consell Comarcal del Baix Empord/);
-    const j = i < 0 ? -1 : o.slice(i + 1).search(/▶/);
-    cos._original = j < 0 ? o + html : o.slice(0, i + 1 + j) + html + o.slice(i + 1 + j);
-    plegaNovetats(bloc);
-    return;
-  }
-
-  // Es posa just abans del bloc següent (el Consorci de les Gavarres). Si no
-  // es troba, al final de l'apartat.
-  const walker = document.createTreeWalker(cos, NodeFilter.SHOW_TEXT);
-  let seguent = null;
-  let dinsConsell = false;
-  while (walker.nextNode()) {
-    const v = walker.currentNode.nodeValue;
-    if (/▶\s*Consell Comarcal del Baix Empord/.test(v)) { dinsConsell = true; continue; }
-    if (dinsConsell && /▶/.test(v)) { seguent = walker.currentNode; break; }
-  }
-
-  const frag = document.createRange().createContextualFragment(html);
-  if (seguent) seguent.parentNode.insertBefore(frag, seguent);
-  else cos.appendChild(frag);
+  const text = String(((actesPle.items || [])[0] || {}).text || "");
+  const data = (text.match(/Ple del (\d{2}\.\d{2}\.\d{4})/) || [])[1] || "";
+  const tipus = (text.match(/^•\s*(.+)$/m) || [])[1] || "";
+  const url = (text.match(/Acta:\s*(\S+)/) || [])[1] || "";
+  const totes = (actesPle.font && actesPle.font.url) || "";
+  const div = document.createElement("div");
+  div.className = "item linia-plens linia-actes";
+  div.innerHTML = "🏛️ <b>Actes del Ple</b> — " +
+    (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Última acta: ${esc(data)}${tipus ? " (sessió " + esc(tipus.toLowerCase()) + ")" : ""}</a>` : "Cap acta trobada") +
+    (totes ? ` · <a href="${esc(totes)}" target="_blank" rel="noopener">totes les actes</a>` : "");
+  grup.querySelector(".cap").after(div);
 }
 
 // -----------------------------------------------------------------------------

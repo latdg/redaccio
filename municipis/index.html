@@ -59,9 +59,10 @@ select,button{font:inherit;padding:6px 10px;border:1px solid var(--linia);border
 .fitxa-cap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .fitxa-cap img{width:64px;height:64px;object-fit:contain}
 .fitxa-cap h2{font-size:1.45rem;margin:0;letter-spacing:0}
-.xifres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.xifres{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+@media (max-width:420px){.xifres{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xifra{border:1px solid var(--linia);border-radius:10px;padding:10px 12px;background:var(--fons)}
-.xifra .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.xifra .v{font-size:clamp(1.05rem,4.4vw,1.35rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
 .xifra .e{font-size:.8rem;color:var(--suau)}
 .xifra .c{font-size:.75rem;color:var(--suau);margin-top:2px}
 .index-fitxa{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
@@ -84,6 +85,23 @@ details.taula td:first-child,details.taula th:first-child{text-align:left}
 table.llista{border-collapse:collapse;width:100%;font-size:.88rem}
 table.llista td,table.llista th{border-bottom:1px solid var(--linia);padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
 table.llista td:first-child,table.llista th:first-child{text-align:left}
+.taula-ample{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.llista td{white-space:nowrap}
+table.llista:not(.contractes) td:first-child,table.llista td.txt,table.llista td.fase{white-space:normal}
+table.llista td.txt{overflow-wrap:anywhere;min-width:9em}
+table.llista td.fase{min-width:5.5em;text-align:left}
+/* Al mòbil, cada contracte és una fitxa: data, fase i import a dalt; el títol a sota, a tota l'amplada. */
+@media (max-width:600px){
+table.llista.contractes,table.llista.contractes tbody{display:block}
+table.llista.contractes tr:first-child{display:none}
+table.llista.contractes tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"data fase imp" "txt txt txt";column-gap:10px;border-bottom:1px solid var(--linia);padding:6px 0}
+table.llista.contractes td{border:0;padding:1px 0}
+table.llista.contractes td:nth-child(1){grid-area:data;color:var(--suau)}
+table.llista.contractes td.txt{grid-area:txt;min-width:0;padding-top:3px}
+table.llista.contractes td.fase{grid-area:fase;min-width:0;color:var(--suau)}
+table.llista.contractes td:nth-child(4){grid-area:imp;font-weight:700}
+}
+@media (max-width:600px){table.llista{font-size:.8rem}table.llista td,table.llista th{padding:4px 4px}}
 .detall{font-size:.82rem;color:var(--suau);margin:-4px 0 10px}
 footer{color:var(--suau);font-size:.8rem;padding-bottom:32px}
 </style>
@@ -202,6 +220,26 @@ const barreja = t => `rgb(${C0.map((c, i) => Math.round(c + (C1[i] - c) * t)).jo
 // ---------- Gràfics (SVG propis, sense biblioteques) ----------
 // L'amplada del dibuix és la de la columna on va, perquè la lletra es vegi sempre a mida real (també al mòbil).
 function GW() { const w = ($("fitxa") && $("fitxa").clientWidth) || 1000; return w <= 760 ? Math.max(290, w - 34) : Math.floor((w - 34 - 20) / 2); }
+// Mida real del text de les etiquetes (11 px), per reservar-los l'espai just i no tallar-les.
+const MESURA = document.createElement("canvas").getContext("2d");
+function ampleText(t, fort) { MESURA.font = `${fort ? "700 " : ""}11px system-ui,-apple-system,"Segoe UI",sans-serif`; return MESURA.measureText(String(t)).width; }
+// Parteix una etiqueta en línies que no passin de «max» píxels (com a molt tres).
+function partirEtiqueta(t, max, fort) {
+  const mots = String(t).split(/\s+/), linies = [];
+  let l = "";
+  for (const m of mots) { const prova = l ? l + " " + m : m; if (l && ampleText(prova, fort) > max) { linies.push(l); l = m; } else l = prova; }
+  if (l) linies.push(l);
+  if (linies.length > 3) { const resta = linies.splice(2).join(" "); linies.push(resta); }
+  return linies;
+}
+// Marge esquerre segons les etiquetes: el que calgui, fins al 45 % de l'amplada; les més llargues passen a dues línies.
+function margeEtiquetes(noms, W, fort = () => false) {
+  const max = Math.round(W * 0.45);
+  const linies = noms.map((n, i) => partirEtiqueta(n, max - 10, fort(i)));
+  const mL = Math.min(max, Math.ceil(Math.max(...linies.flat().map((l, k) => ampleText(l, true)), 20)) + 10);
+  return { mL, linies };
+}
+const textLinies = (x, yMig, linies, attrs = "") => `<text x="${x}" y="${yMig + 4 - (linies.length - 1) * 6.5}" text-anchor="end" ${attrs}>${linies.map((l, k) => `<tspan x="${x}" dy="${k ? 13 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
 function taulaHTML(caps, files) {
   return `<details class="taula"><summary>Veure la taula</summary><table><tr>${caps.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${files.map(f => `<tr>${f.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></details>`;
 }
@@ -239,28 +277,34 @@ function grafLinia(titol, series, fmt, opts = {}) {
 function grafBarresH(titol, files, fmt, opts = {}) {
   files = files.filter(f => f.valor != null && !isNaN(f.valor));
   if (!files.length) return "";
-  const W = GW(), fila = 26, mL = Math.min(opts.mL || 170, Math.round(W * 0.4)), mR = 70, H = files.length * fila + 6;
+  const W = GW(), { mL, linies } = margeEtiquetes(files.map(f => f.nom), W, i => files[i].fort);
+  const mR = Math.ceil(Math.max(...files.map(f => ampleText(fmt(f.valor), true)))) + 10;
+  const altes = linies.map(l => Math.max(26, l.length * 13 + 8));
+  const H = altes.reduce((a, b) => a + b, 0) + 6;
   const max = Math.max(...files.map(f => f.valor), 0) || 1;
-  let g = "";
+  let g = "", yy = 4;
   files.forEach((f, i) => {
-    const w = Math.max(1, (W - mL - mR) * f.valor / max), yy = i * fila + 4;
-    g += `<text x="${mL - 8}" y="${yy + 15}" text-anchor="end" style="${f.fort ? "fill:#1d1d1b;font-weight:700" : ""}">${esc(f.nom)}</text>`;
-    g += `<rect x="${mL}" y="${yy + 3}" width="${w}" height="${fila - 9}" rx="3" fill="${f.color || "var(--accent)"}"><title>${esc(f.nom)}: ${esc(fmt(f.valor))}</title></rect>`;
-    g += `<text class="valor" x="${mL + w + 6}" y="${yy + 15}">${esc(fmt(f.valor))}</text>`;
+    const w = Math.max(1, (W - mL - mR) * f.valor / max), mig = yy + altes[i] / 2;
+    g += textLinies(mL - 8, mig, linies[i], f.fort ? 'style="fill:#1d1d1b;font-weight:700"' : "");
+    g += `<rect x="${mL}" y="${mig - 8.5}" width="${w}" height="17" rx="3" fill="${f.color || "var(--accent)"}"><title>${esc(f.nom)}: ${esc(fmt(f.valor))}</title></rect>`;
+    g += `<text class="valor" x="${mL + w + 6}" y="${mig + 4}">${esc(fmt(f.valor))}</text>`;
+    yy += altes[i];
   });
   return `<div class="grafic"><p class="tit">${esc(titol)}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titol)}">${g}</svg>${taulaHTML(["", "Valor"], files.map(f => [f.nom, fmt(f.valor)]))}${opts.font ? `<p class="font">${esc(opts.font)}</p>` : ""}</div>`;
 }
 // Barres agrupades (municipi · comarca · Catalunya) per a categories
 function grafAgrupat(titol, cats, series, fmt, opts = {}) {
-  const W = GW(), mL = Math.min(opts.mL || 120, Math.round(W * 0.36)), mR = 60, banda = series.length * 14 + 12, H = cats.length * banda + 6;
+  const W = GW(), { mL, linies } = margeEtiquetes(cats, W);
+  const mR = Math.ceil(Math.max(...series.flatMap(s => s.valors.filter(v => v != null).map(v => ampleText(fmt(v), true))), 20)) + 8;
+  const banda = Math.max(series.length * 14 + 12, ...linies.map(l => l.length * 13 + 8)), H = cats.length * banda + 6;
   const max = Math.max(...series.flatMap(s => s.valors.filter(v => v != null)), 0) || 1;
   let g = "";
   cats.forEach((c, i) => {
-    const y0 = i * banda + 4;
-    g += `<text x="${mL - 8}" y="${y0 + banda / 2 + 2}" text-anchor="end">${esc(c)}</text>`;
+    const y0 = i * banda + 4, dalt = y0 + (banda - (series.length * 14 + 12)) / 2;
+    g += textLinies(mL - 8, y0 + banda / 2 - 2, linies[i]);
     series.forEach((s, j) => {
       const v = s.valors[i]; if (v == null) return;
-      const w = Math.max(1, (W - mL - mR) * v / max), yy = y0 + j * 14;
+      const w = Math.max(1, (W - mL - mR) * v / max), yy = dalt + 6 + j * 14;
       g += `<rect x="${mL}" y="${yy}" width="${w}" height="11" rx="2" fill="${s.color}"><title>${esc(s.nom)} · ${esc(c)}: ${esc(fmt(v))}</title></rect>`;
       g += `<text x="${mL + w + 5}" y="${yy + 10}" ${j === 0 ? 'class="valor"' : ""}>${esc(fmt(v))}</text>`;
     });
@@ -398,7 +442,7 @@ function pintaFitxa() {
     c += `</div>`;
     if (nuclis.length > 1) {
       const anys = (ine.nuclis || {}).anys || [];
-      c += `<h3>Població per nuclis</h3><table class="llista"><tr><th>Nucli</th>${anys.map(a => `<th>${a}</th>`).join("")}</tr>${nuclis.sort((a, b) => (b.poblacio[anys[0]] || 0) - (a.poblacio[anys[0]] || 0)).map(n => `<tr><td>${esc(n.nom)}</td>${anys.map(a => `<td>${nf(n.poblacio[a])}</td>`).join("")}</tr>`).join("")}</table><p class="font">Font: INE, Nomenclàtor (padró a 1 de gener)</p>`;
+      c += `<h3>Població per nuclis</h3><div class="taula-ample"><table class="llista"><tr><th>Nucli</th>${anys.map(a => `<th>${a}</th>`).join("")}</tr>${nuclis.sort((a, b) => (b.poblacio[anys[0]] || 0) - (a.poblacio[anys[0]] || 0)).map(n => `<tr><td>${esc(n.nom)}</td>${anys.map(a => `<td>${nf(n.poblacio[a])}</td>`).join("")}</tr>`).join("")}</table></div><p class="font">Font: INE, Nomenclàtor (padró a 1 de gener)</p>`;
     }
     h += sec("m-pob", "👥 POBLACIÓ", c);
   });
@@ -476,7 +520,7 @@ function pintaFitxa() {
     const TS = T && T.municipis ? T.municipis[m]?.serie : null;
     if (TS && TS.length) c += grafColumnes("Turistes de la resta de l'Estat que hi arriben cada mes", TS.slice(-24), v => nf(v), { etiqueta: nomMes, font: "Font: INE, mesura del turisme a partir de la telefonia mòbil (estadística experimental)" });
     c += `</div>`;
-    if (llista.length) c += `<h3>Empreses amb més facturació (${ed})</h3><table class="llista"><tr><th>Empresa</th><th>Facturació</th><th>Lloc a la comarca</th></tr>${llista.sort((a, b) => b.facturacio - a.facturacio).map(x => `<tr><td>${esc(x.nom)}</td><td>${nf(x.facturacio, 1)} M€</td><td>${nf(x.llocComarca)}</td></tr>`).join("")}</table><p class="font">Font: Diputació de Girona, «Estructura empresarial de la demarcació de Girona» (Registre Mercantil)</p>`;
+    if (llista.length) c += `<h3>Empreses amb més facturació (${ed})</h3><div class="taula-ample"><table class="llista"><tr><th>Empresa</th><th>Facturació</th><th>Lloc a la comarca</th></tr>${llista.sort((a, b) => b.facturacio - a.facturacio).map(x => `<tr><td>${esc(x.nom)}</td><td>${nf(x.facturacio, 1)} M€</td><td>${nf(x.llocComarca)}</td></tr>`).join("")}</table></div><p class="font">Font: Diputació de Girona, «Estructura empresarial de la demarcació de Girona» (Registre Mercantil)</p>`;
     h += sec("m-eco", "🏭 ECONOMIA I TURISME", c);
   });
 
@@ -524,7 +568,7 @@ function pintaFitxa() {
     if (AU && AU.perAny) c += grafColumnes("Instal·lacions d'autoconsum noves per any", AU.perAny.map(x => [x[0], x[1]]), v => nf(v), { font: "Font: registre d'autoconsum de la Generalitat" });
     if (EN && EN.perAny) c += grafColumnes("Entitats noves inscrites per any", EN.perAny.map(x => [x[0], x[1]]), v => nf(v), { font: "Font: Registre d'entitats de Catalunya" });
     c += `</div>`;
-    if (esc_.length) c += `<h3>Centres educatius</h3><table class="llista"><tr><th>Centre</th><th>Titularitat</th><th>Alumnes</th></tr>${esc_.sort((a, b) => (b.alumnes || 0) - (a.alumnes || 0)).map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.naturalesa || "")}</td><td>${nf(x.alumnes)}</td></tr>`).join("")}</table><p class="font">Font: Departament d'Educació (curs ${esc(((D.obertes || {}).escoles || {}).curs || "")})</p>`;
+    if (esc_.length) c += `<h3>Centres educatius</h3><div class="taula-ample"><table class="llista"><tr><th>Centre</th><th>Titularitat</th><th>Alumnes</th></tr>${esc_.sort((a, b) => (b.alumnes || 0) - (a.alumnes || 0)).map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.naturalesa || "")}</td><td>${nf(x.alumnes)}</td></tr>`).join("")}</table></div><p class="font">Font: Departament d'Educació (curs ${esc(((D.obertes || {}).escoles || {}).curs || "")})</p>`;
     h += sec("m-serv", "🏫 SERVEIS I MEDI AMBIENT", c);
   });
 
@@ -585,7 +629,7 @@ function pintaFitxa() {
     if (!items.length) return;
     const total = items.reduce((s, x) => s + (x.import || 0), 0);
     let c = `<div class="xifres">${xifra(nf(items.length), `publicacions de contractes el ${CA.any}`, "Plataforma de serveis de contractació pública")}${xifra(eur(total), "import de les publicacions", "pressupostos i adjudicacions sumats")}</div>`;
-    c += `<table class="llista"><tr><th>Data</th><th>Contracte</th><th>Fase</th><th>Import</th></tr>${items.sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 12).map(x => { const d = String(x.data || "").split("-"); return `<tr><td>${d.length === 3 ? `${d[2]}.${d[1]}.${d[0]}` : ""}</td><td style="text-align:left">${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titol)}</a>` : esc(x.titol)}<br><small style="color:var(--suau)">${esc(x.organ || "")}</small></td><td>${esc(x.fase || "")}</td><td>${eur(x.import)}</td></tr>`; }).join("")}</table><p class="font">Els 12 més recents. La llista completa és a La TdG dades.</p>`;
+    c += `<div class="taula-ample"><table class="llista contractes"><tr><th>Data</th><th>Contracte</th><th>Fase</th><th>Import</th></tr>${items.sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 12).map(x => { const d = String(x.data || "").split("-"); return `<tr><td>${d.length === 3 ? `${d[2]}.${d[1]}.${d[0]}` : ""}</td><td class="txt" style="text-align:left">${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titol)}</a>` : esc(x.titol)}<br><small style="color:var(--suau)">${esc(x.organ || "")}</small></td><td class="fase">${esc(x.fase || "")}</td><td>${eur(x.import)}</td></tr>`; }).join("")}</table></div><p class="font">Els 12 més recents. La llista completa és a La TdG dades.</p>`;
     h += sec("m-contr", "📑 CONTRACTACIÓ PÚBLICA", c);
   });
   // Emergències

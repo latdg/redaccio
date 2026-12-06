@@ -1293,7 +1293,8 @@ $("activaSo").onclick = () => {
 function tocSo() {
   if (!$("activaSo").hidden) $("activaSo").onclick();
   // Si el canal ha quedat aturat (el navegador no l'ha deixat engegar), el toc l'engega.
-  else if (actual && actual.op && actual.op.f !== "youtube") { const m = media(); if (m && m.paused && m.src) m.play().catch(() => {}); }
+  // 06.12.2026: però si has posat la ràdio en pausa tu, només torna a sonar amb el botó de play, no tocant la pantalla.
+  else if (actual && actual.op && actual.op.f !== "youtube" && !(PAUSA_USUARI && actual.tipus === "radio")) { const m = media(); if (m && m.paused && m.src) m.play().catch(() => {}); }
   if (!$("yt").hidden && PIP.mode !== "yt") { try { const c = new BroadcastChannel("latdg-yt"); c.postMessage({ ordre: "toc" }); c.close(); } catch (e) {} }
 }
 document.addEventListener("pointerdown", tocSo, true);

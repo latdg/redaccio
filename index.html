@@ -102,6 +102,8 @@ details.fitxa.plegable[open]>summary{margin-bottom:12px;padding-bottom:10px;bord
 .pista-plega{color:var(--suau);font-size:.85rem;margin:6px 0 0}
 /* 27.10.2026: blocs 1, 3 i 4: un grup per mitjà o administració; les novetats a la vista, la resta plegada */
 .grup-nov{border:1px solid var(--linia);border-radius:10px;padding:10px 14px;margin-top:10px;background:var(--fons)}
+/* 06.12.2026: fitxa sense cap publicació: només l'escut i el nom */
+.grup-nov.buida{padding:6px 14px}
 .grup-nov .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .grup-nov .cap>span{color:var(--suau);font-size:.85rem}
 .grup-nov .cap>span.nom-grup{display:flex;align-items:center;gap:10px;color:var(--text);font-size:1rem}
@@ -957,7 +959,7 @@ async function historicFitxa(dia, obte) {
   }
   return per;
 }
-function pintaFitxes(caixa, avui, nous, hist, notes) {
+function pintaFitxes(caixa, avui, nous, hist, notes, ambBuides = true) {
   // Cada element, amb el primer dia que va sortir (dels set dies que es miren).
   const vistos = new Map();
   hist.forEach(h => h.items.forEach(x => { const k = x.clau || clauItem(x.html); vistos.set(k, { ...x, dia: h.dia }); }));   // més antic al final: guanya
@@ -981,12 +983,18 @@ function pintaFitxes(caixa, avui, nous, hist, notes) {
     posa(nou ? x : { ...x, dia: v ? v.dia : "" }, nou);
   });
   vistos.forEach((x, k) => { if (!posades.has(k)) { posades.add(k); posa(x, false); } });
+  const ambRes = Object.keys(grups).length;
+  // 06.12.2026: les fitxes buides (municipis, Consell Comarcal i Consorci de les Gavarres), només amb el nom.
+  if (ambBuides) SEMPRE_FITXA.forEach(c => {
+    if (!Object.values(grups).some(g => g.codi === c)) grups["\u0000" + c] = { nom: nomFitxaEns(c), codi: c, nous: [], vells: [], buida: true };
+  });
   const llista = Object.values(grups).sort((a, b) => (a.codi ? rangAdmin(a.nom) : 98) - (b.codi ? rangAdmin(b.nom) : 98));
   // Els anteriors, del més recent al més antic.
   llista.forEach(g => g.vells.sort((a, b) => String(b.dia || "9").localeCompare(String(a.dia || "9"))));
   const item = x => `<div class="item">${x.dia ? `<b>${diaPunts(x.dia)}</b> — ` : ""}${x.html}</div>`;
   let totalNous = 0;
   const html = llista.map(g => {
+    if (g.buida) return fitxaBuida(g.codi, g.nom);
     totalNous += g.nous.length;
     const total = g.nous.length + g.vells.length;
     return `<div class="grup-nov${g.nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(g.codi, g.nom)}<b>${esc(g.nom)}</b></span>` +
@@ -998,7 +1006,7 @@ function pintaFitxes(caixa, avui, nous, hist, notes) {
   }).join("");
   caixa.innerHTML = notes.map(n => `<p class="buit">${n}</p>`).join("") +
     `<p class="pista-plega">${totalNous ? `${totalNous} ${totalNous === 1 ? "novetat" : "novetats"} respecte al dia anterior. ` : "Cap novetat respecte al dia anterior. "}` +
-    (llista.length ? "La resta, a «Anteriors»." : "Res els set darrers dies.") + `</p>` + html;
+    (ambRes ? "La resta, a «Anteriors»." : "Res els set darrers dies.") + `</p>` + html;
   if (typeof normalitzaDates === "function") normalitzaDates(caixa);
 }
 // Apartats del resum.
@@ -1042,7 +1050,7 @@ async function fitxesJSON(el, s, dia) {
   const caixa = document.createElement("div");
   caixa.className = "fitxes-avisos";
   el.appendChild(caixa);
-  pintaFitxes(caixa, avui, nous, hist, s.nota ? [linkify(s.nota)] : []);
+  pintaFitxes(caixa, avui, nous, hist, s.nota ? [linkify(s.nota)] : [], id !== "loteries");
 }
 
 // -----------------------------------------------------------------------------
@@ -1084,7 +1092,7 @@ async function carregaDOUE(dia, darrer) {
   let totalNous = 0, algun = false;
   const html = ORDRE_MUN_DOUE.map(codi => {
     const seus = items.filter(x => ensDOUE(x) ? ensDOUE(x) === codi : (x.municipis || []).includes(codi));
-    if (!seus.length) return MUNS_BUT.includes(codi) ? fitxaBuidaBut(codi) : "";
+    if (!seus.length) return SEMPRE_FITXA.includes(codi) ? fitxaBuida(codi, nomFitxaDOUE(codi)) : "";
     algun = true;
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
@@ -1153,8 +1161,9 @@ function fitxesBut(x, perMunicipi) {
   if (t === "ccbe" || t === "gavarres" || t === "diputacio" || t === "generalitat") return [t];
   return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
 }
-const fitxaBuidaBut = k => `<div class="grup-nov sense-nou"><div class="cap"><span class="nom-grup">${escutPetit(k, nomFitxaBut(k))}` +
-  `<b>${esc(nomFitxaBut(k))}</b></span><span>Cap publicació</span></div></div>`;
+// 06.12.2026: arreu igual: si no hi ha res, la fitxa només porta l'escut (o el logotip) i el nom. Hi surten
+// sempre els cinc municipis, el Consell Comarcal i el Consorci de les Gavarres.
+const fitxaBuidaBut = k => fitxaBuida(k, nomFitxaBut(k));
 async function carregaButlleti(cfg, dia, darrer) {
   const el = document.getElementById(cfg.id);
   if (!el) return;
@@ -1172,7 +1181,7 @@ async function carregaButlleti(cfg, dia, darrer) {
   const html = ORDRE_BUT.map(k => {
     const seus = items.filter(x => fitxesBut(x, cfg.perMunicipi).includes(k));
     // 04.12.2026: els cinc municipis hi surten sempre, encara que no hi hagi res.
-    if (!seus.length) return MUNS_BUT.includes(k) ? fitxaBuidaBut(k) : "";
+    if (!seus.length) return SEMPRE_FITXA.includes(k) ? fitxaBuidaBut(k) : "";
     algun = true;
     const nous = seus.filter(esNou), vells = seus.filter(x => !esNou(x));
     totalNous += nous.length;
@@ -1243,6 +1252,9 @@ const escutPetit = (codi, nom) => codi === "17022" && /^ajuntament/i.test(String
   `<img class="escut-mun escut-ajunt" src="escuts/17022-ajuntament.png" alt="">` :
   codi && FITXER_ESCUT[codi] ? `<img class="escut-mun" src="escuts/${FITXER_ESCUT[codi]}" alt="">` : "";
 
+const SEMPRE_FITXA = ["17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres"];
+const fitxaBuida = (codi, nom) => `<div class="grup-nov sense-nou buida"><div class="cap"><span class="nom-grup">${escutPetit(codi, nom)}` +
+  `<b>${esc(nom)}</b></span></div></div>`;
 const NOMS_MUN = { "17022": "la Bisbal d'Empordà", "17057": "Corçà", "17902": "Forallac", "17901": "Cruïlles, Monells i Sant Sadurní de l'Heura", "17205": "Ullastret" };
 
 async function inicia() {

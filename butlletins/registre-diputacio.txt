@@ -1,4 +1,4 @@
-=== diputacio (06.12.2026 23.18) ===
+=== diputacio (06.12.2026 23.42) ===
   TROBAT 659996: [] — 2026/8500 · Aprovat inicialment en sessió extraordinària del Ple de la Diputació de Girona
 Diputació de Girona: 100 anuncis revisats, 1 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/diputacio.json: 1 elements (1 trobats ara). Avisos: cap

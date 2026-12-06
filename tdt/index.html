@@ -111,6 +111,28 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 .tele-pantalla.radio{aspect-ratio:auto;min-height:0;padding:12px;background:#151515}
 .tele-pantalla video{max-height:none;height:100%;border-radius:0}
 .tele-pantalla iframe.yt{border-radius:0;height:100%}
+/* 06.12.2026: reproductor propi de la ràdio (en lloc de la barra blanca del navegador) */
+.radio-ui{display:flex;align-items:center;gap:16px;padding:48px 16px 16px;color:#f2f2f0}
+.radio-ui[hidden]{display:none}
+.radio-ui .logo-r{width:84px;height:84px;border-radius:14px;overflow:hidden;background:#222;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.radio-ui .logo-r img{width:100%;height:100%;object-fit:contain}
+.radio-ui .logo-r .inicials{width:100%;height:100%;font-size:1.4rem;background:#222}
+.radio-ui .cos-r{flex:1;min-width:0;display:grid;gap:10px}
+.radio-ui .nom-r{font-size:1.2rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radio-ui .estat-r{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#b9b9b4}
+.radio-ui .ones-r{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+.radio-ui .ones-r i{width:3px;height:4px;background:var(--accent);border-radius:2px}
+.radio-ui.sona .ones-r i{animation:onaR 1s ease-in-out infinite}
+.radio-ui.sona .ones-r i:nth-child(2){animation-delay:-.6s}
+.radio-ui.sona .ones-r i:nth-child(3){animation-delay:-.3s}
+.radio-ui.sona .ones-r i:nth-child(4){animation-delay:-.8s}
+.radio-ui.sona .ones-r i:nth-child(5){animation-delay:-.45s}
+@keyframes onaR{0%,100%{height:4px}50%{height:16px}}
+.radio-ui .ctrl-r{display:flex;align-items:center;gap:12px}
+.radio-ui .play-r{width:52px;height:52px;border-radius:50%;padding:0;flex-shrink:0;background:var(--accent);border:0;color:#fff;display:flex;align-items:center;justify-content:center}
+.radio-ui .play-r:hover{filter:brightness(1.1)}
+.radio-ui input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+@media (max-width:480px){.radio-ui{gap:12px;padding:46px 8px 12px}.radio-ui .logo-r{width:64px;height:64px}.radio-ui .nom-r{font-size:1.05rem}}
 .tele-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:#0e0e0e}
 .tele-off h3{margin:8px 0 0;font-size:1.5rem;font-weight:600}
 .tele-off p{margin:0;color:#b9b9b4}
@@ -211,7 +233,19 @@ button.power-gran:hover{background:#333}
             <p id="segueix">Arrenca al canal 1, La 1.</p>
           </div>
           <video id="video" playsinline hidden></video>
-          <audio id="audio" controls hidden></audio>
+          <audio id="audio" hidden></audio>
+          <!-- 06.12.2026: reproductor propi de la ràdio (el <audio> sona, però ja no es veu) -->
+          <div class="radio-ui" id="radioUi" hidden>
+            <div class="logo-r" id="radioLogo"></div>
+            <div class="cos-r">
+              <div class="nom-r" id="radioNom"></div>
+              <div class="estat-r"><span class="ones-r"><i></i><i></i><i></i><i></i><i></i></span><span id="radioEstat">En directe</span></div>
+              <div class="ctrl-r">
+                <button type="button" class="play-r" id="radioPlay" aria-label="Escolta o pausa"></button>
+                <input type="range" id="radioVol" min="0" max="1" step="0.05" aria-label="Volum" title="Volum">
+              </div>
+            </div>
+          </div>
           <div class="subtitols" id="capaSub" hidden></div>
           <button type="button" class="so-pip" id="activaSo" hidden>🔊 Activa el so</button>
           <div class="tapa-pip" id="tapaPip" hidden>🗗 Es veu a la finestra flotant</div>
@@ -3064,6 +3098,33 @@ function pintaOrdres() {
   }
 }
 $("durada").oninput = () => { if (actual) pintaOrdres(); };
+
+// 06.12.2026: reproductor propi de la ràdio. L'<audio> continua fent la feina (i ho fa tot el codi d'abans),
+// però en lloc de la barra blanca del navegador es veu el logo, el nom, l'estat, el play/pausa i el volum.
+(function () {
+  const a = $("audio"), ui = $("radioUi"), bt = $("radioPlay"), vol = $("radioVol");
+  const ICO_PLAY = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const ICO_PAUSA = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+  let canalPintat = null;
+  function pintaRadio() {
+    ui.hidden = a.hidden;
+    if (a.hidden || !actual) return;
+    if (canalPintat !== actual.c) {
+      canalPintat = actual.c;
+      $("radioLogo").replaceChildren(logo(actual.c));
+      $("radioNom").textContent = actual.c.n;
+    }
+    ui.classList.toggle("sona", !a.paused);
+    bt.innerHTML = a.paused ? ICO_PLAY : ICO_PAUSA;
+    bt.title = a.paused ? "Escolta" : "Pausa";
+    $("radioEstat").textContent = a.paused ? "En pausa" : (a.muted ? "En directe · sense so" : "En directe");
+    vol.value = a.muted ? 0 : a.volume;
+  }
+  bt.addEventListener("click", () => { PAUSA_USUARI = !a.paused; if (a.paused) a.play().catch(() => {}); else a.pause(); });
+  vol.addEventListener("input", () => { a.volume = +vol.value; a.muted = +vol.value === 0; });
+  for (const ev of ["play", "pause", "playing", "volumechange", "emptied", "loadstart"]) a.addEventListener(ev, pintaRadio);
+  new MutationObserver(pintaRadio).observe(a, { attributes: true, attributeFilter: ["hidden", "src"] });
+})();
 </script>
 </body>
 </html>

@@ -6,6 +6,8 @@
 #   teu        Tauler Edictal Únic (suplement de notificacions del BOE)
 #   placsp     Plataforma de Contractació del Sector Públic (contractes de l'Estat)
 #   senat      Senat (iniciatives, preguntes i interpel·lacions)
+#   bocg       BOCG, secció Congrés dels Diputats, sèrie D (control: preguntes, proposicions no de llei…)
+#   dscd       Diari de Sessions del Congrés dels Diputats (Ple i Diputació Permanent, i Comissions)
 #   diputacio  Tauler d'anuncis de la Diputació de Girona (e-Tauler)
 #   etauler    Tauler d'anuncis de la Generalitat de Catalunya (e-Tauler)
 #
@@ -544,7 +546,153 @@ def etauler(avisos):
     return etauler_rss("etauler", "1", "Generalitat de Catalunya", avisos, max_pagines=60)
 
 
-FONTS = {"teu": teu, "placsp": placsp, "senat": senat, "diputacio": diputacio, "etauler": etauler}
+# ---------------------------------------------------------------------------
+# Congrés dels Diputats: BOCG (secció Congrés, sèrie D) i Diari de Sessions (06.12.2026)
+# Els PDF tenen adreces fixes i numerades (public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-518.PDF,
+# …/DS/PL/DSCD-15-PL-157.PDF). Es guarda el darrer número revisat de cada sèrie («estat») i a
+# cada passada es baixen els números nous; la primera vegada, els darrers PRIMERS_NUMS.
+# El Congrés no deixa entrar els servidors de GitHub: corre al runner de casa.
+# ---------------------------------------------------------------------------
+ESTAT = {}
+PRIMERS_NUMS = 12
+LEGISLATURES_CORTS = (16, 15)
+URL_CORTS = "https://www.congreso.es/public_oficiales"
+MESOS_ES = {m: i for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                                        "septiembre", "octubre", "noviembre", "diciembre"], 1)}
+
+
+def existeix_pdf(url):
+    for i in range(2):
+        try:
+            r = SESSIO.get(url, timeout=60, stream=True, headers={"Range": "bytes=0-1023"})
+            ok = r.status_code in (200, 206) and r.raw.read(5).startswith(b"%PDF")
+            r.close()
+            if ok or r.status_code in (403, 404, 410):
+                return ok
+        except Exception as e:
+            print(f"  error {type(e).__name__} · {url}")
+        time.sleep(5)
+    return False
+
+
+def darrer_numero(url_de):
+    """El darrer número publicat d'una sèrie (cerca per salts i després binària)."""
+    if not existeix_pdf(url_de(1)):
+        return 0
+    baix, alt = 1, 2
+    while existeix_pdf(url_de(alt)):
+        baix, alt = alt, alt * 2
+        if alt > 5000:
+            return baix
+    while alt - baix > 1:
+        mig = (baix + alt) // 2
+        if existeix_pdf(url_de(mig)):
+            baix = mig
+        else:
+            alt = mig
+    return baix
+
+
+def text_pdf(contingut):
+    from pypdf import PdfReader
+    import io
+    lector = PdfReader(io.BytesIO(contingut))
+    return "\n".join((p.extract_text() or "") for p in lector.pages)
+
+
+def data_corts(text):
+    m = re.search(r"(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+(\d{4})", text[:6000], re.I)
+    return f"{m.group(3)}-{MESOS_ES[m.group(2).lower()]:02d}-{int(m.group(1)):02d}" if m else ""
+
+
+def fragments_nostres(text):
+    """Per a cada esment dels nostres municipis (o del Consell Comarcal / Gavarres), un tros de
+    text al voltant i els codis dels municipis que hi surten."""
+    net_text = re.sub(r"[ \t]+", " ", re.sub(r"-\n(?=[a-zà-ú])", "", text))
+    trossos, vistos = [], set()
+    rxs = [rx for _, rx in MUNICIPIS] + [BISBAL_INVERS, RX_CCBE, RX_GAVARRES]
+    for rx in rxs:
+        for m in rx.finditer(net_text):
+            ini = max(0, m.start() - 260)
+            fi = min(len(net_text), m.end() + 260)
+            # Un esment per paràgraf: es busca on comença i acaba el paràgraf.
+            p0 = net_text.rfind("\n\n", 0, m.start())
+            ini = max(ini, p0 + 2 if p0 >= 0 else 0)
+            clau = ini // 400
+            if clau in vistos:
+                continue
+            vistos.add(clau)
+            tros = re.sub(r"\s+", " ", net_text[ini:fi]).strip()
+            codis, org = es_nostre(tros)
+            if codis or org:
+                trossos.append((tros, codis))
+    return trossos
+
+
+def serie_corts(font, legis, serie, url_de, nom_doc, tipus, avisos):
+    clau = f"{legis}-{serie}"
+    darrer = ESTAT.get(clau)
+    if darrer is None:
+        ultim = darrer_numero(url_de)
+        print(f"  {nom_doc} L{legis}: darrer número publicat {ultim}")
+        if not ultim:
+            return []
+        darrer = max(0, ultim - PRIMERS_NUMS)
+    trobats, falten, n = [], 0, darrer
+    while falten < 3:
+        if temps_esgotat(avisos, nom_doc):
+            break
+        n += 1
+        url = url_de(n)
+        r = get(url, intents=2)
+        if r is None or not r.content.startswith(b"%PDF"):
+            falten += 1
+            continue
+        falten = 0
+        darrer = n
+        try:
+            text = text_pdf(r.content)
+        except Exception as e:
+            avisos.append(f"{nom_doc} núm. {n}: no s'ha pogut llegir el PDF ({type(e).__name__}).")
+            continue
+        data = data_corts(text)
+        trossos = fragments_nostres(text)
+        print(f"  {nom_doc} L{legis} núm. {n} ({data}): {len(trossos)} esments")
+        for i, (tros, codis) in enumerate(trossos):
+            trobats.append(element(font, f"{legis}-{serie}-{n}-{i}", data, tros[:520], "", codis, url,
+                                   tipus=tipus, ref=f"{nom_doc} núm. {n}"))
+    ESTAT[clau] = darrer
+    return trobats
+
+
+def corts_legislatures(font, series, avisos):
+    trobats, respostes = [], 0
+    for legis in LEGISLATURES_CORTS:
+        for serie, url_de, nom_doc, tipus in series(legis):
+            abans = ESTAT.get(f"{legis}-{serie}")
+            trobats += serie_corts(font, legis, serie, url_de, nom_doc, tipus, avisos)
+            if ESTAT.get(f"{legis}-{serie}") or abans:
+                respostes += 1
+    if not respostes:
+        avisos.append("El Congrés no ha respost o encara no hi ha publicacions.")
+    return trobats
+
+
+def bocg(avisos):
+    return corts_legislatures("bocg", lambda L: [
+        ("D", lambda n, L=L: f"{URL_CORTS}/L{L}/CONG/BOCG/D/BOCG-{L}-D-{n}.PDF",
+         "BOCG Congrés, sèrie D", "BOCG · Congrés dels Diputats (sèrie D)")], avisos)
+
+
+def dscd(avisos):
+    return corts_legislatures("dscd", lambda L: [
+        ("PL", lambda n, L=L: f"{URL_CORTS}/L{L}/CONG/DS/PL/DSCD-{L}-PL-{n}.PDF",
+         "Diari de Sessions, Ple", "Diari de Sessions · Ple i Diputació Permanent"),
+        ("CO", lambda n, L=L: f"{URL_CORTS}/L{L}/CONG/DS/CO/DSCD-{L}-CO-{n}.PDF",
+         "Diari de Sessions, Comissions", "Diari de Sessions · Comissions")], avisos)
+
+
+FONTS = {"bocg": bocg, "dscd": dscd, "teu": teu, "placsp": placsp, "senat": senat, "diputacio": diputacio, "etauler": etauler}
 
 
 def main():
@@ -557,6 +705,7 @@ def main():
             abans = json.load(f)
     except Exception:
         abans = {}
+    ESTAT.update(abans.get("estat") or {})
     avisos = []
     nous = FONTS[font](avisos)
     vells = {x["id"]: x for x in abans.get("items", [])}
@@ -568,6 +717,8 @@ def main():
     items = sorted((x for x in vells.values() if (x.get("data") or x["trobat"]) >= tall),
                    key=lambda x: (x.get("data") or "", x["id"]), reverse=True)
     sortida = {"generat": ARA.strftime("%d.%m.%Y %H.%M"), "items": items, "avisos": avisos}
+    if ESTAT:
+        sortida["estat"] = ESTAT
     with open(cami, "w", encoding="utf-8") as f:
         json.dump(sortida, f, ensure_ascii=False, indent=1)
     print(f"Desat {cami}: {len(items)} elements ({len(nous)} trobats ara). Avisos: {avisos or 'cap'}")

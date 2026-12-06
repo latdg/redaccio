@@ -643,6 +643,7 @@ async function carregaJSON(dia, fitxer, ids, clauEstat) {
     senseDades(ids, fitxer === "parlament.json" || fitxer === "loteries.json"
       ? "Aquest dia no hi ha hagut cap avís."
       : "Aquest dia no hi ha dades desades.");
+    ids.filter(id => id !== "loteries").forEach(id => fitxesBuidesA(id));
   }
   pintaSub(dia);
 }
@@ -681,7 +682,9 @@ async function clausDiaAnterior(dia) {
     return claus;
   } catch (e) { return null; }
 }
-function esNou(item) {
+function esNou(element) {
+  // 06.12.2026: a les fitxes del BOE, DOGC, BOP i Generalitat arriba un objecte ({ html, cap }), no el text.
+  const item = typeof element === "string" ? element : String((element && element.html) || "");
   const d = DIA_RESUM.split("-").reverse().join(".");   // 2026-10-27 → 27.10.2026
   // Les actes del Ple no vénen del resum (no hi són mai el dia anterior): noves, només si són del dia.
   // També l'e-tauler del Consorci de les Gavarres (ve d'un altre fitxer): per data.
@@ -840,12 +843,18 @@ function plegaNovetats(sec) {
     grups.forEach(g => { g.nom = nomMitjaGen(g.nom); const f = fusio.find(x => x.nom === g.nom); if (f) f.items.push(...g.items); else fusio.push(g); });
     grups.splice(0, grups.length, ...fusio);
   }
+  // 06.12.2026: com arreu, hi són sempre els cinc ajuntaments, el Consell Comarcal i el Consorci de les Gavarres
+  // (si no tenen res, només el nom).
+  if (tipus === "taulers" || tipus === "web") SEMPRE_FITXA.forEach(c => {
+    if (!grups.some(g => codiPerNom(g.nom) === c)) grups.push({ nom: NOMS_MUN[c] ? nomAdmin(NOMS_MUN[c]) : nomFitxaEns(c), items: [] });
+  });
   if (tipus === "taulers" || tipus === "web") grups.sort((a, b) => rangAdmin(a.nom) - rangAdmin(b.nom));
   // Premsa local: també els mitjans que avui no hi surten però sí els dies anteriors.
   if (tipus === "premsa" && HIST) Object.keys(HIST).forEach(n => { if (!grups.some(g => g.nom === n)) grups.push({ nom: n, items: [] }); });
   const introText = intro.replace(/<[^>]+>/g, "").trim();
   let totalNous = 0;
   const html = grups.map(g => {
+    if (tipus !== "premsa" && !g.items.length) return fitxaBuida(codiPerNom(g.nom), g.nom);
     const nous = g.items.filter(esNou), vells = g.items.filter(x => !esNou(x));
     // Premsa local: a «Anteriors», també les notícies dels sis dies anteriors (sense repetir-ne cap).
     if (tipus === "premsa" && HIST && HIST[g.nom]) {
@@ -1075,7 +1084,7 @@ async function carregaDOUE(dia, darrer) {
   const el = document.getElementById("doue");
   let d;
   try { d = await obtenir("dades/doue.json"); }
-  catch (e) { senseDades(["doue"], "Encara no hi ha cap revisió del DOUE desada."); return; }
+  catch (e) { senseDades(["doue"], "Encara no hi ha cap revisió del DOUE desada."); fitxesBuidesA("doue", nomFitxaDOUE); return; }
   // El que se sabia el dia triat (el dia més recent del panell, tot el que hi ha).
   const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
   // Nou: publicat el dia triat, o trobat aquell dia i publicat la setmana abans (el que surt
@@ -1169,7 +1178,7 @@ async function carregaButlleti(cfg, dia, darrer) {
   if (!el) return;
   let d;
   try { d = await obtenir(`dades/${cfg.id}.json`); }
-  catch (e) { senseDades([cfg.id], cfg.senseFitxer || "Encara no hi ha cap revisió desada."); return; }
+  catch (e) { senseDades([cfg.id], cfg.senseFitxer || "Encara no hi ha cap revisió desada."); fitxesBuidesA(cfg.id); return; }
   const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
   const setmana = new Date(Date.parse(dia) - 7 * 864e5).toISOString().slice(0, 10);
   const esNou = x => x.data === dia || (x.trobat === dia && (x.data || "") >= setmana);
@@ -1253,6 +1262,15 @@ const escutPetit = (codi, nom) => codi === "17022" && /^ajuntament/i.test(String
   codi && FITXER_ESCUT[codi] ? `<img class="escut-mun" src="escuts/${FITXER_ESCUT[codi]}" alt="">` : "";
 
 const SEMPRE_FITXA = ["17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres"];
+// Si un bloc no té dades (encara no revisat, o el dia no en té), també hi van les fitxes buides.
+function fitxesBuidesA(id, nom = nomFitxaEns) {
+  const el = document.getElementById(id);
+  if (!el || el.querySelector(":scope > .fitxes-avisos")) return;
+  const caixa = document.createElement("div");
+  caixa.className = "fitxes-avisos";
+  caixa.innerHTML = SEMPRE_FITXA.map(c => fitxaBuida(c, nom(c))).join("");
+  el.appendChild(caixa);
+}
 const fitxaBuida = (codi, nom) => `<div class="grup-nov sense-nou buida"><div class="cap"><span class="nom-grup">${escutPetit(codi, nom)}` +
   `<b>${esc(nom)}</b></span></div></div>`;
 const NOMS_MUN = { "17022": "la Bisbal d'Empordà", "17057": "Corçà", "17902": "Forallac", "17901": "Cruïlles, Monells i Sant Sadurní de l'Heura", "17205": "Ullastret" };

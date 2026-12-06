@@ -247,6 +247,7 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
   <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
   <section id="etauler"><h2>Tauler de la Generalitat</h2><p class="buit">Carregant…</p></section>
   <section id="congres"><h2>🏛️ Congrés dels Diputats</h2><p class="buit">Carregant…</p></section>
+  <section id="senat"><h2>Senat</h2><p class="buit">Carregant…</p></section>
   <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
 </main>
@@ -458,15 +459,35 @@ const BLOCS_PROPIS = [
   { id: "loteries", nom: "Loteries", titol: "LOTERIES", primer: true },
   // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
   // 04.12.2026: el tauler de la Diputació de Girona, després dels taulers d'anuncis.
-  { id: "diputacio", nom: "Diputació", titol: "TAULER DE LA DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
-  { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA", abans: /^BOE\b/i },
+  { id: "diputacio", nom: "Diputació", titol: "TAULER D'ANUNCIS DE LA DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
+  { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA (DOUE)", abans: /^BOE\b/i },
   // 04.12.2026: el Tauler Edictal Únic (notificacions del BOE), després del BOE.
   { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
-  { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT", despres: /^GENERALITAT/i },
+  { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT DE CATALUNYA", despres: /^GENERALITAT/i },
   { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
+  // 06.12.2026: el Senat, després del Congrés.
+  { id: "senat", nom: "Senat", titol: "SENAT", despres: /^GENERALITAT/i },
 ];
+
+// 06.12.2026: ordre dels blocs de La TdG redacció. Cada línia és un bloc (pel títol de
+// l'apartat del resum o per l'id del bloc propi). El que no hi és (contractació i la resta,
+// que són de La TdG dades) queda al final, en l'ordre de sempre.
+const ORDRE_PANELL = [
+  "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/i, /^TAULERS? D/i,
+  /^BOP\b/i, "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament", "congres", "senat",
+  /^BOE\b/i, "teu", "doue"
+];
+const posicioPanell = o => ORDRE_PANELL.findIndex(x => typeof x === "string" ? x === o.propi : !!o.bloc && x.test(o.bloc.titol));
+// 06.12.2026: títols complets dels apartats del resum.
+const TITOLS_PANELL = [
+  [/^TAULERS? D/i, "TAULERS D'ANUNCIS DE LES ADMINISTRACIONS"],
+  [/^BOP\b/i, "BUTLLETÍ OFICIAL DE LA PROVÍNCIA (BOP)"],
+  [/^DOGC\b/i, "DIARI OFICIAL DE LA GENERALITAT DE CATALUNYA (DOGC)"],
+  [/^BOE\b/i, "BOLETÍN OFICIAL DEL ESTADO (BOE)"],
+];
+const titolPanell = t => (TITOLS_PANELL.find(([rx]) => rx.test(t)) || [, t])[1];
 
 async function carregaResum(dia) {
   const cont = document.getElementById("resum");
@@ -516,6 +537,11 @@ async function carregaResum(dia) {
       ordre.push(...pendents.map(p => ({ propi: p.id, nom: p.nom, titol: p.titol })));
     }
 
+    // 06.12.2026: ordre fix (vegeu ORDRE_PANELL); el que no hi és, al final.
+    const ordenat = ordre.map((o, i) => ({ o, i, p: posicioPanell(o) }))
+      .sort((a, b) => (a.p < 0 ? 1000 + a.i : a.p) - (b.p < 0 ? 1000 + b.i : b.p)).map(x => x.o);
+    ordre.splice(0, ordre.length, ...ordenat);
+
     // On comencen els blocs de La TdG dades (vegeu RX_INICI_DADES).
     const tall = ordre.findIndex(o => o.bloc && RX_INICI_DADES.test(o.bloc.titol));
     ordre.forEach((o, i) => {
@@ -541,7 +567,7 @@ async function carregaResum(dia) {
       const sec = document.createElement("section");
       sec.className = "resum";
       sec.id = id;
-      sec.innerHTML = `<h2>${esc(b.titol)}</h2>` +
+      sec.innerHTML = `<h2>${esc(titolPanell(b.titol))}</h2>` +
         (generat ? `<p class="font">Actualitzat el ${esc(quan(generat))}</p>` : "") +
         '<div class="cos"></div>';
       const cos = sec.querySelector(".cos");
@@ -1068,6 +1094,10 @@ const BUTLLETINS = [
     buit: "Cap anunci de la Diputació no esmenta els cinc municipis." },
   { id: "etauler", font: "tauler d'anuncis de la Generalitat de Catalunya (e-Tauler)", perMunicipi: true,
     buit: "Cap anunci de la Generalitat no esmenta els cinc municipis." },
+  // 06.12.2026: el Senat (iniciatives, preguntes, interpel·lacions i mocions).
+  { id: "senat", font: "Senat, dades obertes de la legislatura",
+    buit: "Cap iniciativa del Senat no esmenta els cinc municipis ni les seves administracions.",
+    senseFitxer: "El Senat encara no s'ha pogut revisar: el seu servidor no deixa entrar els de GitHub. Es revisarà des d'un ordinador de casa." },
 ];
 const MUNS_BUT = ["17022", "17902", "17057", "17901", "17205"];
 const ORDRE_BUT = [...MUNS_BUT.flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres", "diputacio", "generalitat"];
@@ -1090,7 +1120,7 @@ async function carregaButlleti(cfg, dia, darrer) {
   if (!el) return;
   let d;
   try { d = await obtenir(`dades/${cfg.id}.json`); }
-  catch (e) { senseDades([cfg.id], "Encara no hi ha cap revisió desada."); return; }
+  catch (e) { senseDades([cfg.id], cfg.senseFitxer || "Encara no hi ha cap revisió desada."); return; }
   const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
   const setmana = new Date(Date.parse(dia) - 7 * 864e5).toISOString().slice(0, 10);
   const esNou = x => x.data === dia || (x.trobat === dia && (x.data || "") >= setmana);

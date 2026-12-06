@@ -179,6 +179,9 @@ button.power-gran:hover{background:#333}
 .rotol b{font:700 1.7rem/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 .rotol #rotolNom{font-size:1.45rem;font-weight:600;line-height:1.1}
 .rotol small{display:block;text-transform:uppercase;letter-spacing:.06em;color:#d8d8d4;font-size:.85rem;margin-top:4px}
+/* 06.12.2026: qualitat de la imatge al rètol (resolució, imatges per segon, còdec i Mbps) */
+.rotol small.qual-tv{text-transform:none;letter-spacing:0;color:#f2f2f0;opacity:.9}
+.rotol small.qual-tv[hidden]{display:none}
 .directe{position:absolute;right:14px;top:14px;z-index:6;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.85rem;letter-spacing:.04em;pointer-events:none;display:flex;align-items:center;gap:8px;transition:opacity .6s}
 .directe i{width:10px;height:10px;border-radius:50%;background:#ef3b49}
 .fosa{opacity:0}
@@ -245,7 +248,7 @@ button.power-gran:hover{background:#333}
     <section class="tele" id="tele">
         <div class="pantalla tele-pantalla" id="pantalla">
           <div class="osd" id="osd" hidden></div>
-          <div class="rotol" id="rotol" hidden><b id="rotolNum"></b><div><div id="rotolNom"></div><small id="rotolCat"></small></div></div>
+          <div class="rotol" id="rotol" hidden><b id="rotolNum"></b><div><div id="rotolNom"></div><small id="rotolCat"></small><small class="qual-tv" id="rotolQual" hidden></small></div></div>
           <div class="directe" id="directe" hidden><i></i>DIRECTE</div>
           <!-- tele apagada (05.12.2026, com la de SpainOS) -->
           <div class="tele-off" id="teleApagada">
@@ -1189,6 +1192,7 @@ function reprodueix(i, perPassarella) {
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
       // 06.12.2026: a la ràdio, la qualitat que diu la llista (la que sona ara).
       if (actual.tipus !== "tv") HLS.on(Hls.Events.LEVEL_SWITCHED, (ev, d) => { const l = h.levels && h.levels[d.level]; if (l) qualitatHls(o, l); });
+      else HLS.on(Hls.Events.LEVEL_SWITCHED, () => { if (HLS === h) setTimeout(qualitatTele, 0); });
       HLS.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => omplAudio());
       HLS.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => setTimeout(aplicaSubtitolsCanal, 0));
       HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
@@ -3055,10 +3059,41 @@ function marcaTele(c) {
   $("rotolNom").textContent = c.n;
   const k = categoriaDe(c);
   $("rotolCat").textContent = t === "radio" ? "Ràdio" : (esDEspanya(c) ? (clauAmbit(c) === "cc:ES" ? "Espanya" : nomAmbit(clauAmbit(c))) : nomPais(clauAmbit(c).slice(3))) + (k !== "undefined" && nomCategoria(k) !== nomAmbit(clauAmbit(c)) ? " · " + nomCategoria(k) : "");
+  $("rotolQual").textContent = ""; $("rotolQual").hidden = true; QUAL_TV = { op: null, text: "" };
+  mostraRotol();
+}
+function mostraRotol() {
   for (const id of ["rotol", "directe"]) { $(id).hidden = false; $(id).classList.remove("fosa"); }
   clearTimeout(ROTOL_T);
   ROTOL_T = setTimeout(() => { $("rotol").classList.add("fosa"); $("directe").classList.add("fosa"); }, 4000);
 }
+// 06.12.2026: qualitat de la imatge de la tele, al rètol. La resolució la dona el mateix reproductor (serveix per a
+// qualsevol senyal); les imatges per segon, el còdec i els Mbps, la llista HLS (el nivell que es veu ara). Quan se
+// sap per primer cop, si el rètol ja s'havia esvaït torna a sortir uns segons; els canvis posteriors (la qualitat
+// automàtica que puja o baixa) només actualitzen el text. Del YouTube no se'n sap res i no surt.
+var QUAL_TV = { op: null, text: "" };
+function qualitatTele() {
+  if (!actual || actual.tipus !== "tv" || !actual.op || actual.op.f === "youtube") return;
+  const v = $("video"), parts = [];
+  const h = v.videoHeight, w = v.videoWidth;
+  if (h) parts.push(h >= 2000 ? `4K (${h}p)` : `${h}p`);
+  const l = HLS && HLS.levels && HLS.levels[HLS.currentLevel];
+  if (l) {
+    if (l.frameRate) parts.push(`${Math.round(l.frameRate)} fps`);
+    const c = (l.videoCodec || "").toLowerCase();
+    const codec = /^avc/.test(c) ? "H.264" : /^(hvc|hev)/.test(c) ? "H.265" : /^av01/.test(c) ? "AV1" : /^vp0?9/.test(c) ? "VP9" : "";
+    if (codec) parts.push(codec);
+    if (l.bitrate) parts.push(`${(l.bitrate / 1e6).toLocaleString("ca", { maximumFractionDigits: 1 })} Mbps`);
+  }
+  if (!parts.length) return;
+  const text = parts.join(" · "), primer = QUAL_TV.op !== actual.op;
+  if (!primer && text === QUAL_TV.text) return;
+  QUAL_TV = { op: actual.op, text };
+  $("rotolQual").textContent = text; $("rotolQual").hidden = false;
+  $("rotolQual").title = w && h ? `${w}×${h}` : "";
+  if (primer) mostraRotol();
+}
+for (const ev of ["loadedmetadata", "resize"]) document.getElementById("video").addEventListener(ev, qualitatTele);
 function textSegueix() {
   const n = +(llegeix("tdtUltimCanal") || 1), c = numeracio().find(x => x.nu === n);
   $("segueix").textContent = c ? `Segueix al ${tres(n)}, ${c.n}.` : "Arrenca al canal 001, La 1.";

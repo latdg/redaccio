@@ -404,7 +404,7 @@ button.power-gran:hover{background:#333}
             <button type="submit">Carrega</button>
           </form>
           <ul class="ll-llista" id="llLlista"></ul>
-          <p class="font" id="llNota" style="margin:0">Els canals de cada llista surten al desplegable, a «📋 Llistes pròpies», i també a la cerca. Les llistes es tornen a llegir cada cop que s'obre la sala, i es desen en aquest aparell.</p>
+          <p class="font" id="llNota" style="margin:0">Els canals de cada llista surten al desplegable, a «📋 Llistes pròpies», i també a la cerca. Les llistes es desen a la sala (es veuen a tots els aparells) i cada dia se'n classifiquen els canals com la resta: a la cadena del mateix nom, a la comunitat o al país. Fins llavors surten a «📋 Llistes pròpies».</p>
         </div>
         <select id="ambit"></select>
         <select id="categoria" hidden></select>
@@ -528,7 +528,7 @@ function aplicaCorreccions(canals) {
 async function carregaCorreccions() {
   try {
     const r = await fetch(`correccions.json?v=${Date.now()}`, { cache: "no-store" });
-    if (r.ok) { const d = await r.json(); CORRECCIONS = { tv: d.tv || {}, radio: d.radio || {} }; }
+    if (r.ok) { const d = await r.json(); CORRECCIONS = { tv: d.tv || {}, radio: d.radio || {} }; LL_SERVIDOR = d.llistes || {}; }
   } catch (e) {}
   llegeixCatsPropies();
 }
@@ -557,8 +557,7 @@ async function carregaLlistes() {
     const ple = (LLISTES.tv.canals || []).find(c => c.ple);
     if (ple) obre(ple);
   }
-  carregaMon();
-  carregaPropies();
+  carregaMon().then(carregaPropies);
 }
 
 // 24.11.2026: el ple de l'Ajuntament de la Bisbal, com una cadena més de Catalunya (directe del
@@ -603,8 +602,30 @@ async function afegeixVideoteca() {
 // aparell i les llistes es tornen a baixar cada cop que s'obre la sala. Si el servidor de la llista no deixa
 // llegir-la des d'aquí, es demana per la passarel·la latdg-senyal. També: tdt/?llista=<adreça>&nom=<nom>.
 const LL_CLAU = "tdtLlistesPropies";
-const llPropies = () => { try { const v = JSON.parse(llegeix(LL_CLAU) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-const desaPropies = l => escriu(LL_CLAU, l.length ? JSON.stringify(l) : "");
+// 06.12.2026: les llistes també es desen a tdt/correccions.json («llistes»), per veure-les a tots els aparells; el workflow
+// «TDT i ràdio» les llegeix cada dia i en classifica els canals (a la cadena del mateix nom, al país o a la comunitat).
+let LL_SERVIDOR = {};
+const llLocals = () => { try { const v = JSON.parse(llegeix(LL_CLAU) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const llPropies = () => {
+  const l = llLocals().map(x => ({ ...x, servidor: !!LL_SERVIDOR[x.u] }));
+  for (const [u, nom] of Object.entries(LL_SERVIDOR)) if (!l.some(x => x.u === u)) l.push({ u, nom, servidor: true });
+  return l;
+};
+// Cadenes de la sala que ja porten senyals d'aquesta llista (les hi ha posat el workflow del dia).
+const classificades = nom => ((LLISTES.tv || {}).canals || []).filter(c => !c.propia && (c.o || []).some(o => o.fs === nom)).length;
+async function desaAlServidor(ll, esborra) {
+  const nom = ll.nom.replace(/\|/g, " ");
+  const clau = `*llista|${nom}|${ll.u}`;
+  if (clau.length > 200) return "l'adreça és massa llarga per desar-la a la sala";
+  try {
+    const r = await fetch(`${PASSARELLA}/corregeix`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(esborra ? { tipus: "tv", clau, esborra: true } : { tipus: "tv", clau }) });
+    const d = await r.json().catch(() => null);
+    if (d && d.ok) { if (esborra) delete LL_SERVIDOR[ll.u]; else LL_SERVIDOR[ll.u] = ll.nom; return ""; }
+    return (d && d.error) || `error ${r.status}`;
+  } catch (e) { return "no s'ha pogut connectar amb la passarel·la"; }
+}
+const desaPropies = l => { l = l.map(({ u, nom }) => ({ u, nom })); escriu(LL_CLAU, l.length ? JSON.stringify(l) : ""); };
 const LL_ESTAT = {};   // adreça → {n: canals, error}
 function adrecaDirecta(u) {
   // Dropbox: l'enllaç per compartir (dl=0) ensenya una pàgina; el fitxer és a dl.dropboxusercontent.com.
@@ -678,8 +699,8 @@ function interpretaLlista(text) {
       return sortida;
     }
   }
-  // M3U
-  let inf = null;
+  // M3U (la línia #KODIPROP de la llicència pot anar abans o després de #EXTINF)
+  let inf = null, drm = false;
   for (const brut of text.split(/\r?\n/)) {
     const l = brut.trim(); if (!l) continue;
     if (/^#EXTINF/i.test(l)) {
@@ -690,11 +711,11 @@ function interpretaLlista(text) {
       continue;
     }
     if (/^#EXTVLCOPT:http-referr?er=/i.test(l)) { if (inf) inf.ref = l.split("=").slice(1).join("=").trim(); continue; }
-    if (/^#KODIPROP:inputstream\.adaptive\.license/i.test(l)) { if (inf) inf.drm = true; continue; }
+    if (/^#KODIPROP:inputstream\.adaptive\.license/i.test(l)) { drm = true; continue; }
     if (/^#EXTGRP:/i.test(l)) { if (inf && !inf.g) inf.g = l.slice(8).trim(); continue; }
     if (l.startsWith("#")) continue;
-    if (/^https?:\/\//i.test(l) && !(inf && inf.drm)) sortida.push({ ...(inf || { n: "", l: "", g: "", ref: "" }), u: l.split("|")[0], n: (inf && inf.n) || l });
-    inf = null;
+    if (/^https?:\/\//i.test(l) && !drm) sortida.push({ ...(inf || { n: "", l: "", g: "", ref: "" }), u: l.split("|")[0], n: (inf && inf.n) || l });
+    inf = null; drm = false;
   }
   return sortida;
 }
@@ -725,10 +746,13 @@ async function carregaPropia(ll) {
   try {
     const entrades = interpretaLlista(await baixaLlistaPropia(ll.u));
     const c = canalsDeLlista(ll.nom, entrades);
+    // Si el workflow ja l'ha classificada, la tele ja és repartida per la sala: aquí només hi va la ràdio.
+    const nClas = classificades(ll.nom);
+    if (nClas) c.tv = [];
     treuPropia(ll.nom);
     for (const t of ["tv", "radio"]) if (LLISTES[t] && !LLISTES[t].error) { aplicaCorreccions(c[t]); LLISTES[t].canals.push(...c[t]); }
     const n = c.tv.length + c.radio.length;
-    LL_ESTAT[ll.u] = n ? { tv: c.tv.length, radio: c.radio.length } : { error: "no s'hi ha trobat cap canal que es pugui veure aquí" };
+    LL_ESTAT[ll.u] = n || nClas ? { tv: c.tv.length, radio: c.radio.length, clas: nClas } : { error: "no s'hi ha trobat cap canal que es pugui veure aquí" };
   } catch (e) {
     LL_ESTAT[ll.u] = { error: e && e.message && !/fetch/i.test(e.message) ? e.message : "no s'ha pogut baixar" };
   }
@@ -740,15 +764,21 @@ function pintaPropies() {
     const li = document.createElement("li"), e = LL_ESTAT[ll.u] || {};
     const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = "📋 " + ll.nom;
     const est = document.createElement("span");
-    est.textContent = e.carregant ? "⏳ carregant…" : e.error ? "❌ " + e.error : e.tv != null ? `${e.tv} de tele${e.radio ? ` · ${e.radio} de ràdio` : ""}` : "";
+    est.textContent = e.carregant ? "⏳ carregant…" : e.error ? "❌ " + e.error
+      : e.tv != null ? (e.clas ? `✅ ${e.clas} cadenes classificades a la sala` : `${e.tv} de tele (es classificaran a la propera actualització)`) + (e.radio ? ` · ${e.radio} de ràdio` : "") : "";
+    if (ll.servidor) est.title = "Desada a la sala: es llegeix cada dia i se'n classifiquen els canals";
     const veure = document.createElement("button"); veure.type = "button"; veure.className = "suau"; veure.textContent = "Mira-la";
     veure.disabled = !e.tv && !e.radio;
     veure.onclick = () => { const t = e.tv ? "tv" : "radio"; if (TIPUS !== t) document.querySelector(`#pestanyes button[data-t="${t}"]`).click(); $("cerca").value = ""; $("categoria").value = "*totes"; omplAmbits(); $("ambit").value = "📋 " + ll.nom; LIMIT = PAS; omplAmbits(); pinta(); };
     const torna = document.createElement("button"); torna.type = "button"; torna.className = "suau"; torna.textContent = "↻"; torna.title = "Torna-la a llegir";
     torna.onclick = () => carregaPropia(ll);
     const treu = document.createElement("button"); treu.type = "button"; treu.className = "suau"; treu.textContent = "✕"; treu.title = "Treu la llista";
-    treu.onclick = () => { if (!confirm(`Vols treure la llista «${ll.nom}»?`)) return; desaPropies(llPropies().filter(x => x.u !== ll.u)); delete LL_ESTAT[ll.u]; treuPropia(ll.nom); pintaPropies(); omplAmbits(); pinta(); };
-    const adr = document.createElement("small"); adr.textContent = ll.u;
+    treu.onclick = async () => {
+      if (!confirm(`Vols treure la llista «${ll.nom}»? Deixarà d'actualitzar-se cada dia i, a la propera actualització, en marxaran els canals.`)) return;
+      if (ll.servidor) { const err = await desaAlServidor(ll, true); if (err) { alert("No s'ha pogut treure de la sala: " + err); return; } }
+      desaPropies(llLocals().filter(x => x.u !== ll.u)); delete LL_ESTAT[ll.u]; treuPropia(ll.nom); pintaPropies(); omplAmbits(); pinta();
+    };
+    const adr = document.createElement("small"); adr.textContent = (ll.servidor ? "🔄 cada dia · " : "") + ll.u;
     li.append(nom, est, veure, torna, treu, adr); ul.append(li);
   }
   $("llBoto").textContent = llPropies().length ? `📋 Llistes (${llPropies().length})` : "📋 Llistes";
@@ -758,11 +788,11 @@ function nomPerDefecte(u) {
 }
 function afegeixPropia(u, nom) {
   u = String(u || "").trim(); if (!/^https?:\/\//i.test(u)) return null;
-  const l = llPropies();
-  let ll = l.find(x => x.u === u);
+  const totes = llPropies(), l = llLocals();
+  let ll = totes.find(x => x.u === u);
   if (!ll) {
-    let n = String(nom || "").replace(/\s+/g, " ").trim().slice(0, 40) || nomPerDefecte(u), base = n, i = 2;
-    while (l.some(x => x.nom === n)) n = `${base} ${i++}`;
+    let n = String(nom || "").replace(/[|\s]+/g, " ").trim().slice(0, 40) || nomPerDefecte(u), base = n, i = 2;
+    while (totes.some(x => x.nom === n)) n = `${base} ${i++}`;
     ll = { u, nom: n }; l.push(ll); desaPropies(l);
   }
   return ll;
@@ -779,6 +809,10 @@ $("llForm").onsubmit = async e => {
   const ll = afegeixPropia($("llUrl").value, $("llNom").value);
   if (!ll) return;
   $("llUrl").value = ""; $("llNom").value = "";
+  if (!LL_SERVIDOR[ll.u]) {
+    const err = await desaAlServidor(ll, false);
+    $("llNota").textContent = err ? `⚠️ La llista només s'ha desat en aquest aparell (${err}).` : "✅ Llista desada a la sala: es llegirà cada dia i se'n classificaran els canals com la resta (la primera vegada, a la propera actualització de la matinada).";
+  }
   await carregaPropia(ll);
   const est = LL_ESTAT[ll.u] || {};
   if (est.tv || est.radio) { const b = [...$("llLlista").children].find(li => li.querySelector(".nom").textContent === "📋 " + ll.nom); if (b) b.querySelector("button").click(); }

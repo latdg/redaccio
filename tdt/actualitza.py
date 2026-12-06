@@ -489,6 +489,10 @@ def mon(ara, llistes):
         emix(llistes, sortida)
     except Exception as e:  # noqa: BLE001
         print(f"⚠️ EMix: {e}")
+    try:
+        propies(llistes, sortida)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ Llistes pròpies: {e}")
     sortida.sort(key=lambda c: normalitza(c["n"]))
     (CARPETA / "mon.json").write_text(json.dumps({
         "actualitzat": ara.strftime("%d.%m.%Y %H.%M"),
@@ -938,6 +942,187 @@ def emix(llistes, sortida, prova=True):
     sortida.extend(nous_vius)
     print(f"📺 EMix: {len(afegits) - len(morts)} senyals afegits ({len(morts)} caiguts fora); "
           f"{len(nous_vius)} cadenes noves, de les quals {sum(c.get('ca') == 'Càmeres' for c in nous_vius)} càmeres")
+
+
+# ---------- Llistes pròpies · 06.12.2026 ----------
+# Les llistes que s'afegeixen des de la sala («📋 Llistes») es desen a tdt/correccions.json («llistes»: adreça → nom).
+# Cada dia es tornen a baixar i se'n classifiquen els senyals oberts com els de l'EMix: cada senyal va a la cadena
+# del mateix nom com una font més (amb el nom de la llista); si no n'hi ha cap, és una cadena nova, al seu país
+# (tvg-country o el nom del grup), a la seva comunitat si el nom la diu, o a «Altres cadenes espanyoles».
+# Fora: senyals amb DRM, adreces IP soles, adreces amb usuari i contrasenya, el que no és m3u8 o YouTube i els grups
+# de plataformes de pagament.
+PAGAMENT_GRUP = re.compile(r"\b(dazn|movistar|m\+|m plus|laliga|la liga tv|champions|bein|sky|canal\+|eleven|f1 tv|"
+                           r"acestream|ace stream|ppv|premium|vod|adult|xxx|hbo|netflix|disney|prime video)\b")
+CATEGORIA_GRUP = [(r"notic|news|informa", "news"), (r"deport|sport|esport", "sports"), (r"music|musica", "music"),
+                  (r"infantil|kids|nens|ninos|dibuix|anim", "kids"), (r"document", "documentary"),
+                  (r"cine|movie|pelicul|film", "movies"), (r"serie", "series"), (r"relig", "religious"),
+                  (r"cocina|cuina|cook", "cooking"), (r"camar|webcam|cam\b", "webcam")]
+
+
+def llegeix_llista_propia(text):
+    """Torna [{n, u, l, g, cc, drm}] d'una llista M3U o JSON."""
+    res = []
+    t = text.lstrip("\ufeff").strip()
+    if t[:1] in "[{":
+        try:
+            d = json.loads(t)
+        except Exception:  # noqa: BLE001
+            d = None
+        if d is not None:
+            def camp(o, ks):
+                for k in ks:
+                    v = o.get(k)
+                    if isinstance(v, str) and v.strip():
+                        return v.strip()
+                return ""
+
+            def recorre(n, grup, prof):
+                if prof > 7 or not n:
+                    return
+                if isinstance(n, list):
+                    for x in n:
+                        recorre(x, grup, prof + 1)
+                    return
+                if not isinstance(n, dict):
+                    return
+                if isinstance(n.get("o"), list) and n.get("n"):
+                    for o in n["o"]:
+                        if isinstance(o, dict) and o.get("u"):
+                            res.append({"n": n["n"], "u": o["u"], "l": n.get("l") or "", "g": grup, "cc": n.get("cc") or "", "drm": False})
+                    return
+                u = camp(n, ["uri", "url", "u", "link", "stream", "src"])
+                if re.match(r"^https?://", u, re.I):
+                    drm = any(n.get(k) for k in ("key", "kid", "keys", "drm", "drm_scheme", "drm_license_uri", "license"))
+                    res.append({"n": camp(n, ["name", "n", "title", "nom"]) or u, "u": u, "l": camp(n, ["logo", "l", "icon", "image", "tvg-logo"]),
+                                "g": camp(n, ["group", "group-title", "category"]) or grup, "cc": camp(n, ["country", "tvg-country", "cc"]), "drm": drm})
+                    return
+                g = camp(n, ["name", "n", "title", "nom"]) or grup
+                for v in n.values():
+                    if isinstance(v, (dict, list)):
+                        recorre(v, g, prof + 1)
+
+            recorre(d, "", 0)
+            return res
+    inf, drm = None, False
+    for brut in t.splitlines():
+        l = brut.strip()
+        if not l:
+            continue
+        if l.upper().startswith("#EXTINF"):
+            m = re.search(r',(?=[^"]*$)', l)
+            cap, nom = (l[:m.start()], l[m.end():].strip()) if m else (l, "")
+            at = {k.lower(): v for k, v in re.findall(r'([\w-]+)="([^"]*)"', cap)}
+            inf = {"n": nom or at.get("tvg-name", ""), "l": at.get("tvg-logo", ""), "g": at.get("group-title", ""),
+                   "cc": at.get("tvg-country", ""), "drm": False}
+            continue
+        if re.match(r"#KODIPROP:inputstream\.adaptive\.license", l, re.I):
+            drm = True   # pot anar abans o després de #EXTINF: val per a l'adreça que ve
+            continue
+        if l.upper().startswith("#EXTGRP:"):
+            if inf and not inf["g"]:
+                inf["g"] = l[8:].strip()
+            continue
+        if l.startswith("#"):
+            continue
+        if re.match(r"^https?://", l, re.I):
+            e = dict(inf or {"n": "", "l": "", "g": "", "cc": "", "drm": False})
+            e["u"] = l.split("|")[0]
+            e["n"] = e["n"] or l
+            e["drm"] = e.get("drm") or drm
+            res.append(e)
+        inf, drm = None, False
+    return res
+
+
+def grup_net(g):
+    """Noms de grup amb lletres d'emoji (🇩🇦🇿🇳) o d'amplada completa (ＤＯＣ) → lletres normals."""
+    g = "".join(chr(ord(ch) - 0x1F1E6 + 97) if 0x1F1E6 <= ord(ch) <= 0x1F1FF else ch for ch in str(g or ""))
+    return " ".join(normalitza(unicodedata.normalize("NFKC", g)).split())
+
+
+def propies(llistes, sortida, prova=True):
+    try:
+        cor = json.loads((CARPETA / "correccions.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return
+    fonts = cor.get("llistes") or {}
+    if not fonts:
+        return
+    totes = list(llistes.get("tv", [])) + sortida
+    urls = {o.get("u") for c in totes for o in c.get("o", [])}
+    exactes = {}
+    for c in totes:
+        k = clau_nom(c["n"])
+        if k:
+            exactes.setdefault(k, []).append(c)
+
+    def troba(nom, cc):
+        cands = exactes.get(clau_nom(nom)) or []
+        if cc:
+            cands = [c for c in cands if (c.get("cc") or ("ES" if c.get("p") == "Spain" else "")) == cc] or cands
+        if len(cands) > 1:
+            cands = [c for c in cands if c.get("p") == "Spain"] or cands[:1]
+        return cands[0] if cands else None
+
+    for url, nom_llista in fonts.items():
+        nom_llista = str(nom_llista or "Llista")[:40]
+        try:
+            r = requests.get(url, timeout=60, headers={"User-Agent": UA_NAVEGADOR})
+            r.raise_for_status()
+            entrades = llegeix_llista_propia(r.text)
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ llista «{nom_llista}»: {e}")
+            continue
+        nous, afegits, fora = {}, [], 0
+        for e in entrades[:5000]:
+            u = str(e.get("u") or "").strip()
+            m = re.match(r"https?://([^/:?#@]+)(?::\d+)?/", u)
+            g = grup_net(e.get("g"))
+            f = "youtube" if re.search(r"(youtube\.com|youtu\.be)/", u) else "m3u8" if m and not re.search(
+                r"\.(mp4|mkv|avi|mpd|mp3|aac|ts)(\?|$)", u.split("#")[0], re.I) else None
+            if (not m or not f or e.get("drm") or u in urls or re.match(r"^\d+\.\d+\.\d+\.\d+$", m.group(1))
+                    or re.match(r"https?://[^/]*@", u) or PAGAMENT_GRUP.search(g) or PAGAMENT_GRUP.search(normalitza(e.get("n")))):
+                fora += 1
+                continue
+            urls.add(u)
+            nom = " ".join(str(e.get("n") or "").split())[:120]
+            cc = str(e.get("cc") or "").upper()[:2]
+            if not re.fullmatch(r"[A-Z]{2}", cc):
+                cc = next((v for k, v in PAISOS_NOM.items() if re.search(rf"\b{k}\b", g)), "") or ""
+            op = {"f": f, "u": u, "fi": 1, "fs": nom_llista}
+            c = troba(nom, cc)
+            if c is None:
+                clau = clau_nom(nom) or nom
+                c = nous.get(clau)
+                if c is None:
+                    if not cc or cc == "ES":
+                        ca = comunitat_del_nom(nom, g) or ""
+                        c = {"n": nom, "a": "", "p": "Món", "cc": "ES", "ca": ca, "o": []}
+                    else:
+                        c = {"n": nom, "a": "", "p": "Món", "cc": cc, "o": []}
+                    k = next((k for pat, k in CATEGORIA_GRUP if re.search(pat, g)), None)
+                    if k == "webcam":
+                        c["ca"] = "Càmeres"
+                    if k:
+                        c["k"] = k
+                    if e.get("l") and re.match(r"^https?://", e["l"]):
+                        c["l"] = e["l"]
+                    nous[clau] = c
+            c["o"].append(op)
+            afegits.append((c, op))
+        morts = set()
+        if prova and afegits:
+            with ThreadPoolExecutor(64) as ex:
+                res = list(ex.map(lambda co: senyal_viu(co[1]), afegits))
+            morts = {id(op) for (c, op), rr in zip(afegits, res) if rr == "mort"}
+            for c, op in afegits:
+                c["o"] = [o for o in c["o"] if id(o) not in morts]
+        nous_vius = [c for c in nous.values() if c["o"]]
+        sortida.extend(nous_vius)
+        for c in nous_vius:
+            exactes.setdefault(clau_nom(c["n"]), []).append(c)
+        print(f"📺 Llista «{nom_llista}»: {len(afegits) - len(morts)} senyals afegits ({len(morts)} caiguts, {fora} fora); "
+              f"{len(nous_vius)} cadenes noves")
 
 
 # ---------- Radio Browser (radio-browser.info) · 06.12.2026 ----------

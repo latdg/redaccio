@@ -48,6 +48,19 @@ jobs:
           if tipus not in ("tv", "radio"):
               raise SystemExit("tipus incorrecte")
           clau = os.environ["CLAU"].strip()[:200]
+          # 06.12.2026: «*llista|<nom>|<adreça>» desa (o treu) una llista pròpia, que el workflow «TDT i ràdio» llegeix cada dia.
+          if clau.startswith("*llista|"):
+              parts = clau.split("|", 2)
+              if len(parts) == 3 and re.match(r"^https?://", parts[2]):
+                  ll = d.setdefault("llistes", {})
+                  if os.environ.get("ESBORRA") == "1":
+                      ll.pop(parts[2], None)
+                  else:
+                      ll[parts[2]] = parts[1].strip()[:40] or "Llista"
+                  d.setdefault("tv", {}); d.setdefault("radio", {})
+                  f.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+                  print(f"llista {parts[2]}: {ll.get(parts[2], 'treta')}")
+              raise SystemExit(0)
           taula = d.setdefault(tipus, {})
           d.setdefault("tv", {}); d.setdefault("radio", {})
           if os.environ.get("ESBORRA") == "1":

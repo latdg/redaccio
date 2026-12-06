@@ -143,7 +143,8 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 .radio-ui .play-r{width:46px;height:46px;border-radius:50%;padding:0;flex-shrink:0;background:var(--accent);border:0;color:#fff;display:flex;align-items:center;justify-content:center}
 .radio-ui .play-r:hover{filter:brightness(1.1)}
 .radio-ui .cos-r{flex:1;min-width:0;display:grid;gap:4px}
-.radio-ui .estat-r{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#b9b9b4;white-space:nowrap}
+.radio-ui .estat-r{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#b9b9b4;white-space:nowrap;min-width:0}
+.radio-ui #radioEstat{overflow:hidden;text-overflow:ellipsis}
 .radio-ui .ones-r{display:inline-flex;align-items:flex-end;gap:3px;height:14px}
 .radio-ui .ones-r i{width:3px;height:4px;background:var(--accent);border-radius:2px}
 .radio-ui.sona .ones-r i{animation:onaR 1s ease-in-out infinite}
@@ -1186,6 +1187,8 @@ function reprodueix(i, perPassarella) {
         : { maxBufferLength: 30, backBufferLength: 30, liveSyncDurationCount: 1, liveMaxLatencyDurationCount: 4, maxLiveSyncPlaybackRate: 1.5 });
       const h = HLS; let reintents = 0, recuperacions = 0;
       HLS.on(Hls.Events.MANIFEST_PARSED, (ev, d) => { omplQualitat(d.levels); if (SUB.actiu && !SINC.actiu) engegaSincro(); });
+      // 06.12.2026: a la ràdio, la qualitat que diu la llista (la que sona ara).
+      if (actual.tipus !== "tv") HLS.on(Hls.Events.LEVEL_SWITCHED, (ev, d) => { const l = h.levels && h.levels[d.level]; if (l) qualitatHls(o, l); });
       HLS.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => omplAudio());
       HLS.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => setTimeout(aplicaSubtitolsCanal, 0));
       HLS.on(Hls.Events.FRAG_LOADED, () => { reintents = 0; });
@@ -1226,6 +1229,7 @@ function reprodueix(i, perPassarella) {
     if (!perPassarella && SUB.fonts.has(m)) perPassarella = true;
     if (perPassarella) m.crossOrigin = "anonymous";
     m.src = perPassarella ? via(o.u, actual.c.ref) : o.u;
+    if (actual.tipus !== "tv") mesuraQualitatRadio(o, perPassarella);
     m.onerror = () => {
       if (!perPassarella) { reprodueix(i, true); return; }
       if (provaSeguent(i)) return;
@@ -3275,14 +3279,93 @@ $("durada").oninput = () => { if (actual) pintaOrdres(); };
     ui.classList.toggle("sona", !a.paused);
     bt.innerHTML = a.paused ? ICO_PLAY : ICO_PAUSA;
     bt.title = a.paused ? "Escolta" : "Pausa";
-    $("radioEstat").textContent = a.paused ? "En pausa" : (a.muted ? "En directe · sense so" : "En directe");
+    const q = actual.qualitat && actual.qualitat.op === actual.op ? " · " + actual.qualitat.text : "";
+    $("radioEstat").textContent = (a.paused ? "En pausa" : (a.muted ? "En directe · sense so" : "En directe")) + q;
+    $("radioEstat").title = q ? "Qualitat del senyal: " + actual.qualitat.llarg : "";
     vol.value = a.muted ? 0 : a.volume;
   }
   bt.addEventListener("click", () => { PAUSA_USUARI = !a.paused; if (a.paused) a.play().catch(() => {}); else a.pause(); });
   vol.addEventListener("input", () => { a.volume = +vol.value; a.muted = +vol.value === 0; });
   for (const ev of ["play", "pause", "playing", "volumechange", "emptied", "loadstart"]) a.addEventListener(ev, pintaRadio);
   new MutationObserver(pintaRadio).observe(a, { attributes: true, attributeFilter: ["hidden", "src"] });
+  window.pintaRadio = pintaRadio;
 })();
+
+// 06.12.2026: qualitat de l'emissió de la ràdio. Per als senyals MP3 i AAC directes, la pàgina en llegeix uns
+// segons pel seu compte (sense tocar el que sona) i en mira les capçaleres dels trossos: l'MP3 hi diu els kbps,
+// (a la línia surten el format i els kbps; la freqüència i si és estèreo, en passar-hi per sobre)
+// la freqüència i si és estèreo; de l'AAC se'n treuen comptant els bytes de cada tros (cada un és 1.024 mostres).
+// Per a l'HLS, ho diu la llista. Si no es pot llegir, no surt res (només «En directe»).
+function posaQualitat(o, text, llarg) {
+  if (!actual || actual.op !== o || !text) return;
+  actual.qualitat = { op: o, text, llarg: llarg || text };
+  if (window.pintaRadio) window.pintaRadio();
+}
+function qualitatHls(o, l) {
+  const c = (l.audioCodec || l.codecSet || "").toLowerCase();
+  const codec = /mp4a\.40\.(5|29)/.test(c) ? "HE-AAC" : /mp4a\.40\.34|mp3/.test(c) ? "MP3" : /mp4a|aac/.test(c) ? "AAC" : "";
+  const kbps = l.bitrate ? `${Math.round(l.bitrate / 1000)} kbps` : "";
+  posaQualitat(o, [codec, kbps].filter(Boolean).join(" "));
+}
+const KHZ = v => (v / 1000).toLocaleString("ca", { maximumFractionDigits: 2 }) + " kHz";
+function analitzaRadio(b) {
+  // MP3 (MPEG-1/2/2.5, capa III): busca dos trossos seguits, perquè no s'hi confongui un byte qualsevol.
+  const BR1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+  const BR2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+  const SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+  const ADTS_SR = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+  const mp3 = i => {
+    if (i + 4 > b.length || b[i] !== 0xFF || (b[i + 1] & 0xE0) !== 0xE0) return null;
+    const ver = (b[i + 1] >> 3) & 3, capa = (b[i + 1] >> 1) & 3, bri = b[i + 2] >> 4, sri = (b[i + 2] >> 2) & 3;
+    if (ver === 1 || capa !== 1 || bri === 0 || bri === 15 || sri === 3) return null;
+    const kbps = (ver === 3 ? BR1 : BR2)[bri], sr = SR[ver][sri], pad = (b[i + 2] >> 1) & 1;
+    const mida = Math.floor((ver === 3 ? 144000 : 72000) * kbps / sr) + pad;
+    return { kbps, sr, mida, estereo: (b[i + 3] >> 6) !== 3, mostres: ver === 3 ? 1152 : 576 };
+  };
+  const adts = i => {
+    if (i + 7 > b.length || b[i] !== 0xFF || (b[i + 1] & 0xF6) !== 0xF0) return null;
+    const sri = (b[i + 2] >> 2) & 15; if (sri > 12) return null;
+    const canals = ((b[i + 2] & 1) << 2) | (b[i + 3] >> 6);
+    const mida = ((b[i + 3] & 3) << 11) | (b[i + 4] << 3) | (b[i + 5] >> 5);
+    if (mida < 7) return null;
+    return { sr: ADTS_SR[sri], mida, estereo: canals !== 1, mostres: 1024 };
+  };
+  for (const [nom, llegeix] of [["MP3", mp3], ["AAC", adts]]) {
+    for (let i = 0; i < Math.min(b.length - 8, 65536); i++) {
+      const f = llegeix(i); if (!f) continue;
+      const f2 = llegeix(i + f.mida); if (!f2 || f2.sr !== f.sr) continue;
+      // Trobat: recorre tots els trossos seguits per treure'n els kbps reals (també si són variables).
+      let j = i, bytes = 0, mostres = 0, n = 0, kmp3 = new Set();
+      while (j < b.length) { const g = llegeix(j); if (!g || g.sr !== f.sr || j + g.mida > b.length) break; bytes += g.mida; mostres += g.mostres; if (g.kbps) kmp3.add(g.kbps); j += g.mida; n++; }
+      if (n < 3) continue;
+      const kbps = nom === "MP3" && kmp3.size === 1 ? f.kbps : Math.round(bytes * 8 / (mostres / f.sr) / 1000);
+      const curt = `${nom} ${nom === "AAC" ? "~" : ""}${kbps} kbps${f.estereo ? "" : " · mono"}`;
+      return { curt, llarg: `${curt} · ${KHZ(f.sr)}${f.estereo ? " · estèreo" : ""}` };
+    }
+  }
+  return null;
+}
+async function mesuraQualitatRadio(o, perPassarella) {
+  const llegeix = async url => {
+    const ctrl = new AbortController(), fi = setTimeout(() => ctrl.abort(), 6000);
+    const trossos = []; let total = 0;
+    try {
+      const r = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      if (!r.ok || !r.body) return null;
+      const rd = r.body.getReader();
+      while (total < 96 * 1024) { const { done, value } = await rd.read(); if (done) break; trossos.push(value); total += value.length; }
+      ctrl.abort();
+    } catch (e) { if (!total) return null; } finally { clearTimeout(fi); }
+    const b = new Uint8Array(total); let k = 0; for (const t of trossos) { b.set(t, k); k += t.length; }
+    return b;
+  };
+  try {
+    let b = perPassarella ? null : await llegeix(o.u);
+    if (!b && actual && actual.op === o) b = await llegeix(via(o.u, actual.c.ref));
+    const q = b && analitzaRadio(b);
+    if (q) posaQualitat(o, q.curt, q.llarg);
+  } catch (e) {}
+}
 </script>
 </body>
 </html>

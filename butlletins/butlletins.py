@@ -8,6 +8,8 @@
 #   senat      Senat (iniciatives, preguntes i interpel·lacions)
 #   bocg       BOCG, secció Congrés dels Diputats, sèrie D (control: preguntes, proposicions no de llei…)
 #   dscd       Diari de Sessions del Congrés dels Diputats (Ple i Diputació Permanent, i Comissions)
+#   premsa-diputacio  Notícies de la Diputació de Girona (ddgi.cat, sense RSS: es llegeix la llista)
+#   premsa-parlament  Notícies del Parlament de Catalunya (parlament.cat, sense RSS: es llegeix la llista)
 #   diputacio  Tauler d'anuncis de la Diputació de Girona (e-Tauler)
 #   etauler    Tauler d'anuncis de la Generalitat de Catalunya (e-Tauler)
 #
@@ -692,7 +694,88 @@ def dscd(avisos):
          "Diari de Sessions, Comissions", "Diari de Sessions · Comissions")], avisos)
 
 
-FONTS = {"bocg": bocg, "dscd": dscd, "teu": teu, "placsp": placsp, "senat": senat, "diputacio": diputacio, "etauler": etauler}
+# ---------------------------------------------------------------------------
+# Premsa de la Diputació de Girona i del Parlament de Catalunya (06.12.2026)
+# No tenen RSS: es llegeix la pàgina de notícies, s'obre cada notícia nova (les ja vistes es
+# guarden a l'«estat») i només es desa si esmenta els nostres municipis, el Consell Comarcal
+# o el Consorci de les Gavarres.
+# ---------------------------------------------------------------------------
+MESOS_CA = {m: i for i, m in enumerate(["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost",
+                                        "setembre", "octubre", "novembre", "desembre"], 1)}
+
+
+def data_text(t):
+    t = t or ""
+    m = re.search(r"\b(\d{1,2})\s+(?:de\s+|d['’])(gener|febrer|març|abril|maig|juny|juliol|agost|setembre|octubre|novembre|desembre)\s+(?:de\s+)?(\d{4})", t, re.I)
+    if m:
+        return f"{m.group(3)}-{MESOS_CA[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
+    m = re.search(r"\b(\d{1,2})[/.](\d{1,2})[/.](20\d{2})\b", t)
+    return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else ""
+
+
+def cos_noticia(html):
+    """El cos de la notícia, sense menús ni peu (per no trobar-hi esments que no són de la notícia)."""
+    h = re.sub(r"<(script|style|nav|footer|header|aside|form)\b.*?</\1>", " ", html or "", flags=re.S | re.I)
+    for etiqueta in ("article", "main"):
+        m = re.search(rf"<{etiqueta}\b.*?</{etiqueta}>", h, re.S | re.I)
+        if m:
+            return m.group(0)
+    return h
+
+
+def premsa_llista(font, ens, url_llista, rx_enllac, base, avisos):
+    r = get(url_llista)
+    if r is None:
+        avisos.append(f"La pàgina de notícies de {ens} no ha respost.")
+        return []
+    enllacos, vistos_ara = [], set()
+    for m in rx_enllac.finditer(r.text):
+        ident, url = m.group("id"), htmlmod.unescape(m.group("url"))
+        if ident in vistos_ara:
+            continue
+        vistos_ara.add(ident)
+        enllacos.append((ident, url if url.startswith("http") else base + url))
+    print(f"  {ens}: {len(enllacos)} notícies a la llista")
+    if not enllacos:
+        avisos.append(f"No s'ha trobat cap notícia a la pàgina de {ens} (potser ha canviat).")
+        return []
+    vistos = ESTAT.get("vistos") or []
+    trobats = []
+    for ident, url in enllacos:
+        if ident in vistos or temps_esgotat(avisos, ens):
+            continue
+        p = get(url, intents=2)
+        if p is None:
+            continue
+        vistos.append(ident)
+        cos = cos_noticia(p.text)
+        tm = re.search(r"<h1\b[^>]*>(.*?)</h1>", cos, re.S | re.I) or re.search(r"<title>(.*?)</title>", p.text, re.S | re.I)
+        titol = net(tm.group(1)) if tm else ""
+        text = net(cos)
+        codis, org = es_nostre(titol + " " + text)
+        if not codis and not org:
+            continue
+        print(f"  TROBAT {ident}: {codis} — {titol[:90]}")
+        trobats.append(element(font, ident, data_text(text[:1500]), titol or text[:200], ens, codis, url,
+                               tipus="Notícia"))
+    ESTAT["vistos"] = vistos[-500:]
+    return trobats
+
+
+def premsa_diputacio(avisos):
+    return premsa_llista("premsa-diputacio", "Diputació de Girona", "https://www.ddgi.cat/web/noticies",
+                         re.compile(r'href="(?P<url>(?:https?://www\.ddgi\.cat)?/web/noticia/(?P<id>\d+)/[^"#?]*)"', re.I),
+                         "https://www.ddgi.cat", avisos)
+
+
+def premsa_parlament(avisos):
+    return premsa_llista("premsa-parlament", "Parlament de Catalunya",
+                         "https://www.parlament.cat/web/actualitat/noticies/index.html",
+                         re.compile(r'href="(?P<url>[^"]*noticies/index\.html\?p_format=D&(?:amp;)?p_id=(?P<id>\d+)[^"]*)"', re.I),
+                         "https://www.parlament.cat", avisos)
+
+
+FONTS = {"premsa-diputacio": premsa_diputacio, "premsa-parlament": premsa_parlament, "bocg": bocg, "dscd": dscd, "teu": teu, "placsp": placsp, "senat": senat, "diputacio": diputacio, "etauler": etauler}
 
 
 def main():

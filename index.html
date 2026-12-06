@@ -255,7 +255,12 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
     <section id="dscd" class="resum sub"><h2>Congrés dels Diputats — Diari de Sessions</h2><p class="buit">Carregant…</p></section>
     <section id="senat" class="resum sub"><h2>Senat — iniciatives</h2><p class="buit">Carregant…</p></section>
   </section>
-  <section id="parlament"><h2>🏛️ Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
+  <section id="premsa-diputacio"><h2>Premsa de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
+  <section id="parlament-cat"><h2>Parlament de Catalunya</h2>
+    <section id="premsa-parlament" class="resum sub"><h2>Premsa del Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
+    <section id="parlament" class="resum sub" data-titol="Butlletí Oficial del Parlament de Catalunya (BOPC)"><h2>Butlletí Oficial del Parlament de Catalunya (BOPC)</h2><p class="buit">Carregant…</p></section>
+    <section id="dspc" class="resum sub" data-titol="Diari de Sessions del Parlament de Catalunya (DSPC)"><h2>Diari de Sessions del Parlament de Catalunya (DSPC)</h2><p class="buit">Carregant…</p></section>
+  </section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
 </main>
 <footer><p class="credits-escuts">Escuts: Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Escut_de_la_Bisbal_d%27Empord%C3%A0.svg" target="_blank" rel="noopener">Public domain</a>, <a href="https://commons.wikimedia.org/wiki/File:Escut_de_Cor%C3%A7%C3%A0.svg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Escudo_de_Ullastret.svg" target="_blank" rel="noopener">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Escut_de_Forallac.svg" target="_blank" rel="noopener">CC BY-SA 4.0</a>; el de Cruïlles, Monells i Sant Sadurní de l'Heura, de l'Ajuntament).</p>Aquest espai és una gentilesa dels serveis informatius de la Bisbal d'Empordà i pobles veïns.</footer>
@@ -473,7 +478,10 @@ const BLOCS_PROPIS = [
   { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
   { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT DE CATALUNYA", despres: /^GENERALITAT/i },
-  { id: "parlament", nom: "BOPC", titol: "BUTLLETÍ OFICIAL DEL PARLAMENT DE CATALUNYA (BOPC)", despres: /^GENERALITAT/i },
+  // 06.12.2026: el Parlament en un sol bloc (premsa, BOPC i Diari de Sessions), com el Congrés.
+  { id: "parlament-cat", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
+  // 06.12.2026: premsa de la Diputació de Girona, abans del seu tauler.
+  { id: "premsa-diputacio", nom: "Premsa Diputació", titol: "PREMSA DE LA DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
   // 06.12.2026: Congrés dels Diputats i Senat en un sol bloc (iniciatives, BOCG i Diari de Sessions).
   { id: "corts", nom: "Congrés i Senat", titol: "CONGRÉS DELS DIPUTATS I SENAT", despres: /^GENERALITAT/i },
 ];
@@ -483,7 +491,7 @@ const BLOCS_PROPIS = [
 // que són de La TdG dades) queda al final, en l'ordre de sempre.
 const ORDRE_PANELL = [
   "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/i, /^TAULERS? D/i,
-  /^BOP\b/i, "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament",
+  /^BOP\b/i, "premsa-diputacio", "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament-cat",
   /^BOE\b/i, "teu", "corts", "doue"
 ];
 const posicioPanell = o => ORDRE_PANELL.findIndex(x => typeof x === "string" ? x === o.propi : !!o.bloc && x.test(o.bloc.titol));
@@ -614,12 +622,19 @@ async function carregaJSON(dia, fitxer, ids, clauEstat) {
       if (s.id === "actes-ple") { actesPle = s; afegeixActesAlResum(); return; }
       // L'aigua potable i les dades municipals són de La TdG dades (21.11.2026).
       if (/^aigua-/.test(s.id) || s.id === "dades-municipals") return;
-      pintaSeccio(s, d.generat);
-      // 31.10.2026: Loteries, Parlament i Congrés, en fitxes amb novetats i «Anteriors».
-      if (JSON_FITXA[s.id]) fitxesJSON(document.getElementById(s.id), s, dia).catch(err => console.error(err));
+      // 06.12.2026: el fitxer del Parlament també porta el Diari de Sessions, que va al seu apartat.
+      const parts = s.id === "parlament"
+        ? [{ ...s, items: (s.items || []).filter(it => !esDSPC(it)) }, { ...s, id: "dspc", items: (s.items || []).filter(esDSPC) }]
+        : [s];
+      parts.forEach(x => {
+        pintaSeccio(x, d.generat);
+        // 31.10.2026: Loteries, Parlament i Congrés, en fitxes amb novetats i «Anteriors».
+        if (JSON_FITXA[x.id]) fitxesJSON(document.getElementById(x.id), x, dia).catch(err => console.error(err));
+      });
     });
     // Les seccions que no venen en aquest fitxer (dies antics, per exemple).
     const pintades = (d.seccions || []).map(s => s.id);
+    if (pintades.includes("parlament")) pintades.push("dspc");
     senseDades(ids.filter(id => !pintades.includes(id)), "Aquest dia no hi ha dades desades.");
     if (clauEstat) estat[clauEstat] = hora(d.generat);
   } catch (e) {
@@ -858,7 +873,7 @@ function plegaNovetats(sec) {
 // sis dies anteriors (amb la data del dia que va sortir).
 // -----------------------------------------------------------------------------
 const BLOCS_FITXA = [/^BOE\b/i, /^GENERALITAT/i, /^DOGC\b/i, /^BOP\b/i];
-const JSON_FITXA = { loteries: "loteries.json", parlament: "parlament.json", congres: "extres.json" };
+const JSON_FITXA = { loteries: "loteries.json", parlament: "parlament.json", dspc: "parlament.json", congres: "extres.json" };
 const CAU_FITXA = {};
 const baixaFitxa = (cami, tipus) => CAU_FITXA[cami] || (CAU_FITXA[cami] = obtenir(cami, tipus).catch(() => null));
 async function diesFitxa(dia) {
@@ -916,8 +931,12 @@ function elementsButlleti(html) {
   });
   return { items, notes };
 }
+// 06.12.2026: del fitxer del Parlament, el Diari de Sessions (DSPC) va a part del BOPC.
+const esDSPC = it => /Tipus:\s*Diari de Sessions|\bDSPC\b/i.test(String((it && it.text) || ""));
 function elementsJSON(s, id) {
   let items = (s && s.items) || [];
+  if (id === "parlament") items = items.filter(it => !esDSPC(it));
+  if (id === "dspc") items = items.filter(esDSPC);
   if (id === "congres") {
     const any = String(new Date().getFullYear());
     items = items.filter(it => {
@@ -1008,7 +1027,7 @@ async function fitxesJSON(el, s, dia) {
   const avui = elementsJSON(s, id);
   const seccio = async d => {
     const j = await baixaFitxa(`dades/${d}/${fitxer}`);
-    const x = j && (j.seccions || []).find(z => z.id === id);
+    const x = j && (j.seccions || []).find(z => z.id === (id === "dspc" ? "parlament" : id));
     return x ? elementsJSON(x, id) : null;
   };
   const hist = await historicFitxa(dia, seccio);
@@ -1107,6 +1126,11 @@ const BUTLLETINS = [
   { id: "senat", font: "Senat, dades obertes de la legislatura",
     buit: "Cap iniciativa del Senat no esmenta els cinc municipis ni les seves administracions.",
     senseFitxer: "El Senat encara no s'ha revisat. Es revisa des de l'ordinador de casa quan està engegat (el seu servidor no deixa entrar els de GitHub)." },
+  // 06.12.2026: premsa de la Diputació de Girona i del Parlament (sense RSS: es llegeixen les pàgines de notícies).
+  { id: "premsa-diputacio", font: "notícies de la Diputació de Girona (ddgi.cat)", perMunicipi: true,
+    buit: "Cap notícia de la Diputació no esmenta els cinc municipis, el Consell Comarcal ni el Consorci de les Gavarres." },
+  { id: "premsa-parlament", font: "notícies del Parlament de Catalunya (parlament.cat)", perMunicipi: true,
+    buit: "Cap notícia del Parlament no esmenta els cinc municipis, el Consell Comarcal ni el Consorci de les Gavarres." },
   // 06.12.2026: BOCG (secció Congrés, sèrie D) i Diari de Sessions del Congrés (Ple i Comissions).
   { id: "bocg", font: "Boletín Oficial de las Cortes Generales, secció Congrés dels Diputats, sèrie D",
     buit: "Cap número del BOCG no esmenta els cinc municipis ni les seves administracions.",
@@ -1236,7 +1260,8 @@ function afegeixActesAlResum() {
 const FITXER_ESCUT = { "17022": "17022-petit.png", "17057": "17057-petit.png", "17902": "17902-petit.png", "17901": "17901.png", "17205": "17205-petit.png", "ccbe": "ccbe.png", "gavarres": "gavarres.png", "generalitat": "generalitat.png" };   // 04.12.2026: Generalitat (DOUE)
 const codiPerNom = nom => {
   const t = String(nom || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  return t.includes("consell comarcal") ? "ccbe" : t.includes("gavarres") ? "gavarres" :
+  // 06.12.2026: «les Gavarres» soles són el massís (va al municipi); el Consorci, només si hi diu «consorci».
+  return t.includes("consell comarcal") ? "ccbe" : (t.includes("consorci") && t.includes("gavarres")) || t.trim() === "gavarres" ? "gavarres" :
     t.includes("bisbal") ? "17022" : t.includes("corca") ? "17057" : t.includes("forallac") ? "17902" : t.includes("cruilles") ? "17901" : t.includes("ullastret") ? "17205" : null;
 };
 // 04.12.2026: on hi diu «Ajuntament de la Bisbal d'Empordà», l'emblema del consistori (els dos
@@ -1258,7 +1283,7 @@ async function inicia() {
 
   if (!dies.length) {
     document.getElementById("sub").textContent = "Encara no hi ha dades publicades.";
-    senseDades(["doue", "congres", "parlament", "loteries", ...BUTLLETINS.map(b => b.id)], "");
+    senseDades(["doue", "congres", "parlament", "dspc", "loteries", ...BUTLLETINS.map(b => b.id)], "");
     document.getElementById("resum").innerHTML = "";
     return;
   }
@@ -1273,7 +1298,7 @@ async function inicia() {
 
   carregaResum(dia);
   carregaJSON(dia, "extres.json", ["congres"], "extres");
-  carregaJSON(dia, "parlament.json", ["parlament"]);
+  carregaJSON(dia, "parlament.json", ["parlament", "dspc"]);
   carregaJSON(dia, "loteries.json", ["loteries"]);
   carregaDOUE(dia, dia === dies[0]);
   BUTLLETINS.forEach(cfg => carregaButlleti(cfg, dia, dia === dies[0]));

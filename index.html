@@ -407,7 +407,7 @@ const RX_NUMERO = /^\s*((?:\d\uFE0F?\u20E3)+)\s*(.+)$/s;
 // Nom curt per a la barra de navegació.
 const NOMS_CURTS = [
   [/^PREMSA LOCAL/i, "Premsa local"], [/^PREMSA GENERALISTA/i, "Premsa generalista"],
-  [/^ESPAIS? WEB/i, "Webs"], [/^TAULERS/i, "Taulers"], [/^GENERALITAT/i, "Generalitat"],
+  [/^ESPAIS? WEB/i, "Premsa administracions"], [/^TAULERS/i, "Taulers"], [/^GENERALITAT/i, "Generalitat"],
   [/^CONTRACTACI/i, "Contractació"], [/^BASE DE DATOS NACIONAL/i, "BDNS"], [/RAISC/i, "RAISC"], [/^SUBVENCIONS/i, "Subvencions"],
   [/^C[ÀA]MERES/i, "Càmeres"], [/^INCID[ÈE]NCIES/i, "Incidències"], [/^ATUR/i, "Atur"]
 ];
@@ -483,13 +483,13 @@ const BLOCS_PROPIS = [
 // que són de La TdG dades) queda al final, en l'ordre de sempre.
 const ORDRE_PANELL = [
   "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/i, /^TAULERS? D/i,
-  /^BOP\b/i, "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament", "corts",
-  /^BOE\b/i, "teu", "doue"
+  /^BOP\b/i, "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament",
+  /^BOE\b/i, "teu", "corts", "doue"
 ];
 const posicioPanell = o => ORDRE_PANELL.findIndex(x => typeof x === "string" ? x === o.propi : !!o.bloc && x.test(o.bloc.titol));
 // 06.12.2026: títols complets dels apartats del resum.
 const TITOLS_PANELL = [
-  [/^ESPAIS? WEB/i, "ESPAIS WEB DE LES ADMINISTRACIONS"],
+  [/^ESPAIS? WEB/i, "PREMSA DE LES ADMINISTRACIONS"],
   [/^TAULERS? D/i, "TAULERS D'ANUNCIS DE LES ADMINISTRACIONS"],
   [/^GENERALITAT/i, "PREMSA DE LA GENERALITAT DE CATALUNYA"],
   [/^BOP\b/i, "BUTLLETÍ OFICIAL DE LA PROVÍNCIA (BOP)"],
@@ -1181,7 +1181,7 @@ let actesPle = null;
 
 function afegeixActesAlResum() {
   const bloc = Array.from(document.querySelectorAll("section.resum")).find(s =>
-    /^(?:\S+\s+)?ESPAIS? WEB/i.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
+    /^(?:\S+\s+)?(?:ESPAIS? WEB|PREMSA DE LES ADMINISTRACIONS)/i.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
 
   if (!bloc || !actesPle || bloc.dataset.actes) return;
   bloc.dataset.actes = "fet";
@@ -1293,7 +1293,7 @@ async function liniaPlens(caixa) {
   try {
     const sec = caixa.closest("section");
     const h2 = sec && sec.querySelector("h2");
-    if (!h2 || !/espais? web/i.test(h2.textContent)) return;
+    if (!h2 || !/espais? web|premsa de les administracions/i.test(h2.textContent)) return;
     const d = await dadesPlens();
     const p = d && (d.plens || []).find(x => !(d.directe && d.directe.id === x.id));
     if (!p) return;

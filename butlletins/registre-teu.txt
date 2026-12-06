@@ -1,4 +1,4 @@
-=== teu (06.12.2026 23.18) ===
+=== teu (06.12.2026 23.42) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               JEFATURA DEL ESTADO [7723]

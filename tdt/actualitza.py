@@ -941,7 +941,8 @@ def emix(llistes, sortida, prova=True):
 
 
 # ---------- Radio Browser (radio-browser.info) · 06.12.2026 ----------
-# Base de dades oberta d'emissores. Només les d'Espanya que funcionen («lastcheckok»): cada una va a l'emissora
+# Base de dades oberta d'emissores. Només les que funcionen, d'Espanya, Andorra, Portugal, França i Itàlia
+# (les de fora, al seu país, com les internacionals de TDTChannels). Les d'Espanya («lastcheckok»): cada una va a l'emissora
 # del mateix nom de TDTChannels com una font més («Radio Browser») o és una emissora nova, a la seva comunitat
 # (per la comunitat o la província que diu Radio Browser, o pel nom); les que no en diuen cap, a «Altres emissores».
 SERVIDORS_RB = ["de1.api.radio-browser.info", "fi1.api.radio-browser.info", "at1.api.radio-browser.info",
@@ -966,33 +967,36 @@ def format_rb(e):
     return "mp3" if codec == "MP3" else "aac" if codec.startswith("AAC") else "stream"
 
 
+PAISOS_RB = ["ES", "AD", "PT", "FR", "IT"]   # 06.12.2026: Espanya i, a part, Andorra, Portugal, França i Itàlia
+
+
+def baixa_rb(cc):
+    for srv in SERVIDORS_RB:
+        try:
+            r = requests.get(f"https://{srv}/json/stations/search", timeout=90,
+                             params={"countrycode": cc, "hidebroken": "true", "limit": 100000},
+                             headers={"User-Agent": "LaTdG-redaccio/1.0"})
+            r.raise_for_status()
+            dades = r.json()
+            if isinstance(dades, list) and dades:
+                return dades
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ Radio Browser {cc} ({srv}): {e}")
+    return None
+
+
 def radio_browser(llistes):
     radio = llistes.get("radio")
     if not radio:
         return
-    dades = None
-    for srv in SERVIDORS_RB:
-        try:
-            r = requests.get(f"https://{srv}/json/stations/search", timeout=90,
-                             params={"countrycode": "ES", "hidebroken": "true", "limit": 100000},
-                             headers={"User-Agent": "LaTdG-redaccio/1.0"})
-            r.raise_for_status()
-            dades = r.json()
-            if isinstance(dades, list) and len(dades) > 100:
-                break
-        except Exception as e:  # noqa: BLE001
-            print(f"⚠️ Radio Browser ({srv}): {e}")
-        dades = None
-    if not dades:
-        print("❌ Radio Browser: no s'ha pogut llegir la llista")
-        return
     urls = {o.get("u") for c in radio for o in c.get("o", [])}
+    # emissores que ja hi són, per país («ES» les de TDTChannels d'Espanya)
     exactes, per_nom = {}, {}
     for c in radio:
-        if c.get("p") == "Spain":
-            exactes.setdefault(normalitza(c["n"]).replace(" ", ""), []).append(c)
-            if clau_nom(c["n"]):
-                per_nom.setdefault(clau_nom(c["n"]), []).append(c)
+        cc = "ES" if c.get("p") == "Spain" else (c.get("cc") or "")
+        exactes.setdefault((cc, normalitza(c["n"]).replace(" ", "")), []).append(c)
+        if clau_nom(c["n"]):
+            per_nom.setdefault((cc, clau_nom(c["n"])), []).append(c)
 
     def comunitat(e):
         estat = " ".join(normalitza(e.get("state")).replace("-", " ").split())
@@ -1003,37 +1007,47 @@ def radio_browser(llistes):
             cands = [c for c in cands if c.get("a") == ca] or cands
         return cands[0] if len(cands) == 1 else None
 
-    nous, fusionats, afegides = {}, 0, 0
-    for e in dades:
-        u = str(e.get("url_resolved") or e.get("url") or "").strip()
-        nom = " ".join(str(e.get("name") or "").split()).strip(" -·")
-        if str(e.get("lastcheckok")) != "1" or not u.startswith("http") or u in urls or not nom:
+    resum = []
+    for pais in PAISOS_RB:
+        dades = baixa_rb(pais)
+        if not dades:
+            print(f"❌ Radio Browser {pais}: no s'ha pogut llegir la llista")
             continue
-        urls.add(u)
-        ca = comunitat(e)
-        op = {"f": format_rb(e), "u": u, "fs": "Radio Browser"}
-        c = tria(exactes.get(normalitza(nom).replace(" ", "")) or [], ca) or tria(per_nom.get(clau_nom(nom)) or [], ca)
-        if c:
+        nous, fusionats = {}, 0
+        for e in dades:
+            u = str(e.get("url_resolved") or e.get("url") or "").strip()
+            nom = " ".join(str(e.get("name") or "").split()).strip(" -·")
+            if str(e.get("lastcheckok")) != "1" or not u.startswith("http") or u in urls or not nom:
+                continue
+            urls.add(u)
+            ca = comunitat(e) if pais == "ES" else None
+            op = {"f": format_rb(e), "u": u, "fs": "Radio Browser"}
+            c = (tria(exactes.get((pais, normalitza(nom).replace(" ", ""))) or [], ca)
+                 or tria(per_nom.get((pais, clau_nom(nom))) or [], ca))
+            if c:
+                c["o"].append(op)
+                fusionats += 1
+                continue
+            clau = (clau_nom(nom) or normalitza(nom), ca)
+            c = nous.get(clau)
+            if c is None:
+                if pais == "ES":
+                    amb = ca or ("Musicales" if re.search(r"\b(music|musica|pop|rock|dance|jazz|classical|clasica|flamenco|hits|80s|90s)\b",
+                                                            normalitza(e.get("tags"))) else "Altres emissores")
+                    c = {"n": nom, "a": amb, "p": "Spain", "o": []}
+                else:
+                    c = {"n": nom, "a": "Internacional", "p": "International", "cc": pais, "o": []}
+                fav = str(e.get("favicon") or "")
+                if fav.startswith("https://"):
+                    c["l"] = fav
+                if str(e.get("homepage") or "").startswith("http"):
+                    c["w"] = e["homepage"]
+                nous[clau] = c
             c["o"].append(op)
-            fusionats += 1
-            continue
-        clau = (clau_nom(nom) or normalitza(nom), ca)
-        c = nous.get(clau)
-        if c is None:
-            amb = ca or ("Musicales" if re.search(r"\b(music|musica|pop|rock|dance|jazz|classical|clasica|flamenco|hits|80s|90s)\b",
-                                                    normalitza(e.get("tags"))) else "Altres emissores")
-            c = {"n": nom, "a": amb, "p": "Spain", "o": []}
-            fav = str(e.get("favicon") or "")
-            if fav.startswith("https://"):
-                c["l"] = fav
-            if str(e.get("homepage") or "").startswith("http"):
-                c["w"] = e["homepage"]
-            nous[clau] = c
-            afegides += 1
-        c["o"].append(op)
-    radio.extend(nous.values())
-    print(f"📻 Radio Browser: {len(dades)} emissores d'Espanya; {fusionats} senyals afegits a emissores que ja hi eren; "
-          f"{afegides} emissores noves ({sum(1 for c in nous.values() if c['a'] == 'Altres emissores')} sense comunitat)")
+        radio.extend(nous.values())
+        extra = f", {sum(1 for c in nous.values() if c['a'] == 'Altres emissores')} sense comunitat" if pais == "ES" else ""
+        resum.append(f"{pais} {len(dades)} ({fusionats} senyals a emissores que ja hi eren, {len(nous)} noves{extra})")
+    print("📻 Radio Browser: " + "; ".join(resum))
 
 
 # ---------- Senyals caiguts · 22.11.2026 ----------

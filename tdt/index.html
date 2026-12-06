@@ -94,7 +94,26 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
 /* Llista de canals */
 .filtres{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .filtres input[type=search]{flex:1;min-width:160px}
-.graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+/* 06.12.2026: el nom sencer (fins a dues ratlles), la font dels senyals, fila de preferits i últims vistos,
+   filtres de la cerca i resultats dins la programació; al mòbil, una sola columna */
+.canal span.nom .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;line-height:1.2}
+.canal small.fonts{color:var(--suau);font-size:.68rem;letter-spacing:.01em;white-space:normal}
+.xips-cerca{margin-top:8px}
+.rapids{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:thin}
+.rapids .titol{flex-shrink:0;align-self:center;font-size:.8rem;color:var(--suau);font-weight:600}
+.rapids button{display:flex;align-items:center;gap:6px;flex-shrink:0;max-width:190px;border:1px solid var(--linia);border-radius:999px;padding:4px 10px 4px 4px;background:var(--targeta);color:var(--text);font-size:.85rem;cursor:pointer}
+.rapids button img,.rapids button .inicials{width:26px;height:26px;border-radius:50%;object-fit:contain;background:var(--fons);flex-shrink:0;font-size:.6rem}
+.rapids button span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog-cerca{margin-top:16px}
+.prog-cerca h3{font-size:.95rem;color:var(--accent);margin:0 0 6px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.prog-cerca button{display:flex;gap:10px;width:100%;text-align:left;align-items:flex-start;border:0;border-bottom:1px solid var(--linia);background:none;color:var(--text);padding:7px 4px;cursor:pointer;font-size:.92rem}
+.prog-cerca button:hover{background:var(--fons)}
+.prog-cerca .h{flex-shrink:0;width:5.6em;color:var(--suau);font-variant-numeric:tabular-nums}
+.prog-cerca .t{flex:1;min-width:0}
+.prog-cerca .t small{display:block;color:var(--suau);font-size:.8rem}
+.prog-cerca .ara{color:var(--accent);font-weight:600}
+@media (max-width:600px){.graella{grid-template-columns:1fr;gap:8px}.canal{padding:7px}.canal span.nom{font-size:.95rem}}
 .graella .grup{grid-column:1/-1;font-weight:700;font-size:.95rem;color:var(--accent);border-bottom:1px solid currentColor;padding:8px 0 3px;margin-top:4px}
 .canal{display:flex;align-items:center;gap:8px;border:1px solid var(--linia);border-radius:10px;padding:8px;background:var(--targeta);color:var(--text);font-weight:500;text-align:left;cursor:pointer;min-width:0}
 .canal:hover{border-color:var(--accent)}
@@ -365,9 +384,18 @@ button.power-gran:hover{background:#333}
         </div>
         <select id="ambit"></select>
         <select id="categoria" hidden></select>
-        <input type="search" id="cerca" placeholder="Cerca per nom o número a totes les cadenes i emissores">
+        <input type="search" id="cerca" placeholder="Cerca per nom, número o programa a totes les cadenes i emissores">
       </div>
+      <div class="xips xips-cerca" id="filtresCerca" hidden>
+        <button type="button" data-f="" class="actiu">Tot</button>
+        <button type="button" data-f="tv">📺 Tele</button>
+        <button type="button" data-f="radio">📻 Ràdio</button>
+        <button type="button" data-f="es">Espanya</button>
+        <button type="button" data-f="epg">Amb programació</button>
+      </div>
+      <div class="rapids" id="rapids" hidden></div>
       <div class="graella" id="graella"></div>
+      <div class="prog-cerca" id="progCerca" hidden></div>
       <button type="button" class="suau" id="mesCanals" hidden style="margin-top:10px">Mostra'n més</button>
       <p class="font" id="peuLlista"></p>
     </section>
@@ -678,6 +706,124 @@ function logo(c) {
 }
 const reproduible = (o, t = TIPUS) => ["m3u8", "mp3", "aac", "youtube"].includes(o.f) || (o.f === "stream" && t === "radio");
 
+// ---------- Cerca i presentació · 06.12.2026 ----------
+// Cerca: sense accents, espais ni signes («la sexta» → laSexta, «esport 3» → Esport3), amb noms alternatius i
+// tolerant a una o dues lletres errades; els resultats van per rellevància (exacte, comença, paraula, conté,
+// semblant) i, a igualtat, primer Catalunya, després Espanya, els països veïns i la resta. Les caigudes no hi surten.
+// També busca dins la programació (el que s'emet ara i fins demà) i té filtres ràpids.
+const netC = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const compacte = t => netC(t).replace(/[^a-z0-9]/g, "");
+const ALIES_CERCA = { tresc: "sx3", super3: "sx3", club3: "sx3", la1: "la1", tve1: "la1", tve2: "la2", sexta: "lasexta", antena3: "antena3",
+  catradio: "catalunyaradio", catalunyaradio: "catalunyaradio", c33: "33", esports3: "esport3", sport3: "esport3", tv3cat: "tv3",
+  rac1: "rac1", flaix: "flaixfm", rne: "radionacional", rne1: "radionacional", ser: "cadenaser", cope: "cadenacope" };
+function distancia(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let ant = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const act = [i]; let minim = i;
+    for (let j = 1; j <= b.length; j++) { act[j] = Math.min(ant[j] + 1, act[j - 1] + 1, ant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); minim = Math.min(minim, act[j]); }
+    if (minim > max) return max + 1;
+    ant = act;
+  }
+  return ant[b.length];
+}
+const PAISOS_VEINS = new Set(["AD", "PT", "FR", "IT"]);
+const procedencia = c => clauAmbit(c) === "Cataluña" ? 0 : esDEspanya(c) ? 1 : PAISOS_VEINS.has(clauAmbit(c).slice(3)) ? 2 : 3;
+let FCERCA = "";
+function cercaCanals(q) {
+  const totes = [...(LLISTES.tv || {}).canals || [], ...(LLISTES.radio || {}).canals || []]
+    .filter(c => !c._amaga && !c.mort && (FCERCA === "tv" || FCERCA === "radio" ? c._t === FCERCA : true)
+      && (FCERCA !== "es" || esDEspanya(c)) && (FCERCA !== "epg" || emissions(c, c._t).length));
+  // si s'escriu un número, el canal amb aquest número (i els que hi comencen), de la tele i la ràdio
+  if (/^\d+$/.test(q)) return totes.filter(c => c.nu && String(c.nu).startsWith(q)).sort((a, b) => (a.nu !== +q) - (b.nu !== +q) || (a._t !== TIPUS) - (b._t !== TIPUS) || a.nu - b.nu);
+  const cq = compacte(q), alt = ALIES_CERCA[cq], paraules = netC(q).split(/[^a-z0-9]+/).filter(Boolean);
+  if (!cq) return [];
+  const punts = new Map();
+  for (const c of totes) {
+    const cn = c._cn || (c._cn = compacte(c.n)), nn = netC(c.n);
+    let p = null;
+    if (cn === cq || (alt && cn === alt)) p = 0;
+    else if (cn.startsWith(cq) || (alt && cn.startsWith(alt))) p = 1;
+    else if (paraules.length && paraules.every(w => new RegExp("(^|[^a-z0-9])" + w).test(nn))) p = 2;
+    else if (cn.includes(cq) || (alt && cn.includes(alt))) p = 3;
+    else if (cq.length >= 4 && distancia(cn.slice(0, cq.length + 2), cq, cq.length >= 7 ? 2 : 1) <= (cq.length >= 7 ? 2 : 1)) p = 4;
+    if (p !== null) punts.set(c, p);
+  }
+  return [...punts.keys()].sort((a, b) => punts.get(a) - punts.get(b) || procedencia(a) - procedencia(b)
+    || (a._t !== TIPUS) - (b._t !== TIPUS) || (a.nu || 1e9) - (b.nu || 1e9));
+}
+// Emissions de la programació (de l'hora actual fins demà) que porten el text al títol.
+function cercaProgramacio(q) {
+  const nq = netC(q).trim();
+  if (nq.length < 3 || /^\d+$/.test(nq)) return [];
+  const ara = Date.now() / 1000, fins = ara + 36 * 3600, res = [];
+  for (const t of ["tv", "radio"]) {
+    if (FCERCA && FCERCA !== t && (FCERCA === "tv" || FCERCA === "radio")) continue;
+    for (const c of (LLISTES[t] || {}).canals || []) {
+      if (c._amaga || c.mort || (FCERCA === "es" && !esDEspanya(c))) continue;
+      const l = emissions(c, t);
+      for (let i = 0; i < l.length; i++) {
+        if (l[i][0] > fins) break;
+        if (fiDe(l, i) <= ara) continue;
+        if (netC(l[i][2]).includes(nq)) res.push({ c, e: l[i], fi: fiDe(l, i), ara: l[i][0] <= ara });
+      }
+    }
+  }
+  return res.sort((a, b) => b.ara - a.ara || a.e[0] - b.e[0] || procedencia(a.c) - procedencia(b.c)).slice(0, 60);
+}
+function pintaProgCerca(q) {
+  const box = $("progCerca"); box.innerHTML = "";
+  const res = q ? cercaProgramacio(q) : [];
+  box.hidden = !res.length;
+  if (!res.length) return;
+  const h = document.createElement("h3"); h.textContent = `📅 A la programació · ${res.length === 60 ? "60 o més" : res.length}`; box.append(h);
+  const avui = new Date().toDateString();
+  for (const r of res) {
+    const b = document.createElement("button"); b.type = "button";
+    const d = new Date(r.e[0] * 1000), hora = `${z(d.getHours())}.${z(d.getMinutes())}`;
+    const hs = document.createElement("span"); hs.className = "h";
+    if (r.ara) { hs.classList.add("ara"); hs.textContent = "Ara"; }
+    else hs.textContent = d.toDateString() === avui ? hora : `${z(d.getDate())}.${z(d.getMonth() + 1)} ${hora}`;
+    const t = document.createElement("span"); t.className = "t"; t.textContent = r.e[2];
+    const sm = document.createElement("small"); sm.textContent = `${r.c._t === "radio" ? "📻" : "📺"} ${numCanal(r.c) ? numCanal(r.c) + " · " : ""}${r.c.n}`; t.append(sm);
+    b.append(hs, t); b.onclick = () => obre(r.c); box.append(b);
+  }
+}
+// D'on surten els senyals de cada canal, en curt, i quants n'hi ha per triar.
+const CURT_FONT = { "TDTChannels": "TDT", "iptv-org": "iptv-org", "Pluto TV": "Pluto", "Plex": "Plex", "Samsung TV Plus": "Samsung", "EMix": "EMix", "Radio Browser": "Radio Browser" };
+function fontsCanal(c, ops) {
+  if (c.ple || c.vt) return "";
+  const f = [...new Set(ops.map(o => o.f === "youtube" ? "YouTube" : CURT_FONT[o.fs || (o.fi || c.p === "Món" ? "iptv-org" : "TDTChannels")] || o.fs))];
+  return f.join(" · ") + (ops.length > 1 ? ` · 🔀 ${ops.length} senyals` : "");
+}
+// Fila de preferits i últims vistos (a dalt de la llista, quan no es cerca).
+const RECENTS = "tdtRecents";
+const recents = () => { try { return JSON.parse(llegeix(RECENTS) || "[]"); } catch (e) { return []; } };
+function afegeixRecent(c) {
+  const k = clauCanal(c._t || TIPUS, c), l = recents().filter(x => x !== k);
+  l.unshift(k); escriu(RECENTS, JSON.stringify(l.slice(0, 12)));
+}
+function pintaRapids(q) {
+  const box = $("rapids"); box.innerHTML = "";
+  const totes = new Map();
+  for (const t of ["tv", "radio"]) for (const c of (LLISTES[t] || {}).canals || []) totes.set(clauCanal(t, c), c);
+  const pref = [...preferits()].map(k => totes.get(k)).filter(Boolean);
+  const vistos = recents().map(k => totes.get(k)).filter(c => c && !pref.includes(c));
+  box.hidden = !!q || !(pref.length || vistos.length);
+  if (box.hidden) return;
+  const fila = (titol, l) => {
+    if (!l.length) return;
+    const s = document.createElement("span"); s.className = "titol"; s.textContent = titol; box.append(s);
+    for (const c of l) {
+      const b = document.createElement("button"); b.type = "button"; b.title = `${numCanal(c) ? numCanal(c) + " · " : ""}${c.n}`;
+      const n = document.createElement("span"); n.className = "n"; n.textContent = c.n;
+      b.append(logo(c), n); b.onclick = () => obre(c); box.append(b);
+    }
+  };
+  fila("⭐ Preferits", pref);
+  fila("🕘 Últims vistos", vistos);
+}
+
 function pinta() {
   const ll = LLISTES[TIPUS], g = $("graella"); g.innerHTML = "";
   $("mesCanals").hidden = true;
@@ -685,15 +831,13 @@ function pinta() {
   if (ll.error) { $("peuLlista").textContent = "❌ No s'ha pogut llegir la llista. Encara no s'ha baixat? Llança el workflow «TDT i ràdio»."; return; }
   const amb = $("ambit").value, q = $("cerca").value.trim().toLowerCase(), pref = preferits(), cat = TIPUS === "tv" ? $("categoria").value : "";
   let llista;
-  if (q) {
-    // 22.11.2026: la cerca és global: tele (Espanya i món) i ràdio, sense tenir en compte els filtres.
-    const totes = [...(LLISTES[TIPUS].canals || []), ...((LLISTES[TIPUS === "tv" ? "radio" : "tv"] || {}).canals || [])];
-    const net = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const nq = net(q);
-    // 05.12.2026: si s'escriu un número, el canal amb aquest número (i els que hi comencen), de la tele i la ràdio.
-    if (/^\d+$/.test(q)) llista = totes.filter(c => !c._amaga && c.nu && String(c.nu).startsWith(q)).sort((a, b) => (a.nu !== +q) - (b.nu !== +q) || a.nu - b.nu);
-    else llista = totes.filter(c => !c._amaga && net(c.n).includes(nq));
-  } else llista = ll.canals.filter(c => {
+  $("filtresCerca").hidden = !q;
+  pintaRapids(q);
+  pintaProgCerca(q);
+  // 22.11.2026: la cerca és global: tele (Espanya i món) i ràdio, sense tenir en compte els filtres
+  // (06.12.2026: per rellevància i amb els filtres ràpids de la cerca).
+  if (q) llista = cercaCanals(q);
+  else llista = ll.canals.filter(c => {
     if (amb === "*amagades") return !!c._amaga;
     if (c._amaga) return false;
     if (amb === "*caigudes") return !!c.mort;
@@ -725,12 +869,14 @@ function pinta() {
     else if (c.vt) { b.classList.add("vt"); etiqueta = `📼 L'aguait TV${c.d ? " · " + c.d : ""}`; }
     else if (ops.every(o => o.f === "youtube")) etiqueta = "YouTube · no es grava";
     if (actual && actual.c === c) b.classList.add("actiu");
-    const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = (pref.has(clauCanal(TIPUS, c)) ? "⭐ " : "") + c.n;
+    const nom = document.createElement("span"); nom.className = "nom";
+    { const n = document.createElement("span"); n.className = "n"; n.textContent = (pref.has(clauCanal(TIPUS, c)) ? "⭐ " : "") + c.n; nom.append(n); }
     if (q) { const sm = document.createElement("small"); sm.textContent = (c._t === "radio" ? "📻 Ràdio · " : "📺 Tele · ") + (esDEspanya(c) ? "Espanya · " + (clauAmbit(c) === "cc:ES" ? "altres" : nomAmbit(clauAmbit(c))) : nomPais(clauAmbit(c).slice(3))); nom.append(sm); }
     if (c.mort) { b.classList.add("web"); etiqueta = "💤 Caiguda a la revisió d'avui"; }
     { const ex = [c.o.some(o => o.st) ? "💬 subtítols" : "", c.o.some(o => o.au) ? "🗣 àudio dual" : ""].filter(Boolean).join(" · ");
       if (ex) { const sm = document.createElement("small"); sm.textContent = ex; nom.append(sm); } }
     if (etiqueta) { const sm = document.createElement("small"); sm.textContent = etiqueta; nom.append(sm); }
+    { const f = ops.length ? fontsCanal(c, ops) : ""; if (f) { const sm = document.createElement("small"); sm.className = "fonts"; sm.textContent = f; nom.append(sm); } }
     const ara = araFa(c, c._t);
     if (ara) { const sm = document.createElement("small"); sm.className = "ara"; sm.textContent = "▶ " + ara.e[2]; nom.append(sm); b.title = `${c.n} · ara: ${ara.e[2]}`; }
     const nCanal = numCanal(c);
@@ -740,14 +886,24 @@ function pinta() {
     g.append(b);
   }
   if (llista.length > LIMIT) { $("mesCanals").hidden = false; $("mesCanals").textContent = `Mostra'n més (se'n veuen ${LIMIT} de ${llista.length})`; }
+  if (q && !llista.length) $("peuLlista").textContent = "";
   const quan = ll.actualitzat ? ll.actualitzat.split(" ") : null, mon = MON_ACTUALITZAT ? MON_ACTUALITZAT.split(" ") : null;
-  let peu = q ? `${llista.length} resultats a tot arreu (tele i ràdio)` : `${llista.length} ${TIPUS === "tv" ? "cadenes" : "emissores"}`;
+  let peu = q ? `${llista.length} ${llista.length === 1 ? "resultat" : "resultats"}${FCERCA ? "" : " a tot arreu (tele i ràdio)"}` : `${llista.length} ${TIPUS === "tv" ? "cadenes" : "emissores"}`;
   if (quan) peu += ` · TDTChannels actualitzada ${elDia(quan[0])} a les ${quan[1] || ""} h`;
   if (TIPUS === "tv" || q) peu += mon ? ` · iptv-org (món) ${elDia(mon[0])} a les ${mon[1] || ""} h` : MON_ESTAT === "carregant" ? " · carregant les cadenes del món…" : " · ❌ no s'han pogut llegir les cadenes del món";
   if (cat === "laguait" && AGUAIT_ACTUALITZAT) peu += ` · L'aguait TV ${elDia(AGUAIT_ACTUALITZAT.split(" ")[0])}`;
   $("peuLlista").textContent = peu;
 }
 $("mesCanals").onclick = () => { LIMIT += PAS; pinta(); };
+// 06.12.2026: en arribar al final de la llista se'n carreguen més sols (el botó queda per si de cas)
+if ("IntersectionObserver" in window) new IntersectionObserver(es => {
+  if (es.some(e => e.isIntersecting) && !$("mesCanals").hidden) { const y = window.scrollY; LIMIT += PAS; pinta(); window.scrollTo(0, y); }
+}, { rootMargin: "400px" }).observe($("mesCanals"));
+$("filtresCerca").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  FCERCA = b.dataset.f; [...$("filtresCerca").children].forEach(x => x.classList.toggle("actiu", x === b));
+  LIMIT = PAS; pinta();
+};
 
 $("pestanyes").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -945,6 +1101,7 @@ function obre(c) {
     .sort((a, b) => (a.f === "youtube") - (b.f === "youtube") || esHD(b) - esHD(a) || !!a.fi - !!b.fi || (ORDRE_GEO[a.g] ?? 2) - (ORDRE_GEO[b.g] ?? 2) || a.i - b.i);
   pipCanvi(c._t || TIPUS);
   actual = { c, tipus: c._t || TIPUS, ops, op: null, provats: new Set() };
+  afegeixRecent(c);
   $("reproductor").hidden = false;
   const t = $("titolCanal"); t.innerHTML = ""; const b = document.createElement("b"); b.textContent = c.n; t.append(logo(c), b);
   $("webCanal").href = c.w || "#"; $("webCanal").hidden = !c.w;

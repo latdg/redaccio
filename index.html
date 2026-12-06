@@ -1165,6 +1165,11 @@ const BUTLLETINS = [
 ];
 const MUNS_BUT = ["17022", "17902", "17057", "17901", "17205"];
 const ORDRE_BUT = [...MUNS_BUT.flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres", "diputacio", "generalitat"];
+// 07.12.2026: als butlletins on publica qui sigui (TEU, BOCG, Diari de Sessions, Senat), com al DOUE: tots els
+// municipis amb «Ajuntament de…», excepte la Bisbal, que té dues fitxes (Ajuntament, amb els grius, i ciutat).
+const ORDRE_AJ = ["aj-17022", "17022", "aj-17902", "aj-17057", "aj-17901", "aj-17205", "ccbe", "gavarres", "diputacio", "generalitat"];
+const SEMPRE_AJ = ORDRE_AJ.filter(k => k !== "diputacio" && k !== "generalitat");
+const ajSiCal = c => c === "17022" ? c : "aj-" + c;
 const nomFitxaBut = k => k.startsWith("aj-") ? nomAdmin(NOMS_MUN[k.slice(3)]) :
   k === "diputacio" ? "Diputació de Girona" : k === "generalitat" ? "Generalitat de Catalunya" : nomFitxaEns(k);
 // Fitxes on va un element.
@@ -1173,21 +1178,22 @@ function fitxesBut(x, perMunicipi) {
   const org = codiPerText((x.titol || "") + " " + (x.ens || ""));
   if (perMunicipi) return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
   const t = x.tipusEns;
-  if (t === "ajuntament") { const c = codiPerNom(x.ens); return MUNS_BUT.includes(c) ? ["aj-" + c] : muns; }
+  const mAj = muns.map(ajSiCal);
+  if (t === "ajuntament") { const c = codiPerNom(x.ens); return MUNS_BUT.includes(c) ? ["aj-" + c] : mAj; }
   if (t === "ccbe" || t === "gavarres") return [t];
   // 07.12.2026: el que publica la Diputació o la Generalitat i esmenta un municipi va a la fitxa del municipi.
-  if (t === "diputacio" || t === "generalitat") return muns.length ? muns : [t];
-  return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
+  if (t === "diputacio" || t === "generalitat") return mAj.length ? mAj : [t];
+  return mAj.length ? mAj : (org === "ccbe" || org === "gavarres" ? [org] : []);
 }
 // 06.12.2026: arreu igual: si no hi ha res, la fitxa només porta l'escut (o el logotip) i el nom. Hi surten
 // sempre els cinc municipis, el Consell Comarcal i el Consorci de les Gavarres.
-const fitxaBuidaBut = k => fitxaBuida(k, nomFitxaBut(k));
+const fitxaBuidaBut = k => fitxaBuida(k.replace(/^aj-/, ""), nomFitxaBut(k));
 async function carregaButlleti(cfg, dia, darrer) {
   const el = document.getElementById(cfg.id);
   if (!el) return;
   let d;
   try { d = await obtenir(`dades/${cfg.id}.json`); }
-  catch (e) { senseDades([cfg.id], cfg.senseFitxer || "Encara no hi ha cap revisió desada."); fitxesBuidesA(cfg.id); return; }
+  catch (e) { senseDades([cfg.id], cfg.senseFitxer || "Encara no hi ha cap revisió desada."); fitxesBuidesA(cfg.id, nomFitxaBut, cfg.perMunicipi ? SEMPRE_FITXA : SEMPRE_AJ); return; }
   const items = (d.items || []).filter(x => darrer || !x.trobat || x.trobat <= dia);
   const setmana = new Date(Date.parse(dia) - 7 * 864e5).toISOString().slice(0, 10);
   const esNou = x => x.data === dia || (x.trobat === dia && (x.data || "") >= setmana);
@@ -1196,10 +1202,10 @@ async function carregaButlleti(cfg, dia, darrer) {
     `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titol)}</a>` +
     (!cfg.perMunicipi && x.ens ? `<br>Publica: ${esc(x.ens)}` : "") + `</div>`;
   let totalNous = 0, algun = false;
-  const html = ORDRE_BUT.map(k => {
+  const html = (cfg.perMunicipi ? ORDRE_BUT : ORDRE_AJ).map(k => {
     const seus = items.filter(x => fitxesBut(x, cfg.perMunicipi).includes(k));
     // 04.12.2026: els cinc municipis hi surten sempre, encara que no hi hagi res.
-    if (!seus.length) return SEMPRE_FITXA.includes(k) ? fitxaBuidaBut(k) : "";
+    if (!seus.length) return (cfg.perMunicipi ? SEMPRE_FITXA : SEMPRE_AJ).includes(k) ? fitxaBuidaBut(k) : "";
     algun = true;
     const nous = seus.filter(esNou), vells = seus.filter(x => !esNou(x));
     totalNous += nous.length;

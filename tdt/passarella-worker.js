@@ -25,6 +25,7 @@
 //   classificació feta a mà d'una cadena o emissora: llança el workflow «Correccions» (corregeix.yml) de
 //   latdg/redaccio, que l'escriu a tdt/correccions.json. Cal que el testimoni GITHUB_TOKEN tingui també
 //   el repositori latdg/redaccio amb permís «Actions: read and write».
+// 06.12.2026: GET /?llista=1&u=<adreça> torna una llista de canals (M3U o JSON) tal com és, per a les «Llistes pròpies».
 
 const ORIGENS = ["https://latdg.github.io"];
 const REPO = "https://api.github.com/repos/latdg/vigilant-plens/actions";
@@ -67,6 +68,15 @@ export default {
 
     const tipus = (r.headers.get("Content-Type") || "").split(";")[0].trim();
     const final = new URL(r.url || u);
+    // 06.12.2026: ?llista=1 → la sala demana una llista de canals (M3U o JSON) per carregar-la sencera: es torna
+    // tal com és (sense reescriure-la), si és text o JSON i no passa de 20 MB.
+    if (aqui.searchParams.get("llista") === "1") {
+      if (r.ok && tipus && !/^(text\/|application\/(json|vnd\.apple\.mpegurl|x-mpegurl|octet-stream|binary)|audio\/(x-)?mpegurl|binary\/octet-stream)/i.test(tipus))
+        return new Response("Tipus no permès.", { status: 415, headers: cors });
+      const mida = +(r.headers.get("Content-Length") || 0);
+      if (mida > 20 * 1024 * 1024) return new Response("La llista és massa gran.", { status: 413, headers: cors });
+      return new Response(r.body, { status: r.status, headers: { ...cors, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    }
     const esLlista = /mpegurl/i.test(tipus) || /\.m3u8$/i.test(final.pathname);
     if (r.ok && !esLlista && tipus && !TIPUS_PERMESOS.test(tipus) && !/^text\/plain/i.test(tipus))
       return new Response("Tipus no permès.", { status: 415, headers: cors });

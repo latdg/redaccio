@@ -194,6 +194,16 @@ button.power-gran:hover{background:#333}
 .xips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
 .xips button{background:var(--targeta);color:var(--text);border-color:var(--linia);border-radius:999px;font-weight:500;font-size:.88rem;padding:4px 12px}
 .xips button.actiu{background:var(--accent);border-color:var(--accent);color:#fff}
+/* 06.12.2026: llistes pròpies (adreça d'una llista M3U o JSON) */
+.ll-panell{border:1px solid var(--linia);border-radius:10px;background:var(--targeta);padding:10px;margin-top:8px;display:grid;gap:8px}
+.ll-form{display:flex;gap:6px;flex-wrap:wrap}
+.ll-form input[type=url]{flex:3 1 240px;min-width:0}
+.ll-form input[type=text]{flex:1 1 140px;min-width:0}
+.ll-llista{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ll-llista li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.9rem;border-top:1px solid var(--linia);padding-top:4px}
+.ll-llista li .nom{font-weight:600;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.ll-llista li small{color:var(--suau);overflow-wrap:anywhere;flex-basis:100%}
+.ll-llista li button{padding:2px 9px;font-size:.85rem}
 .historial{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .historial li{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--linia);padding:6px 0;font-size:.92rem}
 .feines li{flex-wrap:wrap}
@@ -385,6 +395,16 @@ button.power-gran:hover{background:#333}
           <button type="button" data-a="Samsung TV Plus">Samsung TV Plus</button>
           <button type="button" data-a="*mon">Internacionals</button>
           <button type="button" data-a="*tots">Totes</button>
+          <button type="button" id="llBoto" title="Carrega els canals d'una llista (M3U o JSON) des de la seva adreça">📋 Llistes</button>
+        </div>
+        <div class="ll-panell" id="llPanell" hidden>
+          <form class="ll-form" id="llForm">
+            <input type="url" id="llUrl" required placeholder="Adreça de la llista (.m3u, .m3u8, .txt o .json; també Dropbox)">
+            <input type="text" id="llNom" maxlength="40" placeholder="Nom (opcional)">
+            <button type="submit">Carrega</button>
+          </form>
+          <ul class="ll-llista" id="llLlista"></ul>
+          <p class="font" id="llNota" style="margin:0">Els canals de cada llista surten al desplegable, a «📋 Llistes pròpies», i també a la cerca. Les llistes es tornen a llegir cada cop que s'obre la sala, i es desen en aquest aparell.</p>
         </div>
         <select id="ambit"></select>
         <select id="categoria" hidden></select>
@@ -538,6 +558,7 @@ async function carregaLlistes() {
     if (ple) obre(ple);
   }
   carregaMon();
+  carregaPropies();
 }
 
 // 24.11.2026: el ple de l'Ajuntament de la Bisbal, com una cadena més de Catalunya (directe del
@@ -576,6 +597,193 @@ async function afegeixVideoteca() {
   } catch (e) {}
 }
 
+// ---------- Llistes pròpies · 06.12.2026 ----------
+// Enganxant l'adreça d'una llista (M3U/M3U8, o JSON: la de l'EMix, la de la mateixa sala o una llista de
+// {name, url, logo, group}), se'n carreguen els canals a l'àmbit «📋 <nom>». Les adreces es desen en aquest
+// aparell i les llistes es tornen a baixar cada cop que s'obre la sala. Si el servidor de la llista no deixa
+// llegir-la des d'aquí, es demana per la passarel·la latdg-senyal. També: tdt/?llista=<adreça>&nom=<nom>.
+const LL_CLAU = "tdtLlistesPropies";
+const llPropies = () => { try { const v = JSON.parse(llegeix(LL_CLAU) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const desaPropies = l => escriu(LL_CLAU, l.length ? JSON.stringify(l) : "");
+const LL_ESTAT = {};   // adreça → {n: canals, error}
+function adrecaDirecta(u) {
+  // Dropbox: l'enllaç per compartir (dl=0) ensenya una pàgina; el fitxer és a dl.dropboxusercontent.com.
+  try {
+    const x = new URL(u.trim());
+    if (/(^|\.)dropbox\.com$/i.test(x.hostname) && !/dropboxusercontent/i.test(x.hostname)) {
+      x.hostname = "dl.dropboxusercontent.com"; x.searchParams.delete("dl"); x.searchParams.delete("raw");
+    }
+    return x.href;
+  } catch (e) { return u.trim(); }
+}
+async function baixaLlistaPropia(u) {
+  const dir = adrecaDirecta(u);
+  let text = null;
+  try {
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
+    const r = await fetch(dir, { cache: "no-store", signal: ctrl.signal }); clearTimeout(t);
+    if (r.ok) text = await r.text();
+  } catch (e) {}
+  if (text == null) {
+    const r = await fetch(`${PASSARELLA}/?llista=1&u=${encodeURIComponent(dir)}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status === 415 ? "el servidor no la dona com a text" : r.status === 403 ? "la passarel·la només atén La TdG" : `error ${r.status}`);
+    text = await r.text();
+    // La passarel·la reescriu les adreces de les llistes .m3u8 perquè passin per ella: es desfà.
+    const pre = `${PASSARELLA}/?u=`;
+    if (text.includes(pre)) text = text.split("\n").map(l => {
+      const i = l.indexOf(pre); if (i < 0) return l;
+      try { const x = new URL(l.slice(i).trim()); return l.slice(0, i) + (x.searchParams.get("u") || ""); } catch (e) { return l; }
+    }).join("\n");
+  }
+  return text.replace(/^﻿/, "");
+}
+function formatPropi(u) {
+  if (/(youtube\.com|youtu\.be)\//i.test(u)) return "youtube";
+  const cami = u.split("#")[0].split("?")[0];
+  if (/\.mp3$/i.test(cami)) return "mp3";
+  if (/\.(aac|aacp)$/i.test(cami)) return "aac";
+  if (/\.(mp4|mkv|avi|mpd)$/i.test(cami)) return null;   // la sala no els reprodueix com a directe
+  return "m3u8";
+}
+// Torna [{n, u, l, g, ref}] a partir del text de la llista.
+function interpretaLlista(text) {
+  const sortida = [];
+  const t = text.trim();
+  if (/^[\[{]/.test(t)) {
+    let d = null;
+    try { d = JSON.parse(t); } catch (e) {}
+    if (d) {
+      // Format de la mateixa sala ({canals: [{n, l, o: [{f, u}]}]})
+      if (Array.isArray(d.canals)) {
+        for (const c of d.canals) for (const o of c.o || []) if (o && o.u) sortida.push({ n: c.n, u: o.u, l: c.l, g: c.k || "", ref: c.ref });
+        return sortida;
+      }
+      const URLK = ["uri", "url", "u", "link", "stream", "src", "file"], NOMK = ["name", "n", "title", "nom", "nombre", "channel"];
+      const LOGOK = ["logo", "l", "icon", "image", "tvg-logo", "thumbnail"];
+      const DRM = o => ["key", "kid", "keys", "drm", "drm_scheme", "drm_license_uri", "license", "drmLicense"].some(k => o[k]);
+      const camp = (o, ks) => { for (const k of ks) if (typeof o[k] === "string" && o[k].trim()) return o[k].trim(); return ""; };
+      const recorre = (node, grup, prof) => {
+        if (prof > 6 || !node) return;
+        if (Array.isArray(node)) { for (const x of node) recorre(x, grup, prof + 1); return; }
+        if (typeof node !== "object") return;
+        const u = camp(node, URLK);
+        if (u && /^https?:\/\//i.test(u)) {
+          if (!DRM(node)) sortida.push({ n: camp(node, NOMK) || u, u, l: camp(node, LOGOK), g: camp(node, ["group", "group-title", "category", "categoria", "genre"]) || grup, ref: camp(node, ["referer", "referrer", "ref"]) });
+          return;
+        }
+        const nomGrup = camp(node, NOMK) || grup;
+        for (const v of Object.values(node)) if (v && typeof v === "object") recorre(v, nomGrup, prof + 1);
+      };
+      recorre(d, "", 0);
+      return sortida;
+    }
+  }
+  // M3U
+  let inf = null;
+  for (const brut of text.split(/\r?\n/)) {
+    const l = brut.trim(); if (!l) continue;
+    if (/^#EXTINF/i.test(l)) {
+      const coma = l.search(/,(?=[^"]*$)/);
+      const capcal = coma >= 0 ? l.slice(0, coma) : l, nom = coma >= 0 ? l.slice(coma + 1).trim() : "";
+      const at = {}; for (const m of capcal.matchAll(/([\w-]+)="([^"]*)"/g)) at[m[1].toLowerCase()] = m[2];
+      inf = { n: nom || at["tvg-name"] || "", l: at["tvg-logo"] || "", g: at["group-title"] || "", ref: "", drm: false };
+      continue;
+    }
+    if (/^#EXTVLCOPT:http-referr?er=/i.test(l)) { if (inf) inf.ref = l.split("=").slice(1).join("=").trim(); continue; }
+    if (/^#KODIPROP:inputstream\.adaptive\.license/i.test(l)) { if (inf) inf.drm = true; continue; }
+    if (/^#EXTGRP:/i.test(l)) { if (inf && !inf.g) inf.g = l.slice(8).trim(); continue; }
+    if (l.startsWith("#")) continue;
+    if (/^https?:\/\//i.test(l) && !(inf && inf.drm)) sortida.push({ ...(inf || { n: "", l: "", g: "", ref: "" }), u: l.split("|")[0], n: (inf && inf.n) || l });
+    inf = null;
+  }
+  return sortida;
+}
+function canalsDeLlista(nom, entrades) {
+  const amb = "📋 " + nom, perNom = new Map(), res = { tv: [], radio: [] };
+  for (const e of entrades) {
+    const f = formatPropi(e.u); if (!f) continue;
+    const t = f === "mp3" || f === "aac" ? "radio" : "tv";
+    const nomNet = String(e.n || "").replace(/\s+/g, " ").trim().slice(0, 120) || e.u;
+    const clau = t + "|" + nomNet.toLowerCase();
+    let c = perNom.get(clau);
+    if (!c) {
+      c = { n: nomNet, p: "Llista", ca: amb, _t: t, o: [], propia: nom };
+      if (e.l && /^https?:\/\//i.test(e.l)) c.l = e.l;
+      if (e.g && t === "tv") c.k = String(e.g).replace(/\s+/g, " ").trim().slice(0, 60);
+      if (e.ref) c.ref = e.ref;
+      perNom.set(clau, c); res[t].push(c);
+    }
+    if (!c.o.some(o => o.u === e.u)) c.o.push({ f: t === "radio" && f === "m3u8" ? "m3u8" : f, u: e.u, fs: nom });
+  }
+  return res;
+}
+function treuPropia(nom) {
+  for (const t of ["tv", "radio"]) if (LLISTES[t] && LLISTES[t].canals) LLISTES[t].canals = LLISTES[t].canals.filter(c => c.propia !== nom);
+}
+async function carregaPropia(ll) {
+  LL_ESTAT[ll.u] = { carregant: true }; pintaPropies();
+  try {
+    const entrades = interpretaLlista(await baixaLlistaPropia(ll.u));
+    const c = canalsDeLlista(ll.nom, entrades);
+    treuPropia(ll.nom);
+    for (const t of ["tv", "radio"]) if (LLISTES[t] && !LLISTES[t].error) { aplicaCorreccions(c[t]); LLISTES[t].canals.push(...c[t]); }
+    const n = c.tv.length + c.radio.length;
+    LL_ESTAT[ll.u] = n ? { tv: c.tv.length, radio: c.radio.length } : { error: "no s'hi ha trobat cap canal que es pugui veure aquí" };
+  } catch (e) {
+    LL_ESTAT[ll.u] = { error: e && e.message && !/fetch/i.test(e.message) ? e.message : "no s'ha pogut baixar" };
+  }
+  pintaPropies(); omplAmbits(); pinta();
+}
+function pintaPropies() {
+  const ul = $("llLlista"); ul.innerHTML = "";
+  for (const ll of llPropies()) {
+    const li = document.createElement("li"), e = LL_ESTAT[ll.u] || {};
+    const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = "📋 " + ll.nom;
+    const est = document.createElement("span");
+    est.textContent = e.carregant ? "⏳ carregant…" : e.error ? "❌ " + e.error : e.tv != null ? `${e.tv} de tele${e.radio ? ` · ${e.radio} de ràdio` : ""}` : "";
+    const veure = document.createElement("button"); veure.type = "button"; veure.className = "suau"; veure.textContent = "Mira-la";
+    veure.disabled = !e.tv && !e.radio;
+    veure.onclick = () => { const t = e.tv ? "tv" : "radio"; if (TIPUS !== t) document.querySelector(`#pestanyes button[data-t="${t}"]`).click(); $("cerca").value = ""; $("categoria").value = "*totes"; omplAmbits(); $("ambit").value = "📋 " + ll.nom; LIMIT = PAS; omplAmbits(); pinta(); };
+    const torna = document.createElement("button"); torna.type = "button"; torna.className = "suau"; torna.textContent = "↻"; torna.title = "Torna-la a llegir";
+    torna.onclick = () => carregaPropia(ll);
+    const treu = document.createElement("button"); treu.type = "button"; treu.className = "suau"; treu.textContent = "✕"; treu.title = "Treu la llista";
+    treu.onclick = () => { if (!confirm(`Vols treure la llista «${ll.nom}»?`)) return; desaPropies(llPropies().filter(x => x.u !== ll.u)); delete LL_ESTAT[ll.u]; treuPropia(ll.nom); pintaPropies(); omplAmbits(); pinta(); };
+    const adr = document.createElement("small"); adr.textContent = ll.u;
+    li.append(nom, est, veure, torna, treu, adr); ul.append(li);
+  }
+  $("llBoto").textContent = llPropies().length ? `📋 Llistes (${llPropies().length})` : "📋 Llistes";
+}
+function nomPerDefecte(u) {
+  try { const x = new URL(adrecaDirecta(u)); const f = decodeURIComponent(x.pathname.split("/").filter(Boolean).pop() || x.hostname); return f.replace(/\.(m3u8?|txt|json)$/i, "") || x.hostname; } catch (e) { return "Llista"; }
+}
+function afegeixPropia(u, nom) {
+  u = String(u || "").trim(); if (!/^https?:\/\//i.test(u)) return null;
+  const l = llPropies();
+  let ll = l.find(x => x.u === u);
+  if (!ll) {
+    let n = String(nom || "").replace(/\s+/g, " ").trim().slice(0, 40) || nomPerDefecte(u), base = n, i = 2;
+    while (l.some(x => x.nom === n)) n = `${base} ${i++}`;
+    ll = { u, nom: n }; l.push(ll); desaPropies(l);
+  }
+  return ll;
+}
+function carregaPropies() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("llista")) afegeixPropia(q.get("llista"), q.get("nom"));
+  pintaPropies();
+  for (const ll of llPropies()) carregaPropia(ll);
+}
+$("llBoto").onclick = () => { $("llPanell").hidden = !$("llPanell").hidden; $("llBoto").classList.toggle("actiu", !$("llPanell").hidden); if (!$("llPanell").hidden) $("llUrl").focus(); };
+$("llForm").onsubmit = async e => {
+  e.preventDefault();
+  const ll = afegeixPropia($("llUrl").value, $("llNom").value);
+  if (!ll) return;
+  $("llUrl").value = ""; $("llNom").value = "";
+  await carregaPropia(ll);
+  const est = LL_ESTAT[ll.u] || {};
+  if (est.tv || est.radio) { const b = [...$("llLlista").children].find(li => li.querySelector(".nom").textContent === "📋 " + ll.nom); if (b) b.querySelector("button").click(); }
+};
+
 // Valor de cada canal al desplegable: els d'Espanya, pel seu àmbit; els de fora, pel país.
 // Les cadenes espanyoles d'iptv-org amb comunitat («ca») van al mateix àmbit que les de TDTChannels.
 const ambitOriginal = c => espanyola(c) ? c.a : c.ca ? c.ca : "cc:" + (c.cc || "");
@@ -585,7 +793,9 @@ const clauAmbit = c => c._amb || ambitOriginal(c);
 const COMUNITATS = new Set(["Andalucía", "Aragón", "P. de Asturias", "Illes Balears", "Canarias", "Cantabria", "Castilla y León",
   "Castilla-La Mancha", "Cataluña", "Ceuta", "Extremadura", "Galicia", "La Rioja", "C. de Madrid", "Melilla", "R. de Murcia",
   "C. Foral de Navarra", "País Vasco", "C. Valenciana"]);
-const esDEspanya = c => { const a = clauAmbit(c); return a.startsWith("cc:") ? a === "cc:ES" : true; };
+// 06.12.2026: els canals de les llistes pròpies tenen l'àmbit «📋 <nom de la llista>», fora d'Espanya i dels països.
+const esPropia = a => String(a || "").startsWith("📋 ");
+const esDEspanya = c => { const a = clauAmbit(c); return a.startsWith("cc:") ? a === "cc:ES" : !esPropia(a); };
 // 05.12.2026: Pluto TV i Plex (plataformes gratuïtes amb anuncis) són dos orígens diferents, amb àmbit i botó
 // propis; no entren a «Espanya» ni a «Estatals» perquè no omplin la llista de TDT. Cada cadena hi és una sola
 // vegada: a «Pluto TV» o a «Plex» surten també les cadenes que són a una altra llista però en tenen senyal.
@@ -598,12 +808,12 @@ function dinsAmbit(c, amb) {
   const k = clauAmbit(c);
   if (amb === "*tots") return true;
   if (amb === "*ES") return esDEspanya(c) && !AMBITS_FAST.has(k);
-  if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k) && !AMBITS_FAST.has(k);
+  if (amb === "*estatals") return !k.startsWith("cc:") && !COMUNITATS.has(k) && !AMBITS_FAST.has(k) && !esPropia(k);
   if (amb === "*subs") return c.o.some(o => o.st);
   if (amb === "*dual") return c.o.some(o => o.au);
   if (amb === "*fast") return AMBITS_FAST.has(k) || (c.o || []).some(o => AMBITS_FAST.has(o.fs));
   if (AMBITS_FAST.has(amb)) return k === amb || (c.o || []).some(o => o.fs === amb);
-  if (amb === "*mon") return !esDEspanya(c);
+  if (amb === "*mon") return !esDEspanya(c) && !esPropia(k);
   if (amb === "*veins") return VEINS.has(k);
   return k === amb;
 }
@@ -612,7 +822,7 @@ function marcaXips() {
   for (const b of $("xips").children) b.classList.toggle("actiu", b.dataset.a === v);
 }
 $("xips").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("button"); if (!b || !b.dataset.a) return;
   $("cerca").value = ""; $("ambit").value = b.dataset.a; LIMIT = PAS; omplAmbits(); pinta();
 };
 function omplAmbits() {
@@ -648,14 +858,15 @@ function omplAmbits() {
   // 22.11.2026: Espanya primer; a dins, les temàtiques d'abast estatal (en l'ordre de TDTChannels),
   // les comunitats autònomes (Catalunya primer, la resta per ordre alfabètic) i les altres cadenes.
   const esp = [...new Set(ll.canals.map(clauAmbit).filter(a => !a.startsWith("cc:")))];
-  const tematics = esp.filter(a => !COMUNITATS.has(a) && !AMBITS_FAST.has(a));
+  const tematics = esp.filter(a => !COMUNITATS.has(a) && !AMBITS_FAST.has(a) && !esPropia(a));
+  const propies = esp.filter(esPropia).sort((a, b) => a.localeCompare(b, "ca"));
   // Pluto TV i Plex, per l'origen dels senyals (també les cadenes d'una altra llista que en tenen senyal).
   const compta = a => ll.canals.filter(c => !c._amaga && !c.mort && (catTriada ? categoriaDe(c) === catTriada : !c.vt) && dinsAmbit(c, a)).length;
   const fast = tv ? [...AMBITS_FAST].map(a => [a, compta(a)]).filter(x => x[1]) : [];
   const comunitats = esp.filter(a => COMUNITATS.has(a))
     .sort((a, b) => (b === AMBIT_PER_DEFECTE) - (a === AMBIT_PER_DEFECTE) || nomAmbit(a).localeCompare(nomAmbit(b), "ca"));
   const altresEsp = ll.canals.some(c => clauAmbit(c) === "cc:ES");
-  const totalEsp = esp.filter(a => !AMBITS_FAST.has(a)).reduce((n, a) => n + (ambits.get(a) || 0), 0) + (ambits.get("cc:ES") || 0);
+  const totalEsp = esp.filter(a => !AMBITS_FAST.has(a) && !esPropia(a)).reduce((n, a) => n + (ambits.get(a) || 0), 0) + (ambits.get("cc:ES") || 0);
   if (esp.length || altresEsp) {
     const gEsp = document.createDocumentFragment(); // 05.12.2026: sense el títol «Espanya» sol; n'hi ha prou amb «Espanya, totes»
     opcio("*ES", `Espanya, totes (${totalEsp})`, gEsp);
@@ -677,6 +888,11 @@ function omplAmbits() {
   if (paisos.length) opcio("*mon", "Internacionals, totes", gMon);
   for (const [cc, nom] of paisos) opcio("cc:" + cc, `${nom} (${ambits.get("cc:" + cc) || 0})`, gMon);
   if (paisos.length) sel.append(gMon);
+  if (propies.length) {
+    const gLl = document.createElement("optgroup"); gLl.label = "📋 Llistes pròpies";
+    for (const a of propies) opcio(a, `${a.slice(3)} (${ambits.get(a) || 0})`, gLl);
+    sel.append(gLl);
+  }
   // 05.12.2026: canals que porten subtítols o més d'un àudio (ho mira el workflow cada dia, des de fora d'Espanya)
   const nSubs = ll.canals.filter(c => !c._amaga && !c.mort && c.o.some(o => o.st)).length;
   const nDual = ll.canals.filter(c => !c._amaga && !c.mort && c.o.some(o => o.au)).length;
@@ -855,7 +1071,7 @@ function pinta() {
   // (Autonòmiques, Estatals, Espanya, Món…) cada comunitat o país té el seu títol.
   const ordena = !q && !["*pref", "*caigudes", "*amagades"].includes(amb);
   if (ordena) llista = llista.map((c, i) => ({ c, i })).sort((a, b) => (a.c.nu || 1e9) - (b.c.nu || 1e9) || a.i - b.i).map(x => x.c);
-  const ambGrup = c => { const k = clauAmbit(c); return esDEspanya(c) ? (k === "cc:ES" ? "Espanya" : nomAmbit(k)) : (nomPais(k.slice(3)) || "Internacional"); };
+  const ambGrup = c => { const k = clauAmbit(c); return esPropia(k) ? k : esDEspanya(c) ? (k === "cc:ES" ? "Espanya" : nomAmbit(k)) : (nomPais(k.slice(3)) || "Internacional"); };
   const titols = ordena && (amb === "*ES" || amb === "*tots" || amb === "*mon");
   const perGrup = new Map();
   if (titols) for (const c of llista) perGrup.set(ambGrup(c), (perGrup.get(ambGrup(c)) || 0) + 1);
@@ -875,7 +1091,7 @@ function pinta() {
     if (actual && actual.c === c) b.classList.add("actiu");
     const nom = document.createElement("span"); nom.className = "nom";
     { const n = document.createElement("span"); n.className = "n"; n.textContent = (pref.has(clauCanal(TIPUS, c)) ? "⭐ " : "") + c.n; nom.append(n); }
-    if (q) { const sm = document.createElement("small"); sm.textContent = (c._t === "radio" ? "📻 Ràdio · " : "📺 Tele · ") + (esDEspanya(c) ? "Espanya · " + (clauAmbit(c) === "cc:ES" ? "altres" : nomAmbit(clauAmbit(c))) : nomPais(clauAmbit(c).slice(3))); nom.append(sm); }
+    if (q) { const sm = document.createElement("small"); sm.textContent = (c._t === "radio" ? "📻 Ràdio · " : "📺 Tele · ") + (esDEspanya(c) ? "Espanya · " + (clauAmbit(c) === "cc:ES" ? "altres" : nomAmbit(clauAmbit(c))) : esPropia(clauAmbit(c)) ? clauAmbit(c) : nomPais(clauAmbit(c).slice(3))); nom.append(sm); }
     if (c.mort) { b.classList.add("web"); etiqueta = "💤 Caiguda a la revisió d'avui"; }
     { const ex = [c.o.some(o => o.st) ? "💬 subtítols" : "", c.o.some(o => o.au) ? "🗣 àudio dual" : ""].filter(Boolean).join(" · ");
       if (ex) { const sm = document.createElement("small"); sm.textContent = ex; nom.append(sm); } }

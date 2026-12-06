@@ -940,6 +940,102 @@ def emix(llistes, sortida, prova=True):
           f"{len(nous_vius)} cadenes noves, de les quals {sum(c.get('ca') == 'Càmeres' for c in nous_vius)} càmeres")
 
 
+# ---------- Radio Browser (radio-browser.info) · 06.12.2026 ----------
+# Base de dades oberta d'emissores. Només les d'Espanya que funcionen («lastcheckok»): cada una va a l'emissora
+# del mateix nom de TDTChannels com una font més («Radio Browser») o és una emissora nova, a la seva comunitat
+# (per la comunitat o la província que diu Radio Browser, o pel nom); les que no en diuen cap, a «Altres emissores».
+SERVIDORS_RB = ["de1.api.radio-browser.info", "fi1.api.radio-browser.info", "at1.api.radio-browser.info",
+                "de2.api.radio-browser.info", "nl1.api.radio-browser.info"]
+ESTATS_RB = {"andalusia": "Andalucía", "andalucia": "Andalucía", "aragon": "Aragón", "asturias": "P. de Asturias",
+             "principality of asturias": "P. de Asturias", "balearic islands": "Illes Balears", "illes balears": "Illes Balears",
+             "islas baleares": "Illes Balears", "baleares": "Illes Balears", "canary islands": "Canarias", "islas canarias": "Canarias",
+             "canarias": "Canarias", "cantabria": "Cantabria", "castile and leon": "Castilla y León", "castilla y leon": "Castilla y León",
+             "castilla leon": "Castilla y León", "castile la mancha": "Castilla-La Mancha", "castilla la mancha": "Castilla-La Mancha",
+             "catalonia": "Cataluña", "cataluna": "Cataluña", "catalunya": "Cataluña", "valencian community": "C. Valenciana",
+             "comunidad valenciana": "C. Valenciana", "comunitat valenciana": "C. Valenciana", "valencia": "C. Valenciana",
+             "extremadura": "Extremadura", "galicia": "Galicia", "la rioja": "La Rioja", "rioja": "La Rioja",
+             "community of madrid": "C. de Madrid", "comunidad de madrid": "C. de Madrid", "madrid": "C. de Madrid",
+             "region of murcia": "R. de Murcia", "murcia": "R. de Murcia", "navarre": "C. Foral de Navarra", "navarra": "C. Foral de Navarra",
+             "basque country": "País Vasco", "pais vasco": "País Vasco", "euskadi": "País Vasco", "ceuta": "Ceuta", "melilla": "Melilla"}
+
+
+def format_rb(e):
+    if e.get("hls") in (1, "1", True):
+        return "m3u8"
+    codec = str(e.get("codec") or "").upper()
+    return "mp3" if codec == "MP3" else "aac" if codec.startswith("AAC") else "stream"
+
+
+def radio_browser(llistes):
+    radio = llistes.get("radio")
+    if not radio:
+        return
+    dades = None
+    for srv in SERVIDORS_RB:
+        try:
+            r = requests.get(f"https://{srv}/json/stations/search", timeout=90,
+                             params={"countrycode": "ES", "hidebroken": "true", "limit": 100000},
+                             headers={"User-Agent": "LaTdG-redaccio/1.0"})
+            r.raise_for_status()
+            dades = r.json()
+            if isinstance(dades, list) and len(dades) > 100:
+                break
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ Radio Browser ({srv}): {e}")
+        dades = None
+    if not dades:
+        print("❌ Radio Browser: no s'ha pogut llegir la llista")
+        return
+    urls = {o.get("u") for c in radio for o in c.get("o", [])}
+    exactes, per_nom = {}, {}
+    for c in radio:
+        if c.get("p") == "Spain":
+            exactes.setdefault(normalitza(c["n"]).replace(" ", ""), []).append(c)
+            if clau_nom(c["n"]):
+                per_nom.setdefault(clau_nom(c["n"]), []).append(c)
+
+    def comunitat(e):
+        estat = " ".join(normalitza(e.get("state")).replace("-", " ").split())
+        return ESTATS_RB.get(estat) or comunitat_del_nom(e.get("state")) or comunitat_del_nom(e.get("name"))
+
+    def tria(cands, ca):
+        if len(cands) > 1 and ca:
+            cands = [c for c in cands if c.get("a") == ca] or cands
+        return cands[0] if len(cands) == 1 else None
+
+    nous, fusionats, afegides = {}, 0, 0
+    for e in dades:
+        u = str(e.get("url_resolved") or e.get("url") or "").strip()
+        nom = " ".join(str(e.get("name") or "").split()).strip(" -·")
+        if str(e.get("lastcheckok")) != "1" or not u.startswith("http") or u in urls or not nom:
+            continue
+        urls.add(u)
+        ca = comunitat(e)
+        op = {"f": format_rb(e), "u": u, "fs": "Radio Browser"}
+        c = tria(exactes.get(normalitza(nom).replace(" ", "")) or [], ca) or tria(per_nom.get(clau_nom(nom)) or [], ca)
+        if c:
+            c["o"].append(op)
+            fusionats += 1
+            continue
+        clau = (clau_nom(nom) or normalitza(nom), ca)
+        c = nous.get(clau)
+        if c is None:
+            amb = ca or ("Musicales" if re.search(r"\b(music|musica|pop|rock|dance|jazz|classical|clasica|flamenco|hits|80s|90s)\b",
+                                                    normalitza(e.get("tags"))) else "Altres emissores")
+            c = {"n": nom, "a": amb, "p": "Spain", "o": []}
+            fav = str(e.get("favicon") or "")
+            if fav.startswith("https://"):
+                c["l"] = fav
+            if str(e.get("homepage") or "").startswith("http"):
+                c["w"] = e["homepage"]
+            nous[clau] = c
+            afegides += 1
+        c["o"].append(op)
+    radio.extend(nous.values())
+    print(f"📻 Radio Browser: {len(dades)} emissores d'Espanya; {fusionats} senyals afegits a emissores que ja hi eren; "
+          f"{afegides} emissores noves ({sum(1 for c in nous.values() if c['a'] == 'Altres emissores')} sense comunitat)")
+
+
 # ---------- Senyals caiguts · 22.11.2026 ----------
 UA_NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 FORMATS_PROVA = {"m3u8", "mp3", "aac", "stream"}
@@ -1276,6 +1372,11 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ prova de senyals de TDTChannels: {e}")
         logos_locals(llistes.values())
+        try:
+            # després dels logotips: els de Radio Browser no es copien (en serien milers), es fan servir des d'allà
+            radio_browser(llistes)
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ Radio Browser: {e}")
         # 05.12.2026: número fix de cada cadena (també les del món, que són a mon.json).
         try:
             fm = CARPETA / "mon.json"

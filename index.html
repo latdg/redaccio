@@ -1073,13 +1073,17 @@ const SERIES_DOUE = { L: "Sèrie L (legislació)", C: "Sèrie C (informació i c
 // contracta l'Ajuntament va a la seva (escut); el Consell Comarcal i el Consorci de les Gavarres,
 // a la seva (isotip), i la Generalitat, a part.
 // La Bisbal, en dues fitxes: «Ajuntament de la Bisbal d'Empordà» (grius) i «La Bisbal d'Empordà» (escut).
-const ORDRE_MUN_DOUE = ["bisbal-ajunt", "17022", "17902", "17057", "17901", "17205", "ccbe", "gavarres", "generalitat"];
-const ensDOUE = x => { if (/generalitat/i.test(x.comprador || "")) return "generalitat";
-  if (/^(ajuntament|ayuntamiento) de la bisbal/i.test(x.comprador || "")) return "bisbal-ajunt";
-  const c = codiPerNom(x.comprador); return c === "ccbe" || c === "gavarres" ? c : null; };
+// 07.12.2026: com als altres blocs: fitxa «Ajuntament de…» només si contracta l'ajuntament; si contracta
+// una altra administració (la Generalitat, per exemple) i hi surt un municipi, va a la fitxa del municipi.
+const ORDRE_MUN_DOUE = [...["17022", "17902", "17057", "17901", "17205"].flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres"];
+const ensDOUE = x => {
+  const comp = x.comprador || "";
+  const c = codiPerNom(comp);
+  if (/^(ajuntament|ayuntamiento)\b/i.test(comp) && NOMS_MUN[c]) return "aj-" + c;
+  if (c === "ccbe" || c === "gavarres") return c;
+  return null; };
 const nomFitxaDOUE = codi => codi === "generalitat" ? "Generalitat de Catalunya" :
-  codi === "bisbal-ajunt" ? "Ajuntament de la Bisbal d'Empordà" : codi === "17022" ? nomFitxaEns(codi) :
-  NOMS_MUN[codi] ? nomAdmin(NOMS_MUN[codi]) : nomFitxaEns(codi);
+  codi.startsWith("aj-") ? nomAdmin(NOMS_MUN[codi.slice(3)]) : nomFitxaEns(codi);
 async function carregaDOUE(dia, darrer) {
   const el = document.getElementById("doue");
   let d;
@@ -1105,7 +1109,7 @@ async function carregaDOUE(dia, darrer) {
     algun = true;
     const nous = seus.filter(esNouDOUE), vells = seus.filter(x => !esNouDOUE(x));
     totalNous += nous.length;
-    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi === "bisbal-ajunt" ? "17022" : codi, nomFitxaDOUE(codi))}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
+    return `<div class="grup-nov${nous.length ? "" : " sense-nou"}"><div class="cap"><span class="nom-grup">${escutPetit(codi.replace(/^aj-/, ""), nomFitxaDOUE(codi))}<b>${esc(nomFitxaDOUE(codi))}</b></span>` +
       `<span>${nous.length ? `<span class="tdg-boleta-avui"></span>${nous.length} ${nous.length === 1 ? "novetat" : "novetats"}` : "Sense novetats"}` +
       ` · ${seus.length} en total</span></div>` +
       nous.map(x => item(x, true)).join("") +
@@ -1167,7 +1171,9 @@ function fitxesBut(x, perMunicipi) {
   if (perMunicipi) return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
   const t = x.tipusEns;
   if (t === "ajuntament") { const c = codiPerNom(x.ens); return MUNS_BUT.includes(c) ? ["aj-" + c] : muns; }
-  if (t === "ccbe" || t === "gavarres" || t === "diputacio" || t === "generalitat") return [t];
+  if (t === "ccbe" || t === "gavarres") return [t];
+  // 07.12.2026: el que publica la Diputació o la Generalitat i esmenta un municipi va a la fitxa del municipi.
+  if (t === "diputacio" || t === "generalitat") return muns.length ? muns : [t];
   return muns.length ? muns : (org === "ccbe" || org === "gavarres" ? [org] : []);
 }
 // 06.12.2026: arreu igual: si no hi ha res, la fitxa només porta l'escut (o el logotip) i el nom. Hi surten

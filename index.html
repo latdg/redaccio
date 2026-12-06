@@ -466,23 +466,25 @@ const BLOCS_PROPIS = [
   { id: "congres", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", abans: /^GENERALITAT/i },
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
   { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT DE CATALUNYA", despres: /^GENERALITAT/i },
-  { id: "parlament", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
+  { id: "parlament", nom: "BOPC", titol: "BUTLLETÍ OFICIAL DEL PARLAMENT DE CATALUNYA (BOPC)", despres: /^GENERALITAT/i },
   // 06.12.2026: el Senat, després del Congrés.
   { id: "senat", nom: "Senat", titol: "SENAT", despres: /^GENERALITAT/i },
 ];
 
-// 06.12.2026: ordre dels blocs de La TdG redacció. Cada línia és un bloc (pel títol de
+// 06.12.2026: ordre dels blocs de La TdG redacció. A cada administració, sempre
+// premsa, tauler i butlletí o diari. Cada línia és un bloc (pel títol de
 // l'apartat del resum o per l'id del bloc propi). El que no hi és (contractació i la resta,
 // que són de La TdG dades) queda al final, en l'ordre de sempre.
 const ORDRE_PANELL = [
   "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/i, /^TAULERS? D/i,
-  /^BOP\b/i, "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament", "congres", "senat",
-  /^BOE\b/i, "teu", "doue"
+  "diputacio", /^BOP\b/i, /^GENERALITAT/i, "etauler", /^DOGC\b/i, "parlament", "congres", "senat",
+  "teu", /^BOE\b/i, "doue"
 ];
 const posicioPanell = o => ORDRE_PANELL.findIndex(x => typeof x === "string" ? x === o.propi : !!o.bloc && x.test(o.bloc.titol));
 // 06.12.2026: títols complets dels apartats del resum.
 const TITOLS_PANELL = [
   [/^TAULERS? D/i, "TAULERS D'ANUNCIS DE LES ADMINISTRACIONS"],
+  [/^GENERALITAT/i, "PREMSA DE LA GENERALITAT DE CATALUNYA"],
   [/^BOP\b/i, "BUTLLETÍ OFICIAL DE LA PROVÍNCIA (BOP)"],
   [/^DOGC\b/i, "DIARI OFICIAL DE LA GENERALITAT DE CATALUNYA (DOGC)"],
   [/^BOE\b/i, "BOLETÍN OFICIAL DEL ESTADO (BOE)"],
@@ -1097,7 +1099,7 @@ const BUTLLETINS = [
   // 06.12.2026: el Senat (iniciatives, preguntes, interpel·lacions i mocions).
   { id: "senat", font: "Senat, dades obertes de la legislatura",
     buit: "Cap iniciativa del Senat no esmenta els cinc municipis ni les seves administracions.",
-    senseFitxer: "El Senat encara no s'ha pogut revisar: el seu servidor no deixa entrar els de GitHub. Es revisarà des d'un ordinador de casa." },
+    senseFitxer: "El Senat encara no s'ha revisat. Es revisa des de l'ordinador de casa quan està engegat (el seu servidor no deixa entrar els de GitHub)." },
 ];
 const MUNS_BUT = ["17022", "17902", "17057", "17901", "17205"];
 const ORDRE_BUT = [...MUNS_BUT.flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres", "diputacio", "generalitat"];
@@ -1165,7 +1167,7 @@ let actesPle = null;
 
 function afegeixActesAlResum() {
   const bloc = Array.from(document.querySelectorAll("section.resum")).find(s =>
-    /^\S+\s+ESPAIS? WEB/i.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
+    /^(?:\S+\s+)?ESPAIS? WEB/i.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
 
   if (!bloc || !actesPle || bloc.dataset.actes) return;
   bloc.dataset.actes = "fet";

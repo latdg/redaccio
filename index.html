@@ -294,7 +294,7 @@ const hora = generat => (String(generat || "").match(/(\d{1,2}\.\d{2})\s*h?$/) |
 // Icona de cada secció (els títols arriben de les dades sense icona).
 // 07.12.2026: emblema o emoticona de cada bloc, al davant del títol (només als blocs, no als subapartats).
 const ICONES_TITOL = [
-  [/^LOTERIES/i, "🎟️"], [/^PREMSA LOCAL/i, "📰"], [/^PREMSA GENERALISTA/i, "🗞️"],
+  [/^LOTERIES/i, ["escuts/inst-selae.png"]],   // 07.12.2026: logotip de Loterías y Apuestas del Estado (el va passar l'Ignasi) [/^PREMSA LOCAL/i, "📰"], [/^PREMSA GENERALISTA/i, "🗞️"],
   [/^ADMINISTRACIONS LOCALS/i, "🏘️"],
   [/^DIPUTACIÓ DE GIRONA/i, ["escuts/inst-diputacio.svg"]],
   [/^GENERALITAT DE CATALUNYA/i, ["escuts/generalitat.png"]],

@@ -45,7 +45,7 @@
   "Flag of Europe 2000s GIF Recreation.svg",
   "Euro–Iranian Waving Flag Icon (dark).svg",
   "Proposed flag of europe from an anonymous pan-european brochure from 1920 (reverse).svg",
-  "Flag map of Ukraine with Russian-occupied territories omitted (European Union).svg"
+  "Coudenhove-Kalergi's Europe Flag Proposal.svg"
  ],
  "inst-ue": {
   "fitxer": "Flag of Europe.svg",
@@ -88,13 +88,22 @@
   "llicencia": "Public domain"
  },
  "_cercat_inst-parlament": [
-  "Logotip de Conservadors de Catalunya (1980).svg",
-  "Resultats Eleccions al Parlament de Catalunya 1992.svg",
-  "Comuns Sumar logotip 12M 2024.svg",
+  "Composició Parlament de Catalunya 2010.svg",
   "Parliament of Catalonia logo.svg",
-  "Logotip del PSDC (1988).svg",
-  "CataloniaDistrictMapParliament1992.svg"
+  "Resultats Eleccions al Parlament de Catalunya 2010-V2.svg",
+  "Parlement de Catalogne 2010.svg",
+  "Unidad Comunista logo.svg",
+  "Ajuntament Igualada (2019-2023).svg",
+  "Catalan Declaration of Independence.svg",
+  "OpinionPollingCataloniaRegionalElection2010.svg",
+  "CataloniaDistrictMapParliament2010.svg"
  ],
+ "inst-parlament": {
+  "fitxer": "Parliament of Catalonia logo.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Parliament_of_Catalonia_logo.svg",
+  "autor": "Galifardeu",
+  "llicencia": "Public domain"
+ },
  "_cercat_inst-congres": [],
  "inst-congres": {
   "fitxer": "Congreso de los Diputados logo.svg",

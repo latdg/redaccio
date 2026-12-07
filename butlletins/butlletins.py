@@ -661,6 +661,16 @@ def text_pdf(contingut):
 
 
 def data_corts(text):
+    # 07.12.2026: la data del número és a la capçalera («Núm. 617 20 de octubre de 2026»); si no hi és,
+    # la més recent de les primeres pàgines que no passi d'avui (el text en cita d'altres d'anys enrere).
+    rx = r"(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+(\d{4})"
+    m = re.search(r"N[úu]m\.\s*\d+\D{0,40}?" + rx, text[:3000], re.I)
+    if m:
+        return f"{m.group(3)}-{MESOS_ES[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
+    dates = [f"{y}-{MESOS_ES[mes.lower()]:02d}-{int(d):02d}" for d, mes, y in re.findall(rx, text[:8000], re.I)]
+    dates = [d for d in dates if d <= AVUI.isoformat()]
+    if dates:
+        return max(dates)
     m = re.search(r"(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+(\d{4})", text[:6000], re.I)
     return f"{m.group(3)}-{MESOS_ES[m.group(2).lower()]:02d}-{int(m.group(1)):02d}" if m else ""
 
@@ -872,6 +882,7 @@ def main():
     sortida = {"generat": ARA.strftime("%d.%m.%Y %H.%M"), "items": items, "avisos": avisos}
     if ESTAT:
         sortida["estat"] = ESTAT
+    os.makedirs(os.path.dirname(cami), exist_ok=True)   # al runner de casa, la carpeta pot no existir
     with open(cami, "w", encoding="utf-8") as f:
         json.dump(sortida, f, ensure_ascii=False, indent=1)
     print(f"Desat {cami}: {len(items)} elements ({len(nous)} trobats ara). Avisos: {avisos or 'cap'}")

@@ -1,76 +1,57 @@
-=== teu (07.12.2026 10.44) ===
+=== teu (07.12.2026 12.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
-              COMUNIDAD AUTÓNOMA DE CANTABRIA [8040]
-                  Profesorado. Centros educativos
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Situaciones
+                Carrera Judicial. Jornada y horarios de trabajo
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Tratados internacionales
+              MINISTERIO DE HACIENDA [5140]
+                Impuestos
+                Procedimientos administrativos. Compensación de beneficios fiscales
+              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Rutas aéreas
+              COMUNIDAD AUTÓNOMA DE CANTABRIA [8040]
+                Transporte marítimo
+              COMUNIDAD FORAL DE NAVARRA [8170]
+                Impuestos
+              COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS [8121]
+                Capitalidad
+                Régimen patrimonial del matrimonio
+            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
+              TRIBUNAL CONSTITUCIONAL [1410]
+                Destinos
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Destinos
-                Situaciones
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
                 Nombramientos
+              MINISTERIO DE HACIENDA [5140]
+                Destinos
+              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Destinos
               MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
+                Ceses
+              MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA [9593]
                 Destinos
-              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
-                Destinos
-              MINISTERIO DE SANIDAD [4335]
-                Nombramientos
               MINISTERIO DE IGUALDAD [4620]
+                Destinos
+              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
                 Destinos
               MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
                 Nombramientos
-              COMUNIDAD AUTÓNOMA DE CATALUÑA [8070]
+                Destinos
+              CONSEJO DE SEGURIDAD NUCLEAR [1840]
                 Destinos
               UNIVERSIDADES [310]
-                Nombramientos
-                Integraciones
-            II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE DEFENSA [6110]
-                Jurisdicción militar
-              MINISTERIO DE HACIENDA [5140]
-                Personal laboral
-              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Personal laboral
-                Procedimientos de libre designación
-              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
-                Procedimientos de libre designación
-              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
-                Procedimientos de libre designación
-              MINISTERIO DE CULTURA [4110]
-                Escala Auxiliar de Archivos, Bibliotecas y Museos de Organismos Autónomos del Ministerio de Cultura
   MOSTRA del TEU:
-    BOE-N-2026-891352 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE BURGOS. › ELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE BURGOS. | Anuncio de notificación de 19 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-891353 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE VALLADOLID. | Anuncio de notificación de 19 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-891354 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE VALLADOLID. | Anuncio de notificación de 19 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-891355 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE VALLADOLID. | Anuncio de notificación de 19 de noviembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-893342 | AYUNTAMIENTO DE GRIÑÓN | Anuncio de notificación de 18 de noviembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 6204/2026).
-    BOE-N-2026-893343 | AYUNTAMIENTO DE GRIÑÓN | Anuncio de notificación de 19 de noviembre de 2026 en procedimiento Sancionador de Tráfico y Transportes (Exp. 3641/2026
-    BOE-N-2026-893344 | AYUNTAMIENTO DE GUADALIX DE LA SIERRA | Anuncio de notificación de 17 de noviembre de 2026 en procedimiento multas - decreto de iniciación (tráfico rdl 6/2015).
-  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (167); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (96); AYUNTAMIENTO DE TORREVIEJA (71); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (61); REGISTRO DE LA PROPIEDAD DE ALBOCÀSSER-MORELLA. (52); REGISTRO DE LA PROPIEDAD DE PEGO. (47); REGISTRO DE LA PROPIEDAD DE CANGAS DE ONÍS. (45); REGISTRO DE LA PROPIEDAD DE SEVILLA 3. (44); AYUNTAMIENTO DE CAMPELLO, EL (41); AYUNTAMIENTO DE TOTANA (34); AYUNTAMIENTO DE VIC (30); AYUNTAMIENTO DE XÀTIVA (29); JEFATURA PROVINCIAL DE TRÁFICO DE BARCELONA. (28); AYUNTAMIENTO DE ALGECIRAS (28); SUBDELEGACIÓN DEL GOBIERNO EN ALMERIA - SUBDELEGACIÓN. (26); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (24); REGISTRO DE LA PROPIEDAD DE TORRELAGUNA. (24); REGISTRO DE LA PROPIEDAD DE BENAVENTE-PUEBLA DE SANABRIA. (24); AYUNTAMIENTO DE SANTANDER (22); AYUNTAMIENTO DE TÀRREGA (22); DELEGACIÓN DEL GOBIERNO EN LA CIUDAD DE MELILLA. (21); AYUNTAMIENTO DE VILLANUEVA DE ALCARDETE (21); REGISTRO DE LA PROPIEDAD DE LA SEU D'URGELL. (21); REGISTRO DE LA PROPIEDAD DE LILLO. (20); REGISTRO DE LA PROPIEDAD DE CERVERA DE PISUERGA. (19)
-  ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; AYUNTAMIENTO DE CASTELLÓ D'EMPÚRIES; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA SERVEI CATALÀ DE TRÀNSIT.; DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN CATALUÑA-BARCELONA - GERENCIA REGIONAL DEL CATASTRO.; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; GIRONA REGISTRO DE LA PROPIEDAD DE LA BISBAL D'EMPORDÀ.
-  TROBAT BOE-N-2026-894603: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 18 de noviembre de 2026 en procedimiento INMATRICULACIÓN 206 LH
-  TROBAT BOE-N-2026-897320: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Sancionador (Exp. 6242
-  TROBAT BOE-N-2026-897321: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Sancionador (Exp. 6468
-  TROBAT BOE-N-2026-897322: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Sancionador (Exp. 6577
-  TROBAT BOE-N-2026-902679: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Sancionador de Tráfico
-  TROBAT BOE-N-2026-902680: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Sancionador (Exp. 4210
-  TROBAT BOE-N-2026-902681: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Sancionador (Exp. 6236
-  TROBAT BOE-N-2026-904782: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
-  TROBAT BOE-N-2026-904783: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
-  TROBAT BOE-N-2026-904784: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
-  TROBAT BOE-N-2026-904785: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
-  TROBAT BOE-N-2026-904786: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 23 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
-  TROBAT BOE-N-2026-905378: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Embargo (Exp. 3721/202
-  TROBAT BOE-N-2026-908537: ['17902'] · Ayuntamiento de Forallac — Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Padrón Municipal de Ha
-  TROBAT BOE-N-2026-909834: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 25 de noviembre de 2026 en procedimientos de naturaleza tributa
-  TROBAT BOE-N-2026-913840: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6638
-  TROBAT BOE-N-2026-917132: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6238
-  TROBAT BOE-N-2026-917133: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Sancionador (Exp. 6462
-  TROBAT BOE-N-2026-922803: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 30 de noviembre de 2026 en procedimiento Recaudación en Vía de 
+    BOE-N-2026-923735 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA S.G. DE NACIONALIDAD Y ESTADO CIVIL. ›  PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA S.G. DE NACIONALIDAD Y ESTADO CIVIL. | Anuncio de notificación de 27 de noviembre de 2026 en procedimiento de recurso potestativo de reposición en expediente d
+    BOE-N-2026-923736 | SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. › E LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento administrativo de recurso.
+    BOE-N-2026-923737 | MINISTERIO DE DEFENSA SECRETARÍA DE ESTADO DE DEFENSA S.G. DE GESTIÓN. | Anuncio de notificación de 30 de noviembre de 2026 en procedimiento de expediente de desahucio de vivienda militar, núm.
+    BOE-N-2026-923738 | MINISTERIO DEL INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - IAE. TRES CANTOS (COMANDANCIA DE MADRID). | Anuncio de notificación de 27 de noviembre de 2026 en procedimiento tramite de audiencia licencia f.
+    BOE-N-2026-925148 | AYUNTAMIENTO DE ARONA | Anuncio de notificación de 7 de octubre de 2026 en procedimiento Declaración vehículo abandonado y posterior tratamiento
+    BOE-N-2026-925149 | AYUNTAMIENTO DE ARONA | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Declaración vehículo abandonado y posterior tratamie
+    BOE-N-2026-925150 | AYUNTAMIENTO DE ARONA | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Declaración vehículo abandonado y posterior tratamie
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (179); REGISTRO DE LA PROPIEDAD DE LALÍN. (128); AYUNTAMIENTO DE TEULADA (60); AYUNTAMIENTO DE MOGUER (54); REGISTRO DE LA PROPIEDAD DE ZAFRA. (37); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (36); AYUNTAMIENTO DE ALGECIRAS (36); AYUNTAMIENTO DE TOTANA (35); REGISTRO DE LA PROPIEDAD DE MOTILLA DEL PALANCAR. (32); REGISTRO DE LA PROPIEDAD DE CALAMOCHA. (27); REGISTRO DE LA PROPIEDAD DE TELDE 1. (23); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (22); AYUNTAMIENTO DE SAN FULGENCIO (22); AYUNTAMIENTO DE TORREVIEJA (22); REGISTRO DE LA PROPIEDAD DE OLIVENZA. (19); REGISTRO DE LA PROPIEDAD DE PLASENCIA. (19); REGISTRO DE LA PROPIEDAD DE TÍAS. (19); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (18); REGISTRO DE LA PROPIEDAD DE CIEZA 2 . (17); SERVICIO CENTRAL DEL PROCEDIMIENTO SANCIONADOR. (16); REGISTRO DE LA PROPIEDAD DE ARÉVALO. (16); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 4. (16); AYUNTAMIENTO DE SAN MIGUEL DE ABONA (14); REGISTRO DE LA PROPIEDAD DE BURGOS 2. (14); AYUNTAMIENTO DE GUARDAMAR DEL SEGURA (13)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE CALONGE; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA; CONSELL COMARCAL DEL BAIX EMPORDÀ; DEMARCACIÓN DE COSTAS DE CATALUÑA.; GIRONA NOTARÍA DE CAROLINA SORIGUÉ BENITO DE SANTA COLOMA DE FARNERS.; GIRONA REGISTRO DE LA PROPIEDAD DE BLANES.; REGISTRO DE LA PROPIEDAD DE GIRONA 3.; REGISTRO DE LA PROPIEDAD DE GIRONA 4.
   TROBAT BOE-N-2026-925368: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Sancionador (Exp. 4848/
   TROBAT BOE-N-2026-929796: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3766/
   TROBAT BOE-N-2026-929797: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3771/
-TEU: 13 dies, 40123 anuncis revisats, 22 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 22 elements (22 trobats ara). Avisos: cap
+TEU: 4 dies, 7740 anuncis revisats, 3 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 22 elements (3 trobats ara). Avisos: cap

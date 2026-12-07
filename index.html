@@ -105,9 +105,10 @@ details.fitxa.plegable[open]>summary{margin-bottom:12px;padding-bottom:10px;bord
 /* 06.12.2026: fitxa sense cap publicació: només l'escut i el nom */
 .grup-nov.buida{padding:6px 14px}
 /* 07.12.2026: emblema o emoticona al davant del títol de cada bloc */
-.ico-titol{height:1.3em;width:auto;vertical-align:-0.3em;margin-right:.45em}
-.ico-titol.ample{height:1.15em;vertical-align:-0.2em}
-.emo-titol{margin-right:.35em}
+.ico-titol{height:2.4em;width:auto;vertical-align:middle;margin-right:.55em;transition:transform .15s ease;transform-origin:left center;position:relative}
+.ico-titol:hover{transform:scale(2.6);z-index:5;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.emo-titol{font-size:1.7em;vertical-align:middle;margin-right:.35em;display:inline-block;transition:transform .15s ease;transform-origin:left center}
+.emo-titol:hover{transform:scale(1.8)}
 .grup-nov .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .grup-nov .cap>span{color:var(--suau);font-size:.85rem}
 .grup-nov .cap>span.nom-grup{display:flex;align-items:center;gap:10px;color:var(--text);font-size:1rem}
@@ -251,21 +252,29 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
 
 <main>
   <div id="resum"><section class="resum"><h2>📰 Resum informatiu</h2><p class="buit">Carregant…</p></section></div>
-  <section id="diputacio"><h2>Tauler de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
+  <!-- 07.12.2026: Administracions locals (Premsa i Taulers d'anuncis, del resum) -->
+  <section id="admin-locals"><h2>Administracions locals</h2></section>
+  <!-- 07.12.2026: Diputació de Girona en un sol bloc: BOP (del resum), Premsa i Tauler d'anuncis. -->
+  <section id="diputacio-gi"><h2>Diputació de Girona</h2>
+    <section id="premsa-diputacio" class="resum sub"><h2>Premsa</h2><p class="buit">Carregant…</p></section>
+    <section id="diputacio" class="resum sub"><h2>Tauler d'anuncis</h2><p class="buit">Carregant…</p></section>
+  </section>
   <section id="doue"><h2>Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
   <!-- 07.12.2026: Generalitat de Catalunya en un sol bloc: DOGC i Premsa (del resum) i Tauler d'anuncis. -->
   <section id="generalitat-cat"><h2>Generalitat de Catalunya</h2>
     <section id="etauler" class="resum sub"><h2>Tauler d'anuncis</h2><p class="buit">Carregant…</p></section>
   </section>
-  <section id="corts"><h2>Congrés dels Diputats i Senat</h2>
+  <!-- 07.12.2026: Congrés i Senat, cadascun en el seu bloc (cadascun té el seu emblema). -->
+  <section id="congres-bloc"><h2>Congrés dels Diputats</h2>
     <section id="congres" class="resum sub" data-titol="Iniciatives parlamentàries, propostes, mocions i resolucions"><h2>Iniciatives parlamentàries, propostes, mocions i resolucions</h2><p class="buit">Carregant…</p></section>
     <section id="bocg" class="resum sub"><h2>Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
     <section id="dscd" class="resum sub"><h2>Diari de Sessions</h2><p class="buit">Carregant…</p></section>
-    <section id="senat" class="resum sub"><h2>Senat — iniciatives</h2><p class="buit">Carregant…</p></section>
-    <section id="bocg-senat" class="resum sub"><h2>Senat — Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
   </section>
-  <section id="premsa-diputacio"><h2>Premsa de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
+  <section id="senat-bloc"><h2>Senat</h2>
+    <section id="senat" class="resum sub"><h2>Iniciatives parlamentàries, propostes, mocions i resolucions</h2><p class="buit">Carregant…</p></section>
+    <section id="bocg-senat" class="resum sub"><h2>Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
+  </section>
   <section id="parlament-cat"><h2>Parlament de Catalunya</h2>
     <section id="premsa-parlament" class="resum sub"><h2>Premsa</h2><p class="buit">Carregant…</p></section>
     <section id="parlament" class="resum sub" data-titol="Butlletí Oficial del Parlament de Catalunya (BOPC)"><h2>Butlletí Oficial del Parlament de Catalunya (BOPC)</h2><p class="buit">Carregant…</p></section>
@@ -286,12 +295,13 @@ const hora = generat => (String(generat || "").match(/(\d{1,2}\.\d{2})\s*h?$/) |
 // 07.12.2026: emblema o emoticona de cada bloc, al davant del títol (només als blocs, no als subapartats).
 const ICONES_TITOL = [
   [/^LOTERIES/i, "🎟️"], [/^PREMSA LOCAL/i, "📰"], [/^PREMSA GENERALISTA/i, "🗞️"],
-  [/^PREMSA DE LES ADMINISTRACIONS/i, "📣"], [/^TAULERS D'ANUNCIS DE LES/i, "📌"],
-  [/\(BOP\)|DIPUTACIÓ DE GIRONA/i, ["escuts/inst-diputacio.svg"]],
+  [/^ADMINISTRACIONS LOCALS/i, "🏘️"],
+  [/^DIPUTACIÓ DE GIRONA/i, ["escuts/inst-diputacio.svg"]],
   [/^GENERALITAT DE CATALUNYA/i, ["escuts/generalitat.png"]],
   [/^PARLAMENT DE CATALUNYA/i, ["escuts/inst-parlament-simbol.png"]],
   [/\(BOE\)|TAULER EDICTAL/i, ["escuts/inst-espanya.svg"]],
-  [/^CONGRÉS DELS DIPUTATS I SENAT/i, ["escuts/inst-congres.svg", "escuts/inst-senat.svg"]],
+  [/^CONGRÉS DELS DIPUTATS/i, ["escuts/inst-congres.svg"]],
+  [/^SENAT$/i, ["escuts/inst-senat.svg"]],
   [/\(DOUE\)/i, ["escuts/inst-ue.svg"]],
 ];
 function posaIconesTitols() {
@@ -515,7 +525,9 @@ const BLOCS_PROPIS = [
   { id: "loteries", nom: "Loteries", titol: "LOTERIES", primer: true },
   // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
   // 04.12.2026: el tauler de la Diputació de Girona, després dels taulers d'anuncis.
-  { id: "diputacio", nom: "Diputació", titol: "TAULER D'ANUNCIS DE LA DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
+  // 07.12.2026: blocs agrupats (vegeu SUBGRUPS).
+  { id: "admin-locals", nom: "Administracions locals", titol: "ADMINISTRACIONS LOCALS", despres: /^TAULERS/i },
+  { id: "diputacio-gi", nom: "Diputació", titol: "DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
   { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA (DOUE)", abans: /^BOE\b/i },
   // 04.12.2026: el Tauler Edictal Únic (notificacions del BOE), després del BOE.
   { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
@@ -525,22 +537,25 @@ const BLOCS_PROPIS = [
   // 06.12.2026: el Parlament en un sol bloc (premsa, BOPC i Diari de Sessions), com el Congrés.
   { id: "parlament-cat", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
   // 06.12.2026: premsa de la Diputació de Girona, abans del seu tauler.
-  { id: "premsa-diputacio", nom: "Premsa Diputació", titol: "PREMSA DE LA DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
   // 06.12.2026: Congrés dels Diputats i Senat en un sol bloc (iniciatives, BOCG i Diari de Sessions).
-  { id: "corts", nom: "Congrés i Senat", titol: "CONGRÉS DELS DIPUTATS I SENAT", despres: /^GENERALITAT/i },
+  { id: "congres-bloc", nom: "Congrés", titol: "CONGRÉS DELS DIPUTATS", despres: /^GENERALITAT/i },
+  { id: "senat-bloc", nom: "Senat", titol: "SENAT", despres: /^GENERALITAT/i },
 ];
 
 // 06.12.2026: ordre dels blocs de La TdG redacció (el que va fixar l'Ignasi). Cada línia és un bloc (pel títol de
 // l'apartat del resum o per l'id del bloc propi). El que no hi és (contractació i la resta,
 // que són de La TdG dades) queda al final, en l'ordre de sempre.
 const ORDRE_PANELL = [
-  "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/i, /^TAULERS? D/i,
-  /^BOP\b/i, "premsa-diputacio", "diputacio", "generalitat-cat", /^DOGC\b/i, /^GENERALITAT/i, "parlament-cat",
-  /^BOE\b/i, "teu", "corts", "doue"
+  "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, "admin-locals", /^ESPAIS? WEB/i, /^TAULERS? D/i,
+  "diputacio-gi", /^BOP\b/i, "generalitat-cat", /^DOGC\b/i, /^GENERALITAT/i, "parlament-cat",
+  /^BOE\b/i, "teu", "congres-bloc", "senat-bloc", "doue"
 ];
 // 07.12.2026: apartats del resum que van dins d'un bloc agrupat, amb el seu nom dins del bloc, i
 // davant de quin apartat fix del bloc van (si no, al final del bloc).
 const SUBGRUPS = [
+  { rx: /^ESPAIS? WEB/i, bloc: "admin-locals", titol: "Premsa", abansDe: null },
+  { rx: /^TAULERS? D/i, bloc: "admin-locals", titol: "Taulers d'anuncis", abansDe: null },
+  { rx: /^BOP\b/i, bloc: "diputacio-gi", titol: "Butlletí Oficial de la Província (BOP)", abansDe: "premsa-diputacio" },
   { rx: /^DOGC\b/i, bloc: "generalitat-cat", titol: "Diari Oficial de la Generalitat de Catalunya (DOGC)", abansDe: "etauler" },
   { rx: /^GENERALITAT/i, bloc: "generalitat-cat", titol: "Premsa", abansDe: "etauler" },
 ];
@@ -636,6 +651,7 @@ async function carregaResum(dia) {
       const sec = document.createElement("section");
       sec.className = "resum";
       sec.id = id;
+      sec.dataset.font = b.titol;   // 07.12.2026: el títol original de l'apartat del resum
       sec.innerHTML = `<h2>${esc(titolPanell(b.titol))}</h2>` +
         (generat ? `<p class="font">Actualitzat el ${esc(quan(generat))}</p>` : "") +
         '<div class="cos"></div>';
@@ -658,7 +674,7 @@ async function carregaResum(dia) {
       if (pare) {
         sec.classList.add("sub");
         sec.querySelector("h2").textContent = sub.titol;
-        pare.insertBefore(sec, document.getElementById(sub.abansDe));
+        pare.insertBefore(sec, sub.abansDe ? document.getElementById(sub.abansDe) : null);
         return;
       }
       cont.appendChild(sec);
@@ -1301,7 +1317,7 @@ let actesPle = null;
 
 function afegeixActesAlResum() {
   const bloc = Array.from(document.querySelectorAll("section.resum")).find(s =>
-    /^(?:\S+\s+)?(?:ESPAIS? WEB|PREMSA DE LES ADMINISTRACIONS)/i.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
+    /^(?:\S+\s+)?(?:ESPAIS? WEB|PREMSA DE LES ADMINISTRACIONS)/i.test(s.dataset.font || (s.querySelector("h2") ? s.querySelector("h2").textContent : "")));
   if (!bloc || !actesPle || bloc.dataset.actes) return;
   // 06.12.2026: com els plens de la Bisbal, una sola línia dins de la fitxa del Consell Comarcal
   // (amb el seu logotip): l'última acta i l'enllaç a totes les actes dels plens.
@@ -1399,7 +1415,7 @@ async function liniaPlens(caixa) {
   try {
     const sec = caixa.closest("section");
     const h2 = sec && sec.querySelector("h2");
-    if (!h2 || !/espais? web|premsa de les administracions/i.test(h2.textContent)) return;
+    if (!h2 || !/espais? web|premsa de les administracions/i.test(sec.dataset.font || h2.textContent)) return;
     const d = await dadesPlens();
     const p = d && (d.plens || []).find(x => !(d.directe && d.directe.id === x.id));
     if (!p) return;

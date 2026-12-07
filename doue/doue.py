@@ -190,6 +190,8 @@ def serie_lc(vistos, trobats, avisos):
             vistos[ident] = dia.isoformat()
             revisats += 1
             text = "" if txt == NO_HI_ES else txt
+            if revisats <= 3:             # al registre, per veure que arriba el text de l'acte
+                print(f"  {ident}: {len(text)} caràcters · {text[:120]}")
             codis = municipis_de(titol + " " + text)
             if codis:
                 print(f"  TROBAT {ident}: {codis} — {titol[:90]}")

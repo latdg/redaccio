@@ -254,6 +254,8 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
 
 <main>
   <div id="resum"><section class="resum"><h2>📰 Resum informatiu</h2><p class="buit">Carregant…</p></section></div>
+  <!-- 07.12.2026: Premsa en un sol bloc (Local i Generalista, del resum) -->
+  <section id="premsa"><h2>Premsa</h2></section>
   <!-- 07.12.2026: Administracions locals (Premsa i Taulers d'anuncis, del resum) -->
   <section id="admin-locals"><h2>Administracions locals</h2></section>
   <!-- 07.12.2026: Diputació de Girona en un sol bloc: BOP (del resum), Premsa i Tauler d'anuncis. -->
@@ -298,7 +300,9 @@ const hora = generat => (String(generat || "").match(/(\d{1,2}\.\d{2})\s*h?$/) |
 const ICONES_TITOL = [
   // 07.12.2026: les tres fonts del bloc (logotips que va passar l'Ignasi): Loterías y Apuestas del Estado,
   // Loteries de Catalunya i ONCE.
-  [/^LOTERIES/i, ["escuts/inst-selae.png", "escuts/inst-loteries-cat.png", "escuts/inst-once.png"]], [/^PREMSA LOCAL/i, "📰"], [/^PREMSA GENERALISTA/i, "🗞️"],
+  [/^LOTERIES/i, ["escuts/inst-selae.png", "escuts/inst-loteries-cat.png", "escuts/inst-once.png"]], 
+  // 07.12.2026: la premsa local i la generalista, en un sol bloc «PREMSA».
+  [/^PREMSA$/i, "📰"],
   [/^ADMINISTRACIONS LOCALS/i, "🏘️"],
   [/^DIPUTACIÓ DE GIRONA/i, ["escuts/inst-diputacio.svg"]],
   [/^GENERALITAT DE CATALUNYA/i, ["escuts/generalitat.png"]],
@@ -532,6 +536,7 @@ const BLOCS_PROPIS = [
   // 04.12.2026: el Diari Oficial de la Unió Europea, just a sobre del BOE.
   // 04.12.2026: el tauler de la Diputació de Girona, després dels taulers d'anuncis.
   // 07.12.2026: blocs agrupats (vegeu SUBGRUPS).
+  { id: "premsa", nom: "Premsa", titol: "PREMSA", despres: /^PREMSA GENERALISTA/i },
   { id: "admin-locals", nom: "Administracions locals", titol: "ADMINISTRACIONS LOCALS", despres: /^TAULERS/i },
   { id: "diputacio-gi", nom: "Diputació", titol: "DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
   { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA (DOUE)", abans: /^BOE\b/i },
@@ -554,13 +559,16 @@ const BLOCS_PROPIS = [
 // l'apartat del resum o per l'id del bloc propi). El que no hi és (contractació i la resta,
 // que són de La TdG dades) queda al final, en l'ordre de sempre.
 const ORDRE_PANELL = [
-  "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, "admin-locals", /^ESPAIS? WEB/i, /^TAULERS? D/i,
+  "loteries", "premsa", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, "admin-locals", /^ESPAIS? WEB/i, /^TAULERS? D/i,
   "diputacio-gi", /^BOP\b/i, "generalitat-cat", /^DOGC\b/i, /^GENERALITAT/i, "parlament-cat",
   /^BOE\b/i, "teu", "congres-bloc", "senat-bloc", "doue"
 ];
 // 07.12.2026: apartats del resum que van dins d'un bloc agrupat, amb el seu nom dins del bloc, i
 // davant de quin apartat fix del bloc van (si no, al final del bloc).
 const SUBGRUPS = [
+  // 07.12.2026: un sol bloc «PREMSA», amb els subgrups Local i Generalista.
+  { rx: /^PREMSA LOCAL/i, bloc: "premsa", titol: "Local", abansDe: null },
+  { rx: /^PREMSA GENERALISTA/i, bloc: "premsa", titol: "Generalista", abansDe: null },
   { rx: /^ESPAIS? WEB/i, bloc: "admin-locals", titol: "Premsa", abansDe: null },
   { rx: /^TAULERS? D/i, bloc: "admin-locals", titol: "Taulers d'anuncis", abansDe: null },
   { rx: /^BOP\b/i, bloc: "diputacio-gi", titol: "Butlletí Oficial de la Província (BOP)", abansDe: "premsa-diputacio" },

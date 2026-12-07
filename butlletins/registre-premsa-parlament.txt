@@ -1,3 +1,3 @@
-=== premsa-parlament (06.12.2026 23.42) ===
+=== premsa-parlament (07.12.2026 10.11) ===
   Parlament de Catalunya: 20 notícies a la llista
 Desat /home/runner/work/redaccio/redaccio/dades/premsa-parlament.json: 0 elements (0 trobats ara). Avisos: cap

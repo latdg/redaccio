@@ -1,4 +1,4 @@
-=== teu (07.12.2026 10.39) ===
+=== teu (07.12.2026 10.44) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               COMUNIDAD AUTÓNOMA DE CANTABRIA [8040]

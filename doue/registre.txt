@@ -1,25 +1,6 @@
-  23.11.2026: 59 actes de les sèries L i C
-  24.11.2026: 65 actes de les sèries L i C
-  25.11.2026: 15 actes de les sèries L i C
-  26.11.2026: 35 actes de les sèries L i C
-  27.11.2026: 32 actes de les sèries L i C
-  30.11.2026: 83 actes de les sèries L i C
-  01.12.2026: 34 actes de les sèries L i C
-  02.12.2026: 24 actes de les sèries L i C
   03.12.2026: 14 actes de les sèries L i C
   04.12.2026: 1 actes de les sèries L i C
   07.12.2026: 87 actes de les sèries L i C
-  C_202606178: 4451 caràcters · C_202606178ES.000101.fmx.xml Diario Oficial de la Unión Europea ES Serie C C/2026/6178 7.12.2026 Sentencia del Tribunal 
-  C_202606179: 1736 caràcters · C_202606179ES.000101.fmx.xml Diario Oficial de la Unión Europea ES Serie C C/2026/6179 7.12.2026 Sentencia del Tribunal 
-  C_202606180: 2386 caràcters · C_202606180ES.000101.fmx.xml Diario Oficial de la Unión Europea ES Serie C C/2026/6180 7.12.2026 Sentencia del Tribunal 
-Sèries L i C: 3 actes nous revisats
-  TED Cruïlles: 429 <html>
-<head><title>429 Too Many Requests</title></head>
-<body>
-<center><h1>429 Too Many Requests</h1></center>
-<hr><center>nginx/1.31.9</center>
-</body>
-</html>
-
+Sèries L i C: 0 actes nous revisats
 Sèrie S: 13 anuncis
 13 elements desats; avisos: cap

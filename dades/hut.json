@@ -1,31 +1,31 @@
 {
- "generat": "2026-11-30T16:14:27+00:00",
- "actualitzatFont": "2026-11-24T08:49:41+00:00",
- "comparatAmb": "2026-10-05T06:24:56+00:00",
+ "generat": "2026-12-07T16:21:30+00:00",
+ "actualitzatFont": "2026-12-01T07:23:38+00:00",
+ "comparatAmb": "2026-11-24T08:49:41+00:00",
  "font": "Registre de Turisme de Catalunya (Departament d'Empresa i Treball), dades obertes de la Generalitat",
  "comarca": {
-  "hut": 17739,
+  "hut": 17668,
   "municipis": 36,
   "primers": [
    [
     "Castell d'Aro, Platja d'Aro i s'Agaró",
-    2891
+    2834
    ],
    [
     "Palafrugell",
-    2765
+    2764
    ],
    [
     "Torroella de Montgrí",
-    2631
+    2630
    ],
    [
     "Calonge i Sant Antoni",
-    2390
+    2387
    ],
    [
     "Begur",
-    1764
+    1762
    ]
   ]
  },
@@ -351,8 +351,8 @@
    "altres": [
     {
      "tipus": "Allotjaments rurals",
-     "n": 4,
-     "places": 41
+     "n": 3,
+     "places": 29
     },
     {
      "tipus": "Hostal o pensió",
@@ -365,13 +365,13 @@
      "places": 11
     }
    ],
-   "altes": 1,
+   "altes": 0,
    "baixes": 0
   },
   "17902": {
    "nom": "Forallac",
    "hut": 112,
-   "places": 456,
+   "places": 459,
    "lloc": 10,
    "carrers": [
     [
@@ -472,10 +472,6 @@
     ],
     [
      "Disseminat Nou d'En Lliure",
-     1
-    ],
-    [
-     "Carrer Constitució",
      1
     ],
     [
@@ -701,6 +697,10 @@
     [
      "Carrer Puigmal",
      1
+    ],
+    [
+     "Camí Rajoleries",
+     1
     ]
    ],
    "altres": [
@@ -726,12 +726,12 @@
     }
    ],
    "altes": 1,
-   "baixes": 0
+   "baixes": 1
   },
   "17901": {
    "nom": "Cruïlles, Monells i Sant Sadurní de l'Heura",
-   "hut": 58,
-   "places": 58,
+   "hut": 57,
+   "places": 49,
    "lloc": 13,
    "carrers": [
     [
@@ -847,7 +847,7 @@
      1
     ],
     [
-     "Barri Rabioses (Can Roure)",
+     "Carrer Can Roure Polígon 13 Parcel.La 89",
      1
     ],
     [
@@ -883,10 +883,6 @@
      1
     ],
     [
-     "Carrer del Portalet",
-     1
-    ],
-    [
      "Camí Carretera Gir-660",
      1
     ]
@@ -914,7 +910,7 @@
     }
    ],
    "altes": 0,
-   "baixes": 3
+   "baixes": 1
   },
   "17205": {
    "nom": "Ullastret",
@@ -1000,7 +996,7 @@
      "places": 4
     }
    ],
-   "altes": 18,
+   "altes": 0,
    "baixes": 0
   }
  },
@@ -1018,6 +1014,14 @@
    "17057": 46,
    "17902": 112,
    "17901": 58,
+   "17205": 18
+  },
+  {
+   "data": "2026-12-01",
+   "17022": 49,
+   "17057": 46,
+   "17902": 112,
+   "17901": 57,
    "17205": 18
   }
  ]

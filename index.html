@@ -308,13 +308,15 @@ const ICONES_TITOL = [
   [/^SENAT$/i, ["escuts/inst-senat.svg"]],
   [/\(DOUE\)/i, ["escuts/inst-ue.svg"]],
 ];
+// Si es canvia una imatge sense canviar-ne el nom, cal pujar aquest número perquè el navegador no mostri l'antiga.
+const VERSIO_ICONES = "20261207b";
 function posaIconesTitols() {
   document.querySelectorAll("#resum > section > h2").forEach(h2 => {
     if (h2.querySelector(".ico-titol, .emo-titol")) return;
     const r = ICONES_TITOL.find(([rx]) => rx.test(h2.textContent.trim()));
     if (!r) return;
     const ic = Array.isArray(r[1])
-      ? r[1].map(src => `<img class="ico-titol${r[2] ? " " + r[2] : ""}" src="${src}" alt="">`).join("")
+      ? r[1].map(src => `<img class="ico-titol${r[2] ? " " + r[2] : ""}" src="${src}?v=${VERSIO_ICONES}" alt="">`).join("")
       : `<span class="emo-titol" aria-hidden="true">${r[1]}</span>`;
     h2.insertAdjacentHTML("afterbegin", ic);
   });

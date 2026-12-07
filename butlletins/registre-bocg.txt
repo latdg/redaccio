@@ -1,0 +1,16 @@
+=== bocg (07.12.2026 10.40) ===
+  BOCG Congrés, sèrie D L16: darrer número publicat 0
+  BOCG Congrés, sèrie D L15: darrer número publicat 617
+  BOCG Congrés, sèrie D L15 núm. 606 (2026-10-23): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 607 (2026-10-13): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 608 (2026-10-27): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 609 (2026-11-29): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 610 (2026-10-13): 1 esments
+  BOCG Congrés, sèrie D L15 núm. 611 (2026-10-30): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 612 (2026-11-04): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 613 (2026-10-20): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 614 (2026-11-19): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 615 (2026-10-19): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 616 (2009-12-21): 0 esments
+  BOCG Congrés, sèrie D L15 núm. 617 (2019-06-20): 0 esments
+Desat /home/runner/work/redaccio/redaccio/dades/bocg.json: 1 elements (1 trobats ara). Avisos: cap

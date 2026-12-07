@@ -1,3 +1,3 @@
-=== premsa-diputacio (06.12.2026 23.42) ===
+=== premsa-diputacio (07.12.2026 10.10) ===
   Diputació de Girona: 15 notícies a la llista
 Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 0 elements (0 trobats ara). Avisos: cap

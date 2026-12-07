@@ -29,5 +29,94 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Escudo_de_Ullastret.svg",
   "autor": "Asqueladd",
   "llicencia": "CC BY-SA 3.0"
+ },
+ "_cercat_inst-ue": [
+  "Flag of Europe.svg",
+  "Flag of Europe (larger stars).svg",
+  "Flag of Europe as Paths.svg",
+  "Flag orb European Union.svg",
+  "Nuvola Europe flag.svg",
+  "Flag of Europe and Austria.svg",
+  "Flag of Catalonia and Europe.svg",
+  "Flag map of United Europe.svg",
+  "Flag map of European Union maxium enlargement.svg",
+  "Flag of the European Parliament (1973-1983).svg",
+  "Euro–Iranian Waving Flag Icon.svg",
+  "Flag of Europe 2000s GIF Recreation.svg",
+  "Euro–Iranian Waving Flag Icon (dark).svg",
+  "Proposed flag of europe from an anonymous pan-european brochure from 1920 (reverse).svg",
+  "Flag map of Ukraine with Russian-occupied territories omitted (European Union).svg"
+ ],
+ "inst-ue": {
+  "fitxer": "Flag of Europe.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg",
+  "autor": "User:Verdy p, User:-xfi-, User:Paddu, User:Nightstallion, User:Funakoshi, User:Jeltz, User:Dbenbenn, User:Zscout370",
+  "llicencia": "Public domain"
+ },
+ "_cercat_inst-espanya": [
+  "Escudo de España.svg",
+  "Coat of arms of Mexico.svg",
+  "Royal coat of arms of the United Kingdom (St. Edward's Crown).svg",
+  "Lesser Coat of Arms of Ukraine.svg",
+  "UK Royal Coat of Arms.svg",
+  "Coat of arms of Benedictus XVI.svg",
+  "Coat of Arms of Spain-1868 Proposal with the Civic Crown.svg",
+  "Coat of arms of Caracas.svg",
+  "Coat of Arms of Spain.svg",
+  "Coat of arms of San Luis Potosi.svg",
+  "Heraldic Royal Crown of Spain (Coat of arms variant).svg",
+  "Escudo de España (variant).svg",
+  "Escudo de España (mazonado).svg",
+  "Spain-Coat of arms.svg",
+  "Coat of Arms of Guadalajara (Mexico).svg"
+ ],
+ "inst-espanya": {
+  "fitxer": "Escudo de España.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Escudo_de_Espa%C3%B1a.svg",
+  "autor": "Coat extracted from the flag contributed to Sodipodi's Clipart Gallery by Pedro A. Gracia Fajardo. Modified by byj to separate central coat of arms. Modified by ManuelGR so it has the colours as defined in es:Escudo de España.",
+  "llicencia": "CC0"
+ },
+ "_cercat_inst-diputacio": [
+  "Escut de la provincia de Girona.svg",
+  "Arms of the Province of Girona.svg",
+  "Coat of Arms of the Province of Girona.svg"
+ ],
+ "inst-diputacio": {
+  "fitxer": "Escut de la provincia de Girona.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Escut_de_la_provincia_de_Girona.svg",
+  "autor": "HansenBCN",
+  "llicencia": "Public domain"
+ },
+ "_cercat_inst-parlament": [
+  "Logotip de Conservadors de Catalunya (1980).svg",
+  "Resultats Eleccions al Parlament de Catalunya 1992.svg",
+  "Comuns Sumar logotip 12M 2024.svg",
+  "Parliament of Catalonia logo.svg",
+  "Logotip del PSDC (1988).svg",
+  "CataloniaDistrictMapParliament1992.svg"
+ ],
+ "inst-parlament": {
+  "fitxer": "Resultats Eleccions al Parlament de Catalunya 1992.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Resultats_Eleccions_al_Parlament_de_Catalunya_1992.svg",
+  "autor": "MuRe",
+  "llicencia": "CC BY-SA 3.0"
+ },
+ "_cercat_inst-congres": [],
+ "inst-congres": {
+  "fitxer": "Congreso de los Diputados logo.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Congreso_de_los_Diputados_logo.svg",
+  "autor": "Congreso de los Diputados",
+  "llicencia": "Public domain"
+ },
+ "_cercat_inst-senat": [
+  "Escudo del Senado de España.svg",
+  "Més Compromís logo.svg",
+  "Coat of Arms of the Senate of Spain.svg"
+ ],
+ "inst-senat": {
+  "fitxer": "Escudo del Senado de España.svg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Escudo_del_Senado_de_Espa%C3%B1a.svg",
+  "autor": "HansenBCN",
+  "llicencia": "CC BY-SA 4.0"
  }
 }

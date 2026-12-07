@@ -106,7 +106,8 @@ details.fitxa.plegable[open]>summary{margin-bottom:12px;padding-bottom:10px;bord
 .grup-nov.buida{padding:6px 14px}
 /* 07.12.2026: emblema o emoticona al davant del títol de cada bloc */
 .ico-titol{height:2.4em;width:auto;vertical-align:middle;margin-right:.55em;transition:transform .15s ease;transform-origin:left center;position:relative}
-.ico-titol:hover{transform:scale(2.6);z-index:5;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+/* 07.12.2026: ampliat, damunt d'una targeta blanca (si no, el títol es veia a través de les parts transparents) */
+.ico-titol:hover{transform:scale(2.6);z-index:5;background:#fff;border-radius:4px;box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.28)}
 @media (max-width:600px){.ico-titol{height:1.9em;margin-right:.4em}}
 .emo-titol{font-size:1.7em;vertical-align:middle;margin-right:.35em;display:inline-block;transition:transform .15s ease;transform-origin:left center}
 .emo-titol:hover{transform:scale(1.8)}

@@ -7,6 +7,7 @@
 #   placsp     Plataforma de Contractació del Sector Públic (contractes de l'Estat)
 #   senat      Senat (iniciatives, preguntes i interpel·lacions)
 #   bocg       BOCG, secció Congrés dels Diputats, sèrie D (control: preguntes, proposicions no de llei…)
+#   bocg-senat BOCG, secció Senat (XML de senado.es; al runner de casa)
 #   dscd       Diari de Sessions del Congrés dels Diputats (Ple i Diputació Permanent, i Comissions)
 #   premsa-diputacio  Notícies de la Diputació de Girona (ddgi.cat, sense RSS: es llegeix la llista)
 #   premsa-parlament  Notícies del Parlament de Catalunya (parlament.cat, sense RSS: es llegeix la llista)
@@ -582,16 +583,54 @@ MESOS_ES = {m: i for i, m in enumerate(["enero", "febrero", "marzo", "abril", "m
                                         "septiembre", "octubre", "noviembre", "diciembre"], 1)}
 
 
-def existeix_pdf(url):
-    for i in range(2):
+class Resposta:
+    def __init__(self, status, content):
+        self.status_code, self.content = status, content
+
+
+def baixa_corts(url, rang=False):
+    """El Congrés rebutja Python (requests) i accepta Node: per a congreso.es es baixa amb Node
+    (butlletins/baixa.mjs); per a la resta, amb requests. Torna una Resposta (o None)."""
+    if "congreso.es" in url:
+        import subprocess, tempfile
+        with tempfile.NamedTemporaryFile(delete=False) as t:
+            cami = t.name
         try:
-            r = SESSIO.get(url, timeout=60, stream=True, headers={"Range": "bytes=0-1023"})
-            ok = r.status_code in (200, 206) and r.raw.read(5).startswith(b"%PDF")
-            r.close()
-            if ok or r.status_code in (403, 404, 410):
-                return ok
+            p = subprocess.run(["node", os.path.join(ARREL, "butlletins", "baixa.mjs"), url, cami] + (["rang"] if rang else []),
+                               capture_output=True, text=True, timeout=150)
+            status = int((p.stdout or "0").strip() or 0)
+            with open(cami, "rb") as f:
+                return Resposta(status, f.read())
         except Exception as e:
             print(f"  error {type(e).__name__} · {url}")
+            return None
+        finally:
+            try:
+                os.unlink(cami)
+            except OSError:
+                pass
+    try:
+        r = SESSIO.get(url, timeout=90, headers={"Range": "bytes=0-1023"} if rang else {})
+        return Resposta(r.status_code, r.content)
+    except Exception as e:
+        print(f"  error {type(e).__name__} · {url}")
+        return None
+
+
+def es_document(contingut):
+    c = (contingut or b"").lstrip()
+    return c.startswith(b"%PDF") or c.startswith(b"<?xml")
+
+
+def existeix_pdf(url):
+    for i in range(2):
+        r = baixa_corts(url, rang=True)
+        if r is not None:
+            ok = r.status_code in (200, 206) and es_document(r.content)
+            if ok or r.status_code in (403, 404, 410):
+                if r.status_code == 403:
+                    print(f"  403 · {url}")
+                return ok
         time.sleep(5)
     return False
 
@@ -665,17 +704,21 @@ def serie_corts(font, legis, serie, url_de, nom_doc, tipus, avisos):
             break
         n += 1
         url = url_de(n)
-        r = get(url, intents=2)
-        if r is None or not r.content.startswith(b"%PDF"):
+        r = baixa_corts(url)
+        if r is None or r.status_code != 200 or not es_document(r.content):
             falten += 1
             continue
         falten = 0
         darrer = n
         try:
-            text = text_pdf(r.content)
+            if r.content.lstrip().startswith(b"<?xml"):      # el Senat dona el BOCG també en XML
+                text = re.sub(r"\s+", " ", htmlmod.unescape(re.sub(rb"<[^>]+>", b" ", r.content).decode("utf-8", "replace")))
+            else:
+                text = text_pdf(r.content)
         except Exception as e:
-            avisos.append(f"{nom_doc} núm. {n}: no s'ha pogut llegir el PDF ({type(e).__name__}).")
+            avisos.append(f"{nom_doc} núm. {n}: no s'ha pogut llegir ({type(e).__name__}).")
             continue
+        url = url.replace("/xml/", "/pdf/").replace(".XML", ".PDF")   # a la fitxa, l'enllaç al PDF
         data = data_corts(text)
         trossos = fragments_nostres(text)
         print(f"  {nom_doc} L{legis} núm. {n} ({data}): {len(trossos)} esments")
@@ -686,7 +729,7 @@ def serie_corts(font, legis, serie, url_de, nom_doc, tipus, avisos):
     return trobats
 
 
-def corts_legislatures(font, series, avisos):
+def corts_legislatures(font, series, avisos, qui="El Congrés"):
     trobats, respostes = [], 0
     for legis in LEGISLATURES_CORTS:
         for serie, url_de, nom_doc, tipus in series(legis):
@@ -695,7 +738,7 @@ def corts_legislatures(font, series, avisos):
             if ESTAT.get(f"{legis}-{serie}") or abans:
                 respostes += 1
     if not respostes:
-        avisos.append("El Congrés no ha respost o encara no hi ha publicacions.")
+        avisos.append(f"{qui} no ha respost o encara no hi ha publicacions.")
     return trobats
 
 
@@ -794,7 +837,15 @@ def premsa_parlament(avisos):
                          "https://www.parlament.cat", avisos)
 
 
-FONTS = {"premsa-diputacio": premsa_diputacio, "premsa-parlament": premsa_parlament, "bocg": bocg, "dscd": dscd, "teu": teu, "placsp": placsp, "senat": senat, "diputacio": diputacio, "etauler": etauler}
+def bocg_senat(avisos):
+    # 07.12.2026: BOCG, secció Senat. Números seguits (BOCG_T_15_474…), en XML a senado.es.
+    # El Senat no deixa entrar els servidors de GitHub: corre al runner de casa.
+    return corts_legislatures("bocg-senat", lambda L: [
+        ("T", lambda n, L=L: f"https://www.senado.es/legis{L}/publicaciones/xml/senado/bocg/BOCG_T_{L}_{n}.XML",
+         "BOCG Senat", "BOCG · Senat")], avisos, qui="El Senat")
+
+
+FONTS = {"bocg-senat": bocg_senat, "premsa-diputacio": premsa_diputacio, "premsa-parlament": premsa_parlament, "bocg": bocg, "dscd": dscd, "teu": teu, "placsp": placsp, "senat": senat, "diputacio": diputacio, "etauler": etauler}
 
 
 def main():

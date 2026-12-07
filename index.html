@@ -252,16 +252,17 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
   <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
   <section id="etauler"><h2>Tauler de la Generalitat</h2><p class="buit">Carregant…</p></section>
   <section id="corts"><h2>Congrés dels Diputats i Senat</h2>
-    <section id="congres" class="resum sub" data-titol="Congrés dels Diputats — iniciatives"><h2>Congrés dels Diputats — iniciatives</h2><p class="buit">Carregant…</p></section>
-    <section id="bocg" class="resum sub"><h2>Congrés dels Diputats — Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
-    <section id="dscd" class="resum sub"><h2>Congrés dels Diputats — Diari de Sessions</h2><p class="buit">Carregant…</p></section>
+    <section id="congres" class="resum sub" data-titol="Iniciatives parlamentàries, propostes, mocions i resolucions"><h2>Iniciatives parlamentàries, propostes, mocions i resolucions</h2><p class="buit">Carregant…</p></section>
+    <section id="bocg" class="resum sub"><h2>Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
+    <section id="dscd" class="resum sub"><h2>Diari de Sessions</h2><p class="buit">Carregant…</p></section>
     <section id="senat" class="resum sub"><h2>Senat — iniciatives</h2><p class="buit">Carregant…</p></section>
+    <section id="bocg-senat" class="resum sub"><h2>Senat — Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
   </section>
   <section id="premsa-diputacio"><h2>Premsa de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
   <section id="parlament-cat"><h2>Parlament de Catalunya</h2>
-    <section id="premsa-parlament" class="resum sub"><h2>Premsa del Parlament de Catalunya</h2><p class="buit">Carregant…</p></section>
+    <section id="premsa-parlament" class="resum sub"><h2>Premsa</h2><p class="buit">Carregant…</p></section>
     <section id="parlament" class="resum sub" data-titol="Butlletí Oficial del Parlament de Catalunya (BOPC)"><h2>Butlletí Oficial del Parlament de Catalunya (BOPC)</h2><p class="buit">Carregant…</p></section>
-    <section id="dspc" class="resum sub" data-titol="Diari de Sessions del Parlament de Catalunya (DSPC)"><h2>Diari de Sessions del Parlament de Catalunya (DSPC)</h2><p class="buit">Carregant…</p></section>
+    <section id="dspc" class="resum sub" data-titol="Diari de Sessions"><h2>Diari de Sessions</h2><p class="buit">Carregant…</p></section>
   </section>
   <section id="loteries"><h2>🍀 Loteries</h2><p class="buit">Carregant…</p></section>
 </main>
@@ -1150,6 +1151,10 @@ const BUTLLETINS = [
   { id: "senat", font: "Senat, dades obertes de la legislatura",
     buit: "Cap iniciativa del Senat no esmenta els cinc municipis ni les seves administracions.",
     senseFitxer: "El Senat encara no s'ha revisat. Es revisa des de l'ordinador de casa quan està engegat (el seu servidor no deixa entrar els de GitHub)." },
+  // 07.12.2026: BOCG, secció Senat (XML de senado.es, al runner de casa).
+  { id: "bocg-senat", font: "Boletín Oficial de las Cortes Generales, secció Senat",
+    buit: "Cap número del BOCG del Senat no esmenta els cinc municipis ni les seves administracions.",
+    senseFitxer: "El BOCG del Senat encara no s'ha revisat. Es revisa des de l'ordinador de casa quan està engegat (el Senat no deixa entrar els servidors de GitHub)." },
   // 06.12.2026: premsa de la Diputació de Girona i del Parlament (sense RSS: es llegeixen les pàgines de notícies).
   { id: "premsa-diputacio", font: "notícies de la Diputació de Girona (ddgi.cat)", perMunicipi: true,
     buit: "Cap notícia de la Diputació no esmenta els cinc municipis, el Consell Comarcal ni el Consorci de les Gavarres." },
@@ -1158,10 +1163,10 @@ const BUTLLETINS = [
   // 06.12.2026: BOCG (secció Congrés, sèrie D) i Diari de Sessions del Congrés (Ple i Comissions).
   { id: "bocg", font: "Boletín Oficial de las Cortes Generales, secció Congrés dels Diputats, sèrie D",
     buit: "Cap número del BOCG no esmenta els cinc municipis ni les seves administracions.",
-    senseFitxer: "El BOCG encara no s'ha revisat. Es revisa des de l'ordinador de casa quan està engegat (el Congrés no deixa entrar els servidors de GitHub)." },
+    senseFitxer: "El BOCG encara no s'ha revisat." },
   { id: "dscd", font: "Diari de Sessions del Congrés dels Diputats (Ple i Diputació Permanent, i Comissions)",
     buit: "Cap sessió del Congrés no esmenta els cinc municipis ni les seves administracions.",
-    senseFitxer: "El Diari de Sessions encara no s'ha revisat. Es revisa des de l'ordinador de casa quan està engegat (el Congrés no deixa entrar els servidors de GitHub)." },
+    senseFitxer: "El Diari de Sessions encara no s'ha revisat." },
 ];
 const MUNS_BUT = ["17022", "17902", "17057", "17901", "17205"];
 const ORDRE_BUT = [...MUNS_BUT.flatMap(c => ["aj-" + c, c]), "ccbe", "gavarres", "diputacio", "generalitat"];

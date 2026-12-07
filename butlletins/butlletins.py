@@ -308,6 +308,24 @@ def nom_mun(codi):
 # PLACSP: contractes del sector públic estatal (sindicació ATOM 643)
 # ---------------------------------------------------------------------------
 PLACSP = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+# 07.12.2026: la Plataforma té dues adreces i, quan una es queda encallada (des del 30.11.2026 no
+# s'actualitzava), l'altra pot estar al dia: es mira la capçalera de totes dues i es fa servir la més nova.
+PLACSP_ADRECES = [PLACSP, "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"]
+
+
+def placsp_mes_nova():
+    millor, data_millor = PLACSP, ""
+    for u in PLACSP_ADRECES:
+        r = get(u, intents=2)
+        if r is None:
+            print(f"  {u}: no ha respost")
+            continue
+        m = re.search(rb"<updated>([^<]+)</updated>", r.content[:5000])
+        d = m.group(1).decode() if m else ""
+        print(f"  {u}: capçalera {d}")
+        if d > data_millor:
+            millor, data_millor = u, d
+    return millor
 A = "{http://www.w3.org/2005/Atom}"
 
 
@@ -332,9 +350,10 @@ def placsp(avisos):
     pendent = estat.get("pendent")        # on es va aturar l'anterior, si no va acabar
     primera = not llegits
     nous_llegits, complet = [], False
-    url, pagines, entrades, trobats, vistos = PLACSP, 0, 0, [], set()
+    cap = placsp_mes_nova()
+    url, pagines, entrades, trobats, vistos = cap, 0, 0, [], set()
     while url and pagines < 60:
-        if url != PLACSP and url in llegits:
+        if url != cap and url in llegits:
             if pendent and pendent not in llegits and pendent not in nous_llegits:
                 url, pendent = pendent, None      # el que va quedar per llegir la vegada anterior
                 continue
@@ -401,7 +420,7 @@ def placsp(avisos):
         for l in arrel.findall(A + "link"):
             if l.get("rel") == "next":
                 seguent = l.get("href")
-        if url != PLACSP:
+        if url != cap:
             nous_llegits.append(url)
         url = seguent
         time.sleep(1)

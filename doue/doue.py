@@ -1,7 +1,8 @@
 # Diari Oficial de la Unió Europea (DOUE) per a La TdG redacció · 04.12.2026
 # Busca els cinc municipis de referència (la Bisbal d'Empordà, Forallac, Corçà,
 # Cruïlles, Monells i Sant Sadurní de l'Heura, Ullastret) a:
-#   - les sèries L i C (EUR-Lex: vista diària i text de cada acte, en castellà);
+#   - les sèries L i C (dades obertes de l'Oficina de Publicacions: llista del dia per SPARQL
+#     i text de cada acte, en castellà; des del 07.12.2026, perquè EUR-Lex no respon als programes);
 #   - la sèrie S, de contractació pública (API de TED).
 # Desa dades/doue.json. Cada acte de les sèries L i C es llegeix una sola vegada
 # (doue/vistos.json).
@@ -85,24 +86,83 @@ def get(url, intents=4):
 
 
 # ---------------------------------------------------------------------------
-# Sèries L i C (EUR-Lex)
+# Sèries L i C (07.12.2026: per les dades obertes de l'Oficina de Publicacions, Cellar)
+# EUR-Lex respon buit (202) als programes; les dades obertes són fetes per consultar-les així:
+#   - la llista d'actes de cada dia, pel punt SPARQL (data de publicació i col·lecció OJ-L / OJ-C);
+#   - el text de cada acte, per publications.europa.eu/resource/oj/C_AAAANNNNN (en castellà).
 # ---------------------------------------------------------------------------
-RX_ACTE = re.compile(r'href="[^"]*?uri=OJ:([LC]_\d{9,})[^"]*"[^>]*>(.*?)</a>', re.S | re.I)
+SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
+CONSULTA = """PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT DISTINCT ?work ?num ?coll ?titol WHERE {
+  ?work cdm:official-journal-act_date_publication ?d ;
+        cdm:official-journal-act_part_of_collection_document ?coll ;
+        cdm:official-journal-act_number ?num .
+  FILTER(str(?d) = "%s")
+  OPTIONAL { ?work cdm:work_title ?titol . FILTER(lang(?titol) = "es") }
+}"""
 
 
-def actes_del_dia(serie, dia):
-    url = f"https://eur-lex.europa.eu/oj/daily-view/{serie}-series/default.html?ojDate={dia:%d%m%Y}"
-    html = get(url)
-    if html is None:
-        return None
-    if html == NO_HI_ES:
-        return {}
-    actes = {}
-    for ident, titol in RX_ACTE.findall(html):
-        t = net(titol)
-        if ident not in actes or len(t) > len(actes[ident]):
-            actes[ident] = t
-    return actes
+def actes_del_dia(dia):
+    """{ident: títol} dels actes de les sèries L i C publicats aquell dia; None si no ha respost."""
+    for i in range(3):
+        try:
+            r = SESSIO.post(SPARQL, data={"query": CONSULTA % dia.isoformat(), "format": "application/sparql-results+json"},
+                            headers={"Accept": "application/sparql-results+json"}, timeout=120)
+            if r.status_code == 200:
+                actes = {}
+                for b in r.json().get("results", {}).get("bindings", []):
+                    coll = b.get("coll", {}).get("value", "")
+                    serie = "L" if coll.endswith("OJ-L") else "C" if coll.endswith("OJ-C") else ""
+                    try:
+                        num = int(float(b.get("num", {}).get("value", "")))
+                    except ValueError:
+                        continue
+                    if not serie:
+                        continue
+                    ident = f"{serie}_{dia.year}{num:05d}"
+                    titol = (b.get("titol") or {}).get("value", "")
+                    if ident not in actes or len(titol) > len(actes[ident]):
+                        actes[ident] = titol
+                return actes
+            print(f"  SPARQL {r.status_code} ({len(r.text)} B): {r.text[:200]}")
+        except Exception as e:
+            print(f"  SPARQL error {e}")
+        time.sleep(20 * (i + 1))
+    return None
+
+
+def text_acte(ident):
+    """Text de l'acte (castellà; si no n'hi ha, anglès). NO_HI_ES si no existeix; None si no ha respost."""
+    for llengua in ("spa", "eng"):
+        for i in range(2):
+            try:
+                r = SESSIO.get(f"http://publications.europa.eu/resource/oj/{ident}", timeout=90, allow_redirects=True,
+                               headers={"Accept": "application/xhtml+xml, text/html;q=0.9, application/pdf;q=0.5",
+                                        "Accept-Language": llengua})
+                if r.status_code == 300:
+                    # Diversos fitxers: el primer en (x)html.
+                    enllacos = re.findall(r'href="([^"]+)"', r.text)
+                    tria = [u for u in enllacos if re.search(r"x?html", u, re.I)] or enllacos
+                    if tria:
+                        r = SESSIO.get(tria[0], timeout=90)
+                if r.status_code in (404, 406):
+                    break                     # aquesta llengua no hi és: la següent
+                if r.status_code == 200 and r.content:
+                    tipus = r.headers.get("Content-Type", "")
+                    if "pdf" in tipus or r.content[:5] == b"%PDF-":
+                        try:
+                            from pypdf import PdfReader
+                            import io
+                            return " ".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(r.content)).pages)
+                        except Exception as e:
+                            print(f"  PDF il·legible {ident}: {e}")
+                            return ""
+                    return net(r.text)
+                print(f"  {r.status_code} ({len(r.content)} B) {ident} {llengua}")
+            except Exception as e:
+                print(f"  error {e} {ident}")
+            time.sleep(10)
+    return NO_HI_ES
 
 
 def ref_oj(ident):
@@ -116,32 +176,30 @@ def serie_lc(vistos, trobats, avisos):
         dia = AVUI - dt.timedelta(days=d)
         if dia.weekday() >= 5:
             continue
-        for serie in ("L", "C"):
-            actes = actes_del_dia(serie, dia)
-            if actes is None:
-                avisos.append(f"EUR-Lex no ha respost (sèrie {serie}, {dia:%d.%m.%Y}).")
+        actes = actes_del_dia(dia)
+        if actes is None:
+            avisos.append(f"Les dades obertes del DOUE no han respost (sèries L i C, {dia:%d.%m.%Y}).")
+            continue
+        print(f"  {dia:%d.%m.%Y}: {len(actes)} actes de les sèries L i C")
+        for ident, titol in sorted(actes.items()):
+            if ident in vistos:
                 continue
-            for ident, titol in actes.items():
-                if ident in vistos:
-                    continue
-                txt = get(f"https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:{ident}")
-                if txt == NO_HI_ES:    # sense versió en castellà: en anglès
-                    txt = get(f"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:{ident}")
-                if txt is None:
-                    continue           # es tornarà a provar la propera vegada
-                vistos[ident] = dia.isoformat()
-                revisats += 1
-                text = "" if txt == NO_HI_ES else net(txt)
-                codis = municipis_de(titol + " " + text)
-                if codis:
-                    print(f"  TROBAT {ident}: {codis} — {titol[:90]}")
-                    trobats.append({
-                        "id": ident, "serie": serie, "ref": ref_oj(ident),
-                        "data": dia.isoformat(), "titol": titol or ref_oj(ident),
-                        "municipis": codis, "context": context(text, codis),
-                        "url": f"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=OJ:{ident}",
-                    })
-                time.sleep(2)
+            txt = text_acte(ident)
+            if txt is None:
+                continue               # es tornarà a provar la propera vegada
+            vistos[ident] = dia.isoformat()
+            revisats += 1
+            text = "" if txt == NO_HI_ES else txt
+            codis = municipis_de(titol + " " + text)
+            if codis:
+                print(f"  TROBAT {ident}: {codis} — {titol[:90]}")
+                trobats.append({
+                    "id": ident, "serie": ident[0], "ref": ref_oj(ident),
+                    "data": dia.isoformat(), "titol": titol or ref_oj(ident),
+                    "municipis": codis, "context": context(text, codis),
+                    "url": f"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=OJ:{ident}",
+                })
+            time.sleep(1)
     print(f"Sèries L i C: {revisats} actes nous revisats")
 
 

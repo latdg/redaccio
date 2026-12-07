@@ -250,7 +250,10 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
   <section id="diputacio"><h2>Tauler de la Diputació de Girona</h2><p class="buit">Carregant…</p></section>
   <section id="doue"><h2>Diari Oficial de la Unió Europea</h2><p class="buit">Carregant…</p></section>
   <section id="teu"><h2>Tauler Edictal Únic</h2><p class="buit">Carregant…</p></section>
-  <section id="etauler"><h2>Tauler de la Generalitat</h2><p class="buit">Carregant…</p></section>
+  <!-- 07.12.2026: Generalitat de Catalunya en un sol bloc: DOGC i Premsa (del resum) i Tauler d'anuncis. -->
+  <section id="generalitat-cat"><h2>Generalitat de Catalunya</h2>
+    <section id="etauler" class="resum sub"><h2>Tauler d'anuncis</h2><p class="buit">Carregant…</p></section>
+  </section>
   <section id="corts"><h2>Congrés dels Diputats i Senat</h2>
     <section id="congres" class="resum sub" data-titol="Iniciatives parlamentàries, propostes, mocions i resolucions"><h2>Iniciatives parlamentàries, propostes, mocions i resolucions</h2><p class="buit">Carregant…</p></section>
     <section id="bocg" class="resum sub"><h2>Boletín Oficial de las Cortes Generales (BOCG)</h2><p class="buit">Carregant…</p></section>
@@ -480,7 +483,8 @@ const BLOCS_PROPIS = [
   // 04.12.2026: el Tauler Edictal Únic (notificacions del BOE), després del BOE.
   { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
-  { id: "etauler", nom: "Tauler Generalitat", titol: "TAULER D'ANUNCIS DE LA GENERALITAT DE CATALUNYA", despres: /^GENERALITAT/i },
+  // 07.12.2026: la Generalitat en un sol bloc (DOGC, Premsa i Tauler d'anuncis; vegeu SUBGRUPS).
+  { id: "generalitat-cat", nom: "Generalitat", titol: "GENERALITAT DE CATALUNYA", despres: /^GENERALITAT/i },
   // 06.12.2026: el Parlament en un sol bloc (premsa, BOPC i Diari de Sessions), com el Congrés.
   { id: "parlament-cat", nom: "Parlament", titol: "PARLAMENT DE CATALUNYA", despres: /^GENERALITAT/i },
   // 06.12.2026: premsa de la Diputació de Girona, abans del seu tauler.
@@ -494,8 +498,14 @@ const BLOCS_PROPIS = [
 // que són de La TdG dades) queda al final, en l'ordre de sempre.
 const ORDRE_PANELL = [
   "loteries", /^PREMSA LOCAL/i, /^PREMSA GENERALISTA/i, /^ESPAIS? WEB/i, /^TAULERS? D/i,
-  /^BOP\b/i, "premsa-diputacio", "diputacio", /^DOGC\b/i, /^GENERALITAT/i, "etauler", "parlament-cat",
+  /^BOP\b/i, "premsa-diputacio", "diputacio", "generalitat-cat", /^DOGC\b/i, /^GENERALITAT/i, "parlament-cat",
   /^BOE\b/i, "teu", "corts", "doue"
+];
+// 07.12.2026: apartats del resum que van dins d'un bloc agrupat, amb el seu nom dins del bloc, i
+// davant de quin apartat fix del bloc van (si no, al final del bloc).
+const SUBGRUPS = [
+  { rx: /^DOGC\b/i, bloc: "generalitat-cat", titol: "Diari Oficial de la Generalitat de Catalunya (DOGC)", abansDe: "etauler" },
+  { rx: /^GENERALITAT/i, bloc: "generalitat-cat", titol: "Premsa", abansDe: "etauler" },
 ];
 const posicioPanell = o => ORDRE_PANELL.findIndex(x => typeof x === "string" ? x === o.propi : !!o.bloc && x.test(o.bloc.titol));
 // 06.12.2026: títols complets dels apartats del resum.
@@ -528,6 +538,8 @@ async function carregaResum(dia) {
 
     // Es treuen els blocs del resum, però no els propis del panell.
     Array.from(cont.children).forEach(c => { if (!propis.includes(c.id)) c.remove(); });
+    // 07.12.2026: i els apartats del resum que havien anat dins d'un bloc agrupat (vegeu SUBGRUPS).
+    cont.querySelectorAll('section.sub[id^="resum-"]').forEach(c => c.remove());
     nav.innerHTML = "";
 
     // Ordre final: els apartats del correu, sense els amagats, i els blocs
@@ -602,6 +614,15 @@ async function carregaResum(dia) {
           sec.dataset.premsa = /^PREMSA GENERALISTA/i.test(b.titol) ? "gen" : "local";
           try { plegaNovetats(sec); } catch (err) { console.error(err); }
         }
+      }
+      // 07.12.2026: si va dins d'un bloc agrupat (vegeu SUBGRUPS), s'hi posa amb el seu nom.
+      const sub = SUBGRUPS.find(g => g.rx.test(b.titol));
+      const pare = sub && document.getElementById(sub.bloc);
+      if (pare) {
+        sec.classList.add("sub");
+        sec.querySelector("h2").textContent = sub.titol;
+        pare.insertBefore(sec, document.getElementById(sub.abansDe));
+        return;
       }
       cont.appendChild(sec);
 

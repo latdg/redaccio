@@ -1,5 +1,5 @@
 {
- "generat": "2026-11-30T19:01:27+00:00",
+ "generat": "2026-12-07T19:06:22+00:00",
  "municipis": {
   "17022": "la Bisbal d'Empordà",
   "17057": "Corçà",
@@ -8,7 +8,7 @@
   "17205": "Ullastret"
  },
  "renda": {
-  "actualitzat": "2026-11-02T13:00:09+00:00",
+  "actualitzat": "2026-12-02T13:00:09+00:00",
   "municipis": {
    "17022": [
     {
@@ -214,6 +214,12 @@
      "titulars": 57,
      "beneficiaris": 42,
      "prestacio": 767
+    },
+    {
+     "mes": "2026-11",
+     "titulars": 58,
+     "beneficiaris": 45,
+     "prestacio": 722
     }
    ],
    "17057": [
@@ -417,6 +423,12 @@
     },
     {
      "mes": "2026-10",
+     "titulars": null,
+     "beneficiaris": null,
+     "prestacio": 131
+    },
+    {
+     "mes": "2026-11",
      "titulars": null,
      "beneficiaris": null,
      "prestacio": 131
@@ -626,6 +638,12 @@
      "titulars": 6,
      "beneficiaris": null,
      "prestacio": 788
+    },
+    {
+     "mes": "2026-11",
+     "titulars": 6,
+     "beneficiaris": null,
+     "prestacio": 788
     }
    ],
    "17901": [
@@ -829,6 +847,12 @@
     },
     {
      "mes": "2026-10",
+     "titulars": 4,
+     "beneficiaris": null,
+     "prestacio": 760
+    },
+    {
+     "mes": "2026-11",
      "titulars": 4,
      "beneficiaris": null,
      "prestacio": 760

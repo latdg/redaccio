@@ -533,7 +533,9 @@ const BLOCS_PROPIS = [
   { id: "diputacio-gi", nom: "Diputació", titol: "DIPUTACIÓ DE GIRONA", despres: /^TAULERS/i },
   { id: "doue", nom: "DOUE", titol: "DIARI OFICIAL DE LA UNIÓ EUROPEA (DOUE)", abans: /^BOE\b/i },
   // 04.12.2026: el Tauler Edictal Únic (notificacions del BOE), després del BOE.
-  { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i },
+  // 07.12.2026: i ara va dins del bloc del BOE, com a subgrup (dins: l'apartat del resum on va).
+  { id: "teu", nom: "TEU", titol: "TAULER EDICTAL ÚNIC (NOTIFICACIONS DEL BOE)", despres: /^BOE\b/i,
+    dins: /^BOE\b/i, subtitol: "Tauler Edictal Únic (notificacions del BOE)" },
   // 04.12.2026: el tauler d'anuncis de la Generalitat (e-Tauler), després de la Generalitat.
   // 07.12.2026: la Generalitat en un sol bloc (DOGC, Premsa i Tauler d'anuncis; vegeu SUBGRUPS).
   { id: "generalitat-cat", nom: "Generalitat", titol: "GENERALITAT DE CATALUNYA", despres: /^GENERALITAT/i },
@@ -592,6 +594,8 @@ async function carregaResum(dia) {
       obtenir("dades/tauler-ullastret.json").catch(() => null)]);
 
     // Es treuen els blocs del resum, però no els propis del panell.
+    // 07.12.2026: els blocs propis que havien anat dins d'un apartat del resum (el TEU, dins del BOE) en surten abans.
+    BLOCS_PROPIS.filter(p => p.dins).forEach(p => { const el = document.getElementById(p.id); if (el && el.parentNode !== cont) cont.appendChild(el); });
     Array.from(cont.children).forEach(c => { if (!propis.includes(c.id)) c.remove(); });
     // 07.12.2026: i els apartats del resum que havien anat dins d'un bloc agrupat (vegeu SUBGRUPS).
     cont.querySelectorAll('section.sub[id^="resum-"]').forEach(c => c.remove());
@@ -635,7 +639,11 @@ async function carregaResum(dia) {
       const visible = o.propi ? true : tall >= 0 ? i < tall : !RX_APARTATS_DADES.test(o.bloc.titol);
 
       if (o.propi) {
+        // 07.12.2026: si va dins d'un apartat del resum que surt (el TEU, dins del BOE), s'hi posa després.
+        const pd = BLOCS_PROPIS.find(p => p.id === o.propi);
+        if (pd && pd.dins && ordre.some((x, j) => x.bloc && pd.dins.test(x.bloc.titol) && (tall >= 0 ? j < tall : !RX_APARTATS_DADES.test(x.bloc.titol)))) return;
         const el = document.getElementById(o.propi);
+        el.classList.remove("sub");
         el.classList.add("resum");
         el.dataset.clau = o.propi;
         // 31.10.2026: cap panell porta números de secció.
@@ -681,6 +689,18 @@ async function carregaResum(dia) {
         return;
       }
       cont.appendChild(sec);
+      // 07.12.2026: blocs propis que van dins d'aquest apartat com a subgrup (el TEU, dins del BOE).
+      BLOCS_PROPIS.filter(p => p.dins && p.dins.test(b.titol)).forEach(p => {
+        const el = document.getElementById(p.id);
+        if (!el) return;
+        el.classList.add("resum", "sub");
+        el.dataset.clau = p.id;
+        delete el.dataset.numero;
+        el.dataset.titol = p.subtitol;
+        const h2 = el.querySelector("h2");
+        if (h2) h2.textContent = p.subtitol;
+        sec.appendChild(el);
+      });
 
       nav.insertAdjacentHTML("beforeend", `<a href="#${id}">${esc(nomCurt(b.titol))}</a>`);
     });

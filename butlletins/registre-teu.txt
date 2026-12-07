@@ -1,4 +1,4 @@
-=== teu (07.12.2026 12.46) ===
+=== teu (07.12.2026 15.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]

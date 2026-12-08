@@ -1,4 +1,4 @@
-=== teu (08.12.2026 06.48) ===
+=== teu (08.12.2026 09.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -52,7 +52,5 @@
   ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE BEGUR; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE AGRICULTURA, GANADERÍA, PESCA Y ALIMENTACIÓN; CONSELL COMARCAL DEL BAIX EMPORDÀ; DELEGACIÓN DEL GOBIERNO EN CATALUÑA - JURADO PROVINCIAL EXPROPIACIÓN.; DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN GIRONA - GERENCIA TERRITORIAL DEL CATASTRO.; GIRONA NOTARÍA DE CAROLINA SORIGUÉ BENITO DE SANTA COLOMA DE FARNERS.; GIRONA REGISTRO DE LA PROPIEDAD DE PALAMÓS.; OFICINA DE EXTRANJERIA EN GIRONA.
   TROBAT BOE-N-2026-929796: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3766/
   TROBAT BOE-N-2026-929797: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 3771/
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261208
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/08/index.php?l=N
-TEU: 3 dies, 4914 anuncis revisats, 2 dels nostres
+TEU: 4 dies, 4922 anuncis revisats, 2 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 22 elements (2 trobats ara). Avisos: cap

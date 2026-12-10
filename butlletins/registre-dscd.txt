@@ -1,4 +1,4 @@
-=== dscd (10.12.2026 06.46) ===
+=== dscd (10.12.2026 09.46) ===
   Diari de Sessions, Ple L16: darrer número publicat 0
   Diari de Sessions, Comissions L16: darrer número publicat 0
 Desat /home/runner/work/redaccio/redaccio/dades/dscd.json: 0 elements (0 trobats ara). Avisos: cap

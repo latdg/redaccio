@@ -1,56 +1,58 @@
-=== teu (09.12.2026 21.46) ===
+=== teu (10.12.2026 06.45) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Organización
-              MINISTERIO DE HACIENDA [5140]
-                Tabaco. Precios
-              COMISIÓN NACIONAL DEL MERCADO DE VALORES [1040]
-                Instituciones de inversión colectiva
-                Mercado de valores
-              COMUNIDAD AUTÓNOMA DE CASTILLA-LA MANCHA [8060]
-                Espectáculos públicos y actividades recreativas
-                Urbanismo
-              COMUNIDAD AUTÓNOMA DE EXTREMADURA [8080]
-                Ayudas
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Destinos
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Ceses y nombramientos
+                Tratados internacionales
+              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Transporte de mercancías por ferrocarril
               MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
-                Destinos
+                Organización
+                Planes de estudios
+            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
+              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Situaciones
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Situaciones
+              MINISTERIO DE DEFENSA [6110]
+                Nombramientos
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Nombramientos
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Nombramientos
+              MINISTERIO FISCAL [4510]
+                Nombramientos
               UNIVERSIDADES [310]
+                Ceses
                 Nombramientos
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Carreras Judicial y Fiscal
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Cuerpo de Letrados de la Administración de Justicia
               MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
-                Cuerpo de Inspectores del SOIVRE
-              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Cuerpo de Diplomados Comerciales del Estado
+              MINISTERIO DE SANIDAD [4335]
+                Cuerpo de Farmacéuticos Titulares
+              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
+                Cuerpo de Gestión de la Administración de la Seguridad Social
+                Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social
+                Cuerpo Superior de Letrados de la Administración de la Seguridad Social
                 Personal laboral
-              COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS [8121]
-                Procedimientos de libre designación
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Funcionarios de administración local con habilitación de carácter nacional
               ADMINISTRACIÓN LOCAL [9525]
                 Personal funcionario
                 Personal funcionario y laboral
               UNIVERSIDADES [310]
-                Cuerpos docentes universitarios
-                Personal técnico, de gestión y de administración y servicios
-            III. Otras disposiciones [3]
   MOSTRA del TEU:
-    BOE-N-2026-931128 | ESTADO MINISTERIO DEL INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - IAE. MADRID (CAPITAL). | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Trámite de audiencia licencia de armas "F".
-    BOE-N-2026-931129 | GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS COMANDANCIA VALENCIA. | Anuncio de notificación de 30 de noviembre de 2026 en procedimiento Revocación licencia de armas.
-    BOE-N-2026-931130 | GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS ZONA VALENCIA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de Denegación de la licencia de armas tipo F.
-    BOE-N-2026-931131 | GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS ZONA VALENCIA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de Denegación de la licencia de armas tipo F.
-    BOE-N-2026-931216 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento sancionador en materia de espectáculos públicos, acti
-    BOE-N-2026-931217 | AYUNTAMIENTO DE PEDRO MUÑOZ | Anuncio de notificación de 30 de noviembre de 2026 en procedimiento Notificación denuncias de Tráfico.
-    BOE-N-2026-931218 | GIPUZKOA AYUNTAMIENTO DE DONOSTIA/SAN SEBASTIÁN SERVICIOS FUNERARIOS DONOSTIA / SAN SEBASTIÁN S.A .. › AYUNTAMIENTO DE DONOSTIA/SAN SEBASTIÁN SERVICIOS FUNERARIOS DONOSTIA / SAN SEBASTIÁN S | Anuncio de notificación de 30 de noviembre de 2026 en procedimiento de extinción de Derechos Funerarios.
-  ENS MÉS FREQÜENTS: OTROS ENTES (10); SERVICIO PROVINCIAL DE MUFACE DE MURCIA. (8); AYUNTAMIENTO DE CARAVACA DE LA CRUZ (7); S.G. DE GESTIÓN DE PLAZAS E ITINERARIOS DE ATENCIÓN HUMANITARIA Y DEL SISTEMA DE ACOGIDA DE PROTECCIÓN INTERNACIONAL. (6); SERVICIO PROVINCIAL DE MUFACE DE A CORUÑA. (5); AYUNTAMIENTO DE TUDELA (5); GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS ZONA VALENCIA. (4); AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN (4); AYUNTAMIENTO DE VILLARES DE LA REINA (4); AYUNTAMIENTO DE CASPE (4); DEPARTAMENTO TERRITORIAL DE LA CONSELLERÍA DE ECONOMÍA E INDUSTRIA DE A CORUÑA. (3); AYUNTAMIENTO DE TRIGUEROS (3); DIPUTACIÓN PROVINCIAL DE MÁLAGA) (3); 01.04.03. OFICINA DE SANCIONES. (3); AYUNTAMIENTO DE ALQUERIA DE LA COMTESSA, L' (3); AYUNTAMIENTO DE CHESTE (3); AYUNTAMIENTO DE MUSEROS (3); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (2); DELEGACIÓN TERRITORIAL DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL EN HUELVA. (2); AYUNTAMIENTO DE VILLANUEVA DE LA SERENA (2); AYUNTAMIENTO DE SANTANDER (2); AYUNTAMIENTO DE CASTELLÓ DE LA PLANA (2); AYUNTAMIENTO DE BATRES (2); AYUNTAMIENTO DE MOLINOS, LOS (2); AYUNTAMIENTO DE LEOZ/LEOTZ (2)
-  ENS DE GIRONA/CATALUNYA: 
+    BOE-N-2026-931305 | ESTADO MINISTERIO DEL INTERIOR JEFATURA CENTRAL DE TRÁFICO JEFATURA PROVINCIAL DE TRÁFICO DE BIZKAIA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de Tratamiento Residual de Vehículos conforme al Arti
+    BOE-N-2026-931306 | DIRECCIÓN ADJUNTA OPERATIVA COMISARÍA PROVINCIAL DE BARCELONA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Acuerdo de Iniciación de Procedimiento Administrativo
+    BOE-N-2026-931307 | COMISARÍA PROVINCIAL DE BARCELONA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Acuerdo de Iniciación de Procedimiento Administrativo
+    BOE-N-2026-931308 | SECRETARÍA GENERAL DE INSTITUCIONES PENITENCIARIAS T.P.F.E. GERENCIA. | Anuncio de notificación de 30 de noviembre de 2026 en procedimientos de Reanudación de plazos en la resolución de Contra
+    BOE-N-2026-931390 | AYUNTAMIENTO DE PORTUGALETE | Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Citación de comparecencia a contribuyentes.
+    BOE-N-2026-931391 | AYUNTAMIENTO DE VALLE DE TRÁPAGA-TRAPAGARAN | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de Expediente Sancionador por deposito de escombros e
+    BOE-N-2026-931392 | CANTABRIA AYUNTAMIENTO DE SANTA CRUZ DE BEZANA › AYUNTAMIENTO DE SANTA CRUZ DE BEZANA | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Notificacion providencia de apremio ibi urbana y rust
+  ENS MÉS FREQÜENTS: AGÈNCIA TRIBUTÀRIA DE CATALUNYA. (7); AYUNTAMIENTO DE ALBORAIA/ALBORAYA (7); CONSEJERÍA DE INDUSTRIA, ENERGÍA Y MINAS (5); SERVICIO PROVINCIAL DE COSTAS TENERIFE. (4); DIRECCIÓN GENERAL DE DEPENDENCIA. (4); AYUNTAMIENTO DE SANTIAGO DE COMPOSTELA (4); SUBDIRECCIÓN JURÍDICO-ADMINISTRATIVA. (4); AYUNTAMIENTO DE ORPESA/OROPESA DEL MAR (4); ÁREA ECONÓMICA (INTERVENCIÓN, TESORERÍA, GESTIÓN TRIBUTARIA, OFICINA PRESUPUESTARIA). (4); AYUNTAMIENTO DE BUEU (4); REGISTRO DE LA PROPIEDAD DE JÁVEA (XÀBIA) 1. (4); REGISTRO MERCANTIL Y DE BIENES MUEBLES DE CIUDAD REAL. (4); SERVEIS DE GESTIÓ TRIBUTARIA I DE RECAPTACIÓ. (3); AYUNTAMIENTO DE ARUCAS (3); OTROS ENTES (3); SECRETARIA DE CICLOS DE VIDA Y CIUDADANIA. (2); DEPARTAMENTO DE TERRITORIO, VIVIENDA Y TRANSICIÓN ECOLÓGICA (2); DEPARTAMENTO TERRITORIAL DE LA CONSELLERÍA DE POLÍTICA SOCIAL E IGUALDAD DE A CORUÑA. (2); AYUNTAMIENTO DE BADALONA (2); AYUNTAMIENTO DE MOLLET DEL VALLÈS (2); DIRECCIÓN DE MOVILIDAD. (2); AYUNTAMIENTO DE GIRONA (2); AYUNTAMIENTO DE SEU D'URGELL, LA (2); AYUNTAMIENTO DE EL BOALO (2); AYUNTAMIENTO DE GUARDO (2)
+  ENS DE GIRONA/CATALUNYA:  COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE DERECHOS SOCIALES E INCLUSIÓN SECRETARIA DE CICLOS DE VIDA Y CIUDADANIA.; AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; AYUNTAMIENTO DE GIRONA; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.
   TROBAT BOE-N-2026-934011: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Recaudación en Vía de A
   TROBAT BOE-N-2026-934012: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 522/2
-TEU: 4 dies, 4104 anuncis revisats, 2 dels nostres
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261210
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/10/index.php?l=N
+TEU: 3 dies, 3927 anuncis revisats, 2 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 24 elements (2 trobats ara). Avisos: cap

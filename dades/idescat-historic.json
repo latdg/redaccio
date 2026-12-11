@@ -15,7 +15,7 @@
   "Valor Catalunya",
   "Font"
  ],
- "actualitzat": "2026-11-28T23:22:58.475Z",
+ "actualitzat": "2026-12-11T08:00:35.418Z",
  "origen": "Google Sheet «Dades Idescat (EMEX) — La TdG» (traspassat el 29.11.2026)",
  "files": [
   ["25.09.2026 07:05","170221","La Bisbal d'Empordà","Territori","t176","Indicadors geogràfics","f271","Superfície","2025","km²","20,62","701,68","32107,98",""],
@@ -1269,6 +1269,10 @@
   ["26.11.2026 09:42","170577","Corçà","Població","t52","Creixement de la població","f331","Taxa bruta de mortalitat","2025 (p)","taxa bruta per 1.000 habitants","5,46","8,31","8,39","Idescat. Indicadors demogràfics."],
   ["26.11.2026 09:42","179026","Forallac","Població","t52","Creixement de la població","f331","Taxa bruta de mortalitat","2025 (p)","taxa bruta per 1.000 habitants","10,71","8,31","8,39","Idescat. Indicadors demogràfics."],
   ["26.11.2026 09:42","179011","Cruïlles, Monells i Sant Sadurní de l'Heura","Població","t52","Creixement de la població","f331","Taxa bruta de mortalitat","2025 (p)","taxa bruta per 1.000 habitants","13,42","8,31","8,39","Idescat. Indicadors demogràfics."],
-  ["26.11.2026 09:42","172057","Ullastret","Població","t52","Creixement de la població","f331","Taxa bruta de mortalitat","2025 (p)","taxa bruta per 1.000 habitants","11,58","8,31","8,39","Idescat. Indicadors demogràfics."]
+  ["26.11.2026 09:42","172057","Ullastret","Població","t52","Creixement de la població","f331","Taxa bruta de mortalitat","2025 (p)","taxa bruta per 1.000 habitants","11,58","8,31","8,39","Idescat. Indicadors demogràfics."],
+  ["11.12.2026 09:00","170221","La Bisbal d'Empordà","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","85,3","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
+  ["11.12.2026 09:00","170577","Corçà","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","107,1","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
+  ["11.12.2026 09:00","179026","Forallac","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","105,6","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
+  ["11.12.2026 09:00","172057","Ullastret","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","117,4","90,6","100,0","Idescat. Índex socioeconòmic territorial."]
  ]
 }

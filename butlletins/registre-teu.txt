@@ -1,4 +1,4 @@
-=== teu (11.12.2026 21.46) ===
+=== teu (11.12.2026 23.27) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]

@@ -1,5 +1,6 @@
-=== placsp (10.12.2026 21.46) ===
+=== placsp (11.12.2026 05.47) ===
   https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-10T20:30:24.746+01:00
   https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-10T20:30:24.746+01:00
   Capçalera: actualitzada 2026-12-10T20:30:24.746+01:00, 411 entrades
-  (ha fallat o s'ha aturat)
+PLACSP: 12 fitxers, 5904 entrades, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: cap

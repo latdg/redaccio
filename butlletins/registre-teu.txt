@@ -1,4 +1,4 @@
-=== teu (10.12.2026 21.46) ===
+=== teu (11.12.2026 05.47) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -54,5 +54,7 @@
   TROBAT BOE-N-2026-934012: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 522/2
   TROBAT BOE-N-2026-938062: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
   TROBAT BOE-N-2026-938063: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261211
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/11/index.php?l=N
 TEU: 4 dies, 7429 anuncis revisats, 4 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 26 elements (4 trobats ara). Avisos: cap

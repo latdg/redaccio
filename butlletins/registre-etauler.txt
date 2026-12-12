@@ -1,3 +1,3 @@
-=== etauler (12.12.2026 06.45) ===
+=== etauler (12.12.2026 09.45) ===
 Generalitat de Catalunya: 300 anuncis revisats, 0 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/etauler.json: 1 elements (0 trobats ara). Avisos: cap

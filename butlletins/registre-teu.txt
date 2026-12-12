@@ -1,4 +1,4 @@
-=== teu (12.12.2026 06.46) ===
+=== teu (12.12.2026 09.45) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
@@ -60,7 +60,5 @@
   TROBAT BOE-N-2026-945275: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261212
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/12/index.php?l=N
-TEU: 4 dies, 14707 anuncis revisats, 10 dels nostres
+TEU: 5 dies, 14921 anuncis revisats, 10 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 32 elements (10 trobats ara). Avisos: cap

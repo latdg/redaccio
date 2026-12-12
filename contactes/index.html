@@ -140,7 +140,8 @@ details summary{cursor:pointer;font-weight:600}
           <button type="button" class="suau" id="importa">🔄 Importa contactes (CSV de Google o .vcf)</button>
           <input type="file" id="fitxer" accept=".csv,.vcf,text/csv,text/vcard,text/x-vcard" hidden>
         </div>
-        <p class="font">Els contactes del mòbil Android es desen a Google. Per portar-los aquí:
+        <p class="font">🔄 Els contactes del compte de Google ignasicorney@gmail.com es sincronitzen sols: un Apps Script en deixa la llista cada hora a latdg/noticies i aquí es fusiona en entrar. Els que esborris del mòbil també en marxen, menys els que hagis corregit amb ✏️.</p>
+        <p class="font">Si cal fer-ho a mà (o portar contactes d'un altre compte):
           a <a href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a> → <b>Exporta</b> → <b>CSV de Google</b>, i després tria el fitxer amb el botó d'importar.
           Des del mòbil també serveix l'app Contactes → Exporta a fitxer .vcf.
           Cada cop que es torna a importar, els contactes ja coneguts s'actualitzen i no es dupliquen; si un telèfon o un correu coincideix amb una fitxa de la base, s'hi afegeix.</p>
@@ -188,7 +189,7 @@ const WORKER = "https://latdg-agenda.ignasicorney.workers.dev";
 const CLAU_DESADA = "llampsPin";
 const REPO = "latdg/noticies";
 const API = "https://api.github.com/repos/" + REPO;
-const F_BASE = "contactes/base.json.gz", F_AFEGITS = "contactes/afegits.json";
+const F_BASE = "contactes/base.json.gz", F_AFEGITS = "contactes/afegits.json", F_GOOGLE = "contactes/google.json";
 const VEINS = new Set(["17100","17111","17113","17115","17116","17118","17120","17121","17133"]);
 const FONTS = { G: "Guia telefònica", I: "Infobel", T: "totbisbal", O: "Google", M: "Afegit a mà" };
 const PAGINA = 60;
@@ -265,6 +266,7 @@ async function carregaBase() {
   if (!r.ok) throw new Error("No trobo la carpeta contactes a latdg/noticies (" + r.status + ").");
   const llista = await r.json();
   const fb = llista.find(f => f.path === F_BASE), fa = llista.find(f => f.path === F_AFEGITS);
+  F_GOOGLE_INFO = llista.find(f => f.path === F_GOOGLE) || null;
   if (!fb) throw new Error("Falta " + F_BASE + ".");
   let dades = null;
   const desat = await bdLlegeix("base");
@@ -454,7 +456,7 @@ $("dlgSi").onclick = async () => {
   try {
     await desaAfegits(A => {
       const i = A.contactes.findIndex(x => x.id === id);
-      if (i >= 0) A.contactes[i] = Object.assign({}, A.contactes[i], reg);
+      if (i >= 0) { A.contactes[i] = Object.assign({}, A.contactes[i], reg); if (A.contactes[i].s === "O") A.contactes[i].ma = avui(); }
       else A.contactes.push(Object.assign({ s: "M" }, reg));
     }, (f ? "Contactes: actualitza " : "Contactes: nou ") + (d.n || f.nom));
     munta(); cerca(); $("dlg").close();
@@ -531,50 +533,83 @@ function deVcf(text) {
   return sortida;
 }
 const mots = s => new Set(sa(s).replace(/[^a-z0-9]+/g, " ").split(" ").filter(w => w.length > 1 && !["de", "la", "el", "les", "els", "del", "sl", "sa"].includes(w)));
+// 12.12.2026: la fusió és la mateixa per al CSV/vCard i per al fitxer que l'Apps Script del compte
+// ignasicorney@gmail.com deixa cada hora a contactes/google.json (amb l'identificador de Google, «rn»).
+const normalitza = llista => llista
+  .map(c => Object.assign(c, { t: [...new Set((c.t || []).map(telNet).filter(Boolean))], e: [...new Set((c.e || []).map(x => x.toLowerCase()))], alt: c.alt || [], w: c.w || [] }))
+  .filter(c => c.n || c.t.length || c.e.length);
+function fusionaGoogle(A, llista, ara, treu) {
+  const r = { nous: 0, actualitzats: 0, vinculats: 0, trets: 0 };
+  // Índexs de la base per telèfon i correu
+  const perTel = new Map(), perCorreu = new Map();
+  BASE.forEach(f => { parts(f.telefons).concat(parts(f.fax)).forEach(t => { if (!perTel.has(t)) perTel.set(t, []); perTel.get(t).push(f); }); parts(f.correus).forEach(e => { if (!perCorreu.has(e)) perCorreu.set(e, []); perCorreu.get(e).push(f); }); });
+  const existents = A.contactes.filter(x => x.s === "O");
+  for (const c of llista) {
+    // 1) Ja importat abans? (el mateix contacte de Google; o el mateix nom, o un telèfon o un correu en comú)
+    let vell = (c.rn && existents.find(x => x.rn === c.rn)) ||
+      existents.find(x => (!c.rn || !x.rn) && ((c.n && sa(x.n) === sa(c.n)) || c.t.some(t => (x.t || []).includes(t)) || c.e.some(e => (x.e || []).includes(e))));
+    // 2) Coincideix amb una fitxa de la base?
+    let vincle = null;
+    for (const e of c.e) if (perCorreu.has(e)) { vincle = perCorreu.get(e)[0].id; break; }
+    if (!vincle) for (const t of c.t) {
+      const cands = perTel.get(t) || [];
+      if (!cands.length) continue;
+      const m = mots(c.n);
+      // Un mòbil és d'una persona; un fix pot ser de tota la casa: hi ha de coincidir algun mot del nom
+      const tria = cands.find(f => [...mots(f.nom + " " + f.altresNoms)].some(w => m.has(w))) || (esMobil(t) && cands.length === 1 ? cands[0] : null);
+      if (tria) { vincle = tria.id; break; }
+    }
+    const reg = { n: c.n, alt: c.alt, t: c.t, e: c.e, a: c.a, w: c.w, act: c.act, nt: c.nt, s: "O", actualitzat: ara };
+    if (c.rn) reg.rn = c.rn;
+    if (vincle) { reg.vincle = vincle; r.vinculats++; }
+    if (vell) {
+      // Si l'has corregit a mà (✏️), el que hi vas escriure mana: només s'hi afegeixen telèfons, correus i webs nous
+      if (!vell.ma) for (const k of ["n", "a", "act", "nt"]) if (reg[k]) vell[k] = reg[k];
+      vell.alt = uneix(vell.alt || [], c.alt); vell.t = uneix(vell.t || [], c.t); vell.e = uneix(vell.e || [], c.e); vell.w = uneix(vell.w || [], c.w);
+      if (c.rn) vell.rn = c.rn;
+      if (vincle) vell.vincle = vincle;
+      vell.actualitzat = ara; r.actualitzats++;
+    }
+    else { reg.id = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); A.contactes.push(reg); existents.push(reg); r.nous++; }
+  }
+  // Els que ja no són a Google (esborrats del mòbil) també marxen, menys els corregits a mà
+  if (treu) {
+    const rns = new Set(llista.map(c => c.rn).filter(Boolean));
+    const abans = A.contactes.length;
+    A.contactes = A.contactes.filter(x => !(x.s === "O" && x.rn && !rns.has(x.rn) && !x.ma));
+    r.trets = abans - A.contactes.length;
+  }
+  A.sincronitzat = ara;
+  return r;
+}
 async function importa(fitxer) {
   const est = t => $("importEstat").textContent = t;
   est("Llegint " + fitxer.name + "…");
   const text = await fitxer.text();
-  const llista = (/BEGIN:VCARD/i.test(text) ? deVcf(text) : deCsvGoogle(text))
-    .map(c => Object.assign(c, { t: [...new Set(c.t.map(telNet).filter(Boolean))], e: [...new Set(c.e.map(x => x.toLowerCase()))] }))
-    .filter(c => c.n || c.t.length || c.e.length);
+  const llista = normalitza(/BEGIN:VCARD/i.test(text) ? deVcf(text) : deCsvGoogle(text));
   if (!llista.length) { est("❌ No hi he trobat cap contacte. Ha de ser el «CSV de Google» o un .vcf."); return; }
-  // Índexs de la base per telèfon i correu
-  const perTel = new Map(), perCorreu = new Map();
-  BASE.forEach(f => { parts(f.telefons).concat(parts(f.fax)).forEach(t => { if (!perTel.has(t)) perTel.set(t, []); perTel.get(t).push(f); }); parts(f.correus).forEach(e => { if (!perCorreu.has(e)) perCorreu.set(e, f); }); });
-  let nous = 0, actualitzats = 0, vinculats = 0;
-  const ara = avui();
-  await desaAfegits(A => {
-    nous = actualitzats = vinculats = 0;
-    const existents = A.contactes.filter(x => x.s === "O");
-    for (const c of llista) {
-      // 1) Ja importat abans? (mateix nom, o un telèfon o un correu en comú)
-      let vell = existents.find(x => (c.n && sa(x.n) === sa(c.n)) || c.t.some(t => (x.t || []).includes(t)) || c.e.some(e => (x.e || []).includes(e)));
-      // 2) Coincideix amb una fitxa de la base?
-      let vincle = null;
-      for (const e of c.e) if (perCorreu.has(e)) { vincle = perCorreu.get(e).id; break; }
-      if (!vincle) for (const t of c.t) {
-        const cands = perTel.get(t) || [];
-        if (!cands.length) continue;
-        const m = mots(c.n);
-        // Un mòbil és d'una persona; un fix pot ser de tota la casa: hi ha de coincidir algun mot del nom
-        const tria = cands.find(f => [...mots(f.nom + " " + f.altresNoms)].some(w => m.has(w))) || (esMobil(t) && cands.length === 1 ? cands[0] : null);
-        if (tria) { vincle = tria.id; break; }
-      }
-      const reg = { n: c.n, alt: c.alt, t: c.t, e: c.e, a: c.a, w: c.w, act: c.act, nt: c.nt, s: "O", actualitzat: ara };
-      if (vincle) { reg.vincle = vincle; vinculats++; }
-      if (vell) {
-        for (const k of ["n", "a", "act", "nt"]) if (reg[k]) vell[k] = reg[k];
-        vell.alt = uneix(vell.alt || [], c.alt); vell.t = uneix(vell.t || [], c.t); vell.e = uneix(vell.e || [], c.e); vell.w = uneix(vell.w || [], c.w);
-        if (vincle) vell.vincle = vincle;
-        vell.actualitzat = ara; actualitzats++;
-      }
-      else { reg.id = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); A.contactes.push(reg); existents.push(reg); nous++; }
-    }
-    A.sincronitzat = ara;
-  }, "Contactes: importa " + llista.length + " contactes de " + fitxer.name);
+  const ara = avui(); let r = {};
+  await desaAfegits(A => { r = fusionaGoogle(A, llista, ara, false); }, "Contactes: importa " + llista.length + " contactes de " + fitxer.name);
   munta(); cerca();
-  est("✅ " + llista.length + " contactes llegits: " + nous + " nous, " + actualitzats + " actualitzats; " + vinculats + " completen una fitxa de la base. Sincronitzat el " + ara + ".");
+  est("✅ " + llista.length + " contactes llegits: " + r.nous + " nous, " + r.actualitzats + " actualitzats; " + r.vinculats + " completen una fitxa de la base. Sincronitzat el " + ara + ".");
+}
+// Sincronització automàtica: si contactes/google.json ha canviat des de la darrera fusió, es fusiona en entrar
+let F_GOOGLE_INFO = null;
+async function sincronitzaGoogle() {
+  const fg = F_GOOGLE_INFO;
+  if (!fg || AFEGITS.googleSha === fg.sha) return null;
+  const r = await fetch(API + "/contents/" + F_GOOGLE, { headers: capGH({ Accept: "application/vnd.github.raw" }), cache: "no-store" });
+  if (!r.ok) throw new Error("No es pot llegir " + F_GOOGLE + " (" + r.status + ").");
+  const g = await r.json();
+  const llista = normalitza(g.contactes || []);
+  if (!llista.length) return null;   // un fitxer buit no esborra res
+  const ara = avui(); let res = null;
+  await desaAfegits(A => {
+    if (A.googleSha === fg.sha) { res = null; return; }   // un altre aparell ja ho ha fet
+    res = fusionaGoogle(A, llista, ara, true);
+    A.googleSha = fg.sha; A.googleGenerat = g.generat || "";
+  }, "Contactes: sincronitza " + llista.length + " contactes de Google");
+  return res && Object.assign(res, { total: llista.length });
 }
 $("importa").onclick = () => $("fitxer").click();
 $("fitxer").onchange = () => { const f = $("fitxer").files[0]; $("fitxer").value = ""; if (f) importa(f).catch(e => $("importEstat").textContent = "❌ " + e.message); };
@@ -610,9 +645,12 @@ async function entra() {
     TOKEN = await llegeixToken();
     if (!TOKEN) TOKEN = await Fitxers.canviaToken();
     await carregaBase();
+    let sinc = null;
+    try { sinc = await sincronitzaGoogle(); } catch (e) { $("importEstat").textContent = "⚠️ Sincronització amb Google: " + e.message; }
     munta();
     $("clauBox").hidden = true; $("panell").hidden = false;
-    if (AFEGITS.sincronitzat) $("importEstat").textContent = "Darrera sincronització amb Google: " + AFEGITS.sincronitzat + ".";
+    if (sinc) $("importEstat").textContent = "🔄 Contactes de Google sincronitzats ara: " + sinc.nous + " nous, " + sinc.actualitzats + " actualitzats" + (sinc.trets ? ", " + sinc.trets + " trets perquè ja no són al mòbil" : "") + ".";
+    else if (AFEGITS.sincronitzat) $("importEstat").textContent = "Darrera sincronització amb Google: " + AFEGITS.sincronitzat + (AFEGITS.googleGenerat ? " (llista del compte del " + AFEGITS.googleGenerat + ")" : "") + ".";
     const q = CERCA_PENDENT || decodeURIComponent((location.hash || "").slice(1));
     if (q) $("cerca").value = q;
     cerca();

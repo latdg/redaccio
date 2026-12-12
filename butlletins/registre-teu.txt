@@ -1,55 +1,55 @@
-=== teu (11.12.2026 23.27) ===
+=== teu (12.12.2026 06.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
-            I. Disposiciones generales [1]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Tratados internacionales
-              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
-                Transporte de mercancías por ferrocarril
-              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
-                Organización
-                Planes de estudios
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Situaciones
+                Destinos
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Destinos
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
                 Situaciones
               MINISTERIO DE DEFENSA [6110]
                 Nombramientos
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Nombramientos
-              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
-                Nombramientos
-              MINISTERIO FISCAL [4510]
-                Nombramientos
+              MINISTERIO DE VIVIENDA Y AGENDA URBANA [9587]
+                Destinos
+              MINISTERIO DE CULTURA [4110]
+                Ceses y nombramientos
+              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
+                Destinos
               UNIVERSIDADES [310]
-                Ceses
                 Nombramientos
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
-                Cuerpo de Diplomados Comerciales del Estado
-              MINISTERIO DE SANIDAD [4335]
-                Cuerpo de Farmacéuticos Titulares
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Cuerpo de Gestión de la Administración de la Seguridad Social
-                Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social
-                Cuerpo Superior de Letrados de la Administración de la Seguridad Social
-                Personal laboral
-              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
-                Funcionarios de administración local con habilitación de carácter nacional
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Procedimientos de libre designación
+              MINISTERIO DE DEFENSA [6110]
+                Cuerpo de la Guardia Civil
+                Escala de Científicos Superiores de la Defensa
               ADMINISTRACIÓN LOCAL [9525]
                 Personal funcionario
                 Personal funcionario y laboral
               UNIVERSIDADES [310]
+                Cuerpos docentes universitarios
+                Personal técnico, de gestión y de administración y servicios
+            III. Otras disposiciones [3]
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Convenios
+              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Comunidad de Madrid. Convenio
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Convenios
+                Enseñanzas artísticas
+              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
+                Convenios
+                Dominio público hidráulico
   MOSTRA del TEU:
-    BOE-N-2026-931305 | ESTADO MINISTERIO DEL INTERIOR JEFATURA CENTRAL DE TRÁFICO JEFATURA PROVINCIAL DE TRÁFICO DE BIZKAIA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de Tratamiento Residual de Vehículos conforme al Arti
-    BOE-N-2026-931306 | DIRECCIÓN ADJUNTA OPERATIVA COMISARÍA PROVINCIAL DE BARCELONA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Acuerdo de Iniciación de Procedimiento Administrativo
-    BOE-N-2026-931307 | COMISARÍA PROVINCIAL DE BARCELONA. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Acuerdo de Iniciación de Procedimiento Administrativo
-    BOE-N-2026-931308 | SECRETARÍA GENERAL DE INSTITUCIONES PENITENCIARIAS T.P.F.E. GERENCIA. | Anuncio de notificación de 30 de noviembre de 2026 en procedimientos de Reanudación de plazos en la resolución de Contra
-    BOE-N-2026-931390 | AYUNTAMIENTO DE PORTUGALETE | Anuncio de notificación de 24 de noviembre de 2026 en procedimiento Citación de comparecencia a contribuyentes.
-    BOE-N-2026-931391 | AYUNTAMIENTO DE VALLE DE TRÁPAGA-TRAPAGARAN | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de Expediente Sancionador por deposito de escombros e
-    BOE-N-2026-931392 | CANTABRIA AYUNTAMIENTO DE SANTA CRUZ DE BEZANA › AYUNTAMIENTO DE SANTA CRUZ DE BEZANA | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Notificacion providencia de apremio ibi urbana y rust
-  ENS MÉS FREQÜENTS: AGÈNCIA TRIBUTÀRIA DE CATALUNYA. (7); AYUNTAMIENTO DE ALBORAIA/ALBORAYA (7); CONSEJERÍA DE INDUSTRIA, ENERGÍA Y MINAS (5); SERVICIO PROVINCIAL DE COSTAS TENERIFE. (4); DIRECCIÓN GENERAL DE DEPENDENCIA. (4); AYUNTAMIENTO DE SANTIAGO DE COMPOSTELA (4); SUBDIRECCIÓN JURÍDICO-ADMINISTRATIVA. (4); AYUNTAMIENTO DE ORPESA/OROPESA DEL MAR (4); ÁREA ECONÓMICA (INTERVENCIÓN, TESORERÍA, GESTIÓN TRIBUTARIA, OFICINA PRESUPUESTARIA). (4); AYUNTAMIENTO DE BUEU (4); REGISTRO DE LA PROPIEDAD DE JÁVEA (XÀBIA) 1. (4); REGISTRO MERCANTIL Y DE BIENES MUEBLES DE CIUDAD REAL. (4); SERVEIS DE GESTIÓ TRIBUTARIA I DE RECAPTACIÓ. (3); AYUNTAMIENTO DE ARUCAS (3); OTROS ENTES (3); SECRETARIA DE CICLOS DE VIDA Y CIUDADANIA. (2); DEPARTAMENTO DE TERRITORIO, VIVIENDA Y TRANSICIÓN ECOLÓGICA (2); DEPARTAMENTO TERRITORIAL DE LA CONSELLERÍA DE POLÍTICA SOCIAL E IGUALDAD DE A CORUÑA. (2); AYUNTAMIENTO DE BADALONA (2); AYUNTAMIENTO DE MOLLET DEL VALLÈS (2); DIRECCIÓN DE MOVILIDAD. (2); AYUNTAMIENTO DE GIRONA (2); AYUNTAMIENTO DE SEU D'URGELL, LA (2); AYUNTAMIENTO DE EL BOALO (2); AYUNTAMIENTO DE GUARDO (2)
-  ENS DE GIRONA/CATALUNYA:  COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE DERECHOS SOCIALES E INCLUSIÓN SECRETARIA DE CICLOS DE VIDA Y CIUDADANIA.; AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; AYUNTAMIENTO DE GIRONA; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.
+    BOE-N-2026-931475 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. › A PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de cobro de honorarios de funcionario público.
+    BOE-N-2026-931476 | COMUNIDADES Y CIUDADES AUTÓNOMAS COMUNIDAD AUTÓNOMA DE ANDALUCÍA CONSEJERÍA DE PRESIDENCIA, SANIDAD Y EMERGENCIAS DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN CÁDIZ. › NOMA DE ANDALUCÍA CONSEJERÍA DE PRESIDENCIA, SANIDAD Y EMERGENCIAS DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN CÁDIZ. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Expediente sancionador en materia de Consumo.
+    BOE-N-2026-931477 | ADMINISTRACIÓN LOCAL BARCELONA AYUNTAMIENTO DE SANT PERE DE RIBES › AYUNTAMIENTO DE SANT PERE DE RIBES | Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Decreto de Alcaldía 001561/2026 a fecha 19 de Noviem
+    BOE-N-2026-931478 | ADMINISTRACIÓN LOCAL BARCELONA AYUNTAMIENTO DE SANT PERE DE RIBES › AYUNTAMIENTO DE SANT PERE DE RIBES | Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Decreto 2026001533, del 17 de Noviembre del 2026, de
+    BOE-N-2026-931479 | ADMINISTRACIÓN LOCAL BARCELONA AYUNTAMIENTO DE SANT PERE DE RIBES › AYUNTAMIENTO DE SANT PERE DE RIBES | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Tasas por retirada, gestión y descontaminación de ve
+    BOE-N-2026-931480 | ILLES BALEARS AYUNTAMIENTO DE SANTANYÍ › AYUNTAMIENTO DE SANTANYÍ | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Baja de oficio.
+    BOE-N-2026-931481 | MURCIA AYUNTAMIENTO DE MULA › AYUNTAMIENTO DE MULA | Anuncio de notificación de 8 de noviembre de 2026 en procedimientos sancionadores de resoluciones.
+  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE SANT PERE DE RIBES (3); A PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. (1); NOMA DE ANDALUCÍA CONSEJERÍA DE PRESIDENCIA, SANIDAD Y EMERGENCIAS DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN CÁDIZ. (1); AYUNTAMIENTO DE SANTANYÍ (1); AYUNTAMIENTO DE MULA (1); AYUNTAMIENTO DE TERUEL (1)
+  ENS DE GIRONA/CATALUNYA: 
   TROBAT BOE-N-2026-934011: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Recaudación en Vía de A
   TROBAT BOE-N-2026-934012: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 522/2
   TROBAT BOE-N-2026-938062: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
@@ -60,5 +60,7 @@
   TROBAT BOE-N-2026-945275: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
-TEU: 5 dies, 14877 anuncis revisats, 10 dels nostres
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261212
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/12/index.php?l=N
+TEU: 4 dies, 14707 anuncis revisats, 10 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 32 elements (10 trobats ara). Avisos: cap

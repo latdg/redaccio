@@ -1,0 +1,41 @@
+# Guia de dobleM per a la sala de control — La TdG · 12.12.2026
+# Programació de recanvi per a les cadenes espanyoles (https://github.com/davidmuma/EPG_dobleM), que s'actualitza
+# diverses vegades al dia. Aquest workflow només la posa al dia a la branca «guia» (tdt/guia.py recanvi), sense tornar
+# a baixar la d'iptv-org (ho fa guia.yml un cop al dia, i també hi posa la de dobleM).
+name: Guia de dobleM (sala de control)
+
+on:
+  schedule:
+    - cron: "37 7,13,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guia-iptv-org
+  cancel-in-progress: false
+
+jobs:
+  doblem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixa la guia de dobleM i la desa a la branca «guia»
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          curl -sSL --fail -m 180 "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml.gz" | gunzip > "$RUNNER_TEMP/dobleM.xtra.xml"
+          git clone -q --depth 1 -b guia "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/guia"
+          python tdt/guia.py recanvi "$RUNNER_TEMP/dobleM.xtra.xml" "$RUNNER_TEMP/guia"
+          cd "$RUNNER_TEMP/guia"
+          git config user.name "La TdG (guia)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
+          git commit -qm "Guia de dobleM"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" HEAD:guia

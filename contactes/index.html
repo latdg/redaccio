@@ -40,7 +40,8 @@ button:disabled{opacity:.45;cursor:default}
 #resum{margin:10px 0 0;color:var(--suau);font-size:.9rem}
 #llista{display:grid;gap:10px}
 .fitxa{background:var(--targeta);border:1px solid var(--linia);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}
-.fitxa.T{border-left-color:#3b5998}.fitxa.O{border-left-color:var(--ok)}.fitxa.M{border-left-color:#8a8a84}
+.fitxa.T{border-left-color:#3b5998}.fitxa.O{border-left-color:var(--ok)}.fitxa.M{border-left-color:#8a8a84}.fitxa.D{border-left-color:#6a1b9a}
+.etiq.D{background:#f3e8f8;color:#6a1b9a}
 .fitxa .cap{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 .fitxa h3{margin:0;font-size:1.05rem;margin-right:auto}
 .fitxa .alt{color:var(--suau);font-size:.85rem}
@@ -52,7 +53,7 @@ button:disabled{opacity:.45;cursor:default}
 .etiq.G{background:#fdf0ea;color:#8a3a22}.etiq.I{background:#eef3fb;color:#2c4f86}.etiq.T{background:#e9eefa;color:#3b5998}.etiq.O{background:#e8f4e9;color:#2e7d32}.etiq.M{background:#efefed;color:#555}
 .mateix{font-size:.85rem;margin-top:6px}
 .mateix button,.fitxa .cap button{background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;font-size:inherit}
-.fitxa .cap button.edita{font-size:1.1rem;text-decoration:none}
+.fitxa .cap button.edita,.fitxa .cap a.edita{font-size:1.1rem;text-decoration:none}
 .nota{margin-top:6px;font-size:.88rem;background:#fbf8ee;border-radius:6px;padding:4px 8px}
 #mes{justify-self:center}
 dialog{max-width:560px;width:calc(100% - 24px);border:1px solid var(--linia);border-radius:12px;padding:18px}
@@ -91,7 +92,7 @@ details summary{cursor:pointer;font-weight:600}
       <a class="acces" target="_blank" rel="noopener" href="https://latdg.github.io/redaccio/plens/" title="La TdG plens" aria-label="La TdG plens">🏛️</a>
     </div>
   </div>
-  <p class="sub">Guia telefònica, Infobel, usuaris de totbisbal i els contactes del mòbil (Google), en una sola base. Les dades són al repo privat latdg/noticies i només s'obren amb la clau.</p>
+  <p class="sub">Guia telefònica, Infobel, usuaris de totbisbal, els telèfons d'interès de La TdG i els contactes del mòbil (Google), en una sola base. Les dades són al repo privat latdg/noticies i només s'obren amb la clau.</p>
 </header>
 
 <main>
@@ -116,6 +117,7 @@ details summary{cursor:pointer;font-weight:600}
           <option value="I">Infobel</option>
           <option value="T">Usuaris de totbisbal</option>
           <option value="O">Google (mòbil)</option>
+          <option value="D">Telèfons d'interès de La TdG</option>
           <option value="M">Afegits a mà</option>
         </select>
         <select id="fZona" title="Zona">
@@ -193,7 +195,15 @@ const REPO = "latdg/noticies";
 const API = "https://api.github.com/repos/" + REPO;
 const F_BASE = "contactes/base.json.gz", F_AFEGITS = "contactes/afegits.json", F_GOOGLE = "contactes/google.json";
 const VEINS = new Set(["17100","17111","17113","17115","17116","17118","17120","17121","17133"]);
-const FONTS = { G: "Guia telefònica", I: "Infobel", T: "totbisbal", O: "Google", M: "Afegit a mà" };
+const FONTS = { G: "Guia telefònica", I: "Infobel", T: "totbisbal", O: "Google", M: "Afegit a mà", D: "Telèfons d'interès" };
+// 13.12.2026: els «Telèfons d'interès» de La TdG ampliada (públics, a latdg/tauler), com una font més
+const TELS_TDG = ["https://latdg.github.io/tauler/dades/telefons.json", "https://latdg.github.io/tauler/dades/telefons-oficials.json"];
+const TELS_EDITA = "https://latdg.github.io/tauler/telefons/";
+const MUN_TDG = { "17022": ["la Bisbal d'Empordà", "17100"], "17902": ["Forallac", "17111"], "17057": ["Corçà", "17121"],
+  "17901": ["Cruïlles, Monells i Sant Sadurní de l'Heura", "17116"], "17205": ["Ullastret", "17133"] };
+const CAT_TDG = { emergencies: "Emergències i seguretat", administracio: "Administració", salut: "Salut", ensenyament: "Ensenyament", serveis: "Serveis i avaries",
+  equipaments: "Equipaments", cultura: "Cultura i lleure", mitjans: "Mitjans de comunicació", territori: "Territori i turisme", ajuntament: "Ajuntament", altres: "Altres" };
+let TELEFONS_TDG = [];
 const PAGINA = 60;
 // 12.12.2026: amb ?marge la pàgina va dins de l'editor de Notícies del guió i cada fitxa té «⤵ Insereix»
 const MARGE = new URLSearchParams(location.search).has("marge") && window.parent !== window;
@@ -310,6 +320,21 @@ async function desaAfegits(canvi, missatge) {
   throw new Error("No s'ha pogut desar (conflicte repetit). Torna-ho a provar.");
 }
 
+// ---------- Telèfons d'interès de La TdG (13.12.2026) ----------
+async function carregaTelefonsTdG() {
+  const [ma, oficials] = await Promise.all(TELS_TDG.map(u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : { entrades: [] }).catch(() => ({ entrades: [] }))));
+  const fitxa = (e, id) => {
+    const m = MUN_TDG[e.mun] || ["", ""];
+    return { id, nom: e.nom || "", altresNoms: "", telefons: [...new Set((e.tels || []).map(telNet).filter(Boolean))].join("|"), fax: "", adreca: e.adreca || "", altresAdreces: "",
+      cp: m[1], poble: m[0], nuclis: "", activitat: [CAT_TDG[e.cat] || e.cat || "", e.tipus || ""].filter(Boolean).join(" · "), correus: e.correu || "", webs: e.web || "",
+      facebook: "", twitter: "", googleplus: "", fonts: "D", notes: [e.nota, e.estat === "per revisar" ? "(per revisar)" : ""].filter(Boolean).join(" "), tdg: true };
+  };
+  const llista = (ma.entrades || []).map((e, i) => fitxa(e, "d-" + (e.id || i)));
+  const noms = new Set(llista.map(f => sa(f.nom)));
+  (oficials.entrades || []).forEach((e, i) => { if (!noms.has(sa(e.nom))) llista.push(fitxa(e, "do-" + i)); });
+  return llista;
+}
+
 // ---------- Fusió de la base amb els afegits ----------
 function fitxaDeAfegit(a) {
   return { id: a.id, nom: a.n || "", altresNoms: (a.alt || []).join("|"), telefons: (a.t || []).join("|"), fax: "", adreca: a.a || "", altresAdreces: "",
@@ -340,7 +365,7 @@ function munta() {
     if (a.vincle) { if (!perBase.has(a.vincle)) perBase.set(a.vincle, []); perBase.get(a.vincle).push(a); }
     else noves.push(Object.assign(fitxaDeAfegit(a), { afegits: [a.id] }));
   }
-  TOTES = BASE.map(f => { const ll = perBase.get(f.id); if (!ll) return f; let g = f; ll.forEach(a => g = aplica(g, a)); return g; }).concat(noves);
+  TOTES = BASE.map(f => { const ll = perBase.get(f.id); if (!ll) return f; let g = f; ll.forEach(a => g = aplica(g, a)); return g; }).concat(noves, TELEFONS_TDG);
   PERTEL = new Map();
   for (const f of TOTES) {
     f.txt = sa([f.nom, f.altresNoms, f.telefons, f.fax, f.adreca, f.altresAdreces, f.cp, f.poble, f.nuclis, f.activitat, f.correus, f.webs, f.facebook, f.twitter, f.googleplus, f.notes,
@@ -369,7 +394,7 @@ function cerca() {
     if (ok) RESULTATS.push(f);
   }
   // Primer els que tenen el mot al nom
-  if (mots.length) { const n = f => mots.every(m => sa(f.nom).includes(m)) ? 0 : 1; RESULTATS.sort((a, b) => n(a) - n(b)); }
+  if (mots.length) { const n = f => (mots.every(m => sa(f.nom).includes(m)) ? 0 : 2) + (f.tdg ? 0 : 1); RESULTATS.sort((a, b) => n(a) - n(b)); }
   pinta(true, performance.now() - t0);
 }
 const enllac = (u, text) => { const href = /^https?:\/\//i.test(u) ? u : "https://" + u; return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text || u.replace(/^https?:\/\/(www\.)?/i, ""))}</a>`; };
@@ -385,7 +410,7 @@ function fitxaHtml(f) {
   return `<article class="fitxa ${esc(f.fonts.slice(-1))}">
     <div class="cap"><h3>${esc(f.nom)}</h3>${f.fonts.split("").map(c => `<span class="etiq ${c}">${FONTS[c]}</span>`).join("")}
       ${MARGE ? `<button type="button" class="insereix" data-insereix="${esc(f.id)}" title="Insereix el nom i les dades al text on escrivies">⤵ Insereix</button>` : ""}
-      <button type="button" class="edita" data-edita="${esc(f.id)}" title="Completa o corregeix la fitxa">✏️</button></div>
+      ${f.tdg ? `<a class="edita" href="${TELS_EDITA}" target="_blank" rel="noopener" title="Es corregeix a Telèfons d'interès de La TdG">✏️</a>` : `<button type="button" class="edita" data-edita="${esc(f.id)}" title="Completa o corregeix la fitxa">✏️</button>`}</div>
     ${f.altresNoms ? `<div class="alt">També: ${esc(parts(f.altresNoms).join(" · "))}</div>` : ""}
     ${tels || fax ? `<div class="linia">📞 ${tels}${fax}</div>` : ""}
     ${correus ? `<div class="linia">✉️ ${correus}</div>` : ""}
@@ -647,6 +672,7 @@ async function entra() {
     TOKEN = await llegeixToken();
     if (!TOKEN) TOKEN = await Fitxers.canviaToken();
     await carregaBase();
+    TELEFONS_TDG = await carregaTelefonsTdG();
     let sinc = null;
     try { sinc = await sincronitzaGoogle(); } catch (e) { $("importEstat").textContent = "⚠️ Sincronització amb Google: " + e.message; }
     munta();

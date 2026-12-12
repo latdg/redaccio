@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Contactes de La TdG</title>
+<style>
+:root{--fons:#f6f5f2;--targeta:#fff;--text:#1d1d1b;--suau:#6b6b66;--linia:#e3e1db;--accent:#b4462c;--ok:#2e7d32;--ko:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fons);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+h1{margin:0;font-size:1.6rem}
+h2{margin:0;font-size:1.05rem}
+a{color:var(--accent)}
+.capcalera{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tornada{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap}
+.tornada .acces{font-size:1.6rem;line-height:1;text-decoration:none}
+.podcast{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);line-height:1.1;flex-shrink:0}
+.podcast .logo-tdg{display:block;width:76px;height:76px;border-radius:6px}
+@media (max-width:600px){.podcast .logo-tdg{width:60px;height:60px}}
+.sub{color:var(--suau);margin:4px 0 16px;font-size:.9rem}
+main{display:grid;gap:16px;padding-bottom:60px}
+section{background:var(--targeta);border:1px solid var(--linia);border-radius:12px;padding:16px;min-width:0}
+input,textarea,button,select{font:inherit;padding:8px 10px;border:1px solid var(--linia);border-radius:8px;background:var(--targeta);color:var(--text);max-width:100%}
+textarea{width:100%;min-height:70px;resize:vertical}
+button{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer}
+button.suau{background:var(--targeta);color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.font{color:var(--suau);font-size:.85rem;margin:6px 0 0}
+[hidden]{display:none !important}
+#clauBox{border-color:var(--accent)}
+#cerca{width:100%;font-size:1.1rem;padding:12px 14px;border-color:var(--accent)}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.filtres select{padding:6px 8px;font-size:.9rem}
+.filtres label{font-size:.9rem;display:flex;gap:5px;align-items:center}
+#resum{margin:10px 0 0;color:var(--suau);font-size:.9rem}
+#llista{display:grid;gap:10px}
+.fitxa{background:var(--targeta);border:1px solid var(--linia);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+.fitxa.T{border-left-color:#3b5998}.fitxa.O{border-left-color:var(--ok)}.fitxa.M{border-left-color:#8a8a84}
+.fitxa .cap{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.fitxa h3{margin:0;font-size:1.05rem;margin-right:auto}
+.fitxa .alt{color:var(--suau);font-size:.85rem}
+.fitxa .linia{margin:4px 0 0;font-size:.95rem}
+.tel{display:inline-flex;gap:4px;align-items:center;margin:2px 10px 2px 0;white-space:nowrap}
+.tel a{font-weight:600;text-decoration:none}
+.tel .wa{font-size:.8rem;text-decoration:none;border:1px solid var(--linia);border-radius:999px;padding:0 7px;font-weight:400}
+.etiq{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;margin:0 3px 3px 0;background:#f0eee9;color:var(--suau);white-space:nowrap}
+.etiq.G{background:#fdf0ea;color:#8a3a22}.etiq.I{background:#eef3fb;color:#2c4f86}.etiq.T{background:#e9eefa;color:#3b5998}.etiq.O{background:#e8f4e9;color:#2e7d32}.etiq.M{background:#efefed;color:#555}
+.mateix{font-size:.85rem;margin-top:6px}
+.mateix button,.fitxa .cap button{background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;font-size:inherit}
+.fitxa .cap button.edita{font-size:1.1rem;text-decoration:none}
+.nota{margin-top:6px;font-size:.88rem;background:#fbf8ee;border-radius:6px;padding:4px 8px}
+#mes{justify-self:center}
+dialog{max-width:560px;width:calc(100% - 24px);border:1px solid var(--linia);border-radius:12px;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog label{display:block;font-size:.85rem;color:var(--suau);margin-top:8px}
+dialog input,dialog textarea{width:100%}
+.barra{height:6px;background:var(--linia);border-radius:6px;overflow:hidden;margin-top:8px}
+.barra div{height:100%;width:0;background:var(--accent);transition:width .2s}
+details summary{cursor:pointer;font-weight:600}
+</style>
+<link rel="stylesheet" href="/redaccio/mobil.css?v=1">
+</head>
+<body>
+<header>
+  <div class="capcalera">
+    <a class="podcast" href="https://laguait.cat/latdg" target="_blank" rel="noopener" title="Visita el pòdcast">
+      <img class="logo-tdg" src="https://latdg.github.io/tauler/logo-tdg.jpg" alt="La torre de guaita" width="76" height="76">
+    </a>
+    <h1>📇 Contactes</h1>
+    <div class="tornada">
+      <a class="acces" target="_blank" rel="noopener" href="../" title="La TdG redacció" aria-label="La TdG redacció">✍️</a>
+      <a class="acces" target="_blank" rel="noopener" href="https://latdg.github.io/tauler/" title="La TdG ampliada" aria-label="La TdG ampliada">➕</a>
+      <a class="acces" target="_blank" rel="noopener" href="../dades/" title="La TdG dades: blocs de menys actualització, per analitzar" aria-label="La TdG dades">📊</a>
+      <a class="acces" target="_blank" rel="noopener" href="../municipis/" title="La TdG municipis" aria-label="La TdG municipis">🗺️</a>
+      <a class="acces" target="_blank" rel="noopener" href="../tdt/" title="La TdG sala de control audiovisual" aria-label="La TdG sala de control audiovisual">📺</a>
+      <a class="acces" target="_blank" rel="noopener" href="https://latdg.github.io/tauler/fonoteca/" title="La TdG fonoteca" aria-label="La TdG fonoteca">🎙️</a>
+      <a class="acces" target="_blank" rel="noopener" href="https://latdg.github.io/redaccio/plens/" title="La TdG plens" aria-label="La TdG plens">🏛️</a>
+    </div>
+  </div>
+  <p class="sub">Guia telefònica, Infobel, usuaris de totbisbal i els contactes del mòbil (Google), en una sola base. Les dades són al repo privat latdg/noticies i només s'obren amb la clau.</p>
+</header>
+
+<main>
+  <section id="clauBox">
+    <h2>🔒 Clau</h2>
+    <div class="fila" style="margin-top:10px">
+      <input type="password" id="pin" placeholder="Clau" autocomplete="current-password" size="10">
+      <button type="button" id="entra">Entra</button>
+      <label class="fila" style="gap:6px"><input type="checkbox" id="recorda"> Recorda-la en aquest navegador</label>
+    </div>
+    <p class="font" id="clauEstat"></p>
+    <div class="barra" id="barra" hidden><div></div></div>
+  </section>
+
+  <div id="panell" hidden style="display:grid;gap:16px">
+    <section>
+      <input type="search" id="cerca" placeholder="Cerca per nom, telèfon, adreça, poble, correu, xarxes, activitat…" autocomplete="off" enterkeyhint="search">
+      <div class="filtres">
+        <select id="fFont" title="Origen de les dades">
+          <option value="">Totes les fonts</option>
+          <option value="G">Guia telefònica</option>
+          <option value="I">Infobel</option>
+          <option value="T">Usuaris de totbisbal</option>
+          <option value="O">Google (mòbil)</option>
+          <option value="M">Afegits a mà</option>
+        </select>
+        <select id="fZona" title="Zona">
+          <option value="">Tot arreu</option>
+          <option value="veins">La Bisbal i pobles veïns</option>
+          <option value="bisbal">Només la Bisbal d'Empordà</option>
+        </select>
+        <label><input type="checkbox" id="fMobil"> Amb mòbil</label>
+        <label><input type="checkbox" id="fXarxes"> Amb correu o xarxes</label>
+      </div>
+      <p id="resum"></p>
+      <p class="font">Totes les paraules han de sortir a la fitxa, en qualsevol camp i en qualsevol ordre (sense accents ni majúscules). Els telèfons es poden escriure amb espais o sense.</p>
+    </section>
+
+    <div id="llista"></div>
+    <button type="button" class="suau" id="mes" hidden>Mostra'n més</button>
+
+    <section>
+      <details>
+        <summary>➕ Afegeix un contacte · 🔄 Sincronitza els contactes de Google / del mòbil</summary>
+        <div class="fila" style="margin-top:12px">
+          <button type="button" id="nou">➕ Contacte nou</button>
+          <button type="button" class="suau" id="importa">🔄 Importa contactes (CSV de Google o .vcf)</button>
+          <input type="file" id="fitxer" accept=".csv,.vcf,text/csv,text/vcard,text/x-vcard" hidden>
+        </div>
+        <p class="font">Els contactes del mòbil Android es desen a Google. Per portar-los aquí:
+          a <a href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a> → <b>Exporta</b> → <b>CSV de Google</b>, i després tria el fitxer amb el botó d'importar.
+          Des del mòbil també serveix l'app Contactes → Exporta a fitxer .vcf.
+          Cada cop que es torna a importar, els contactes ja coneguts s'actualitzen i no es dupliquen; si un telèfon o un correu coincideix amb una fitxa de la base, s'hi afegeix.</p>
+        <p class="font" id="importEstat"></p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <h3 style="margin:0 0 6px" id="dlgTitol">Contacte</h3>
+  <p class="font" id="dlgAvis" style="margin:0"></p>
+  <label>Nom<input id="eN"></label>
+  <label>Altres noms o àlies (separats per «|»)<input id="eAlt"></label>
+  <label>Telèfons (separats per «|»)<input id="eT" inputmode="tel"></label>
+  <label>Correus (separats per «|»)<input id="eE" inputmode="email"></label>
+  <label>Adreça<input id="eA"></label>
+  <div class="fila" style="gap:8px">
+    <label style="flex:0 0 110px">CP<input id="eCp" inputmode="numeric"></label>
+    <label style="flex:1">Poble<input id="eC"></label>
+  </div>
+  <label>Activitat, càrrec o entitat<input id="eAct"></label>
+  <label>Webs i xarxes (Facebook, X, Instagram…; separades per «|»)<input id="eW"></label>
+  <label>Notes<textarea id="eNt"></textarea></label>
+  <p class="font" id="dlgEstat"></p>
+  <div class="fila" style="justify-content:flex-end;margin-top:12px">
+    <button type="button" class="suau" id="dlgEsborra" hidden>Esborra els meus canvis</button>
+    <button type="button" class="suau" id="dlgNo">Cancel·la</button>
+    <button type="button" id="dlgSi">Desa</button>
+  </div>
+</dialog>
+
+<script src="../fitxers.js?v=2"></script>
+<script>
+// =============================================================================
+// CONTACTES DE LA TdG — 12.12.2026
+// · Base fixa: latdg/noticies (privat) contactes/base.json.gz, generada a partir
+//   de la Guia telefònica, Infobel i la llista d'usuaris de totbisbal.
+// · Canvis i contactes nous (a mà o importats de Google): contactes/afegits.json.
+// · Accés: la clau de sempre (Worker latdg-agenda) i el token dels fitxers
+//   adjunts, que té permís només sobre latdg/noticies.
+// · La base es desa a l'aparell (IndexedDB) i només es torna a baixar si canvia.
+// =============================================================================
+const WORKER = "https://latdg-agenda.ignasicorney.workers.dev";
+const CLAU_DESADA = "llampsPin";
+const REPO = "latdg/noticies";
+const API = "https://api.github.com/repos/" + REPO;
+const F_BASE = "contactes/base.json.gz", F_AFEGITS = "contactes/afegits.json";
+const VEINS = new Set(["17100","17111","17113","17115","17116","17118","17120","17121","17133"]);
+const FONTS = { G: "Guia telefònica", I: "Infobel", T: "totbisbal", O: "Google", M: "Afegit a mà" };
+const PAGINA = 60;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const llegeix = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const escriu = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+const sa = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const parts = s => String(s || "").split("|").map(x => x.trim()).filter(Boolean);
+const uneix = (a, b) => { const o = [...a]; b.forEach(x => { if (x && !o.includes(x)) o.push(x); }); return o; };
+const dos = n => String(n).padStart(2, "0");
+const avui = () => { const d = new Date(); return dos(d.getDate()) + "." + dos(d.getMonth() + 1) + "." + d.getFullYear(); };
+function telNet(t) {
+  let d = String(t || "").replace(/[^\d+]/g, "");
+  if (d.startsWith("+34")) d = d.slice(3); else if (d.startsWith("0034")) d = d.slice(4);
+  else if (/^34\d{9}$/.test(d)) d = d.slice(2);
+  if (/^[6789]\d{8}$/.test(d)) return d;
+  d = d.replace(/^00/, "+");
+  return d.replace(/\D/g, "").length >= 6 ? d : "";
+}
+const telBonic = t => /^\d{9}$/.test(t) ? (/^[67]/.test(t) ? t.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4") : t.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4")) : t;
+const esMobil = t => /^[67]\d{8}$/.test(t) || /^\+\d{8,}$/.test(t);
+
+let PIN = "", TOKEN = "";
+let BASE = [];          // fitxes de la base (objectes)
+let AFEGITS = { versio: 1, contactes: [] }, AF_SHA = null;
+let TOTES = [];         // fitxes que es mostren (base amb els canvis + noves)
+let PERTEL = new Map(); // telèfon → nombre de fitxes
+let RESULTATS = [], MOSTRATS = 0;
+
+async function crida(cos) {
+  const r = await fetch(WORKER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: PIN, ...cos }) });
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (!r.ok || !d.ok) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+Fitxers.configura({ crida });
+const mostra = s => { if (!s || s.indexOf("v1:") !== 0) return ""; try { return atob(s.slice(3)).split("").reverse().join(""); } catch (e) { return ""; } };
+async function llegeixToken() {
+  const d = await crida({ accio: "noticies-llegeix", dia: Fitxers.CONFIG_DIA });
+  const e = (d.noticies || []).find(n => n.id === "fitxers");
+  return e ? mostra(e.text) : "";
+}
+const capGH = (extra) => Object.assign({ Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" }, extra || {});
+
+// ---------- Memòria de l'aparell (IndexedDB) ----------
+function bd() {
+  return new Promise((ok, ko) => {
+    const r = indexedDB.open("latdg-contactes", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("f");
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+}
+async function bdLlegeix(k) { try { const b = await bd(); return await new Promise(ok => { const q = b.transaction("f").objectStore("f").get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); } catch (e) { return null; } }
+async function bdDesa(k, v) { try { const b = await bd(); b.transaction("f", "readwrite").objectStore("f").put(v, k); } catch (e) {} }
+
+function barra(p) { $("barra").hidden = p == null; $("barra").firstElementChild.style.width = Math.round((p || 0) * 100) + "%"; }
+
+async function baixaBlob(sha, mida) {
+  const r = await fetch(API + "/git/blobs/" + sha, { headers: capGH({ Accept: "application/vnd.github.raw" }) });
+  if (!r.ok) throw new Error("GitHub ha respost " + r.status + " en baixar la base.");
+  const lector = r.body.getReader(); const trossos = []; let rebut = 0;
+  for (;;) { const { done, value } = await lector.read(); if (done) break; trossos.push(value); rebut += value.length; if (mida) barra(rebut / mida); }
+  return new Blob(trossos);
+}
+async function carregaBase() {
+  const r = await fetch(API + "/contents/contactes", { headers: capGH() });
+  if (r.status === 401 || r.status === 403) throw new Error("El token no pot llegir latdg/noticies.");
+  if (!r.ok) throw new Error("No trobo la carpeta contactes a latdg/noticies (" + r.status + ").");
+  const llista = await r.json();
+  const fb = llista.find(f => f.path === F_BASE), fa = llista.find(f => f.path === F_AFEGITS);
+  if (!fb) throw new Error("Falta " + F_BASE + ".");
+  let dades = null;
+  const desat = await bdLlegeix("base");
+  if (desat && desat.sha === fb.sha) dades = desat.dades;
+  else {
+    $("clauEstat").textContent = "Baixant la base de contactes (" + (fb.size / 1e6).toFixed(1).replace(".", ",") + " MB, només el primer cop)…";
+    const blob = await baixaBlob(fb.sha, fb.size);
+    $("clauEstat").textContent = "Descomprimint…";
+    const text = await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    dades = JSON.parse(text);
+    bdDesa("base", { sha: fb.sha, dades });
+  }
+  barra(null);
+  const C = dades.camps;
+  BASE = dades.contactes.map(r => { const o = {}; C.forEach((c, i) => o[c] = r[i]); return o; });
+  BASE_IDS = new Set(BASE.map(f => f.id));
+  if (fa) await carregaAfegits();
+}
+async function carregaAfegits() {
+  const r = await fetch(API + "/contents/" + F_AFEGITS, { headers: capGH({ Accept: "application/vnd.github.raw" }), cache: "no-store" });
+  if (r.status === 404) { AFEGITS = { versio: 1, contactes: [] }; AF_SHA = null; return; }
+  if (!r.ok) throw new Error("No es poden llegir els contactes afegits (" + r.status + ").");
+  AFEGITS = await r.json();
+  const m = await fetch(API + "/contents/" + F_AFEGITS, { headers: capGH(), cache: "no-store" }).then(x => x.json());
+  AF_SHA = m.sha;
+}
+function b64(text) { const b = new TextEncoder().encode(text); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+// Desa els afegits; si algú altre (un altre aparell) els ha canviat, els torna a llegir i hi reaplica el canvi.
+async function desaAfegits(canvi, missatge) {
+  for (let intent = 0; intent < 3; intent++) {
+    canvi(AFEGITS);
+    const cos = { message: missatge, content: b64(JSON.stringify(AFEGITS, null, 1)) };
+    if (AF_SHA) cos.sha = AF_SHA;
+    const r = await fetch(API + "/contents/" + F_AFEGITS, { method: "PUT", headers: capGH({ "Content-Type": "application/json" }), body: JSON.stringify(cos) });
+    if (r.ok) { AF_SHA = (await r.json()).content.sha; return; }
+    if (r.status === 409 || r.status === 422) { await carregaAfegits(); continue; }
+    throw new Error("GitHub ha respost " + r.status + " en desar.");
+  }
+  throw new Error("No s'ha pogut desar (conflicte repetit). Torna-ho a provar.");
+}
+
+// ---------- Fusió de la base amb els afegits ----------
+function fitxaDeAfegit(a) {
+  return { id: a.id, nom: a.n || "", altresNoms: (a.alt || []).join("|"), telefons: (a.t || []).join("|"), fax: "", adreca: a.a || "", altresAdreces: "",
+    cp: a.cp || "", poble: a.c || "", nuclis: "", activitat: a.act || "", correus: (a.e || []).join("|"), webs: (a.w || []).join("|"),
+    facebook: "", twitter: "", googleplus: "", fonts: a.s || "M", notes: a.nt || "" };
+}
+function aplica(f, a) {
+  const g = Object.assign({}, f);
+  if (a.substitueix && a.n) { g.nom = a.n; g.substituit = true; g.altresNoms = uneix(parts(f.altresNoms), [f.nom]).join("|"); }
+  else if (a.n && a.n !== f.nom) g.altresNoms = uneix(parts(f.altresNoms), [a.n]).join("|");
+  g.altresNoms = uneix(parts(g.altresNoms), a.alt || []).filter(x => x !== g.nom).join("|");
+  g.telefons = uneix(parts(f.telefons), a.t || []).join("|");
+  g.correus = uneix(parts(f.correus), a.e || []).join("|");
+  g.webs = uneix(parts(f.webs), a.w || []).join("|");
+  if (a.a && a.a !== f.adreca) { if (a.substitueix || !f.adreca) { g.adreca = a.a; g.altresAdreces = uneix(parts(f.altresAdreces), f.adreca ? [f.adreca] : []).join("|"); } else g.altresAdreces = uneix(parts(f.altresAdreces), [a.a]).join("|"); }
+  if (a.cp && !f.cp) g.cp = a.cp;
+  if (a.c && !f.poble) g.poble = a.c;
+  if (a.act && !sa(f.activitat).includes(sa(a.act))) g.activitat = f.activitat ? f.activitat + " · " + a.act : a.act;
+  if (a.nt) g.notes = f.notes ? f.notes + " · " + a.nt : a.nt;
+  g.fonts = [...new Set((f.fonts + (a.s || "M")).split(""))].sort().join("");
+  g.afegits = (f.afegits || []).concat([a.id]);
+  return g;
+}
+function munta() {
+  const perBase = new Map();
+  const noves = [];
+  for (const a of AFEGITS.contactes) {
+    if (a.vincle) { if (!perBase.has(a.vincle)) perBase.set(a.vincle, []); perBase.get(a.vincle).push(a); }
+    else noves.push(Object.assign(fitxaDeAfegit(a), { afegits: [a.id] }));
+  }
+  TOTES = BASE.map(f => { const ll = perBase.get(f.id); if (!ll) return f; let g = f; ll.forEach(a => g = aplica(g, a)); return g; }).concat(noves);
+  PERTEL = new Map();
+  for (const f of TOTES) {
+    f.txt = sa([f.nom, f.altresNoms, f.telefons, f.fax, f.adreca, f.altresAdreces, f.cp, f.poble, f.nuclis, f.activitat, f.correus, f.webs, f.facebook, f.twitter, f.googleplus, f.notes,
+      f.fonts.split("").map(c => FONTS[c]).join(" ")].join(" ¦ "));
+    for (const t of parts(f.telefons).concat(parts(f.fax))) PERTEL.set(t, (PERTEL.get(t) || 0) + 1);
+  }
+}
+
+// ---------- Cerca ----------
+function cerca() {
+  const q = sa($("cerca").value).replace(/\+34\s*/g, "").trim();
+  const font = $("fFont").value, zona = $("fZona").value, mob = $("fMobil").checked, xar = $("fXarxes").checked;
+  // Els números escrits amb espais («972 64 24 06») s'ajunten en un de sol
+  const mots = q.replace(/(\d)[\s.\-]+(?=\d)/g, "$1").split(/\s+/).filter(Boolean);
+  if (!mots.length && !font && !zona && !mob && !xar) { RESULTATS = []; pinta(true); return; }
+  const t0 = performance.now();
+  RESULTATS = [];
+  for (const f of TOTES) {
+    if (font && !f.fonts.includes(font)) continue;
+    if (zona === "bisbal" && f.cp !== "17100") continue;
+    if (zona === "veins" && !VEINS.has(f.cp)) continue;
+    if (mob && !parts(f.telefons).some(esMobil)) continue;
+    if (xar && !(f.correus || f.facebook || f.twitter || f.googleplus || f.webs)) continue;
+    let ok = true;
+    for (const m of mots) if (!f.txt.includes(m)) { ok = false; break; }
+    if (ok) RESULTATS.push(f);
+  }
+  // Primer els que tenen el mot al nom
+  if (mots.length) { const n = f => mots.every(m => sa(f.nom).includes(m)) ? 0 : 1; RESULTATS.sort((a, b) => n(a) - n(b)); }
+  pinta(true, performance.now() - t0);
+}
+const enllac = (u, text) => { const href = /^https?:\/\//i.test(u) ? u : "https://" + u; return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text || u.replace(/^https?:\/\/(www\.)?/i, ""))}</a>`; };
+function fitxaHtml(f) {
+  const tels = parts(f.telefons).map(t => `<span class="tel"><a href="tel:${esc(t.startsWith("+") ? t : "+34" + t)}">${esc(telBonic(t))}</a>` +
+    (esMobil(t) ? ` <a class="wa" href="https://wa.me/${esc(t.startsWith("+") ? t.slice(1) : "34" + t)}" target="_blank" rel="noopener" title="WhatsApp">WhatsApp</a>` : "") + `</span>`).join("");
+  const fax = parts(f.fax).map(t => `<span class="tel">📠 ${esc(telBonic(t))}</span>`).join("");
+  const correus = parts(f.correus).map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(" · ");
+  const xarxes = [].concat(parts(f.facebook).map(u => enllac(u, "Facebook")), parts(f.twitter).map(u => enllac(u, "X/Twitter " + (u.match(/twitter\.com\/([^/?#]+)/i) || ["", ""])[1])),
+    parts(f.googleplus).map(u => enllac(u, "Google+")), parts(f.webs).map(u => enllac(u))).join(" · ");
+  const lloc = [f.adreca, [f.cp, f.poble].filter(Boolean).join(" "), f.nuclis && "(" + f.nuclis + ")"].filter(Boolean).join(", ");
+  const altres = parts(f.telefons).concat(parts(f.fax)).filter(t => (PERTEL.get(t) || 0) > 1);
+  return `<article class="fitxa ${esc(f.fonts.slice(-1))}">
+    <div class="cap"><h3>${esc(f.nom)}</h3>${f.fonts.split("").map(c => `<span class="etiq ${c}">${FONTS[c]}</span>`).join("")}
+      <button type="button" class="edita" data-edita="${esc(f.id)}" title="Completa o corregeix la fitxa">✏️</button></div>
+    ${f.altresNoms ? `<div class="alt">També: ${esc(parts(f.altresNoms).join(" · "))}</div>` : ""}
+    ${tels || fax ? `<div class="linia">📞 ${tels}${fax}</div>` : ""}
+    ${correus ? `<div class="linia">✉️ ${correus}</div>` : ""}
+    ${xarxes ? `<div class="linia">🌐 ${xarxes}</div>` : ""}
+    ${lloc ? `<div class="linia">📍 ${esc(lloc)}${parts(f.altresAdreces).length ? ` <span class="alt">· també ${esc(parts(f.altresAdreces).join(" · "))}</span>` : ""}</div>` : ""}
+    ${f.activitat ? `<div class="linia">💼 ${esc(f.activitat)}</div>` : ""}
+    ${f.notes ? `<div class="nota">📝 ${esc(f.notes)}</div>` : ""}
+    ${altres.length ? `<div class="mateix">👥 Hi ha altres fitxes amb ${altres.map(t => `<button type="button" data-tel="${esc(t)}">${esc(telBonic(t))}</button>`).join(", ")}</div>` : ""}
+  </article>`;
+}
+function pinta(nou, ms) {
+  if (nou) { MOSTRATS = 0; $("llista").innerHTML = ""; }
+  const tros = RESULTATS.slice(MOSTRATS, MOSTRATS + PAGINA);
+  $("llista").insertAdjacentHTML("beforeend", tros.map(fitxaHtml).join(""));
+  MOSTRATS += tros.length;
+  const n = RESULTATS.length;
+  $("resum").textContent = !$("cerca").value.trim() && !n && !$("fFont").value && !$("fZona").value && !$("fMobil").checked && !$("fXarxes").checked
+    ? TOTES.length.toLocaleString("ca") + " fitxes a la base. Escriu per cercar."
+    : (n ? n.toLocaleString("ca") + (n === 1 ? " fitxa" : " fitxes") + (n > MOSTRATS ? " (se'n mostren " + MOSTRATS.toLocaleString("ca") + ")" : "") : "Cap fitxa.");
+  $("mes").hidden = MOSTRATS >= n;
+}
+let espera = null;
+["cerca"].forEach(id => $(id).addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(cerca, 220); }));
+["fFont", "fZona", "fMobil", "fXarxes"].forEach(id => $(id).addEventListener("change", cerca));
+$("mes").onclick = () => pinta(false);
+$("llista").addEventListener("click", e => {
+  const t = e.target.closest("[data-tel]"); if (t) { $("cerca").value = t.dataset.tel; cerca(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const ed = e.target.closest("[data-edita]"); if (ed) obreEditor(TOTES.find(f => f.id === ed.dataset.edita));
+});
+
+// ---------- Editor ----------
+let EDITANT = null, BASE_IDS = new Set();
+const afegit = id => AFEGITS.contactes.find(x => x.id === id);
+// A una fitxa de la base, els canvis són una capa a part (s: "M", vincle: id de la fitxa);
+// a una fitxa pròpia (feta a mà o importada de Google), es corregeix ella mateixa.
+function meuDe(f) {
+  if (!f) return null;
+  if (!BASE_IDS.has(f.id)) return f.id;
+  return (f.afegits || []).find(id => (afegit(id) || {}).s === "M") || null;
+}
+function obreEditor(f) {
+  EDITANT = f || null;
+  const esBase = !!f && BASE_IDS.has(f.id), meuId = meuDe(f), v = (meuId && afegit(meuId)) || {};
+  $("dlgTitol").textContent = !f ? "Contacte nou" : "Completa la fitxa";
+  $("dlgAvis").textContent = esBase ? "El que hi escriguis s'afegeix a la fitxa original, que no es perd. Si canvies el nom, passa a ser el principal i l'antic queda com a «També»." : "";
+  const j = l => (l || []).join(" | ");
+  $("eN").value = esBase ? (v.substitueix && v.n ? v.n : f.nom) : (v.n || "");
+  $("eAlt").value = j(v.alt); $("eT").value = j((v.t || []).map(telBonic)); $("eE").value = j(v.e);
+  $("eA").value = v.a || ""; $("eCp").value = v.cp || ""; $("eC").value = v.c || ""; $("eAct").value = v.act || "";
+  $("eW").value = j(v.w); $("eNt").value = v.nt || "";
+  $("dlgEsborra").hidden = !meuId;
+  $("dlgEsborra").textContent = esBase ? "Esborra els meus canvis" : "Esborra el contacte";
+  $("dlgEstat").textContent = "";
+  $("dlg").showModal();
+}
+function llegeixForm() {
+  const ll = id => $(id).value.split("|").map(x => x.trim()).filter(Boolean);
+  return { n: $("eN").value.trim(), alt: ll("eAlt"), t: [...new Set(ll("eT").map(telNet).filter(Boolean))], e: ll("eE").map(x => x.toLowerCase()), a: $("eA").value.trim(), cp: $("eCp").value.trim(),
+    c: $("eC").value.trim(), act: $("eAct").value.trim(), w: ll("eW"), nt: $("eNt").value.trim() };
+}
+$("dlgNo").onclick = () => $("dlg").close();
+$("dlgSi").onclick = async () => {
+  const d = llegeixForm(), f = EDITANT, esBase = !!f && BASE_IDS.has(f.id);
+  if (!d.n && !esBase) { $("dlgEstat").textContent = "❌ Cal un nom."; return; }
+  const id = meuDe(f) || "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const reg = Object.assign({ id, actualitzat: avui() }, d);
+  if (esBase) { reg.vincle = f.id; reg.s = "M"; if (d.n && d.n !== f.nom && !(f.substituit && d.n === f.nom)) reg.substitueix = true; else { reg.n = ""; reg.substitueix = false; } }
+  $("dlgSi").disabled = true; $("dlgEstat").textContent = "Desant…";
+  try {
+    await desaAfegits(A => {
+      const i = A.contactes.findIndex(x => x.id === id);
+      if (i >= 0) A.contactes[i] = Object.assign({}, A.contactes[i], reg);
+      else A.contactes.push(Object.assign({ s: "M" }, reg));
+    }, (f ? "Contactes: actualitza " : "Contactes: nou ") + (d.n || f.nom));
+    munta(); cerca(); $("dlg").close();
+  } catch (e) { $("dlgEstat").textContent = "❌ " + e.message; }
+  $("dlgSi").disabled = false;
+};
+$("dlgEsborra").onclick = async () => {
+  const f = EDITANT, id = meuDe(f); if (!id) return;
+  if (!confirm(BASE_IDS.has(f.id) ? "Esborro els canvis fets a mà en aquesta fitxa?" : "Esborro aquest contacte?")) return;
+  try { await desaAfegits(A => { A.contactes = A.contactes.filter(x => x.id !== id); }, "Contactes: esborra " + f.nom); munta(); cerca(); $("dlg").close(); }
+  catch (e) { $("dlgEstat").textContent = "❌ " + e.message; }
+};
+$("nou").onclick = () => obreEditor(null);
+
+// ---------- Importació de Google (CSV) i del mòbil (vCard) ----------
+function llegeixCsv(text) {
+  const files = []; let fila = [], camp = "", cometes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (cometes) { if (c === '"') { if (text[i + 1] === '"') { camp += '"'; i++; } else cometes = false; } else camp += c; }
+    else if (c === '"') cometes = true;
+    else if (c === ",") { fila.push(camp); camp = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; fila.push(camp); files.push(fila); fila = []; camp = ""; }
+    else camp += c;
+  }
+  if (camp || fila.length) { fila.push(camp); files.push(fila); }
+  return files.filter(f => f.some(x => x.trim()));
+}
+function deCsvGoogle(text) {
+  const files = llegeixCsv(text.replace(/^﻿/, ""));
+  const cap = files.shift() || [];
+  const col = re => cap.map((h, i) => re.test(h) ? i : -1).filter(i => i >= 0);
+  const u = (r, re) => col(re).map(i => r[i] || "").flatMap(v => v.split(/\s*:::\s*/)).map(x => x.trim()).filter(Boolean);
+  const un = (r, re) => u(r, re)[0] || "";
+  return files.map(r => {
+    let n = un(r, /^Name$/i) || [un(r, /^(First Name|Given Name)$/i), un(r, /^(Middle Name|Additional Name)$/i), un(r, /^(Last Name|Family Name)$/i)].filter(Boolean).join(" ");
+    const org = un(r, /^(Organization Name|Organization 1 - Name)$/i), carrec = un(r, /^(Organization Title|Organization 1 - Title)$/i);
+    if (!n) n = org || un(r, /^Nickname$/i);
+    return { n, alt: [un(r, /^Nickname$/i)].filter(x => x && x !== n), t: u(r, /^Phone \d+ - Value$/i), e: u(r, /^E-mail \d+ - Value$/i),
+      a: un(r, /^Address \d+ - Formatted$/i).replace(/\s*\n\s*/g, ", "), w: u(r, /^Website \d+ - Value$/i),
+      act: [carrec, org !== n ? org : ""].filter(Boolean).join(", "), nt: un(r, /^Notes$/i) };
+  });
+}
+function qp(s) { // quoted-printable (vCard d'Android)
+  const b = []; s = s.replace(/=\r?\n/g, "");
+  for (let i = 0; i < s.length; i++) { if (s[i] === "=" && /[0-9A-F]{2}/i.test(s.substr(i + 1, 2))) { b.push(parseInt(s.substr(i + 1, 2), 16)); i += 2; } else b.push(s.charCodeAt(i)); }
+  return new TextDecoder().decode(new Uint8Array(b));
+}
+function deVcf(text) {
+  const linies = text.replace(/\r\n[ \t]/g, "").replace(/=\r?\n/g, "=\n").split(/\r?\n/);
+  const sortida = []; let c = null, ant = "";
+  for (let l of linies) {
+    if (ant) { l = ant + "\n" + l; ant = ""; }
+    if (/QUOTED-PRINTABLE/i.test(l) && /=$/.test(l)) { ant = l.slice(0, -1); continue; }
+    if (/^BEGIN:VCARD/i.test(l)) { c = { n: "", alt: [], t: [], e: [], a: "", w: [], act: "", nt: "" }; continue; }
+    if (/^END:VCARD/i.test(l)) { if (c) sortida.push(c); c = null; continue; }
+    if (!c) continue;
+    const i = l.indexOf(":"); if (i < 0) continue;
+    const cap = l.slice(0, i), clau = cap.split(";")[0].replace(/^item\d+\./i, "").toUpperCase();
+    let v = l.slice(i + 1).replace(/\n/g, "");
+    if (/QUOTED-PRINTABLE/i.test(cap)) v = qp(v);
+    v = v.replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\n/gi, " ").trim();
+    if (clau === "FN") c.n = v;
+    else if (clau === "N" && !c.n) c.n = v.split(";").slice(0, 3).reverse().filter(Boolean).join(" ").trim();
+    else if (clau === "TEL") c.t.push(v);
+    else if (clau === "EMAIL") c.e.push(v);
+    else if (clau === "ADR") c.a = v.split(";").filter(Boolean).join(", ");
+    else if (clau === "ORG") c.act = v.split(";").filter(Boolean).join(", ");
+    else if (clau === "TITLE") c.act = c.act ? v + ", " + c.act : v;
+    else if (clau === "URL") c.w.push(v);
+    else if (clau === "NOTE") c.nt = v;
+    else if (clau === "NICKNAME") c.alt.push(v);
+  }
+  return sortida;
+}
+const mots = s => new Set(sa(s).replace(/[^a-z0-9]+/g, " ").split(" ").filter(w => w.length > 1 && !["de", "la", "el", "les", "els", "del", "sl", "sa"].includes(w)));
+async function importa(fitxer) {
+  const est = t => $("importEstat").textContent = t;
+  est("Llegint " + fitxer.name + "…");
+  const text = await fitxer.text();
+  const llista = (/BEGIN:VCARD/i.test(text) ? deVcf(text) : deCsvGoogle(text))
+    .map(c => Object.assign(c, { t: [...new Set(c.t.map(telNet).filter(Boolean))], e: [...new Set(c.e.map(x => x.toLowerCase()))] }))
+    .filter(c => c.n || c.t.length || c.e.length);
+  if (!llista.length) { est("❌ No hi he trobat cap contacte. Ha de ser el «CSV de Google» o un .vcf."); return; }
+  // Índexs de la base per telèfon i correu
+  const perTel = new Map(), perCorreu = new Map();
+  BASE.forEach(f => { parts(f.telefons).concat(parts(f.fax)).forEach(t => { if (!perTel.has(t)) perTel.set(t, []); perTel.get(t).push(f); }); parts(f.correus).forEach(e => { if (!perCorreu.has(e)) perCorreu.set(e, f); }); });
+  let nous = 0, actualitzats = 0, vinculats = 0;
+  const ara = avui();
+  await desaAfegits(A => {
+    nous = actualitzats = vinculats = 0;
+    const existents = A.contactes.filter(x => x.s === "O");
+    for (const c of llista) {
+      // 1) Ja importat abans? (mateix nom, o un telèfon o un correu en comú)
+      let vell = existents.find(x => (c.n && sa(x.n) === sa(c.n)) || c.t.some(t => (x.t || []).includes(t)) || c.e.some(e => (x.e || []).includes(e)));
+      // 2) Coincideix amb una fitxa de la base?
+      let vincle = null;
+      for (const e of c.e) if (perCorreu.has(e)) { vincle = perCorreu.get(e).id; break; }
+      if (!vincle) for (const t of c.t) {
+        const cands = perTel.get(t) || [];
+        if (!cands.length) continue;
+        const m = mots(c.n);
+        // Un mòbil és d'una persona; un fix pot ser de tota la casa: hi ha de coincidir algun mot del nom
+        const tria = cands.find(f => [...mots(f.nom + " " + f.altresNoms)].some(w => m.has(w))) || (esMobil(t) && cands.length === 1 ? cands[0] : null);
+        if (tria) { vincle = tria.id; break; }
+      }
+      const reg = { n: c.n, alt: c.alt, t: c.t, e: c.e, a: c.a, w: c.w, act: c.act, nt: c.nt, s: "O", actualitzat: ara };
+      if (vincle) { reg.vincle = vincle; vinculats++; }
+      if (vell) {
+        for (const k of ["n", "a", "act", "nt"]) if (reg[k]) vell[k] = reg[k];
+        vell.alt = uneix(vell.alt || [], c.alt); vell.t = uneix(vell.t || [], c.t); vell.e = uneix(vell.e || [], c.e); vell.w = uneix(vell.w || [], c.w);
+        if (vincle) vell.vincle = vincle;
+        vell.actualitzat = ara; actualitzats++;
+      }
+      else { reg.id = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); A.contactes.push(reg); existents.push(reg); nous++; }
+    }
+    A.sincronitzat = ara;
+  }, "Contactes: importa " + llista.length + " contactes de " + fitxer.name);
+  munta(); cerca();
+  est("✅ " + llista.length + " contactes llegits: " + nous + " nous, " + actualitzats + " actualitzats; " + vinculats + " completen una fitxa de la base. Sincronitzat el " + ara + ".");
+}
+$("importa").onclick = () => $("fitxer").click();
+$("fitxer").onchange = () => { const f = $("fitxer").files[0]; $("fitxer").value = ""; if (f) importa(f).catch(e => $("importEstat").textContent = "❌ " + e.message); };
+
+// ---------- Entrada ----------
+async function entra() {
+  PIN = $("pin").value.trim();
+  if (!PIN) { $("clauEstat").textContent = "Escriu la clau."; return; }
+  $("entra").disabled = true; $("clauEstat").textContent = "Comprovant…";
+  try {
+    await crida({ accio: "noticies-dies" });
+    escriu(CLAU_DESADA, $("recorda").checked ? PIN : "");
+    TOKEN = await llegeixToken();
+    if (!TOKEN) TOKEN = await Fitxers.canviaToken();
+    await carregaBase();
+    munta();
+    $("clauBox").hidden = true; $("panell").hidden = false;
+    if (AFEGITS.sincronitzat) $("importEstat").textContent = "Darrera sincronització amb Google: " + AFEGITS.sincronitzat + ".";
+    const q = decodeURIComponent((location.hash || "").slice(1));
+    if (q) $("cerca").value = q;
+    cerca(); $("cerca").focus();
+  } catch (e) {
+    PIN = ""; barra(null);
+    $("clauEstat").textContent = "❌ " + (e instanceof TypeError ? "No s'ha pogut connectar." : e.message);
+  }
+  $("entra").disabled = false;
+}
+$("entra").onclick = entra;
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") entra(); });
+const desada = llegeix(CLAU_DESADA);
+if (desada) { $("pin").value = desada; $("recorda").checked = true; entra(); }
+</script>
+</body>
+</html>

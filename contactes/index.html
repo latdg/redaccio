@@ -63,7 +63,8 @@ dialog input,dialog textarea{width:100%}
 .barra div{height:100%;width:0;background:var(--accent);transition:width .2s}
 details summary{cursor:pointer;font-weight:600}
 /* 12.12.2026: mode «marge» (?marge), encastada al costat de l'editor de Notícies del guió */
-.marge header,.marge #ajuda{display:none}
+.marge header,.marge #ajuda,.marge .llarg{display:none}
+.curt{display:none}.marge .curt{display:block}
 .marge body{font-size:15px}
 .marge main{padding:10px 10px 24px;gap:10px}
 .marge section{padding:12px}
@@ -140,8 +141,9 @@ details summary{cursor:pointer;font-weight:600}
           <button type="button" class="suau" id="importa">🔄 Importa contactes (CSV de Google o .vcf)</button>
           <input type="file" id="fitxer" accept=".csv,.vcf,text/csv,text/vcard,text/x-vcard" hidden>
         </div>
-        <p class="font">🔄 Els contactes del compte de Google ignasicorney@gmail.com es sincronitzen sols: un Apps Script en deixa la llista cada hora a latdg/noticies i aquí es fusiona en entrar. Els que esborris del mòbil també en marxen, menys els que hagis corregit amb ✏️.</p>
-        <p class="font">Si cal fer-ho a mà (o portar contactes d'un altre compte):
+        <p class="font llarg">🔄 Els contactes del compte de Google ignasicorney@gmail.com es sincronitzen sols: un Apps Script en deixa la llista cada hora a latdg/noticies i aquí es fusiona en entrar. Els que esborris del mòbil també en marxen, menys els que hagis corregit amb ✏️.</p>
+        <p class="font curt">🔄 Els del mòbil entren sols cada hora; els esborrats en marxen, menys els corregits amb ✏️.</p>
+        <p class="font llarg">Si cal fer-ho a mà (o portar contactes d'un altre compte):
           a <a href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a> → <b>Exporta</b> → <b>CSV de Google</b>, i després tria el fitxer amb el botó d'importar.
           Des del mòbil també serveix l'app Contactes → Exporta a fitxer .vcf.
           Cada cop que es torna a importar, els contactes ja coneguts s'actualitzen i no es dupliquen; si un telèfon o un correu coincideix amb una fitxa de la base, s'hi afegeix.</p>

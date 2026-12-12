@@ -1,4 +1,4 @@
-=== teu (12.12.2026 15.46) ===
+=== teu (12.12.2026 18.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]

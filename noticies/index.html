@@ -73,6 +73,17 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--linia);border-radius
 #correuBox .cr-form textarea{min-height:160px}
 .cr-num{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;vertical-align:2px}
 .cr-num small{font-weight:400;opacity:.9;font-size:inherit}
+/* CONTACTES AL MARGE (12.12.2026): la cerca de /contactes/ encastada al costat de l'editor */
+#contactesMarge{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--fons);border-left:1px solid var(--linia);box-shadow:-4px 0 18px rgba(0,0,0,.14);z-index:8;display:flex;flex-direction:column}
+#contactesMarge .cm-cap{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--targeta);border-bottom:1px solid var(--linia)}
+#contactesMarge .cm-cap h2{margin-right:auto;font-size:1rem}
+#contactesMarge .cm-cap a{text-decoration:none;font-size:1.1rem}
+#contactesMarge iframe{flex:1;border:0;width:100%;min-height:0;background:var(--fons)}
+@media (min-width:1340px){
+  body.amb-contactes{padding-right:420px}
+  body.amb-contactes .peu{right:420px}
+  body.amb-contactes #contactesMarge{box-shadow:none}
+}
 </style>
 <link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
@@ -149,10 +160,20 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--linia);border-radius
 <div class="peu" id="peu" hidden>
   <div class="dins">
     <span id="estat"></span>
+    <button type="button" class="suau" id="obreContactes" title="Cerca de contactes al marge (Alt+C). Si tens text seleccionat, el cerca.">📇 Contactes</button>
     <button type="button" id="desa">💾 Desa</button>
     <button type="button" id="genera" title="Executa ara l'Apps Script del guió d'avui">📜 Genera el guió</button>
   </div>
 </div>
+
+<aside id="contactesMarge" hidden aria-label="Contactes">
+  <div class="cm-cap">
+    <h2>📇 Contactes</h2>
+    <a href="../contactes/" target="_blank" rel="noopener" title="Obre la pàgina de contactes sencera">↗️</a>
+    <button type="button" class="icona" id="tancaContactes" title="Tanca (Alt+C)">✕</button>
+  </div>
+  <iframe id="contactesFrame" title="Cerca de contactes"></iframe>
+</aside>
 
 <script src="../correu/correu.js?v=13"></script>
 <script src="../fitxers.js?v=2"></script>
@@ -161,6 +182,7 @@ const WORKER = "https://latdg-agenda.ignasicorney.workers.dev";
 // 03.11.2026: Web App del projecte d'Apps Script «La TdG» (GuioPanell.gs) que
 // genera el guió d'avui. Cal posar-hi la URL que acaba en /exec.
 const GUIO_WEBAPP = "https://script.google.com/macros/s/AKfycbwYUcrc8yo7a8wD4OmSHrDHfYAkbLJniYzhir3soZ7EuDUKlplruwKtP7aUmpfbkn-p/exec";
+const CONTACTES_OBERT = "latdgContactesMarge";   // 12.12.2026: el marge de contactes queda obert si el deixes obert
 const CLAU_DESADA = "llampsPin";   // la mateixa clau dels llamps, l'agenda i el publicador
 const DIES = ["diumenge", "dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte"];
 
@@ -208,6 +230,7 @@ async function entra() {
     DIES_AMB = d.dies;
     escriu(CLAU_DESADA, $("recorda").checked ? PIN : "");
     $("clauBox").hidden = true; $("panell").hidden = false; $("peu").hidden = false;
+    if (llegeix(CONTACTES_OBERT) && matchMedia("(min-width:1340px)").matches) obreContactes(true, false);
     const demanat = (location.hash.match(/\d{4}-\d{2}-\d{2}/) || [])[0];
     const perDefecte = diaPerDefecte();
     // Un # antic a l'adreça (d'un dia ja passat) no mana: s'obre el dia per defecte.
@@ -723,6 +746,59 @@ function muntaCorreu() {
   });
   if (comptes().length) GESTOR_CORREU.carrega();
 }
+
+// --- Contactes al marge (12.12.2026) ---
+// La pàgina /contactes/?marge va dins d'un iframe; «⤵ Insereix» posa «Nom (telèfons · correu)»
+// on tenies el cursor a la darrera notícia o nota (si hi havia text seleccionat, el substitueix).
+let ULTIM_TEXT = null, ULTIM_RANG = null;
+document.addEventListener("selectionchange", () => {
+  const sel = document.getSelection(); if (!sel.rangeCount) return;
+  const n = sel.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement);
+  const caixa = el && el.closest('.text[contenteditable="true"]');
+  if (caixa) { ULTIM_TEXT = caixa; ULTIM_RANG = sel.getRangeAt(0).cloneRange(); }
+});
+function seleccioPerCercar() {
+  const sel = document.getSelection(), n = sel.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement);
+  if (!el || !el.closest('.text[contenteditable="true"]')) return null;
+  const t = sel.toString().replace(/\s+/g, " ").trim();
+  return t.length >= 2 && t.length <= 60 ? t : null;
+}
+function obreContactes(obre, focus = true) {
+  const p = $("contactesMarge"), f = $("contactesFrame");
+  if (obre === undefined) obre = p.hidden;
+  const q = obre ? seleccioPerCercar() : null;
+  p.hidden = !obre;
+  document.body.classList.toggle("amb-contactes", obre);
+  escriu(CONTACTES_OBERT, obre ? "1" : "");
+  if (!obre) { if (ULTIM_TEXT && document.contains(ULTIM_TEXT)) ULTIM_TEXT.focus(); return; }
+  const envia = () => f.contentWindow.postMessage({ tipus: "latdg-cerca", q }, location.origin);
+  if (!f.getAttribute("src")) { f.src = "../contactes/?marge"; if (focus || q) f.addEventListener("load", envia, { once: true }); }
+  else if (focus || q) envia();
+}
+function insereixContacte(t) {
+  if (!t) return;
+  if (!ULTIM_TEXT || !document.contains(ULTIM_TEXT)) {
+    try { navigator.clipboard.writeText(t); } catch (e) {}
+    estat("📋 «" + t + "» copiat. Fes clic dins d'una notícia o nota i torna a inserir-lo, o enganxa'l.");
+    return;
+  }
+  ULTIM_TEXT.focus();
+  const sel = document.getSelection(); sel.removeAllRanges();
+  if (ULTIM_RANG && ULTIM_TEXT.contains(ULTIM_RANG.startContainer)) sel.addRange(ULTIM_RANG);
+  else { const r = document.createRange(); r.selectNodeContents(ULTIM_TEXT); r.collapse(false); sel.addRange(r); }
+  document.execCommand("insertText", false, t);   // dispara «input»: la notícia queda per desar i la nota es desa sola
+}
+window.addEventListener("message", e => {
+  if (e.origin !== location.origin || !e.data) return;
+  if (e.data.tipus === "latdg-contactes-clau" && PIN) $("contactesFrame").contentWindow.postMessage({ tipus: "latdg-clau", pin: PIN }, location.origin);
+  if (e.data.tipus === "latdg-contacte") insereixContacte(String(e.data.text || ""));
+});
+$("peu").addEventListener("mousedown", e => { if (e.target.closest("#obreContactes")) e.preventDefault(); });   // no perdre la selecció
+$("obreContactes").onclick = () => obreContactes($("contactesMarge").hidden ? true : (seleccioPerCercar() ? true : false));
+$("tancaContactes").onclick = () => obreContactes(false);
+document.addEventListener("keydown", e => {
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === "KeyC" && !$("peu").hidden) { e.preventDefault(); $("obreContactes").click(); }
+});
 
 const desada = llegeix(CLAU_DESADA);
 $("recorda").checked = !!desada;

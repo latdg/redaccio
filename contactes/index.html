@@ -62,6 +62,14 @@ dialog input,dialog textarea{width:100%}
 .barra{height:6px;background:var(--linia);border-radius:6px;overflow:hidden;margin-top:8px}
 .barra div{height:100%;width:0;background:var(--accent);transition:width .2s}
 details summary{cursor:pointer;font-weight:600}
+/* 12.12.2026: mode «marge» (?marge), encastada al costat de l'editor de Notícies del guió */
+.marge header,.marge #ajuda{display:none}
+.marge body{font-size:15px}
+.marge main{padding:10px 10px 24px;gap:10px}
+.marge section{padding:12px}
+.marge #cerca{font-size:1rem;padding:9px 11px}
+.marge .fitxa{padding:10px 12px}
+.fitxa .cap button.insereix{font-size:.85rem;text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:1px 9px}
 </style>
 <link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
@@ -118,7 +126,7 @@ details summary{cursor:pointer;font-weight:600}
         <label><input type="checkbox" id="fXarxes"> Amb correu o xarxes</label>
       </div>
       <p id="resum"></p>
-      <p class="font">Totes les paraules han de sortir a la fitxa, en qualsevol camp i en qualsevol ordre (sense accents ni majúscules). Els telèfons es poden escriure amb espais o sense.</p>
+      <p class="font" id="ajuda">Totes les paraules han de sortir a la fitxa, en qualsevol camp i en qualsevol ordre (sense accents ni majúscules). Els telèfons es poden escriure amb espais o sense.</p>
     </section>
 
     <div id="llista"></div>
@@ -184,6 +192,10 @@ const F_BASE = "contactes/base.json.gz", F_AFEGITS = "contactes/afegits.json";
 const VEINS = new Set(["17100","17111","17113","17115","17116","17118","17120","17121","17133"]);
 const FONTS = { G: "Guia telefònica", I: "Infobel", T: "totbisbal", O: "Google", M: "Afegit a mà" };
 const PAGINA = 60;
+// 12.12.2026: amb ?marge la pàgina va dins de l'editor de Notícies del guió i cada fitxa té «⤵ Insereix»
+const MARGE = new URLSearchParams(location.search).has("marge") && window.parent !== window;
+if (MARGE) document.documentElement.classList.add("marge");
+let CERCA_PENDENT = "", FOCUS_PENDENT = false;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -368,6 +380,7 @@ function fitxaHtml(f) {
   const altres = parts(f.telefons).concat(parts(f.fax)).filter(t => (PERTEL.get(t) || 0) > 1);
   return `<article class="fitxa ${esc(f.fonts.slice(-1))}">
     <div class="cap"><h3>${esc(f.nom)}</h3>${f.fonts.split("").map(c => `<span class="etiq ${c}">${FONTS[c]}</span>`).join("")}
+      ${MARGE ? `<button type="button" class="insereix" data-insereix="${esc(f.id)}" title="Insereix el nom i les dades al text on escrivies">⤵ Insereix</button>` : ""}
       <button type="button" class="edita" data-edita="${esc(f.id)}" title="Completa o corregeix la fitxa">✏️</button></div>
     ${f.altresNoms ? `<div class="alt">També: ${esc(parts(f.altresNoms).join(" · "))}</div>` : ""}
     ${tels || fax ? `<div class="linia">📞 ${tels}${fax}</div>` : ""}
@@ -397,6 +410,7 @@ $("mes").onclick = () => pinta(false);
 $("llista").addEventListener("click", e => {
   const t = e.target.closest("[data-tel]"); if (t) { $("cerca").value = t.dataset.tel; cerca(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const ed = e.target.closest("[data-edita]"); if (ed) obreEditor(TOTES.find(f => f.id === ed.dataset.edita));
+  const ins = e.target.closest("[data-insereix]"); if (ins) { const f = TOTES.find(x => x.id === ins.dataset.insereix); if (f) window.parent.postMessage({ tipus: "latdg-contacte", text: textPerInserir(f) }, location.origin); }
 });
 
 // ---------- Editor ----------
@@ -565,6 +579,26 @@ async function importa(fitxer) {
 $("importa").onclick = () => $("fitxer").click();
 $("fitxer").onchange = () => { const f = $("fitxer").files[0]; $("fitxer").value = ""; if (f) importa(f).catch(e => $("importEstat").textContent = "❌ " + e.message); };
 
+// ---------- Mode marge (12.12.2026) ----------
+// Nom (telèfons · correu), tal com s'insereix a la notícia o la nota
+function textPerInserir(f) {
+  const d = parts(f.telefons).slice(0, 2).map(telBonic).concat(parts(f.correus).slice(0, 1));
+  return f.nom + (d.length ? " (" + d.join(" · ") + ")" : "");
+}
+function cercaDesDeFora(q) {
+  if (q != null) $("cerca").value = q;
+  if ($("panell").hidden) { CERCA_PENDENT = q || ""; FOCUS_PENDENT = true; return; }
+  if (q != null) cerca();
+  $("cerca").focus(); $("cerca").select();
+}
+if (MARGE) {
+  window.addEventListener("message", e => {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.tipus === "latdg-clau" && e.data.pin && !PIN) { $("pin").value = e.data.pin; entra(); }
+    if (e.data.tipus === "latdg-cerca") cercaDesDeFora(e.data.q);
+  });
+}
+
 // ---------- Entrada ----------
 async function entra() {
   PIN = $("pin").value.trim();
@@ -579,9 +613,11 @@ async function entra() {
     munta();
     $("clauBox").hidden = true; $("panell").hidden = false;
     if (AFEGITS.sincronitzat) $("importEstat").textContent = "Darrera sincronització amb Google: " + AFEGITS.sincronitzat + ".";
-    const q = decodeURIComponent((location.hash || "").slice(1));
+    const q = CERCA_PENDENT || decodeURIComponent((location.hash || "").slice(1));
     if (q) $("cerca").value = q;
-    cerca(); $("cerca").focus();
+    cerca();
+    if (!MARGE || FOCUS_PENDENT) $("cerca").focus();   // dins de l'editor, no li pren el focus si no l'has demanat
+    CERCA_PENDENT = ""; FOCUS_PENDENT = false;
   } catch (e) {
     PIN = ""; barra(null);
     $("clauEstat").textContent = "❌ " + (e instanceof TypeError ? "No s'ha pogut connectar." : e.message);
@@ -592,6 +628,7 @@ $("entra").onclick = entra;
 $("pin").addEventListener("keydown", e => { if (e.key === "Enter") entra(); });
 const desada = llegeix(CLAU_DESADA);
 if (desada) { $("pin").value = desada; $("recorda").checked = true; entra(); }
+else if (MARGE) window.parent.postMessage({ tipus: "latdg-contactes-clau" }, location.origin);   // la clau de l'editor, sense desar-la
 </script>
 </body>
 </html>

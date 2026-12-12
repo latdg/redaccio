@@ -1,3 +1,3 @@
-=== bocg (12.12.2026 09.46) ===
+=== bocg (12.12.2026 12.46) ===
   BOCG Congrés, sèrie D L16: darrer número publicat 0
 Desat /home/runner/work/redaccio/redaccio/dades/bocg.json: 1 elements (0 trobats ara). Avisos: cap

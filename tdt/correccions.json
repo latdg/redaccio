@@ -16,5 +16,11 @@
   "Spain|Ple de l'Ajuntament de la Bisbal d'Empordà": {
    "k": "ulabisbal"
   }
+ },
+ "llistes": {
+  "https://raw.githubusercontent.com/teleonline/listas/main/tv.m3u8": "Teleonline",
+  "https://raw.githubusercontent.com/JMigue85/IPTV-SV/main/IPTVSV.m3u": "IPTV-SV",
+  "https://raw.githubusercontent.com/chadisid/IPTV-Spain/master/README.md": "IPTV-Spain",
+  "https://raw.githubusercontent.com/ruvelro/TV-Online-TDT-Spain/master/tv-spain.json": "TV Online TDT Spain"
  }
 }

@@ -67,7 +67,7 @@ def prepara(epg_dir, treball):
             ee = c.get("ee") or []
             if any("#" in k for k in ee):      # Pluto TV o Plex
                 continue
-            ids = [k for k in ee if "#" not in k]
+            ids = [k for k in ee if "#" not in k and ":" not in k]
             if ids:
                 volguts.append(ids)
     print(f"📋 cadenes sense programació amb identificador d'iptv-org: {len(volguts)}")
@@ -140,6 +140,31 @@ def desa(treball, sortida):
                 return 0
 
     canals = {}
+    # 12.12.2026: guies de recanvi (<prefix>.xtra.xml, ara dobleM): les claus porten el prefix («dobleM:La 1 HD») i
+    # només es desen les cadenes que fa servir alguna llista.
+    usades = {k for nom in ("tv.json", "mon.json") for c in llegeix(nom).get("canals") or [] for k in c.get("ee") or [] if ":" in k}
+    for f in sorted(treball.glob("*.xtra.xml")):
+        pre = f.name.split(".")[0] + ":"
+        try:
+            for _, el in ET.iterparse(f):
+                if el.tag != "programme":
+                    if el.tag == "channel":
+                        el.clear()
+                    continue
+                ch = pre + (el.get("channel") or "").strip()
+                hi, hf = hora(el.get("start") or ""), hora(el.get("stop") or "")
+                t = (el.findtext("title") or "").strip()
+                d = " ".join((el.findtext("desc") or "").split())
+                g = (el.findtext("category") or "").strip()
+                el.clear()
+                if ch not in usades or not hi or not t or hi >= final or (hf and hf <= inici):
+                    continue
+                if len(d) > 2000:
+                    d = d[:1997].rsplit(" ", 1)[0] + "…"
+                canals.setdefault(ch, {})[hi] = [hi, hf, t, d, g]
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ {f.name}: {e}")
+    print(f"🗓️ guies de recanvi: {len(canals)} cadenes")
     for f in sorted(treball.glob("*.guide.xml")):
         try:
             for _, el in ET.iterparse(f):

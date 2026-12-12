@@ -1184,6 +1184,7 @@ async function carregaEPG() {
 // 05.12.2026: programació que no és de TDTChannels. Cada canal porta a «ee» les seves claus: «PlutoTV/es#<id>» i
 // «Plex/es#<id>» es llegeixen dels fitxers XMLTV de i.mjh.nz; la resta són identificadors d'iptv-org, amb la guia
 // que baixa cada dia el workflow guia.yml a la branca «guia» (repartida en 64 trossos). Es baixen quan s'obre el canal.
+// 12.12.2026: les claus «dobleM:<id>» (guia de dobleM, recanvi per a les espanyoles) són als mateixos trossos.
 const MJH_XML = "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/";
 const GUIA_MON = "https://raw.githubusercontent.com/latdg/redaccio/guia/";
 const GUIA = new Map();   // fitxer → { estat, canals: {id: emissions}, font, actualitzat }
@@ -1258,7 +1259,7 @@ function programaDe(c, t) {
   if (EPG && c.e && EPG[t] && (EPG[t][c.e] || []).length) return { l: EPG[t][c.e], font: "TDTChannels", actualitzat: EPG.actualitzat };
   for (const k of c.ee || []) {
     const g = GUIA.get(fitxerGuia(k)), l = g && g.canals[idGuia(k)];
-    if (l && l.length) return { l, font: g.font, actualitzat: g.actualitzat };
+    if (l && l.length) return { l, font: k.startsWith("dobleM:") ? "dobleM" : g.font, actualitzat: g.actualitzat };
   }
   return { l: [] };
 }

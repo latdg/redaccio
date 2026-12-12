@@ -1,7 +1,7 @@
 # Guia de programació d'iptv-org per a la sala de control — La TdG · 05.12.2026
 # Un cop al dia, després de les llistes (tdt.yml, 04.17 UTC), baixa amb l'eina d'iptv-org (iptv-org/epg)
 # la programació d'avui i demà de les cadenes que no en tenen de TDTChannels, Pluto TV ni Plex
-# (tdt/guia.py) i la puja a la branca «guia» (sense historial: cada dia la substitueix sencera).
+# (tdt/guia.py), més la de dobleM per a les espanyoles (12.12.2026), i la puja a la branca «guia» (sense historial: cada dia la substitueix sencera).
 # La pàgina tdt/index.html la llegeix d'allà quan s'obre un canal.
 name: Guia de programació d'iptv-org (sala de control)
 
@@ -44,6 +44,8 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
+          # 12.12.2026: i la guia de dobleM (recanvi per a les cadenes espanyoles; claus «dobleM:<id>»)
+          curl -sSL --fail -m 180 "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml.gz" | gunzip > "$RUNNER_TEMP/epg/latdg/dobleM.xtra.xml" || echo "⚠️ dobleM: no s'ha pogut baixar"
           python tdt/guia.py desa "$RUNNER_TEMP/epg/latdg" "$RUNNER_TEMP/guia"
           cd "$RUNNER_TEMP/guia"
           git init -q -b guia

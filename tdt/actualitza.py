@@ -951,8 +951,13 @@ def emix(llistes, sortida, prova=True):
 # (tvg-country o el nom del grup), a la seva comunitat si el nom la diu, o a «Altres cadenes espanyoles».
 # Fora: senyals amb DRM, adreces IP soles, adreces amb usuari i contrasenya, el que no és m3u8 o YouTube i els grups
 # de plataformes de pagament.
+# 12.12.2026: també les de pagament llatinoamericanes (ESPN, DSports, Win Sports…) i «adultos».
 PAGAMENT_GRUP = re.compile(r"\b(dazn|movistar|m\+|m plus|laliga|la liga tv|champions|bein|sky|canal\+|eleven|f1 tv|"
-                           r"acestream|ace stream|ppv|premium|vod|adult|xxx|hbo|netflix|disney|prime video)\b")
+                           r"acestream|ace stream|ppv|premium|vod|adult|adultos|xxx|hbo|netflix|disney|prime video|"
+                           r"espn|dsports|directv|win sports|fox sports|tnt sports|star\+)\b")
+# 12.12.2026: emissores de ràdio que arriben dins de llistes de televisió (van a la llista de ràdio).
+RADIO_NOM = re.compile(r"^(radio|radios|emisora|emisoras)\b(?!.*\btv$)|\b(radios?|emisoras?|fm|am)$")
+RADIO_GRUP = re.compile(r"\b(radio|radios|emisoras?)\b")
 CATEGORIA_GRUP = [(r"notic|news|informa", "news"), (r"deport|sport|esport", "sports"), (r"music|musica", "music"),
                   (r"infantil|kids|nens|ninos|dibuix|anim", "kids"), (r"document", "documentary"),
                   (r"cine|movie|pelicul|film", "movies"), (r"serie", "series"), (r"relig", "religious"),
@@ -990,10 +995,10 @@ def llegeix_llista_propia(text):
                         if isinstance(o, dict) and o.get("u"):
                             res.append({"n": n["n"], "u": o["u"], "l": n.get("l") or "", "g": grup, "cc": n.get("cc") or "", "drm": False})
                     return
-                u = camp(n, ["uri", "url", "u", "link", "stream", "src"])
+                u = camp(n, ["uri", "url", "u", "link", "stream", "src", "link_m3u8"])
                 if re.match(r"^https?://", u, re.I):
                     drm = any(n.get(k) for k in ("key", "kid", "keys", "drm", "drm_scheme", "drm_license_uri", "license"))
-                    res.append({"n": camp(n, ["name", "n", "title", "nom"]) or u, "u": u, "l": camp(n, ["logo", "l", "icon", "image", "tvg-logo"]),
+                    res.append({"n": camp(n, ["name", "n", "title", "nom"]) or u, "u": u, "l": camp(n, ["logo", "l", "icon", "image", "tvg-logo", "link_logo"]),
                                 "g": camp(n, ["group", "group-title", "category"]) or grup, "cc": camp(n, ["country", "tvg-country", "cc"]), "drm": drm})
                     return
                 g = camp(n, ["name", "n", "title", "nom"]) or grup
@@ -1003,6 +1008,23 @@ def llegeix_llista_propia(text):
 
             recorre(d, "", 0)
             return res
+    # 12.12.2026: README en Markdown amb taules «| Cadena | … | [m3u8](adreça) - [web](…) |» sota títols «## / ###».
+    if "#EXTINF" not in t.upper() and re.search(r"^\|.*\]\(https?://", t, re.M):
+        grup = ""
+        for l in t.splitlines():
+            m = re.match(r"^#{2,4}\s+(.+)", l.strip())
+            if m:
+                grup = m.group(1).strip()
+                continue
+            if not l.strip().startswith("|"):
+                continue
+            cel = [x.strip() for x in l.strip().strip("|").split("|")]
+            if len(cel) < 2 or re.fullmatch(r"[-: ]*", cel[0] or "-"):
+                continue
+            for txt, u in re.findall(r"\[([^\]]*)\]\((https?://[^)\s]+)\)", " ".join(cel[1:])):
+                if re.search(r"m3u8|youtube|directo|stream|audio|mp3|aac", txt, re.I) and not re.fullmatch(r"\s*web\s*", txt, re.I):
+                    res.append({"n": cel[0], "u": u, "l": "", "g": grup, "cc": "", "drm": False})
+        return res
     inf, drm = None, False
     for brut in t.splitlines():
         l = brut.strip()
@@ -1013,7 +1035,7 @@ def llegeix_llista_propia(text):
             cap, nom = (l[:m.start()], l[m.end():].strip()) if m else (l, "")
             at = {k.lower(): v for k, v in re.findall(r'([\w-]+)="([^"]*)"', cap)}
             inf = {"n": nom or at.get("tvg-name", ""), "l": at.get("tvg-logo", ""), "g": at.get("group-title", ""),
-                   "cc": at.get("tvg-country", ""), "drm": False}
+                   "cc": at.get("tvg-country", ""), "drm": False, "id": at.get("tvg-id", "")}
             continue
         if re.match(r"#KODIPROP:inputstream\.adaptive\.license", l, re.I):
             drm = True   # pot anar abans o després de #EXTINF: val per a l'adreça que ve
@@ -1064,6 +1086,24 @@ def propies(llistes, sortida, prova=True):
             cands = [c for c in cands if c.get("p") == "Spain"] or cands[:1]
         return cands[0] if cands else None
 
+    # 12.12.2026: ràdio (emissores que vénen dins les llistes), a la llista de ràdio com a Radio Browser
+    radio = llistes.get("radio")
+    if radio is not None:
+        urls |= {o.get("u") for c in radio for o in c.get("o", [])}
+    radio_nom = {}
+    for c in radio or []:
+        cc = "ES" if c.get("p") == "Spain" else (c.get("cc") or "")
+        if clau_nom(c["n"]):
+            radio_nom.setdefault((cc, clau_nom(c["n"])), []).append(c)
+
+    def troba_es(nom):
+        """Segona oportunitat per a les espanyoles: el nom sense parèntesis ni paraules de tele («La 1 de TVE (Nacional)»)."""
+        k = clau_es(re.sub(r"\bde (r?tve)\b", " ", nom, flags=re.I))
+        if len(k) < 2:
+            return None
+        cands = [c for c in totes if (c.get("p") == "Spain" or c.get("cc") == "ES") and clau_es(c["n"]) == k]
+        return cands[0] if len(cands) == 1 else None
+
     for url, nom_llista in fonts.items():
         nom_llista = str(nom_llista or "Llista")[:40]
         try:
@@ -1073,34 +1113,85 @@ def propies(llistes, sortida, prova=True):
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ llista «{nom_llista}»: {e}")
             continue
-        nous, afegits, fora = {}, [], 0
+        nous, afegits, fora, nous_radio = {}, [], 0, []
+
+        def pais_entrada(e):
+            cc = str(e.get("cc") or "").upper()[:2]
+            if re.fullmatch(r"[A-Z]{2}", cc):
+                return cc
+            b = re.match(r"\s*([\U0001F1E6-\U0001F1FF])([\U0001F1E6-\U0001F1FF])", str(e.get("g") or ""))
+            if b:
+                return "".join(chr(ord(x) - 0x1F1E6 + 65) for x in b.groups())
+            g = grup_net(e.get("g"))
+            return next((v for k, v in PAISOS_NOM.items() if re.search(rf"\b{k}\b", g)), "")
+
+        # 12.12.2026: si la llista diu el país dels canals (grups per països), els que no en diuen cap van a
+        # «Internacional» (sense país), tret que el nom digui una comunitat; si no en diu mai cap, és una llista d'Espanya.
+        amb_pais = any(pais_entrada(e) for e in entrades[:5000])
         for e in entrades[:5000]:
             u = str(e.get("u") or "").strip()
             m = re.match(r"https?://([^/:?#@]+)(?::\d+)?/", u)
             g = grup_net(e.get("g"))
+            brut = " ".join(str(e.get("n") or "").split())
+            # «[Opc.2]», «[Geo-Blocked]»… fora del nom; el que va entre parèntesis serveix per a la comunitat
+            entre = " ".join(re.findall(r"\(([^)]*)\)", brut))
+            net = re.sub(r"\s*\[[^\]]*\]\s*", " ", brut)
+            net = " ".join(re.sub(r"\s*\([^)]*\)\s*", " ", net).split()) or net.strip() or brut
+            es_radio = bool(RADIO_GRUP.search(g) or RADIO_NOM.search(normalitza(net))
+                            or re.search(r"\.(mp3|aac|pls)(\?|$)|/(stream|listen|;)$|icecast|shoutcast|zeno\.fm", u.split("#")[0], re.I))
             f = "youtube" if re.search(r"(youtube\.com|youtu\.be)/", u) else "m3u8" if m and not re.search(
-                r"\.(mp4|mkv|avi|mpd|mp3|aac|ts)(\?|$)", u.split("#")[0], re.I) else None
+                r"\.(mp4|mkv|avi|mpd|mp3|aac|ts|pls)(\?|$)", u.split("#")[0], re.I) else None
+            if es_radio and m and f != "youtube":
+                f = ("mp3" if re.search(r"\.mp3(\?|$)", u, re.I) else "aac" if re.search(r"\.aac(\?|$)", u, re.I)
+                     else "m3u8" if re.search(r"\.m3u8?(\?|$)", u, re.I) else "stream")
             if (not m or not f or e.get("drm") or u in urls or re.match(r"^\d+\.\d+\.\d+\.\d+$", m.group(1))
                     or re.match(r"https?://[^/]*@", u) or PAGAMENT_GRUP.search(g) or PAGAMENT_GRUP.search(normalitza(e.get("n")))):
                 fora += 1
                 continue
             urls.add(u)
-            nom = " ".join(str(e.get("n") or "").split())[:120]
-            cc = str(e.get("cc") or "").upper()[:2]
-            if not re.fullmatch(r"[A-Z]{2}", cc):
-                cc = next((v for k, v in PAISOS_NOM.items() if re.search(rf"\b{k}\b", g)), "") or ""
+            nom = net[:120]
+            cc = pais_entrada(e) or pais_del_nom(nom) or ""
+            cc = "GB" if cc == "UK" else cc
+            if not cc and (not amb_pais or comunitat_del_nom(entre, nom)):
+                cc = "ES"
             op = {"f": f, "u": u, "fi": 1, "fs": nom_llista}
-            c = troba(nom, cc)
+            if es_radio:
+                if radio is None or f == "youtube":
+                    fora += 1
+                    continue
+                ccr = cc
+                ca = comunitat_del_nom(entre, nom, g) if ccr == "ES" else None
+                cands = radio_nom.get((ccr, clau_nom(nom))) or []
+                if len(cands) > 1 and ca:
+                    cands = [x for x in cands if x.get("a") == ca] or cands
+                c = cands[0] if cands else None
+                if c is None:
+                    if ccr == "ES":
+                        c = {"n": nom, "a": ca or "Altres emissores", "p": "Spain", "o": []}
+                    else:
+                        c = {"n": nom, "a": "Internacional", "p": "International", "o": []}
+                        if ccr:
+                            c["cc"] = ccr
+                    if e.get("l") and str(e["l"]).startswith("https://"):
+                        c["l"] = e["l"]
+                    radio_nom.setdefault((ccr, clau_nom(nom)), []).append(c)
+                    nous_radio.append(c)
+                c["o"].append(op)
+                afegits.append((c, op))
+                continue
+            c = troba(nom, cc) or (troba_es(nom) if cc == "ES" else None)
             if c is None:
                 clau = clau_nom(nom) or nom
                 c = nous.get(clau)
                 if c is None:
-                    if not cc or cc == "ES":
-                        ca = comunitat_del_nom(nom, g) or ""
+                    k = next((k for pat, k in CATEGORIA_GRUP if re.search(pat, g)), None)
+                    if cc == "ES":
+                        # 12.12.2026: la comunitat també pel que diu entre parèntesis («Canal Málaga (Málaga)») i, si no
+                        # és de cap comunitat, l'àmbit estatal per temes (com les d'iptv-org), no «Altres cadenes espanyoles»
+                        ca = comunitat_del_nom(entre, nom, g) or ambit_es(nom, k if k != "webcam" else None) or ""
                         c = {"n": nom, "a": "", "p": "Món", "cc": "ES", "ca": ca, "o": []}
                     else:
                         c = {"n": nom, "a": "", "p": "Món", "cc": cc, "o": []}
-                    k = next((k for pat, k in CATEGORIA_GRUP if re.search(pat, g)), None)
                     if k == "webcam":
                         c["ca"] = "Càmeres"
                     if k:
@@ -1108,6 +1199,10 @@ def propies(llistes, sortida, prova=True):
                     if e.get("l") and re.match(r"^https?://", e["l"]):
                         c["l"] = e["l"]
                     nous[clau] = c
+            # 12.12.2026: identificador d'iptv-org («La.1.es», «X.fr@SD») → programació de la guia d'iptv-org
+            xid = str(e.get("id") or "").split("@")[0].strip()
+            if re.fullmatch(r"[\w.+-]+\.[a-z]{2}", xid):
+                afegeix_ee(c, xid)
             c["o"].append(op)
             afegits.append((c, op))
         morts = set()
@@ -1121,8 +1216,17 @@ def propies(llistes, sortida, prova=True):
         sortida.extend(nous_vius)
         for c in nous_vius:
             exactes.setdefault(clau_nom(c["n"]), []).append(c)
+            totes.append(c)
+        radio_vives = [c for c in nous_radio if c["o"]]
+        if radio is not None:
+            radio.extend(radio_vives)
+            for c in nous_radio:
+                if not c["o"]:
+                    for k, v in radio_nom.items():
+                        if c in v:
+                            v.remove(c)
         print(f"📺 Llista «{nom_llista}»: {len(afegits) - len(morts)} senyals afegits ({len(morts)} caiguts, {fora} fora); "
-              f"{len(nous_vius)} cadenes noves")
+              f"{len(nous_vius)} cadenes noves, {len(radio_vives)} emissores de ràdio noves")
 
 
 # ---------- Radio Browser (radio-browser.info) · 06.12.2026 ----------
@@ -1537,6 +1641,43 @@ def fusiona_mateixa_web(llistes):
     print(f"🔗 {n} internacionals de TDTChannels que són la mateixa cadena que una d'espanyola, ajuntades")
 
 
+# ---------- Guia de dobleM · 12.12.2026 ----------
+# Font de programació de recanvi per a les cadenes espanyoles (https://github.com/davidmuma/EPG_dobleM): cada cadena
+# d'Espanya porta a «ee» la clau «dobleM:<id>» de la seva guia (pel nom). La programació la baixa guia.yml amb la
+# d'iptv-org i la pàgina la fa servir quan TDTChannels no en dona.
+DOBLEM_GUIA = "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml.gz"
+
+
+def guia_doblem(tv, mon_canals):
+    r = requests.get(DOBLEM_GUIA, timeout=120, headers={"User-Agent": "LaTdG-redaccio/1.0"})
+    r.raise_for_status()
+    text = gzip.decompress(r.content).decode("utf-8", "replace")
+    noms = {}
+    for m in re.finditer(r'<channel id="([^"]+)"[^>]*>(.*?)</channel>', text, re.S):
+        cid = m.group(1).replace("&amp;", "&")
+        for dn in re.findall(r"<display-name[^>]*>([^<]+)</display-name>", m.group(2)) + [cid]:
+            k = clau_es(dn.replace("&amp;", "&"))
+            if len(k) >= 2:
+                noms.setdefault(k, set()).add(cid)
+    if len(noms) < 100:
+        raise ValueError(f"només {len(noms)} noms")
+    n = 0
+    for c in list(tv) + list(mon_canals):
+        if not (c.get("p") == "Spain" or c.get("cc") == "ES"):
+            continue
+        c["ee"] = [k for k in c.get("ee") or [] if not k.startswith("dobleM:")] or None
+        if c["ee"] is None:
+            del c["ee"]
+        k = clau_es(c["n"])
+        ids = noms.get(k) or set()
+        if len(ids) > 1:     # «La 1»: l'identificador que es diu igual (si n'hi ha més d'un, el primer)
+            ids = set(sorted(i for i in ids if clau_es(i) == k)[:1])
+        if len(ids) == 1:
+            afegeix_ee(c, "dobleM:" + next(iter(ids)))
+            n += 1
+    print(f"🗓️ dobleM: {n} cadenes espanyoles amb guia de recanvi")
+
+
 def main():
     ara = datetime.now(ZoneInfo("Europe/Madrid"))
     if sys.argv[1:] == ["epg"]:
@@ -1580,6 +1721,10 @@ def main():
         try:
             fm = CARPETA / "mon.json"
             dm = json.loads(fm.read_text(encoding="utf-8")) if fm.exists() else None
+            try:
+                guia_doblem(llistes.get("tv") or [], (dm or {}).get("canals") or [])
+            except Exception as e:  # noqa: BLE001
+                print(f"⚠️ guia de dobleM: {e}")
             numera(llistes, (dm or {}).get("canals") or [])
             if dm:
                 fm.write_text(json.dumps(dm, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -15,7 +15,7 @@
   "Valor Catalunya",
   "Font"
  ],
- "actualitzat": "2026-12-11T08:00:35.418Z",
+ "actualitzat": "2026-12-12T08:00:29.456Z",
  "origen": "Google Sheet «Dades Idescat (EMEX) — La TdG» (traspassat el 29.11.2026)",
  "files": [
   ["25.09.2026 07:05","170221","La Bisbal d'Empordà","Territori","t176","Indicadors geogràfics","f271","Superfície","2025","km²","20,62","701,68","32107,98",""],
@@ -1273,6 +1273,22 @@
   ["11.12.2026 09:00","170221","La Bisbal d'Empordà","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","85,3","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
   ["11.12.2026 09:00","170577","Corçà","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","107,1","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
   ["11.12.2026 09:00","179026","Forallac","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","105,6","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
-  ["11.12.2026 09:00","172057","Ullastret","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","117,4","90,6","100,0","Idescat. Índex socioeconòmic territorial."]
+  ["11.12.2026 09:00","172057","Ullastret","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","117,4","90,6","100,0","Idescat. Índex socioeconòmic territorial."],
+  ["12.12.2026 09:00","170221","La Bisbal d'Empordà","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f378","Homes","11/2026","","2865","33375","2037490","Idescat."],
+  ["12.12.2026 09:00","170221","La Bisbal d'Empordà","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f379","Dones","11/2026","","2260","27495","1800115","Idescat."],
+  ["12.12.2026 09:00","170221","La Bisbal d'Empordà","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f377","Total","11/2026","","5125","60865","3837605","Idescat."],
+  ["12.12.2026 09:00","170221","La Bisbal d'Empordà","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","5330","63565","4035175",""],
+  ["12.12.2026 09:00","170577","Corçà","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f378","Homes","11/2026","","285","33375","2037490","Idescat."],
+  ["12.12.2026 09:00","170577","Corçà","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f379","Dones","11/2026","","275","27495","1800115","Idescat."],
+  ["12.12.2026 09:00","170577","Corçà","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f377","Total","11/2026","","560","60865","3837605","Idescat."],
+  ["12.12.2026 09:00","170577","Corçà","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","590","63565","4035175",""],
+  ["12.12.2026 09:00","179026","Forallac","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f378","Homes","11/2026","","415","33375","2037490","Idescat."],
+  ["12.12.2026 09:00","179026","Forallac","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f379","Dones","11/2026","","360","27495","1800115","Idescat."],
+  ["12.12.2026 09:00","179026","Forallac","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f377","Total","11/2026","","775","60865","3837605","Idescat."],
+  ["12.12.2026 09:00","179026","Forallac","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","815","63565","4035175",""],
+  ["12.12.2026 09:00","172057","Ullastret","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f378","Homes","11/2026","","80","33375","2037490","Idescat."],
+  ["12.12.2026 09:00","172057","Ullastret","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f379","Dones","11/2026","","50","27495","1800115","Idescat."],
+  ["12.12.2026 09:00","172057","Ullastret","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f377","Total","11/2026","","130","60865","3837605","Idescat."],
+  ["12.12.2026 09:00","172057","Ullastret","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","135","63565","4035175",""]
  ]
 }

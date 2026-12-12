@@ -10,6 +10,9 @@ programació web per web en format XMLTV (guide.xml). Ho fa el workflow guia.yml
       guia (només els que funcionen, 🟢 a SITES.md; primer en català, després en castellà i en anglès, i el
       web que en cobreix més) i en desa un fitxer <web>.channels.xml per web a la carpeta de treball.
 
+  python tdt/guia.py recanvi <guia.xtra.xml> <carpeta de la branca «guia»>
+      12.12.2026: només posa al dia la guia de recanvi (dobleM) als trossos que ja hi ha (workflow guia-doblem.yml).
+
   python tdt/guia.py desa <carpeta de treball> <carpeta de sortida>
       Llegeix els guide.xml que l'eina ha deixat a la carpeta de treball (<web>.guide.xml) i en desa la
       programació d'avui i demà a <sortida>/mon/NN.json (64 trossos, perquè la pàgina només baixi el del canal
@@ -124,46 +127,82 @@ def prepara(epg_dir, treball):
     print(f"🗂️ {n} cadenes amb guia en {len(tria)} webs; {sense} sense cap web que en doni")
 
 
-def desa(treball, sortida):
-    treball, sortida = Path(treball), Path(sortida)
+def hora(t):
+    try:
+        return int(datetime.strptime(t.strip(), "%Y%m%d%H%M%S %z").timestamp())
+    except Exception:  # noqa: BLE001
+        try:
+            return int(datetime.strptime(t.strip()[:14], "%Y%m%d%H%M%S").replace(tzinfo=ZoneInfo("UTC")).timestamp())
+        except Exception:  # noqa: BLE001
+            return 0
+
+
+def llegeix_xtra(f, inici, final):
+    """Programació d'avui i demà d'una guia XMLTV de recanvi; claus «<prefix del fitxer>:<id>»."""
+    pre, canals = Path(f).name.split(".")[0] + ":", {}
+    try:
+        for _, el in ET.iterparse(f):
+            if el.tag != "programme":
+                if el.tag == "channel":
+                    el.clear()
+                continue
+            ch = pre + (el.get("channel") or "").strip()
+            hi, hf = hora(el.get("start") or ""), hora(el.get("stop") or "")
+            t = (el.findtext("title") or "").strip()
+            d = " ".join((el.findtext("desc") or "").split())
+            g = (el.findtext("category") or "").strip()
+            el.clear()
+            if not hi or not t or hi >= final or (hf and hf <= inici):
+                continue
+            if len(d) > 2000:
+                d = d[:1997].rsplit(" ", 1)[0] + "…"
+            canals.setdefault(ch, {})[hi] = [hi, hf, t, d, g]
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ {Path(f).name}: {e}")
+    return canals
+
+
+def franja():
     ara = datetime.now(ZoneInfo("Europe/Madrid"))
     inici = int(ara.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
-    final = inici + 2 * 86400 + 3600
+    return ara, inici, inici + 2 * 86400 + 3600
 
-    def hora(t):
-        try:
-            return int(datetime.strptime(t.strip(), "%Y%m%d%H%M%S %z").timestamp())
-        except Exception:  # noqa: BLE001
-            try:
-                return int(datetime.strptime(t.strip()[:14], "%Y%m%d%H%M%S").replace(tzinfo=ZoneInfo("UTC")).timestamp())
-            except Exception:  # noqa: BLE001
-                return 0
+
+def recanvi(fitxer, guia):
+    """12.12.2026: posa al dia només la guia de recanvi (dobleM) a la branca «guia» ja baixada (<guia>/mon/NN.json),
+    sense tornar a baixar la d'iptv-org. Treu les claus velles del mateix prefix i hi posa les noves."""
+    guia = Path(guia)
+    ara, inici, final = franja()
+    nous = llegeix_xtra(fitxer, inici, final)
+    if len(nous) < 50:
+        print(f"❌ només {len(nous)} cadenes a {Path(fitxer).name}: no es toca res")
+        return False
+    pre = Path(fitxer).name.split(".")[0] + ":"
+    trossos = {}
+    for ch, ems in nous.items():
+        trossos.setdefault(tros(ch), {})[ch] = [ems[k] for k in sorted(ems)]
+    (guia / "mon").mkdir(parents=True, exist_ok=True)
+    for i in range(TROSSOS):
+        t = "%02d" % i
+        f = guia / "mon" / f"{t}.json"
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"actualitzat": "", "canals": {}}
+        cs = {k: v for k, v in (d.get("canals") or {}).items() if not k.startswith(pre)}
+        cs.update(trossos.get(t, {}))
+        if cs:
+            f.write_text(json.dumps({"actualitzat": d.get("actualitzat") or ara.strftime("%d.%m.%Y %H.%M"), "canals": cs},
+                                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"✅ {pre[:-1]}: {len(nous)} cadenes posades al dia a la guia")
+    return True
+
+
+def desa(treball, sortida):
+    treball, sortida = Path(treball), Path(sortida)
+    ara, inici, final = franja()
 
     canals = {}
-    # 12.12.2026: guies de recanvi (<prefix>.xtra.xml, ara dobleM): les claus porten el prefix («dobleM:La 1 HD») i
-    # només es desen les cadenes que fa servir alguna llista.
-    usades = {k for nom in ("tv.json", "mon.json") for c in llegeix(nom).get("canals") or [] for k in c.get("ee") or [] if ":" in k}
+    # 12.12.2026: guies de recanvi (<prefix>.xtra.xml, ara dobleM): les claus porten el prefix («dobleM:La 1 HD»).
     for f in sorted(treball.glob("*.xtra.xml")):
-        pre = f.name.split(".")[0] + ":"
-        try:
-            for _, el in ET.iterparse(f):
-                if el.tag != "programme":
-                    if el.tag == "channel":
-                        el.clear()
-                    continue
-                ch = pre + (el.get("channel") or "").strip()
-                hi, hf = hora(el.get("start") or ""), hora(el.get("stop") or "")
-                t = (el.findtext("title") or "").strip()
-                d = " ".join((el.findtext("desc") or "").split())
-                g = (el.findtext("category") or "").strip()
-                el.clear()
-                if ch not in usades or not hi or not t or hi >= final or (hf and hf <= inici):
-                    continue
-                if len(d) > 2000:
-                    d = d[:1997].rsplit(" ", 1)[0] + "…"
-                canals.setdefault(ch, {})[hi] = [hi, hf, t, d, g]
-        except Exception as e:  # noqa: BLE001
-            print(f"⚠️ {f.name}: {e}")
+        canals.update(llegeix_xtra(f, inici, final))
     print(f"🗓️ guies de recanvi: {len(canals)} cadenes")
     for f in sorted(treball.glob("*.guide.xml")):
         try:
@@ -206,6 +245,8 @@ def desa(treball, sortida):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["prepara"] and len(sys.argv) == 4:
         prepara(sys.argv[2], sys.argv[3])
+    elif sys.argv[1:2] == ["recanvi"] and len(sys.argv) == 4:
+        sys.exit(0 if recanvi(sys.argv[2], sys.argv[3]) else 1)
     elif sys.argv[1:2] == ["desa"] and len(sys.argv) == 4:
         sys.exit(0 if desa(sys.argv[2], sys.argv[3]) else 1)
     else:

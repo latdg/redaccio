@@ -1,6 +1,6 @@
-=== placsp (13.12.2026 12.45) ===
-  https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 
-  https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 
-  Capçalera: actualitzada , 0 entrades
-PLACSP: 1 fitxers, 0 entrades, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: ['La Plataforma de Contractació ha respost sense cap entrada (cal revisar el format).']
+=== placsp (13.12.2026 15.46) ===
+  https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-12T20:02:34.446+01:00
+  https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-12T20:02:34.446+01:00
+  Capçalera: actualitzada 2026-12-12T20:02:34.446+01:00, 52 entrades
+PLACSP: 1 fitxers, 52 entrades, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: cap

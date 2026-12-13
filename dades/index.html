@@ -239,6 +239,7 @@ header{padding-bottom:0}
 .amp th,.amp td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--linia);white-space:nowrap;vertical-align:top}
 .amp td.ajust{white-space:normal;min-width:220px}
 .amp td.num{text-align:right}
+.amp td.ico{font-size:1.3rem;text-align:center}
 .amp .coord{display:block;color:var(--suau);font-size:.8rem}
 .amp th{color:var(--suau);font-weight:600}
 .amp .llegenda{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.85rem;color:var(--suau);margin-top:8px}
@@ -342,6 +343,7 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
     <section id="atur" class="amp" data-clau="atur" data-nom="Atur i afiliació"><h2>📉 Atur i afiliació</h2><p class="buit">Carregant…</p></section>
     <section id="edificis" class="amp" data-clau="edificis" data-nom="Edat dels edificis"><h2>🏘️ Edat dels edificis</h2><div id="edificisCos"><p class="buit">Carregant…</p></div></section>
     <section id="preu-aigua" class="amp" data-clau="preu-aigua" data-nom="Preu de l'aigua"><h2>🚰 Preu de l'aigua</h2><div id="aiguaCos"><p class="buit">Carregant…</p></div></section>
+    <section id="aeronaus" class="amp" data-clau="aeronaus" data-nom="Aviació"><h2>✈️ Aviació no comercial</h2><p class="buit">Carregant…</p></section>
     <section id="piezometres" class="amp" data-clau="piezometres" data-nom="Piezòmetres"><h2>💧 Aigües subterrànies (piezòmetres)</h2><p class="buit">Carregant…</p></section>
     <section id="energia" class="amp" data-clau="energia" data-nom="Plaques solars i consum elèctric"><h2>☀️ Plaques solars i consum elèctric</h2><div id="energiaCos"><p class="buit">Carregant…</p></div></section>
     <section id="eleccions"><h2>🗳️ Resultats electorals</h2><p class="buit">Carregant…</p></section>
@@ -391,7 +393,7 @@ function posa(id, titol, cos, font, actualitzat) {
 async function carregaDiari() {
   let d;
   try { d = await json(T + "dades/darrer.json"); }
-  catch (e) { ["atur", "piezometres"].forEach(id => posa(id, document.getElementById(id).querySelector("h2").innerHTML, '<p class="buit">Ara mateix no s\'han pogut carregar les dades.</p>', "")); return; }
+  catch (e) { ["atur", "piezometres", "aeronaus"].forEach(id => posa(id, document.getElementById(id).querySelector("h2").innerHTML, '<p class="buit">Ara mateix no s\'han pogut carregar les dades.</p>', "")); return; }
   const b = d.blocs || {};
   const ACTUALITZAT = d.generat || "";
   let h = "";
@@ -434,6 +436,44 @@ async function carregaDiari() {
 
 
   if (h) posa("piezometres", h[0], h[1], h[2], ACTUALITZAT); else posa("piezometres", "", null);
+  h = "";
+  // ✈️ AVIACIÓ NO COMERCIAL (13.12.2026: ve de La TdG ampliada). Les dades les
+  // continua desant el tauler (darrer.json), del registre del vigilant d'aeronaus.
+  if (b.aeronaus) {
+    const frase = t => { t = String(t || "").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const icona = (categoria, model) => {
+      const c = String(categoria || "").toUpperCase(), m = String(model || "").toUpperCase();
+      if (/SANIT/.test(c)) return "🚑";
+      if (/BOMBER/.test(c)) return "🚒";
+      if (/POLIC/.test(c)) return "🚓";
+      if (/MILITAR/.test(c)) return "🎖️";
+      if (/DRON/.test(c)) return "🛸";
+      if (/HELIC/.test(c)) return "🚁";
+      if (/GLOBUS|PLANADOR|ULTRALLEUGER/.test(c)) return m === "BALL" ? "🎈" : "🪂";
+      if (/TREBALLS AERIS/.test(c)) return "📷";
+      if (/AVIONETA/.test(c)) return "🛩️";
+      if (/JET PRIVAT|AEROTAXI/.test(c)) return "✈️";
+      if (/SENSE IDENTIFICAR/.test(c)) return "❓";
+      return "✈️";
+    };
+    const files = b.aeronaus.map(a => {
+      const tenimCoord = a.lat !== null && a.lon !== null;
+      const coord = tenimCoord ? `${String(a.lat).replace(".", ",")}, ${String(a.lon).replace(".", ",")}` : "";
+      const lloc = tenimCoord
+        ? `<a href="https://www.google.com/maps?q=${a.lat},${a.lon}" target="_blank" rel="noopener">${esc(a.ubicacio || "Veure al mapa")}<span class="coord">${esc(coord)}</span></a>`
+        : esc(a.ubicacio);
+      return `<tr><td class="ico" title="${esc(frase(a.categoria))}">${icona(a.categoria, a.model)}</td>` +
+        `<td>${esc(a.hora)} h</td><td>${esc(a.model)}</td><td>${esc(a.descripcio)}</td><td>${esc(frase(a.categoria))}</td>` +
+        `<td class="num">${num(a.altitud)} m</td><td class="num">${num(a.velocitat)}</td><td class="ajust">${lloc}</td></tr>`;
+    }).join("");
+    seccio("✈️ Aviació no comercial",
+      (b.aeronaus.length
+        ? `<div class="taula"><table><thead><tr><th></th><th>Hora</th><th>Model</th><th>Descripció</th><th>Categoria</th><th>Altitud</th><th>km/h</th><th>Ubicació</th></tr></thead><tbody>${files}</tbody></table></div>`
+        : '<p class="buit">Avui no consta cap pas d\'aviació no comercial sobre la zona.</p>') +
+      '<p class="font"><a href="aeronaus/" target="_blank" rel="noopener">Registre complet de les aeronaus que passen a menys de 40 km</a></p>',
+      "Vigilant d'aeronaus de La TdG (dades ADS-B obertes: adsb.lol, adsb.fi i OpenSky)");
+  }
+  if (h) posa("aeronaus", h[0], h[1], h[2], ACTUALITZAT); else posa("aeronaus", "", null);
   h = "";
   // 12. 📉 ATUR I AFILIACIÓ
   if (b.atur && b.atur.municipis) {
@@ -862,7 +902,7 @@ async function carregaServeis() {
 // S'engega quan els blocs ja són al seu lloc (amagats, els mapes no es dibuixarien bé).
 window.carregaAmpliada = blocs => {
   const cal = c => !blocs.length || [].concat(c).some(x => blocs.includes(x));
-  if (cal(["atur", "piezometres"])) carregaDiari();
+  if (cal(["atur", "piezometres", "aeronaus"])) carregaDiari();
   if (cal("edificis")) carregaEdificis();
   if (cal(["energia", "preu-aigua"])) carregaServeis();
 };
@@ -1475,7 +1515,7 @@ const ORDRE = [
   // Treball; habitatge (edat dels edificis).
   "atur", "edificis",
   // 09.11.2026: empreses i facturació (Registre Mercantil), just després del treball.
-  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "accidents", "aigua",
+  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "accidents", "aeronaus", "aigua",
   // Aigua (preu, subterrània) i energia.
   "preu-aigua", "piezometres", "energia",
   // Residus, ramaderia, seguretat, escoles, entitats i, per acabar, les eleccions.

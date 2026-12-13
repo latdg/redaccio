@@ -95,7 +95,7 @@ h2.carrer small{color:var(--suau);font-weight:400;font-size:.8rem;white-space:no
       <label>Carrer<select id="fCarrer"></select></label>
       <label>Mostra<select id="fEstat">
         <option value="pendents">Per revisar</option><option value="">Tots</option><option value="obert">Oberts</option>
-        <option value="tancat">Tancats o que no hi són</option><option value="nou">Nous (OpenStreetMap)</option><option value="afegit">Afegits al carrer</option>
+        <option value="tancat">Tancats o que no hi són</option><option value="nou">Nous (OpenStreetMap i Google)</option><option value="afegit">Afegits al carrer</option>
       </select></label>
       <label>Ordre<select id="fOrdre"><option value="carrer">Per carrers</option><option value="prop">📍 A prop meu</option></select></label>
     </div>
@@ -112,7 +112,7 @@ const CLAU_DESADA = "llampsPin";
 const MUNS = [["17022", "La Bisbal d'Empordà"], ["17902", "Forallac"], ["17057", "Corçà"], ["17901", "Cruïlles, Monells i Sant Sadurní de l'Heura"], ["17205", "Ullastret"]];
 const SUGG = { "actiu probable": ["e-actiu", "s-actiu", "Actiu probable"], "dubtós": ["e-dubtos", "s-dubtos", "Dubtós"],
   "sense rastre": ["e-rastre", "", "Sense rastre"], "tancat probable": ["e-tancat", "s-tancat", "Tancat probable"],
-  "nou": ["e-nou", "s-nou", "Nou (OpenStreetMap)"], "afegit": ["e-nou", "s-nou", "Afegit al carrer"] };
+  "nou": ["e-nou", "s-nou", "Nou"], "afegit": ["e-nou", "s-nou", "Afegit al carrer"] };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pla = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -191,7 +191,7 @@ function llistaFiltrada() {
   const q = pla($("q").value.trim()), nu = $("fNucli").value, ca = $("fCarrer").value, e = $("fEstat").value;
   return DIR.establiments.filter(x => (!nu || x.nucli === nu) && (!ca || (x.kc || x.carrer) === ca) &&
     (!e || (e === "pendents" ? !fet(x) : e === "obert" ? x.estat === "obert" : e === "tancat" ? (x.estat === "tancat" || x.estat === "no hi és") :
-      e === "nou" ? x.font === "OpenStreetMap" : e === "afegit" ? x.font === "carrer" : true)) &&
+      e === "nou" ? (x.font === "OpenStreetMap" || x.font === "Google") : e === "afegit" ? x.font === "carrer" : true)) &&
     (!q || pla([x.nom, x.act, x.num, x.adreca, x.nota, x.carrer].join(" ")).includes(q)));
 }
 function distancia(x) {
@@ -221,7 +221,7 @@ function fitxa(x) {
     `<span class="suau">${esc([x.act, x.num ? x.carrer + ", " + x.num : (x.carrer === "Sense adreça (mira el mapa)" ? "" : x.carrer), x.nucli].filter(Boolean).join(" · "))}` +
     `${isFinite(d) ? ` · a ${d < 1000 ? Math.round(d) + " m" : (d / 1000).toFixed(1).replace(".", ",") + " km"}` : ""}</span>` +
     (x.tels && x.tels.length ? `<span class="suau">☎ ${x.tels.map(telFmt).map(esc).join(", ")}</span>` : "") +
-    `<span class="etiq ${ec}">${esc(nom)}</span>${x.fitxa ? `<span class="etiq e-rastre">fitxa ${esc(x.fitxa.slice(0, 4))}</span>` : ""}` +
+    `<span class="etiq ${ec}">${esc(s === "nou" ? "Nou (" + x.font + ")" : nom)}</span>${x.fitxa ? `<span class="etiq e-rastre">fitxa ${esc(x.fitxa.slice(0, 4))}</span>` : ""}` +
     (x.proves && x.proves.length ? `<details><summary>Per què</summary>${x.proves.map(p => "· " + esc(p)).join("<br>")}</details>` : "") +
     `<div class="enllacos"><a href="${mapa}" target="_blank" rel="noopener">🗺️ Mapa</a>` +
     (x.google ? `<a href="${esc(x.google)}" target="_blank" rel="noopener">Google</a>` : `<a href="https://www.google.com/search?q=${cerca}" target="_blank" rel="noopener">Cerca a Google</a>`) +
@@ -232,7 +232,7 @@ function fitxa(x) {
   else if (x.estat) h += `<div class="resultat ${x.estat === "obert" ? "obert" : x.estat === "tancat" ? "tancat" : "nohies"}">${x.estat === "obert" ? "✅ Obert" : x.estat === "tancat" ? "❌ Tancat" : "🚫 No hi és"} · ${esc(x.revisat)}</div>` +
     `<div class="accions"><button type="button" class="btn" data-desfes="${esc(x.id)}">↩️ Desfés</button><button type="button" class="btn" data-edita="${esc(x.id)}">✏️ Edita</button></div>`;
   else h += `<div class="accions"><button type="button" class="btn ok" data-marca="obert" data-id2="${esc(x.id)}">✅ Obert</button>` +
-    `<button type="button" class="btn" data-marca="${x.font === "OpenStreetMap" ? "no hi és" : "tancat"}" data-id2="${esc(x.id)}">${x.font === "OpenStreetMap" ? "🚫 No hi és" : "❌ Tancat"}</button>` +
+    `<button type="button" class="btn" data-marca="${x.font === "OpenStreetMap" || x.font === "Google" ? "no hi és" : "tancat"}" data-id2="${esc(x.id)}">${x.font === "OpenStreetMap" || x.font === "Google" ? "🚫 No hi és" : "❌ Tancat"}</button>` +
     `<button type="button" class="btn" data-edita="${esc(x.id)}">✏️</button></div>`;
   return h + `</article>`;
 }

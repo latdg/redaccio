@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Directori al carrer</title>
+<!--
+  DIRECTORI AL CARRER — La TdG · 13.12.2026 (privat, sense enllaços des d'enlloc)
+  Revisió a peu de carrer del directori comercial de totbisbal: per a cada
+  establiment, si encara hi és (obert), si ha tancat o, si venia d'OpenStreetMap,
+  si no hi és; i afegir-hi els que falten. Les dades són al repo PRIVAT
+  latdg/noticies (directori/<codi>.json) i es llegeixen i desen amb la clau
+  a través del Worker latdg-agenda (accions directori-*). Sense la clau no es veu res.
+  Les prepara latdg/totbisbal (verificacio/prepara_carrer.py) a partir de la
+  verificació automàtica (OpenStreetMap, webs, Google), i en tornar-les a preparar
+  es conserva tot el que s'ha marcat aquí.
+-->
+<style>
+:root{--fons:#f6f5f2;--targeta:#fff;--text:#1d1d1b;--suau:#6b6b66;--linia:#e3e1db;--accent:#b4462c;--verd:#2f7d4f;--groc:#a86b00;--blau:#2b5f9e;--gris:#8a8a84}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fons);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:0 14px}
+header{padding-top:18px}
+h1{margin:0;font-size:1.45rem}
+a{color:var(--accent)}
+.sub{color:var(--suau);margin:4px 0 12px;font-size:.88rem}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--linia);border-radius:8px;background:var(--targeta);color:var(--text);width:100%}
+textarea{min-height:3em;resize:vertical}
+.btn{font:inherit;font-size:.9rem;padding:7px 14px;border:1px solid var(--accent);border-radius:999px;background:var(--targeta);color:var(--accent);cursor:pointer;white-space:nowrap}
+.btn.ple{background:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.entrada{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.entrada input[type=password]{width:auto;flex:0 1 160px}
+.munis{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.munis button{font:inherit;font-size:.86rem;padding:5px 12px;border:1px solid var(--linia);border-radius:999px;background:var(--targeta);color:var(--text);cursor:pointer}
+.munis button.actiu{border-color:var(--accent);color:var(--accent);font-weight:700}
+.munis small{color:var(--suau);font-weight:400}
+.barra{padding:4px 0 0}
+.fix{position:sticky;top:0;z-index:5;background:var(--fons);padding:6px 0 6px;border-bottom:1px solid var(--linia)}
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:end}
+.controls label{display:flex;flex-direction:column;font-size:.76rem;color:var(--suau)}
+.controls label.ampla{grid-column:1/-1}
+.estat-desa{font-size:.82rem;color:var(--suau);margin:6px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.progres{height:6px;background:var(--linia);border-radius:3px;overflow:hidden;margin-top:6px}
+.progres>i{display:block;height:100%;background:var(--verd)}
+h2.carrer{font-size:1.02rem;margin:18px 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+h2.carrer small{color:var(--suau);font-weight:400;font-size:.8rem;white-space:nowrap}
+.llista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.fitxa{background:var(--targeta);border:1px solid var(--linia);border-left:5px solid var(--gris);border-radius:10px;padding:10px 12px;font-size:.92rem;line-height:1.4}
+.fitxa.s-actiu{border-left-color:var(--verd)}
+.fitxa.s-dubtos{border-left-color:var(--groc)}
+.fitxa.s-nou{border-left-color:var(--blau)}
+.fitxa.s-tancat{border-left-color:var(--accent)}
+.fitxa.fet{background:#f3f8f4}
+.fitxa.fet.tancat{background:#fbefec}
+.fitxa .nom{font-weight:700;font-size:1rem;display:block}
+.fitxa .suau{color:var(--suau);font-size:.84rem;display:block}
+.etiq{display:inline-block;font-size:.74rem;padding:0 8px;border-radius:999px;border:1px solid currentColor;margin:3px 4px 0 0}
+.e-actiu{color:var(--verd)} .e-dubtos{color:var(--groc)} .e-rastre{color:var(--gris)} .e-nou{color:var(--blau)} .e-tancat{color:var(--accent)}
+.fitxa details{margin-top:4px;font-size:.82rem;color:var(--suau)}
+.fitxa details summary{cursor:pointer}
+.enllacos{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;font-size:.84rem}
+.accions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.accions .btn{padding:8px 14px}
+.btn.ok{border-color:var(--verd);color:var(--verd)}
+.resultat{font-weight:700;margin-top:6px}
+.resultat.obert{color:var(--verd)} .resultat.tancat,.resultat.nohies{color:var(--accent)}
+.ed{display:grid;gap:6px;margin-top:8px}
+.ed label{display:flex;flex-direction:column;font-size:.76rem;color:var(--suau)}
+.buit{color:var(--suau)}
+.nou-carrer{margin:8px 0 0}
+@media (max-width:600px){.llista{grid-template-columns:minmax(0,1fr)}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏪 Directori al carrer</h1>
+  <p class="sub">Revisió del directori comercial de totbisbal, carrer per carrer. Privat: només amb la clau.</p>
+  <div class="entrada" id="entrada">
+    <input type="password" id="pin" placeholder="Clau" autocomplete="current-password">
+    <button type="button" class="btn ple" id="entra">Entra</button>
+    <label style="font-size:.85rem;display:flex;gap:4px;align-items:center"><input type="checkbox" id="recorda" style="width:auto"> Recorda la clau</label>
+    <span id="missatge" class="buit"></span>
+  </div>
+</header>
+<main id="app" hidden>
+  <nav class="munis" id="munis"></nav>
+  <div class="barra">
+    <div class="controls">
+      <label class="ampla">Cerca<input type="search" id="q" placeholder="Nom, activitat, número…"></label>
+      <label>Nucli<select id="fNucli"></select></label>
+      <label>Carrer<select id="fCarrer"></select></label>
+      <label>Mostra<select id="fEstat">
+        <option value="pendents">Per revisar</option><option value="">Tots</option><option value="obert">Oberts</option>
+        <option value="tancat">Tancats o que no hi són</option><option value="nou">Nous (OpenStreetMap)</option><option value="afegit">Afegits al carrer</option>
+      </select></label>
+      <label>Ordre<select id="fOrdre"><option value="carrer">Per carrers</option><option value="prop">📍 A prop meu</option></select></label>
+    </div>
+  </div>
+  <div class="fix">
+    <div class="progres"><i id="barraProgres" style="width:0"></i></div>
+    <p class="estat-desa"><span id="progres"></span><span id="desat"></span></p>
+  </div>
+  <div id="cos"><p class="buit">Carregant…</p></div>
+</main>
+<script>
+const WORKER = "https://latdg-agenda.ignasicorney.workers.dev";
+const CLAU_DESADA = "llampsPin";
+const MUNS = [["17022", "La Bisbal d'Empordà"], ["17902", "Forallac"], ["17057", "Corçà"], ["17901", "Cruïlles, Monells i Sant Sadurní de l'Heura"], ["17205", "Ullastret"]];
+const SUGG = { "actiu probable": ["e-actiu", "s-actiu", "Actiu probable"], "dubtós": ["e-dubtos", "s-dubtos", "Dubtós"],
+  "sense rastre": ["e-rastre", "", "Sense rastre"], "tancat probable": ["e-tancat", "s-tancat", "Tancat probable"],
+  "nou": ["e-nou", "s-nou", "Nou (OpenStreetMap)"], "afegit": ["e-nou", "s-nou", "Afegit al carrer"] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pla = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const llegeixLS = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const escriuLS = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+const ara = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()}`; };
+const hora = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${z(d.getHours())}.${z(d.getMinutes())}`; };
+const telFmt = t => String(t).replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4");
+let PIN = "", CODI = "", DIR = null, SHA = null, OBERTA = null, BRUT = new Set(), TEMPS = null, DESANT = false, POS = null;
+const RESUM = {};
+
+async function crida(cos) {
+  const r = await fetch(WORKER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: PIN, ...cos }) });
+  let d = {};
+  try { d = await r.json(); } catch (e) {}
+  if (!r.ok || !d.ok) { const err = new Error(d.error || ("HTTP " + r.status)); err.estat = r.status; err.conflicte = d.conflicte || r.status === 409; throw err; }
+  return d;
+}
+const errText = e => e instanceof TypeError ? "No hi ha connexió amb el Worker (ho torno a provar sol)." :
+  (e.estat === 400 && /desconeguda/i.test(e.message)) ? "El Worker latdg-agenda encara no té la part del directori: cal enganxar-hi el codi nou." : e.message;
+
+// ------------------------------------------------------------------ entrada
+async function entra() {
+  PIN = $("pin").value.trim();
+  if (!PIN) { $("pin").focus(); return; }
+  $("missatge").textContent = "Comprovant la clau…";
+  try {
+    await obreMunicipi(llegeixLS("directoriMun") || MUNS[0][0]);
+    escriuLS(CLAU_DESADA, $("recorda").checked ? PIN : "");
+    $("entrada").hidden = true; $("app").hidden = false;
+  } catch (e) { PIN = ""; $("missatge").textContent = "❌ " + errText(e); }
+}
+function pintaMunis() {
+  $("munis").innerHTML = MUNS.map(([c, n]) => `<button type="button" data-mun="${c}"${c === CODI ? ' class="actiu"' : ""}>${esc(n)}` +
+    (RESUM[c] ? ` <small>${RESUM[c]}</small>` : "") + `</button>`).join("");
+}
+async function obreMunicipi(c) {
+  if (BRUT.size) await desa();
+  const d = await crida({ accio: "directori-llegeix", codi: c });
+  CODI = c; DIR = d.directori; SHA = d.sha; OBERTA = null; BRUT.clear();
+  escriuLS("directoriMun", c);
+  // esborrany local que no s'havia pogut desar (sense cobertura)
+  const esb = llegeixLS("directoriEsborrany-" + c);
+  if (esb) {
+    try {
+      const canvis = JSON.parse(esb);
+      for (const x of canvis) { const i = DIR.establiments.findIndex(y => y.id === x.id); if (i >= 0) DIR.establiments[i] = x; else DIR.establiments.push(x); BRUT.add(x.id); }
+      if (BRUT.size) programaDesa();
+    } catch (e) {}
+  }
+  omplirFiltres(); pinta();
+}
+
+// ------------------------------------------------------------------ filtres i llista
+const sugg = x => x.font === "carrer" ? "afegit" : x.sugg;
+const fet = x => !!x.estat;
+function omplirFiltres() {
+  const es = DIR.establiments;
+  const nuclis = [...new Set(es.map(x => x.nucli))].sort((a, b) => a.localeCompare(b, "ca"));
+  $("fNucli").innerHTML = (nuclis.length > 1 ? '<option value="">Tots</option>' : "") + nuclis.map(n => `<option>${esc(n)}</option>`).join("");
+  omplirCarrers();
+}
+function omplirCarrers() {
+  const nu = $("fNucli").value, abans = $("fCarrer").value;
+  const per = new Map();
+  for (const x of DIR.establiments) if (!nu || x.nucli === nu) {
+    const k = x.kc || x.carrer, v = per.get(k) || { nom: x.carrer, n: 0, f: 0 };
+    v.n++; if (fet(x)) v.f++; per.set(k, v);
+  }
+  const ll = [...per.entries()].sort((a, b) => (a[0] === "zzz") - (b[0] === "zzz") || a[1].nom.localeCompare(b[1].nom, "ca"));
+  $("fCarrer").innerHTML = '<option value="">Tots els carrers</option>' + ll.map(([k, v]) =>
+    `<option value="${esc(k)}">${v.f === v.n ? "✓ " : ""}${esc(v.nom)} (${v.f}/${v.n})</option>`).join("");
+  if ([...$("fCarrer").options].some(o => o.value === abans)) $("fCarrer").value = abans;
+}
+function llistaFiltrada() {
+  const q = pla($("q").value.trim()), nu = $("fNucli").value, ca = $("fCarrer").value, e = $("fEstat").value;
+  return DIR.establiments.filter(x => (!nu || x.nucli === nu) && (!ca || (x.kc || x.carrer) === ca) &&
+    (!e || (e === "pendents" ? !fet(x) : e === "obert" ? x.estat === "obert" : e === "tancat" ? (x.estat === "tancat" || x.estat === "no hi és") :
+      e === "nou" ? x.font === "OpenStreetMap" : e === "afegit" ? x.font === "carrer" : true)) &&
+    (!q || pla([x.nom, x.act, x.num, x.adreca, x.nota, x.carrer].join(" ")).includes(q)));
+}
+function distancia(x) {
+  if (!POS || x.lat == null) return Infinity;
+  const dl = (x.lat - POS.lat) * 111320, dn = (x.lon - POS.lon) * 111320 * Math.cos(POS.lat * Math.PI / 180);
+  return Math.hypot(dl, dn);
+}
+function editor(x) {
+  return `<div class="ed">
+    <label>Nom<input data-c="nom" value="${esc(x.nom)}"></label>
+    <label>Activitat<input data-c="act" value="${esc(x.act)}"></label>
+    <label>Carrer<input data-c="carrer" value="${esc(x.carrer)}" list="carrers"></label>
+    <label>Número<input data-c="num" value="${esc(x.num)}" inputmode="numeric"></label>
+    <label>Telèfons (separats per comes)<input data-c="tels" inputmode="tel" value="${esc((x.tels || []).map(telFmt).join(", "))}"></label>
+    <label>Web<input data-c="web" value="${esc(x.web)}" inputmode="url"></label>
+    <label>Nota<textarea data-c="nota">${esc(x.nota)}</textarea></label>
+    <div class="accions"><button type="button" class="btn ple" data-aplica="${x.id}">D'acord</button><button type="button" class="btn" data-tanca="1">Cancel·la</button></div>
+  </div>`;
+}
+function fitxa(x) {
+  const s = sugg(x), [ec, fc, nom] = SUGG[s] || ["e-rastre", "", s];
+  const cerca = encodeURIComponent([x.nom, x.carrer !== "Sense adreça (mira el mapa)" ? x.carrer + " " + x.num : "", x.nucli].join(" "));
+  const mapa = x.lat != null ? `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lon}` : `https://www.google.com/maps/search/?api=1&query=${cerca}`;
+  const d = distancia(x);
+  let h = `<article class="fitxa ${fc}${fet(x) ? " fet" : ""}${x.estat && x.estat !== "obert" ? " tancat" : ""}" data-id="${esc(x.id)}">` +
+    `<span class="nom">${esc(x.nom)}</span>` +
+    `<span class="suau">${esc([x.act, x.num ? x.carrer + ", " + x.num : (x.carrer === "Sense adreça (mira el mapa)" ? "" : x.carrer), x.nucli].filter(Boolean).join(" · "))}` +
+    `${isFinite(d) ? ` · a ${d < 1000 ? Math.round(d) + " m" : (d / 1000).toFixed(1).replace(".", ",") + " km"}` : ""}</span>` +
+    (x.tels && x.tels.length ? `<span class="suau">☎ ${x.tels.map(telFmt).map(esc).join(", ")}</span>` : "") +
+    `<span class="etiq ${ec}">${esc(nom)}</span>${x.fitxa ? `<span class="etiq e-rastre">fitxa ${esc(x.fitxa.slice(0, 4))}</span>` : ""}` +
+    (x.proves && x.proves.length ? `<details><summary>Per què</summary>${x.proves.map(p => "· " + esc(p)).join("<br>")}</details>` : "") +
+    `<div class="enllacos"><a href="${mapa}" target="_blank" rel="noopener">🗺️ Mapa</a>` +
+    (x.google ? `<a href="${esc(x.google)}" target="_blank" rel="noopener">Google</a>` : `<a href="https://www.google.com/search?q=${cerca}" target="_blank" rel="noopener">Cerca a Google</a>`) +
+    (x.osm ? `<a href="${esc(x.osm)}" target="_blank" rel="noopener">OpenStreetMap</a>` : "") +
+    (x.web ? `<a href="${esc(/^https?:/.test(x.web) ? x.web : "http://" + x.web)}" target="_blank" rel="noopener">Web</a>` : "") + `</div>` +
+    (x.nota ? `<span class="suau">📝 ${esc(x.nota)}</span>` : "");
+  if (OBERTA === x.id) h += editor(x);
+  else if (x.estat) h += `<div class="resultat ${x.estat === "obert" ? "obert" : x.estat === "tancat" ? "tancat" : "nohies"}">${x.estat === "obert" ? "✅ Obert" : x.estat === "tancat" ? "❌ Tancat" : "🚫 No hi és"} · ${esc(x.revisat)}</div>` +
+    `<div class="accions"><button type="button" class="btn" data-desfes="${esc(x.id)}">↩️ Desfés</button><button type="button" class="btn" data-edita="${esc(x.id)}">✏️ Edita</button></div>`;
+  else h += `<div class="accions"><button type="button" class="btn ok" data-marca="obert" data-id2="${esc(x.id)}">✅ Obert</button>` +
+    `<button type="button" class="btn" data-marca="${x.font === "OpenStreetMap" ? "no hi és" : "tancat"}" data-id2="${esc(x.id)}">${x.font === "OpenStreetMap" ? "🚫 No hi és" : "❌ Tancat"}</button>` +
+    `<button type="button" class="btn" data-edita="${esc(x.id)}">✏️</button></div>`;
+  return h + `</article>`;
+}
+function pinta() {
+  const tots = DIR.establiments, fets = tots.filter(fet).length;
+  RESUM[CODI] = `${fets}/${tots.length}`; pintaMunis();
+  $("progres").textContent = `Revisats: ${fets} de ${tots.length} · Oberts: ${tots.filter(x => x.estat === "obert").length} · Tancats: ${tots.filter(x => x.estat && x.estat !== "obert").length}`;
+  $("barraProgres").style.width = (tots.length ? 100 * fets / tots.length : 0) + "%";
+  let ll = llistaFiltrada(), h = "";
+  if ($("fOrdre").value === "prop" && POS) {
+    ll = ll.filter(x => isFinite(distancia(x))).sort((a, b) => distancia(a) - distancia(b)).slice(0, 60);
+    h = `<p class="buit">Els 60 més propers dels que tenen situació al mapa (els de totbisbal sense coincidència no en tenen: busca'ls pel carrer).</p><div class="llista">${ll.map(fitxa).join("")}</div>`;
+  } else {
+    const grups = new Map();
+    for (const x of ll) { const k = (x.nucli || "") + "|" + (x.kc || x.carrer); if (!grups.has(k)) grups.set(k, []); grups.get(k).push(x); }
+    for (const [k, l] of grups) {
+      const kc = k.split("|")[1], totC = tots.filter(x => (x.kc || x.carrer) === kc && x.nucli === l[0].nucli), fC = totC.filter(fet).length;
+      h += `<h2 class="carrer"><span>${esc(l[0].carrer)}${$("fNucli").value ? "" : ` <small>${esc(l[0].nucli)}</small>`}</span><small>${fC}/${totC.length} revisats</small></h2>` +
+        `<div class="llista">${l.map(fitxa).join("")}</div>` +
+        `<p class="nou-carrer"><button type="button" class="btn" data-nou="${esc(kc)}" data-nucli="${esc(l[0].nucli)}" data-nomc="${esc(l[0].carrer)}">➕ Afegeix-hi un establiment</button></p>`;
+    }
+    if (!h) h = '<p class="buit">No hi ha res amb aquests filtres.</p>';
+    if ($("fCarrer").value === "" ) h += `<p class="nou-carrer"><button type="button" class="btn" data-nou="" data-nucli="${esc($("fNucli").value || (DIR.establiments[0] || {}).nucli || "")}" data-nomc="">➕ Afegeix un establiment en un altre carrer</button></p>`;
+  }
+  $("cos").innerHTML = h + `<datalist id="carrers">${[...new Set(tots.map(x => x.carrer))].sort().map(c => `<option value="${esc(c)}">`).join("")}</datalist>`;
+}
+
+// ------------------------------------------------------------------ desar (sol, als pocs segons)
+function marcaBrut(id) {
+  BRUT.add(id);
+  escriuLS("directoriEsborrany-" + CODI, JSON.stringify(DIR.establiments.filter(x => BRUT.has(x.id))));
+  programaDesa();
+}
+function programaDesa() { clearTimeout(TEMPS); $("desat").textContent = "Canvis per desar…"; TEMPS = setTimeout(desa, 2500); }
+async function desa() {
+  clearTimeout(TEMPS);
+  if (!BRUT.size || DESANT) return;
+  DESANT = true;
+  const pendents = new Set(BRUT);
+  try {
+    let d;
+    try { d = await crida({ accio: "directori-desa", codi: CODI, directori: DIR, sha: SHA }); }
+    catch (e) {
+      if (!e.conflicte) throw e;
+      // algú altre (o un altre aparell) hi ha desat: es torna a llegir i s'hi posen els canvis d'aquí
+      const nou = await crida({ accio: "directori-llegeix", codi: CODI });
+      const meus = DIR.establiments.filter(x => pendents.has(x.id));
+      DIR = nou.directori; SHA = nou.sha;
+      for (const x of meus) { const i = DIR.establiments.findIndex(y => y.id === x.id); if (i >= 0) DIR.establiments[i] = x; else DIR.establiments.push(x); }
+      d = await crida({ accio: "directori-desa", codi: CODI, directori: DIR, sha: SHA });
+    }
+    SHA = d.sha;
+    for (const id of pendents) BRUT.delete(id);
+    if (!BRUT.size) escriuLS("directoriEsborrany-" + CODI, "");
+    $("desat").textContent = `✅ Desat a les ${hora()}`;
+  } catch (e) {
+    $("desat").textContent = "⚠️ " + errText(e) + " Els canvis queden guardats en aquest mòbil.";
+    setTimeout(programaDesa, 20000);
+  } finally { DESANT = false; if (BRUT.size && !$("desat").textContent.startsWith("⚠️")) programaDesa(); }
+}
+
+// ------------------------------------------------------------------ accions
+$("cos").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const troba = id => DIR.establiments.find(x => x.id === id);
+  if (b.dataset.marca) { const x = troba(b.dataset.id2); x.estat = b.dataset.marca; x.revisat = ara(); marcaBrut(x.id); }
+  else if (b.dataset.desfes) { const x = troba(b.dataset.desfes); x.estat = ""; x.revisat = ""; marcaBrut(x.id); }
+  else if (b.dataset.edita) OBERTA = b.dataset.edita;
+  else if (b.dataset.tanca) {
+    const x = troba(OBERTA);
+    if (x && x._nou) DIR.establiments = DIR.establiments.filter(y => y !== x);
+    OBERTA = null;
+  } else if (b.dataset.aplica) {
+    const x = troba(b.dataset.aplica), ed = b.closest(".ed"), v = c => ed.querySelector(`[data-c="${c}"]`).value.trim();
+    if (!v("nom")) { alert("Cal posar-hi un nom."); return; }
+    const carrerNou = v("carrer") || "Sense adreça";
+    if (carrerNou !== x.carrer) {
+      const igual = DIR.establiments.find(y => y !== x && y.carrer === carrerNou);
+      x.kc = igual ? igual.kc : pla(carrerNou).replace(/^(carrer|avinguda|placa|passeig|carretera|cami|ronda|rambla)\s+(de\s+la|de\s+les|dels|del|de|d'|la|les|els|el|l')?\s*/, "").trim() || "zzz";
+    }
+    Object.assign(x, { nom: v("nom"), act: v("act"), carrer: carrerNou, num: v("num"), web: v("web"), nota: v("nota"),
+      tels: v("tels").split(/[,;\/]/).map(t => t.replace(/\D/g, "")).filter(t => t.length >= 6), editat: true });
+    if (x._nou) { delete x._nou; x.estat = "obert"; x.revisat = ara(); }
+    OBERTA = null; marcaBrut(x.id); omplirCarrers();
+  } else if ("nou" in b.dataset) {
+    const n = 1 + Math.max(0, ...DIR.establiments.filter(x => /^c\d+$/.test(x.id)).map(x => +x.id.slice(1)));
+    const x = { id: "c" + n, font: "carrer", nom: "", act: "", nucli: b.dataset.nucli, carrer: b.dataset.nomc, kc: b.dataset.nou || "zzz", num: "",
+      adreca: "", tels: [], web: "", fitxa: "", sugg: "afegit", proves: [], osm: "", google: "", lat: POS ? POS.lat : null, lon: POS ? POS.lon : null,
+      estat: "", nota: "", revisat: "", _nou: true };
+    DIR.establiments.push(x); OBERTA = x.id;
+    if ($("fEstat").value === "pendents" || $("fEstat").value === "obert") $("fEstat").value = "";
+    pinta();
+    const el = document.querySelector(`[data-id="${x.id}"]`); el && el.scrollIntoView({ block: "center" }); el && el.querySelector("input").focus();
+    return;
+  } else return;
+  pinta();
+});
+$("munis").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-mun]"); if (!b || b.dataset.mun === CODI) return;
+  $("cos").innerHTML = '<p class="buit">Carregant…</p>';
+  try { await obreMunicipi(b.dataset.mun); } catch (err) { $("cos").innerHTML = `<p class="buit">❌ ${esc(errText(err))}</p>`; }
+});
+$("fNucli").addEventListener("change", () => { omplirCarrers(); pinta(); });
+["fCarrer", "fEstat"].forEach(id => $(id).addEventListener("change", pinta));
+$("q").addEventListener("input", pinta);
+$("fOrdre").addEventListener("change", () => {
+  if ($("fOrdre").value !== "prop") { pinta(); return; }
+  if (!navigator.geolocation) { alert("Aquest aparell no dona la ubicació."); $("fOrdre").value = "carrer"; return; }
+  $("cos").innerHTML = '<p class="buit">Buscant on ets…</p>';
+  navigator.geolocation.getCurrentPosition(p => { POS = { lat: p.coords.latitude, lon: p.coords.longitude }; pinta(); },
+    () => { alert("No s'ha pogut saber on ets (cal donar permís d'ubicació)."); $("fOrdre").value = "carrer"; pinta(); }, { enableHighAccuracy: true, timeout: 15000 });
+});
+window.addEventListener("beforeunload", e => { if (BRUT.size) { desa(); e.preventDefault(); e.returnValue = ""; } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && BRUT.size) desa(); });
+$("entra").onclick = entra;
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") entra(); });
+const desada = llegeixLS(CLAU_DESADA);
+if (desada) { $("pin").value = desada; $("recorda").checked = true; entra(); }
+</script>
+</body>
+</html>

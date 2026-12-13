@@ -1862,7 +1862,24 @@ function fitxaHut(c, m, d) {
     (m.altres.length ? `<h4>Altres allotjaments</h4><div class="taula"><table><thead><tr><th>Tipus</th><th class="n">Establiments</th><th class="n">Places</th></tr></thead><tbody>` +
       m.altres.map(a => `<tr><td style="white-space:normal">${esc(a.tipus)}</td><td class="n">${nCa(a.n)}</td><td class="n">${nCa(a.places)}</td></tr>`).join("") + `</tbody></table></div>` : "") +
     (evol.length > 1 ? `<h4>Evolució dels HUT</h4><p class="det">${evol.map(h => `${dataCa(h.data)}: <b>${nCa(h[c])}</b>`).join(" · ")}</p>` : "") +
+    anuncisGoogleHut(c) +
     `</details>`;
+}
+
+// 13.12.2026: complement NO OFICIAL. Allotjaments que s'anuncien a Google (cerca de
+// la Places API feta per al directori comercial; latdg/totbisbal, verificacio/hut_google.py).
+// Només recomptes, sense cap nom, com la resta del bloc. Per contrastar-ho amb el registre.
+let HUT_GOOGLE = null;
+const elDataHut = iso => { const t = dataIso(iso); return (/^(01|11)\./.test(t) ? "l'" : "el ") + t; };
+function anuncisGoogleHut(c) {
+  const g = HUT_GOOGLE && HUT_GOOGLE.municipis && HUT_GOOGLE.municipis[c];
+  if (!g || !g.fitxes) return "";
+  return `<h4>Anuncis d'allotjament a Google (no oficial)</h4>` +
+    `<div class="xifres"><div class="xifra"><div class="etq">Allotjaments que s'anuncien a Google</div><div class="val">${nCa(g.anuncis)}</div>` +
+    `<div class="det">${nCa(g.fitxes)} anuncis (un mateix lloc en pot tenir diversos)${g.tancats_temp ? ` · ${nCa(g.tancats_temp)} tancats temporalment` : ""}</div></div></div>` +
+    `<p class="det">Per tipus: ${g.tipus.map(([t, n]) => `${esc(t)} <b>${nCa(n)}</b>`).join(" · ")}</p>` +
+    (g.nuclis.length > 1 ? `<p class="det">Per nuclis: ${g.nuclis.map(([t, n]) => `${esc(t)} <b>${nCa(n)}</b>`).join(" · ")}</p>` : "") +
+    `<p class="det" style="color:#6b6b66">Recompte no oficial de Google Maps, consultat ${elDataHut(HUT_GOOGLE.generat)}. No és el registre: Google no té tots els habitatges inscrits, i no tots els anuncis corresponen a habitatges inscrits. Serveix per contrastar-ho amb les dades oficials.</p>`;
 }
 
 async function carregaHut() {
@@ -1870,6 +1887,7 @@ async function carregaHut() {
   if (!el) return;
   const titol = () => (el.dataset.numero ? el.dataset.numero + " " : "🏠 ") + TITOL_HUT;
   let d;
+  try { HUT_GOOGLE = await obtenir("dades/hut-google.json"); } catch (e) { HUT_GOOGLE = null; }
   try { d = await obtenir("dades/hut.json"); }
   catch (e) { el.innerHTML = `<h2>${titol()}</h2><p class="buit">Encara no s'han baixat les dades del Registre de Turisme.</p>`; return; }
   const total = Object.values(d.municipis).reduce((s, m) => s + m.hut, 0);

@@ -1,0 +1,159 @@
+{
+ "generat": "2026-12-13T21:41:36+00:00",
+ "font": "Google Maps (Places API), cerca d'allotjaments per nuclis",
+ "municipis": {
+  "17022": {
+   "anuncis": 22,
+   "fitxes": 32,
+   "tancats_temp": 0,
+   "tipus": [
+    [
+     "Pisos, cases i habitacions",
+     13
+    ],
+    [
+     "Hotels",
+     4
+    ],
+    [
+     "Alberg",
+     3
+    ],
+    [
+     "Cases rurals",
+     1
+    ],
+    [
+     "Allotjaments amb esmorzar",
+     1
+    ]
+   ],
+   "nuclis": [
+    [
+     "La Bisbal d'Empordà",
+     22
+    ]
+   ]
+  },
+  "17902": {
+   "anuncis": 41,
+   "fitxes": 77,
+   "tancats_temp": 0,
+   "tipus": [
+    [
+     "Pisos, cases i habitacions",
+     32
+    ],
+    [
+     "Hotels",
+     5
+    ],
+    [
+     "Cases rurals",
+     2
+    ],
+    [
+     "Allotjaments amb esmorzar",
+     2
+    ]
+   ],
+   "nuclis": [
+    [
+     "Peratallada",
+     31
+    ],
+    [
+     "Vulpellac",
+     5
+    ],
+    [
+     "Fonteta",
+     4
+    ],
+    [
+     "Sant Climent de Peralta",
+     1
+    ]
+   ]
+  },
+  "17057": {
+   "anuncis": 15,
+   "fitxes": 24,
+   "tancats_temp": 0,
+   "tipus": [
+    [
+     "Pisos, cases i habitacions",
+     12
+    ],
+    [
+     "Hotels",
+     2
+    ],
+    [
+     "Allotjaments amb esmorzar",
+     1
+    ]
+   ],
+   "nuclis": [
+    [
+     "Corçà",
+     14
+    ],
+    [
+     "Casavells",
+     1
+    ]
+   ]
+  },
+  "17901": {
+   "anuncis": 17,
+   "fitxes": 32,
+   "tancats_temp": 0,
+   "tipus": [
+    [
+     "Pisos, cases i habitacions",
+     15
+    ],
+    [
+     "Alberg",
+     1
+    ],
+    [
+     "Hotels",
+     1
+    ]
+   ],
+   "nuclis": [
+    [
+     "Monells",
+     13
+    ],
+    [
+     "Cruïlles",
+     2
+    ],
+    [
+     "Sant Sadurní de l'Heura",
+     2
+    ]
+   ]
+  },
+  "17205": {
+   "anuncis": 15,
+   "fitxes": 27,
+   "tancats_temp": 0,
+   "tipus": [
+    [
+     "Pisos, cases i habitacions",
+     15
+    ]
+   ],
+   "nuclis": [
+    [
+     "Ullastret",
+     15
+    ]
+   ]
+  }
+ }
+}

@@ -1,28 +1,28 @@
-=== teu (12.12.2026 22.04) ===
+=== teu (13.12.2026 06.45) ===
   DIAGNOSI API: seccions i departaments (primers 40):
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Destinos
+            I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Destinos
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Situaciones
-              MINISTERIO DE DEFENSA [6110]
+                Tratados internacionales
+              COMUNIDAD FORAL DE NAVARRA [8170]
+                Suplementos de crédito
+            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
                 Nombramientos
-              MINISTERIO DE VIVIENDA Y AGENDA URBANA [9587]
                 Destinos
-              MINISTERIO DE CULTURA [4110]
-                Ceses y nombramientos
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
+              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
+                Destinos
+              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
                 Destinos
               UNIVERSIDADES [310]
                 Nombramientos
+                Integraciones
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Procedimientos de libre designación
-              MINISTERIO DE DEFENSA [6110]
-                Cuerpo de la Guardia Civil
-                Escala de Científicos Superiores de la Defensa
+              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Personal al servicio del Consejo General del Poder Judicial
+              COMUNIDAD AUTÓNOMA DE CATALUÑA [8070]
+                Cuerpo de Gestión Procesal y Administrativa de la Administración de Justicia
+              COMUNIDAD AUTÓNOMA DE ANDALUCÍA [8010]
+                Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia
               ADMINISTRACIÓN LOCAL [9525]
                 Personal funcionario
                 Personal funcionario y laboral
@@ -30,26 +30,26 @@
                 Cuerpos docentes universitarios
                 Personal técnico, de gestión y de administración y servicios
             III. Otras disposiciones [3]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Tribunales de Instancia
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Comunidad Autónoma de Andalucía. Convenio
+              MINISTERIO DE HACIENDA [5140]
+                Números de identificación fiscal
+                Tesoro y Presupuestos. Resúmenes
+              MINISTERIO DEL INTERIOR [7320]
                 Convenios
               MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
-                Comunidad de Madrid. Convenio
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Convenios
-                Enseñanzas artísticas
-              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
-                Convenios
-                Dominio público hidráulico
   MOSTRA del TEU:
-    BOE-N-2026-931475 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. › A PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento de cobro de honorarios de funcionario público.
-    BOE-N-2026-931476 | COMUNIDADES Y CIUDADES AUTÓNOMAS COMUNIDAD AUTÓNOMA DE ANDALUCÍA CONSEJERÍA DE PRESIDENCIA, SANIDAD Y EMERGENCIAS DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN CÁDIZ. › NOMA DE ANDALUCÍA CONSEJERÍA DE PRESIDENCIA, SANIDAD Y EMERGENCIAS DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN CÁDIZ. | Anuncio de notificación de 1 de diciembre de 2026 en procedimiento Expediente sancionador en materia de Consumo.
-    BOE-N-2026-931477 | ADMINISTRACIÓN LOCAL BARCELONA AYUNTAMIENTO DE SANT PERE DE RIBES › AYUNTAMIENTO DE SANT PERE DE RIBES | Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Decreto de Alcaldía 001561/2026 a fecha 19 de Noviem
-    BOE-N-2026-931478 | ADMINISTRACIÓN LOCAL BARCELONA AYUNTAMIENTO DE SANT PERE DE RIBES › AYUNTAMIENTO DE SANT PERE DE RIBES | Anuncio de notificación de 20 de noviembre de 2026 en procedimiento Decreto 2026001533, del 17 de Noviembre del 2026, de
-    BOE-N-2026-931479 | ADMINISTRACIÓN LOCAL BARCELONA AYUNTAMIENTO DE SANT PERE DE RIBES › AYUNTAMIENTO DE SANT PERE DE RIBES | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Tasas por retirada, gestión y descontaminación de ve
-    BOE-N-2026-931480 | ILLES BALEARS AYUNTAMIENTO DE SANTANYÍ › AYUNTAMIENTO DE SANTANYÍ | Anuncio de notificación de 26 de noviembre de 2026 en procedimiento Baja de oficio.
-    BOE-N-2026-931481 | MURCIA AYUNTAMIENTO DE MULA › AYUNTAMIENTO DE MULA | Anuncio de notificación de 8 de noviembre de 2026 en procedimientos sancionadores de resoluciones.
-  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE SANT PERE DE RIBES (3); A PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. (1); NOMA DE ANDALUCÍA CONSEJERÍA DE PRESIDENCIA, SANIDAD Y EMERGENCIAS DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN CÁDIZ. (1); AYUNTAMIENTO DE SANTANYÍ (1); AYUNTAMIENTO DE MULA (1); AYUNTAMIENTO DE TERUEL (1)
-  ENS DE GIRONA/CATALUNYA: 
+    BOE-N-2026-931483 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. › E LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. | Anuncio de notificación de 2 de diciembre de 2026 en procedimientos administrativos de recurso.
+    BOE-N-2026-931484 | MINISTERIO DE HACIENDA SECRETARIA DE ESTADO DE HACIENDA AGENCIA ESTATAL DE ADMINISTRACIÓN TRIBUTARIA. | Anuncio de notificación de 4 de diciembre de 2026 en procedimientos tramitados por la Agencia Estatal de Administración 
+    BOE-N-2026-931485 | TRIBUNAL ECONÓMICO ADMINISTRATIVO CENTRAL. | Anuncio de notificación de 4 de diciembre de 2026 en procedimientos tramitados por los Tribunales Económico Administrati
+    BOE-N-2026-931486 | SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. › UBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. | Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de valoracion colectiva.
+    BOE-N-2026-933357 | AYUNTAMIENTO DE ESCORIAL, EL | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 15684/2026).
+    BOE-N-2026-933358 | AYUNTAMIENTO DE ESCORIAL, EL | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 15684/2026).
+    BOE-N-2026-933359 | AYUNTAMIENTO DE ESCORIAL, EL | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 15684/2026).
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (148); AYUNTAMIENTO DE ALGECIRAS (85); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (63); AYUNTAMIENTO DE BORRIANA/BURRIANA (60); AYUNTAMIENTO DE TORREVIEJA (56); DELEGACIÓN DEL GOBIERNO EN LA COMUNIDAD VALENCIANA. (43); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 3. (39); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (34); REGISTRO DE LA PROPIEDAD DE MONDOÑEDO. (31); REGISTRO DE LA PROPIEDAD DE PETRA. (28); REGISTRO DE LA PROPIEDAD DE INCA 1. (26); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (24); AYUNTAMIENTO DE UGENA (24); MANCOMUNIDAD RIBERA IZQUIERDA DEL EBRO (23); AYUNTAMIENTO DE TOTANA (22); AGENCIA TRIBUTARIA DE LAS ISLAS BALEARES (ATIB). (21); AYUNTAMIENTO DE MOJONERA, LA (21); REGISTRO DE LA PROPIEDAD DE CANJÁYAR. (21); AYUNTAMIENTO DE FRAGA (20); REGISTRO DE LA PROPIEDAD DE ASTORGA. (20); JEFATURA PROVINCIAL DE TRÁFICO DE HUELVA. (19); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (19); AYUNTAMIENTO DE ADEJE (19); REGISTRO DE LA PROPIEDAD DE VILLAFRANCA DEL BIERZO. (19); AYUNTAMIENTO DE BORRIOL (17)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE CELRÀ; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE CULTURA; CONSELL COMARCAL DEL BAIX EMPORDÀ; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; GIRONA REGISTRO DE LA PROPIEDAD DE BANYOLES.; REGISTRO DE LA PROPIEDAD DE GIRONA 1.
   TROBAT BOE-N-2026-934011: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Recaudación en Vía de A
   TROBAT BOE-N-2026-934012: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 522/2
   TROBAT BOE-N-2026-938062: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
@@ -60,5 +60,5 @@
   TROBAT BOE-N-2026-945275: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
-TEU: 5 dies, 14921 anuncis revisats, 10 dels nostres
+TEU: 4 dies, 14913 anuncis revisats, 10 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 32 elements (10 trobats ara). Avisos: cap

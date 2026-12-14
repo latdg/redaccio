@@ -1,4 +1,4 @@
-=== teu (14.12.2026 12.45) ===
+=== teu (14.12.2026 15.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]

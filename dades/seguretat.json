@@ -1,5 +1,5 @@
 {
- "generat": "2026-12-07T16:27:10+00:00",
+ "generat": "2026-12-14T21:45:16+00:00",
  "municipis": {
   "17022": "la Bisbal d'Empordà",
   "17057": "Corçà",
@@ -3959,7 +3959,7 @@
   }
  },
  "e112": {
-  "actualitzat": "2026-11-10T08:01:29+00:00",
+  "actualitzat": "2026-12-10T08:01:46+00:00",
   "municipis": {
    "17022": {
     "serie": [
@@ -4146,69 +4146,73 @@
      [
       "2026-10",
       118
+     ],
+     [
+      "2026-11",
+      139
      ]
     ],
-    "darrerMes": "2026-10",
+    "darrerMes": "2026-11",
     "periode": [
-     "2025-11",
-     "2026-10"
+     "2025-12",
+     "2026-11"
     ],
-    "total12": 1535,
-    "totalAbans12": 1416,
+    "total12": 1562,
+    "totalAbans12": 1420,
     "tipus": [
      {
       "tipus": "Assistència sanitària",
-      "n": 518,
-      "abans": 489,
-      "darrerMes": 47
+      "n": 530,
+      "abans": 488,
+      "darrerMes": 51
      },
      {
       "tipus": "Seguretat",
-      "n": 488,
-      "abans": 522,
-      "darrerMes": 31
+      "n": 497,
+      "abans": 535,
+      "darrerMes": 60
      },
      {
       "tipus": "Altres incidències",
-      "n": 120,
-      "abans": 110,
-      "darrerMes": 13
+      "n": 129,
+      "abans": 100,
+      "darrerMes": 12
      },
      {
       "tipus": "Trànsit",
-      "n": 115,
-      "abans": 105,
-      "darrerMes": 11
+      "n": 116,
+      "abans": 102,
+      "darrerMes": 7
      },
      {
       "tipus": "Incendi",
-      "n": 106,
-      "abans": 68,
-      "darrerMes": 6
+      "n": 103,
+      "abans": 74,
+      "darrerMes": 4
      },
      {
       "tipus": "Civisme",
       "n": 96,
       "abans": 89,
-      "darrerMes": 4
+      "darrerMes": 5
      },
      {
       "tipus": "Meteorologia",
-      "n": 56,
-      "abans": 11,
-      "darrerMes": 1
+      "n": 55,
+      "abans": 10,
+      "darrerMes": 0
      },
      {
       "tipus": "Accident",
       "n": 15,
       "abans": 8,
-      "darrerMes": 2
+      "darrerMes": 0
      },
      {
       "tipus": "Fuita (aigua, gas, altres)",
       "n": 13,
       "abans": 12,
-      "darrerMes": 3
+      "darrerMes": 0
      },
      {
       "tipus": "Medi ambient",
@@ -4403,50 +4407,54 @@
      [
       "2026-10",
       31
+     ],
+     [
+      "2026-11",
+      23
      ]
     ],
-    "darrerMes": "2026-10",
+    "darrerMes": "2026-11",
     "periode": [
-     "2025-11",
-     "2026-10"
+     "2025-12",
+     "2026-11"
     ],
-    "total12": 285,
-    "totalAbans12": 227,
+    "total12": 289,
+    "totalAbans12": 232,
     "tipus": [
      {
       "tipus": "Trànsit",
-      "n": 99,
+      "n": 97,
       "abans": 82,
-      "darrerMes": 12
+      "darrerMes": 4
      },
      {
       "tipus": "Assistència sanitària",
-      "n": 51,
-      "abans": 55,
-      "darrerMes": 8
+      "n": 54,
+      "abans": 54,
+      "darrerMes": 6
      },
      {
       "tipus": "Seguretat",
-      "n": 42,
-      "abans": 45,
-      "darrerMes": 5
+      "n": 50,
+      "abans": 42,
+      "darrerMes": 9
      },
      {
       "tipus": "Altres incidències",
-      "n": 28,
-      "abans": 14,
-      "darrerMes": 2
-     },
-     {
-      "tipus": "Civisme",
       "n": 27,
       "abans": 16,
       "darrerMes": 1
      },
      {
+      "tipus": "Civisme",
+      "n": 25,
+      "abans": 19,
+      "darrerMes": 1
+     },
+     {
       "tipus": "Incendi",
-      "n": 19,
-      "abans": 8,
+      "n": 17,
+      "abans": 12,
       "darrerMes": 2
      },
      {
@@ -4471,7 +4479,7 @@
       "tipus": "Fuita (aigua, gas, altres)",
       "n": 3,
       "abans": 0,
-      "darrerMes": 1
+      "darrerMes": 0
      }
     ]
    },
@@ -4660,63 +4668,67 @@
      [
       "2026-10",
       24
+     ],
+     [
+      "2026-11",
+      30
      ]
     ],
-    "darrerMes": "2026-10",
+    "darrerMes": "2026-11",
     "periode": [
-     "2025-11",
-     "2026-10"
+     "2025-12",
+     "2026-11"
     ],
-    "total12": 468,
-    "totalAbans12": 373,
+    "total12": 469,
+    "totalAbans12": 380,
     "tipus": [
      {
       "tipus": "Trànsit",
-      "n": 150,
-      "abans": 106,
+      "n": 151,
+      "abans": 110,
       "darrerMes": 11
      },
      {
       "tipus": "Assistència sanitària",
-      "n": 96,
-      "abans": 91,
-      "darrerMes": 6
+      "n": 93,
+      "abans": 94,
+      "darrerMes": 4
      },
      {
       "tipus": "Seguretat",
-      "n": 74,
-      "abans": 74,
-      "darrerMes": 2
+      "n": 80,
+      "abans": 69,
+      "darrerMes": 10
      },
      {
       "tipus": "Altres incidències",
-      "n": 52,
-      "abans": 41,
+      "n": 51,
+      "abans": 43,
       "darrerMes": 2
      },
      {
       "tipus": "Incendi",
-      "n": 39,
-      "abans": 16,
-      "darrerMes": 0
+      "n": 38,
+      "abans": 20,
+      "darrerMes": 3
      },
      {
       "tipus": "Meteorologia",
-      "n": 19,
+      "n": 18,
       "abans": 11,
       "darrerMes": 0
      },
      {
       "tipus": "Civisme",
       "n": 16,
-      "abans": 20,
+      "abans": 19,
       "darrerMes": 0
      },
      {
       "tipus": "Accident",
       "n": 12,
       "abans": 9,
-      "darrerMes": 3
+      "darrerMes": 0
      },
      {
       "tipus": "Fuita (aigua, gas, altres)",
@@ -4917,45 +4929,49 @@
      [
       "2026-10",
       27
+     ],
+     [
+      "2026-11",
+      23
      ]
     ],
-    "darrerMes": "2026-10",
+    "darrerMes": "2026-11",
     "periode": [
-     "2025-11",
-     "2026-10"
+     "2025-12",
+     "2026-11"
     ],
-    "total12": 309,
-    "totalAbans12": 216,
+    "total12": 312,
+    "totalAbans12": 227,
     "tipus": [
      {
       "tipus": "Trànsit",
-      "n": 68,
-      "abans": 58,
-      "darrerMes": 11
+      "n": 70,
+      "abans": 55,
+      "darrerMes": 4
      },
      {
       "tipus": "Assistència sanitària",
-      "n": 53,
-      "abans": 44,
-      "darrerMes": 8
+      "n": 56,
+      "abans": 47,
+      "darrerMes": 6
      },
      {
       "tipus": "Seguretat",
-      "n": 48,
-      "abans": 47,
-      "darrerMes": 2
+      "n": 47,
+      "abans": 52,
+      "darrerMes": 7
      },
      {
       "tipus": "Incendi",
-      "n": 47,
-      "abans": 12,
-      "darrerMes": 3
+      "n": 46,
+      "abans": 14,
+      "darrerMes": 1
      },
      {
       "tipus": "Altres incidències",
       "n": 38,
-      "abans": 25,
-      "darrerMes": 1
+      "abans": 28,
+      "darrerMes": 3
      },
      {
       "tipus": "Civisme",
@@ -4973,13 +4989,13 @@
       "tipus": "Accident",
       "n": 10,
       "abans": 6,
-      "darrerMes": 1
+      "darrerMes": 0
      },
      {
       "tipus": "Medi ambient",
       "n": 10,
-      "abans": 3,
-      "darrerMes": 0
+      "abans": 4,
+      "darrerMes": 1
      },
      {
       "tipus": "Fuita (aigua, gas, altres)",
@@ -5174,56 +5190,60 @@
      [
       "2026-10",
       11
+     ],
+     [
+      "2026-11",
+      3
      ]
     ],
-    "darrerMes": "2026-10",
+    "darrerMes": "2026-11",
     "periode": [
-     "2025-11",
-     "2026-10"
+     "2025-12",
+     "2026-11"
     ],
-    "total12": 97,
-    "totalAbans12": 59,
+    "total12": 96,
+    "totalAbans12": 60,
     "tipus": [
      {
       "tipus": "Trànsit",
-      "n": 28,
-      "abans": 15,
-      "darrerMes": 4
+      "n": 30,
+      "abans": 14,
+      "darrerMes": 2
      },
      {
       "tipus": "Assistència sanitària",
-      "n": 21,
-      "abans": 13,
-      "darrerMes": 3
+      "n": 22,
+      "abans": 11,
+      "darrerMes": 1
      },
      {
       "tipus": "Altres incidències",
-      "n": 15,
-      "abans": 10,
-      "darrerMes": 2
+      "n": 13,
+      "abans": 12,
+      "darrerMes": 0
      },
      {
       "tipus": "Meteorologia",
       "n": 8,
       "abans": 0,
-      "darrerMes": 1
-     },
-     {
-      "tipus": "Incendi",
-      "n": 7,
-      "abans": 3,
       "darrerMes": 0
      },
      {
       "tipus": "Seguretat",
       "n": 7,
       "abans": 14,
-      "darrerMes": 1
+      "darrerMes": 0
+     },
+     {
+      "tipus": "Incendi",
+      "n": 6,
+      "abans": 4,
+      "darrerMes": 0
      },
      {
       "tipus": "Civisme",
-      "n": 6,
-      "abans": 3,
+      "n": 5,
+      "abans": 4,
       "darrerMes": 0
      },
      {
@@ -5248,73 +5268,73 @@
    }
   },
   "comarca": {
-   "darrerMes": "2026-10",
+   "darrerMes": "2026-11",
    "periode": [
-    "2025-11",
-    "2026-10"
+    "2025-12",
+    "2026-11"
    ],
-   "total12": 31526,
-   "totalAbans12": 28312,
+   "total12": 31527,
+   "totalAbans12": 28482,
    "tipus": [
     {
      "tipus": "Assistència sanitària",
-     "n": 11273,
-     "abans": 10765,
-     "darrerMes": 852
+     "n": 11350,
+     "abans": 10822,
+     "darrerMes": 745
     },
     {
      "tipus": "Seguretat",
-     "n": 8006,
-     "abans": 8002,
-     "darrerMes": 529
+     "n": 8027,
+     "abans": 8018,
+     "darrerMes": 542
     },
     {
      "tipus": "Trànsit",
-     "n": 4342,
-     "abans": 3893,
-     "darrerMes": 282
+     "n": 4324,
+     "abans": 3910,
+     "darrerMes": 239
     },
     {
      "tipus": "Altres incidències",
-     "n": 2589,
-     "abans": 2158,
-     "darrerMes": 175
+     "n": 2576,
+     "abans": 2173,
+     "darrerMes": 118
     },
     {
      "tipus": "Civisme",
-     "n": 1526,
-     "abans": 1365,
-     "darrerMes": 78
+     "n": 1510,
+     "abans": 1379,
+     "darrerMes": 60
     },
     {
      "tipus": "Incendi",
-     "n": 1435,
-     "abans": 1006,
-     "darrerMes": 68
+     "n": 1391,
+     "abans": 1063,
+     "darrerMes": 64
     },
     {
      "tipus": "Meteorologia",
-     "n": 1116,
-     "abans": 224,
-     "darrerMes": 120
+     "n": 1103,
+     "abans": 221,
+     "darrerMes": 0
     },
     {
      "tipus": "Accident",
-     "n": 526,
-     "abans": 423,
-     "darrerMes": 35
+     "n": 527,
+     "abans": 417,
+     "darrerMes": 18
     },
     {
      "tipus": "Medi ambient",
-     "n": 446,
-     "abans": 277,
-     "darrerMes": 14
+     "n": 454,
+     "abans": 280,
+     "darrerMes": 18
     },
     {
      "tipus": "Fuita (aigua, gas, altres)",
-     "n": 267,
+     "n": 265,
      "abans": 199,
-     "darrerMes": 18
+     "darrerMes": 8
     }
    ]
   }

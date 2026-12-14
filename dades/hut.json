@@ -1,7 +1,7 @@
 {
- "generat": "2026-12-07T16:21:30+00:00",
+ "generat": "2026-12-14T21:41:54+00:00",
  "actualitzatFont": "2026-12-01T07:23:38+00:00",
- "comparatAmb": "2026-11-24T08:49:41+00:00",
+ "comparatAmb": "2026-12-01T07:23:38+00:00",
  "font": "Registre de Turisme de Catalunya (Departament d'Empresa i Treball), dades obertes de la Generalitat",
  "comarca": {
   "hut": 17668,
@@ -725,8 +725,8 @@
      "places": 16
     }
    ],
-   "altes": 1,
-   "baixes": 1
+   "altes": 0,
+   "baixes": 0
   },
   "17901": {
    "nom": "Cruïlles, Monells i Sant Sadurní de l'Heura",
@@ -910,7 +910,7 @@
     }
    ],
    "altes": 0,
-   "baixes": 1
+   "baixes": 0
   },
   "17205": {
    "nom": "Ullastret",

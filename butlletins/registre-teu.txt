@@ -1,57 +1,55 @@
-=== teu (13.12.2026 21.45) ===
+=== teu (14.12.2026 06.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
-            I. Disposiciones generales [1]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Tratados internacionales
-              COMUNIDAD FORAL DE NAVARRA [8170]
-                Suplementos de crédito
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Nombramientos
-                Destinos
-              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
-                Destinos
-              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
                 Destinos
               UNIVERSIDADES [310]
                 Nombramientos
-                Integraciones
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Personal al servicio del Consejo General del Poder Judicial
-              COMUNIDAD AUTÓNOMA DE CATALUÑA [8070]
-                Cuerpo de Gestión Procesal y Administrativa de la Administración de Justicia
-              COMUNIDAD AUTÓNOMA DE ANDALUCÍA [8010]
-                Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia
+              MINISTERIO DE HACIENDA [5140]
+                Personal funcionario. Concursos
+              MINISTERIO DEL INTERIOR [7320]
+                Cuerpo de Enfermeros de Instituciones Penitenciarias
+              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Personal funcionario. Concursos
               ADMINISTRACIÓN LOCAL [9525]
                 Personal funcionario
                 Personal funcionario y laboral
               UNIVERSIDADES [310]
-                Cuerpos docentes universitarios
                 Personal técnico, de gestión y de administración y servicios
             III. Otras disposiciones [3]
-              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Tribunales de Instancia
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Comunidad Autónoma de Andalucía. Convenio
+                Recursos
               MINISTERIO DE HACIENDA [5140]
-                Números de identificación fiscal
-                Tesoro y Presupuestos. Resúmenes
+                Aduanas
               MINISTERIO DEL INTERIOR [7320]
                 Convenios
               MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Delegación de competencias
+              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
+                Convenios colectivos de trabajo
+                Formación para el empleo
+              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
+                Convenios
+              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
+                Comunidad de Madrid. Convenio
+              MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA [9593]
+                Comunidad Autónoma de Canarias. Convenio
+                Comunidad Autónoma de Cataluña. Convenio
+                Comunidad Autónoma de Galicia. Convenio
+                Comunidad de Castila y León. Traspaso de funciones y servicios
+                Convenios
+              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
   MOSTRA del TEU:
-    BOE-N-2026-931483 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. › E LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. | Anuncio de notificación de 2 de diciembre de 2026 en procedimientos administrativos de recurso.
-    BOE-N-2026-931484 | MINISTERIO DE HACIENDA SECRETARIA DE ESTADO DE HACIENDA AGENCIA ESTATAL DE ADMINISTRACIÓN TRIBUTARIA. | Anuncio de notificación de 4 de diciembre de 2026 en procedimientos tramitados por la Agencia Estatal de Administración 
-    BOE-N-2026-931485 | TRIBUNAL ECONÓMICO ADMINISTRATIVO CENTRAL. | Anuncio de notificación de 4 de diciembre de 2026 en procedimientos tramitados por los Tribunales Económico Administrati
-    BOE-N-2026-931486 | SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. › UBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. | Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de valoracion colectiva.
-    BOE-N-2026-933357 | AYUNTAMIENTO DE ESCORIAL, EL | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 15684/2026).
-    BOE-N-2026-933358 | AYUNTAMIENTO DE ESCORIAL, EL | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 15684/2026).
-    BOE-N-2026-933359 | AYUNTAMIENTO DE ESCORIAL, EL | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Recaudación en Vía de Apremio (Exp. 15684/2026).
-  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (148); AYUNTAMIENTO DE ALGECIRAS (85); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (63); AYUNTAMIENTO DE BORRIANA/BURRIANA (60); AYUNTAMIENTO DE TORREVIEJA (56); DELEGACIÓN DEL GOBIERNO EN LA COMUNIDAD VALENCIANA. (43); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 3. (39); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (34); REGISTRO DE LA PROPIEDAD DE MONDOÑEDO. (31); REGISTRO DE LA PROPIEDAD DE PETRA. (28); REGISTRO DE LA PROPIEDAD DE INCA 1. (26); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (24); AYUNTAMIENTO DE UGENA (24); MANCOMUNIDAD RIBERA IZQUIERDA DEL EBRO (23); AYUNTAMIENTO DE TOTANA (22); AGENCIA TRIBUTARIA DE LAS ISLAS BALEARES (ATIB). (21); AYUNTAMIENTO DE MOJONERA, LA (21); REGISTRO DE LA PROPIEDAD DE CANJÁYAR. (21); AYUNTAMIENTO DE FRAGA (20); REGISTRO DE LA PROPIEDAD DE ASTORGA. (20); JEFATURA PROVINCIAL DE TRÁFICO DE HUELVA. (19); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (19); AYUNTAMIENTO DE ADEJE (19); REGISTRO DE LA PROPIEDAD DE VILLAFRANCA DEL BIERZO. (19); AYUNTAMIENTO DE BORRIOL (17)
-  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE CELRÀ; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE CULTURA; CONSELL COMARCAL DEL BAIX EMPORDÀ; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; GIRONA REGISTRO DE LA PROPIEDAD DE BANYOLES.; REGISTRO DE LA PROPIEDAD DE GIRONA 1.
-  TROBAT BOE-N-2026-934011: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Recaudación en Vía de A
-  TROBAT BOE-N-2026-934012: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento Sancionador (Exp. 522/2
+    BOE-N-2026-935232 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 25 de noviembre de 2026 en procedimiento de solicitud estimada de cambio extraordinario de en
+    BOE-N-2026-935233 | MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. › E LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento administrativo de recurso.
+    BOE-N-2026-935234 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. › UBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. | Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de valoracion colectiva.
+    BOE-N-2026-935235 | DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. | Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de valoracion colectiva.
+    BOE-N-2026-936983 | AYUNTAMIENTO DE ROZAS DE MADRID, LAS | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Embargo (Exp. 39170/2026).
+    BOE-N-2026-936984 | AYUNTAMIENTO DE ROZAS DE MADRID, LAS | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Embargo (Exp. 39170/2026).
+    BOE-N-2026-936985 | AYUNTAMIENTO DE ROZAS DE MADRID, LAS | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Embargo (Exp. 39170/2026).
+  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE ALGECIRAS (136); JEFATURA CENTRAL DE TRÁFICO (89); TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (65); REGISTRO DE LA PROPIEDAD DE QUINTANAR DE LA ORDEN. (61); AYUNTAMIENTO DE TORREVIEJA (60); AYUNTAMIENTO DE TOTANA (54); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (49); REGISTRO DE LA PROPIEDAD DE MOTILLA DEL PALANCAR. (47); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (33); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (32); AYUNTAMIENTO DE SANTA POLA (30); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (28); SECRETARÍA GENERAL DE INFRAESTRUCTURAS Y DESARROLLO TERRITORIAL.. (27); AYUNTAMIENTO DE SORIA (27); AYUNTAMIENTO DE BORRIANA/BURRIANA (26); REGISTRO DE LA PROPIEDAD DE PURCHENA. (23); AYUNTAMIENTO DE TORRE-PACHECO (22); AYUNTAMIENTO DE SAN ESTEBAN DE GORMAZ (22); AYUNTAMIENTO DE LAGUNA DE DUERO (22); REGISTRO DE LA PROPIEDAD DE BELMONTE. (21); REGISTRO DE LA PROPIEDAD DE VILAGARCÍA DE AROUSA. (21); S.G. DE GESTIÓN DE PLAZAS E ITINERARIOS DE ATENCIÓN HUMANITARIA Y DEL SISTEMA DE ACOGIDA DE PROTECCIÓN INTERNACIONAL. (19); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 1. (18); AYUNTAMIENTO DE CHIVA (17); REGISTRO DE LA PROPIEDAD DE FELANITX 1. (17)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE BEGUR; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE CULTURA; GIRONA REGISTRO DE LA PROPIEDAD DE BLANES.; REGISTRO DE LA PROPIEDAD DE GIRONA 3.; REGISTRO DE LA PROPIEDAD DE LA BISBAL D'EMPORDÀ.
   TROBAT BOE-N-2026-938062: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
   TROBAT BOE-N-2026-938063: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
   TROBAT BOE-N-2026-944659: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 7 de diciembre de 2026 en procedimiento Sancionador (Exp. 2745/
@@ -60,5 +58,7 @@
   TROBAT BOE-N-2026-945275: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
-TEU: 4 dies, 14913 anuncis revisats, 10 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 32 elements (10 trobats ara). Avisos: cap
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261214
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/14/index.php?l=N
+TEU: 3 dies, 11164 anuncis revisats, 8 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 32 elements (8 trobats ara). Avisos: cap

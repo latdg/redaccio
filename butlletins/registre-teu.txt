@@ -1,4 +1,4 @@
-=== teu (14.12.2026 06.46) ===
+=== teu (14.12.2026 09.45) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
@@ -58,7 +58,6 @@
   TROBAT BOE-N-2026-945275: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261214
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/14/index.php?l=N
-TEU: 3 dies, 11164 anuncis revisats, 8 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 32 elements (8 trobats ara). Avisos: cap
+  TROBAT BOE-N-2026-947906: ['17057'] · Ayuntamiento de Corçà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de vehiculo abandonado.
+TEU: 4 dies, 14716 anuncis revisats, 9 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 33 elements (9 trobats ara). Avisos: cap

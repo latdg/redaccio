@@ -149,11 +149,18 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
     <section>
       <h2>📎 Arxius (opcional)</h2>
       <div id="arxius"></div>
-      <button type="button" class="suau" id="afegeixArxiu">➕ Afegeix un arxiu</button>
+      <div class="fila">
+        <button type="button" class="suau" id="afegeixArxiu">➕ Afegeix un arxiu</button>
+        <button type="button" class="suau" id="pujaArxiu" title="Puja àudios, vídeos o fotos del teu ordinador o mòbil al disc dur">⬆️ Puja des de l'ordinador</button>
+        <input type="file" id="triaPujada" multiple accept="audio/*,video/*,image/*" hidden>
+      </div>
+      <p class="font" id="estatPujada"></p>
       <p class="font">El nom de l'arxiu tal com és al disc, dins de /xarxes/. La carpeta i el tipus es trien sols
         per l'extensió: 🔊 àudio (declaracions), 🎥 vídeo (videos), 📷 foto (fotos). L'àudio i el vídeo es comprimeixen
         com sempre si passen de la mida. Cada àudio porta la seva fitxa (títol de l'acte, qui parla, descripció…):
-        és la que surt a la pàgina de l'àudio i a La TdG fonoteca, i s'hi pot tornar a editar des de totes dues.</p>
+        és la que surt a la pàgina de l'àudio i a La TdG fonoteca, i s'hi pot tornar a editar des de totes dues.
+        Si l'arxiu no és al disc, «⬆️ Puja des de l'ordinador» (o arrossega'l aquí) el desa a la seva carpeta
+        i l'afegeix a la llista (fins a 30 MB per arxiu).</p>
     </section>
 
     <section>
@@ -333,6 +340,68 @@ function afegeixArxiu(nom = "") {
   $("arxius").appendChild(caixa);
   actualitza();
   if (!nom) inp.focus();
+}
+
+// 15.12.2026: pujar arxius de l'ordinador al disc dur (/xarxes/declaracions,
+// /videos o /fotos segons l'extensió). Passen per la Web App, que és qui té
+// les credencials del disc; si ja n'hi ha un amb el mateix nom, ho pregunta.
+const PUJA_MAX = 30 * 1024 * 1024;
+const mb = b => (b / 1024 / 1024).toFixed(1).replace(".", ",") + " MB";
+
+function nomPerAlDisc(nom) {
+  return String(nom || "").normalize("NFC").replace(/[\/\\:*?"<>|]+/g, "-").replace(/\.{2,}/g, ".").trim();
+}
+
+function enBase64(fitxer) {
+  return new Promise((ok, ko) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1] || "");
+    r.onerror = () => ko(new Error("No s'ha pogut llegir l'arxiu."));
+    r.readAsDataURL(fitxer);
+  });
+}
+
+function posaALaLlista(nom) {
+  const buida = Array.from(document.querySelectorAll("#arxius .nom")).find(i => !i.value.trim());
+  if (buida) { buida.value = nom; buida.dispatchEvent(new Event("input")); }
+  else afegeixArxiu(nom);
+}
+
+async function pujaArxius(llista) {
+  const fitxers = Array.from(llista || []);
+  if (!fitxers.length) return;
+  const estat = $("estatPujada"), boto = $("pujaArxiu");
+  boto.disabled = true;
+  const linies = [];
+  const mostra = actual => { estat.innerHTML = linies.concat(actual ? [actual] : []).join("<br>"); };
+  for (const f of fitxers) {
+    const nom = nomPerAlDisc(f.name);
+    const tipus = tipusArxiu(nom);
+    if (!["🔊", "🎥", "📷"].includes(tipus)) { linies.push("❌ " + esc(nom) + ": només es poden pujar àudios, vídeos i fotos."); continue; }
+    if (f.size > PUJA_MAX) { linies.push("❌ " + esc(nom) + " fa " + mb(f.size) + ": passa de 30 MB."); continue; }
+    mostra("⏳ Pujant " + esc(nom) + " (" + mb(f.size) + ")… No tanquis la pàgina.");
+    try {
+      const dades = await enBase64(f);
+      let d;
+      try { d = await crida({ accio: "puja", nom, dades }); }
+      catch (e) {
+        if (!/^Ja hi ha un arxiu/.test(e.message)) throw e;
+        if (!confirm(e.message + "\n\nVols substituir-lo pel que puges ara?")) {
+          linies.push("↩️ " + esc(nom) + ": ja hi era; no s'ha tocat (l'afegeixo igualment a la llista).");
+          posaALaLlista(nom);
+          continue;
+        }
+        mostra("⏳ Substituint " + esc(nom) + " (" + mb(f.size) + ")…");
+        d = await crida({ accio: "puja", nom, dades, sobreescriu: true });
+      }
+      linies.push("✅ " + esc(nom) + " desat a /xarxes/" + esc(d.carpeta) + "/ (" + mb(d.mida) + ").");
+      posaALaLlista(nom);
+    } catch (e) {
+      linies.push("❌ " + esc(nom) + ": " + esc(e instanceof TypeError ? "no s'ha pogut connectar amb el publicador." : e.message));
+    }
+  }
+  mostra("");
+  boto.disabled = false;
 }
 
 // Fitxes dels àudios del formulari, per desar-les a la fonoteca.
@@ -536,6 +605,12 @@ async function reprenEstat() {
   document.querySelectorAll(".modes button").forEach(b => b.onclick = () => posaMode(b.dataset.mode));
   $("xarxes").onchange = notaCanal;
   $("afegeixArxiu").onclick = () => afegeixArxiu();
+  $("pujaArxiu").onclick = () => $("triaPujada").click();
+  $("triaPujada").onchange = e => { pujaArxius(e.target.files); e.target.value = ""; };
+  const zona = $("arxius").closest("section");
+  zona.addEventListener("dragover", e => { if (e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files")) { e.preventDefault(); zona.style.outline = "2px dashed var(--accent)"; } });
+  zona.addEventListener("dragleave", e => { if (!zona.contains(e.relatedTarget)) zona.style.outline = ""; });
+  zona.addEventListener("drop", e => { if (!e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); zona.style.outline = ""; pujaArxius(e.dataTransfer.files); });
   $("simula").onclick = simula;
   $("publica").onclick = publica;
   $("entra").onclick = entra;

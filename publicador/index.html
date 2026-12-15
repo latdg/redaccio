@@ -183,7 +183,7 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
   </div>
 </main>
 
-<script src="https://latdg.github.io/tauler/fonoteca/fitxa-audio.js?v=2"></script>
+<script src="https://latdg.github.io/tauler/fonoteca/fitxa-audio.js?v=3"></script>
 <script>
 // Web App del publicador (la mateixa del proxy d'àudio). Sense la clau no serveix de res.
 const WEBAPP = "https://script.google.com/macros/s/AKfycbzN9tJeFLe2JvP15Lu5USlLWB1FnqFacRU-_TcNbAawneqKdmB4UATWVBouJz9RJt4/exec";
@@ -339,9 +339,12 @@ function afegeixArxiu(nom = "") {
     const n = inp.value.trim();
     if (n === perNom) return;
     perNom = n;
-    const ed = EDITORS.get(caixa), f = fitxaExistent(n), v = ed.valors();
+    const ed = EDITORS.get(caixa), v = ed.valors();
+    // 15.12.2026: també es carrega la fitxa d'un àudio que no és a la fonoteca.
+    const clauF = FitxaAudio.nomComprimit(n);
+    const f = ((FONOTECA || {}).audios || []).find(x => x.fitxer === clauF && (!x.eliminat || x.titol || (x.qui || []).length || x.descripcio)) || null;
     const marcaFono = caixa.querySelector(".aFonoteca");
-    if (marcaFono) { marcaFono.checked = !!f; marcaFono.onchange(); }
+    if (marcaFono) { marcaFono.checked = !!(f && !f.eliminat); marcaFono.onchange(); }
     if (f) { ed.omple(f); caixa.firstElementChild.textContent = "🔊 Fitxa de l'àudio (ja en tenia: la pots corregir)"; }
     else {
       caixa.firstElementChild.textContent = "🔊 Fitxa de l'àudio";
@@ -538,15 +541,18 @@ function foraDeLaFonoteca() {
   return Array.from(document.querySelectorAll("#arxius .arxiu")).map(f => {
     const nom = f.querySelector(".nom").value.trim(), caixa = f.nextElementSibling;
     if (!nom || !window.FitxaAudio || !FitxaAudio.esAudio(nom) || !EDITORS.has(caixa) || aLaFonoteca(caixa)) return null;
-    return FitxaAudio.nomComprimit(nom);
+    return { fitxer: FitxaAudio.nomComprimit(nom), ...EDITORS.get(caixa).valors() };
   }).filter(Boolean);
 }
-async function treuDeLaFonoteca(noms) {
+// 15.12.2026: la fitxa (títol, qui parla…) es desa igualment, perquè la pàgina
+// de l'àudio la mostri; «eliminat» només el deixa fora de la fonoteca.
+async function treuDeLaFonoteca(fitxes) {
+  const noms = fitxes.map(f => f.fitxer);
   for (let intent = 0; intent < 3; intent++) {
     const d = await FitxaAudio.llegeix(PIN);
     const audios = ((d.fonoteca || {}).audios || []).filter(x => !noms.includes(x.fitxer));
-    noms.forEach(n => audios.push({ fitxer: n, eliminat: true, titol: "", qui: [], data: "", categoria: "altres",
-      municipi: "", lloc: "", descripcio: "", destacat: false, amagat: true, revisar: false }));
+    fitxes.forEach(f => audios.push({ titol: "", qui: [], data: "", categoria: "altres", municipi: "", lloc: "", descripcio: "",
+      ...f, destacat: false, amagat: true, revisar: false, eliminat: true }));
     try { return await FitxaAudio.crida(PIN, { accio: "fonoteca-desa", fonoteca: { audios }, sha: d.sha }); }
     catch (e) { if (!e.conflicte || intent === 2) throw e; }
   }

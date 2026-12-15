@@ -1,4 +1,4 @@
-=== teu (15.12.2026 06.46) ===
+=== teu (15.12.2026 09.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               TRIBUNAL CONSTITUCIONAL [1410]
@@ -57,7 +57,6 @@
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-947906: ['17057'] · Ayuntamiento de Corçà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de vehiculo abandonado.
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261215
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/15/index.php?l=N
-TEU: 3 dies, 11214 anuncis revisats, 7 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 33 elements (7 trobats ara). Avisos: cap
+  TROBAT BOE-N-2026-952370: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Sancionador (Exp. 958/
+TEU: 4 dies, 14964 anuncis revisats, 8 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 34 elements (8 trobats ara). Avisos: cap

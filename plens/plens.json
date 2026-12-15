@@ -6,7 +6,7 @@
    "id": "hADs6cPSM6Y",
    "titol": "Ple de l'Ajuntament de la Bisbal d'Empordà - 15.12.2026",
    "data": "2026-12-15",
-   "index": false,
+   "index": true,
    "durada": 9774
   },
   {
@@ -507,5 +507,5 @@
    "index": false
   }
  ],
- "actualitzat": "15.12.2026 22.56"
+ "actualitzat": "16.12.2026 00.41"
 }

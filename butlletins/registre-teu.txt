@@ -1,4 +1,4 @@
-=== teu (15.12.2026 18.45) ===
+=== teu (15.12.2026 21.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               TRIBUNAL CONSTITUCIONAL [1410]

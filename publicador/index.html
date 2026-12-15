@@ -160,7 +160,8 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
         com sempre si passen de la mida. Cada àudio porta la seva fitxa (títol de l'acte, qui parla, descripció…):
         és la que surt a la pàgina de l'àudio i a La TdG fonoteca, i s'hi pot tornar a editar des de totes dues.
         «⬆️ Puja des de l'ordinador» (o arrossegar-hi arxius) només els desa tal qual al disc, a la seva carpeta:
-        no els comprimeix ni els posa a la publicació ni a la fonoteca (fins a 30 MB per arxiu).</p>
+        no els comprimeix ni els posa a la publicació ni a la fonoteca. Els de més de 30 MB (fins a 500 MB) passen
+        per GitHub i triguen uns minuts.</p>
     </section>
 
     <section>
@@ -349,6 +350,102 @@ function afegeixArxiu(nom = "") {
 const PUJA_MAX = 30 * 1024 * 1024;
 const mb = b => (b / 1024 / 1024).toFixed(1).replace(".", ",") + " MB";
 
+// Els de més de 30 MB van a trossos de 20 MB a una branca temporal del repo
+// privat latdg/noticies; el procés «Pujada al disc dur» d'aquell repo els
+// ajunta, desa l'arxiu tal qual al disc i esborra la branca. El token de
+// GitHub és el mateix dels fitxers adjunts de Notícies del guió.
+const PUJA_GRAN_MAX = 500 * 1024 * 1024;
+const TROS = 20 * 1024 * 1024;
+const GH = "https://api.github.com/repos/latdg/noticies/";
+const AGENDA = "https://latdg-agenda.ignasicorney.workers.dev";
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const b64Text = t => btoa(unescape(encodeURIComponent(t)));
+const textB64 = b => decodeURIComponent(escape(atob(String(b || "").replace(/\s/g, ""))));
+let TOKEN_GH = "";
+
+async function tokenGitHub() {
+  if (TOKEN_GH) return TOKEN_GH;
+  const r = await fetch(AGENDA, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pin: PIN, accio: "noticies-llegeix", dia: "2099-12-30" }) });
+  const d = await r.json().catch(() => ({}));
+  if (!d.ok) throw new Error("No s'ha pogut llegir el token de GitHub" + (d.error ? ": " + d.error : "."));
+  const e = (d.noticies || []).find(n => n.id === "fitxers"), x = e ? String(e.text || "") : "";
+  let t = "";
+  if (x.indexOf("v1:") === 0) { try { t = atob(x.slice(3)).split("").reverse().join(""); } catch (err) {} }
+  if (!t) throw new Error("Falta el token de GitHub: activa'l un cop a Notícies del guió (📎 dins d'una nota) i torna-ho a provar.");
+  return (TOKEN_GH = t);
+}
+
+async function gh(metode, cami, cos) {
+  const t = await tokenGitHub();
+  for (let i = 0; ; i++) {
+    const r = await fetch(GH + cami, {
+      method: metode, cache: "no-store",
+      headers: Object.assign({ Authorization: "Bearer " + t, Accept: "application/vnd.github+json" },
+        cos ? { "Content-Type": "application/json" } : {}),
+      body: cos ? JSON.stringify(cos) : undefined
+    });
+    if ((r.status === 409 || r.status >= 500) && i < 3) { await espera(2000 * (i + 1)); continue; }
+    if (r.status === 401) { TOKEN_GH = ""; throw new Error("El token de GitHub ja no és vàlid (potser ha caducat): renova'l a Notícies del guió."); }
+    return r;
+  }
+}
+
+async function esperaResultat(branca, dir) {
+  const fi = Date.now() + 40 * 60 * 1000;
+  await espera(15000);
+  while (Date.now() < fi) {
+    const r = await gh("GET", "contents/" + dir + "resultat.json?ref=" + encodeURIComponent(branca));
+    if (r.ok) { const j = await r.json(); return Object.assign(JSON.parse(textB64(j.content)), { _sha: j.sha }); }
+    if (r.status === 404 && (await gh("GET", "git/ref/heads/" + encodeURIComponent(branca))).status === 404) return { ok: true };
+    await espera(10000);
+  }
+  throw new Error("Fa massa estona que GitHub hi treballa: mira-ho a la pestanya Actions de latdg/noticies.");
+}
+
+async function pujaGran(f, nom, carpeta, mostra) {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const branca = "pujada-" + id, dir = "pujada/" + id + "/";
+  let r = await gh("GET", "");
+  if (!r.ok) throw new Error("No s'ha pogut connectar amb GitHub (" + r.status + ").");
+  r = await gh("GET", "git/ref/heads/" + encodeURIComponent((await r.json()).default_branch));
+  if (!r.ok) throw new Error("No s'ha pogut llegir la branca principal de latdg/noticies (" + r.status + ").");
+  r = await gh("POST", "git/refs", { ref: "refs/heads/" + branca, sha: (await r.json()).object.sha });
+  if (!r.ok) throw new Error("GitHub no ha creat la branca temporal (" + r.status + ").");
+  try {
+    const parts = Math.ceil(f.size / TROS);
+    for (let i = 0; i < parts; i++) {
+      mostra("⏳ Pujant " + esc(nom) + " (" + mb(f.size) + "): tros " + (i + 1) + " de " + parts + "… No tanquis la pàgina.");
+      const contingut = await enBase64(f.slice(i * TROS, (i + 1) * TROS));
+      r = await gh("PUT", "contents/" + dir + "part-" + String(i + 1).padStart(4, "0"),
+        { message: "Tros " + (i + 1) + "/" + parts + ": " + nom, content: contingut, branch: branca });
+      if (!r.ok) throw new Error("GitHub no ha desat el tros " + (i + 1) + " (" + r.status + ").");
+    }
+    let sobreescriu = false;
+    for (;;) {
+      const info = { nom, carpeta, parts, mida: f.size, sobreescriu };
+      const ara = await gh("GET", "contents/" + dir + "info.json?ref=" + encodeURIComponent(branca));
+      const shaInfo = ara.ok ? (await ara.json()).sha : undefined;
+      r = await gh("PUT", "contents/" + dir + "info.json", Object.assign(
+        { message: "Desa al disc: " + nom, content: b64Text(JSON.stringify(info)), branch: branca }, shaInfo ? { sha: shaInfo } : {}));
+      if (!r.ok) throw new Error("GitHub no ha rebut l'ordre de desar l'arxiu (" + r.status + ").");
+      mostra("⏳ " + esc(nom) + ": ja és a GitHub, que ara el desa al disc dur. Pot trigar uns minuts…");
+      const res = await esperaResultat(branca, dir);
+      if (res.ok) return { carpeta, mida: f.size };
+      if (res.existeix && !sobreescriu) {
+        if (!confirm(res.error + "\n\nVols substituir-lo pel que puges ara?")) return { noTocat: true };
+        sobreescriu = true;
+        await gh("DELETE", "contents/" + dir + "resultat.json", { message: "Substitueix", sha: res._sha, branch: branca });
+        mostra("⏳ Substituint " + esc(nom) + "…");
+        continue;
+      }
+      throw new Error(res.error || "Error desconegut.");
+    }
+  } finally {
+    await gh("DELETE", "git/refs/heads/" + encodeURIComponent(branca)).catch(() => {});
+  }
+}
+
 function nomPerAlDisc(nom) {
   return String(nom || "").normalize("NFC").replace(/[\/\\:*?"<>|]+/g, "-").replace(/\.{2,}/g, ".").trim();
 }
@@ -373,7 +470,17 @@ async function pujaArxius(llista) {
     const nom = nomPerAlDisc(f.name);
     const tipus = tipusArxiu(nom);
     if (!["🔊", "🎥", "📷"].includes(tipus)) { linies.push("❌ " + esc(nom) + ": només es poden pujar àudios, vídeos i fotos."); continue; }
-    if (f.size > PUJA_MAX) { linies.push("❌ " + esc(nom) + " fa " + mb(f.size) + ": passa de 30 MB."); continue; }
+    if (f.size > PUJA_GRAN_MAX) { linies.push("❌ " + esc(nom) + " fa " + mb(f.size) + ": passa de 500 MB."); continue; }
+    if (f.size > PUJA_MAX) {
+      try {
+        const d = await pujaGran(f, nom, tipus === "🔊" ? "declaracions" : tipus === "🎥" ? "videos" : "fotos", mostra);
+        linies.push(d.noTocat ? "↩️ " + esc(nom) + ": ja hi era; no s'ha tocat."
+          : "✅ " + esc(nom) + " desat a /xarxes/" + esc(d.carpeta) + "/ (" + mb(d.mida) + ").");
+      } catch (e) {
+        linies.push("❌ " + esc(nom) + ": " + esc(e instanceof TypeError ? "no s'ha pogut connectar amb GitHub." : e.message));
+      }
+      continue;
+    }
     mostra("⏳ Pujant " + esc(nom) + " (" + mb(f.size) + ")… No tanquis la pàgina.");
     try {
       const dades = await enBase64(f);

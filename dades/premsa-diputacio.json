@@ -1,9 +1,7 @@
 {
- "generat": "15.12.2026 15.46",
+ "generat": "15.12.2026 18.46",
  "items": [],
- "avisos": [
-  "La pàgina de notícies de Diputació de Girona no ha respost."
- ],
+ "avisos": [],
  "estat": {
   "vistos": [
    "15677",
@@ -28,7 +26,8 @@
    "15680",
    "15683",
    "15684",
-   "15685"
+   "15685",
+   "15686"
   ]
  }
 }

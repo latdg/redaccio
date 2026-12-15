@@ -1,7 +1,18 @@
 {
  "canal_id": "UCNc6EfsFKrUr8ZORmo8T-Jg",
- "directe": null,
+ "directe": {
+  "id": "hADs6cPSM6Y",
+  "titol": "Ple de l'Ajuntament de la Bisbal d'Empordà - 15.12.2026",
+  "estat": "previst",
+  "vist": "2026-12-15T16:01:10Z"
+ },
  "plens": [
+  {
+   "id": "hADs6cPSM6Y",
+   "titol": "Ple de l'Ajuntament de la Bisbal d'Empordà - 15.12.2026",
+   "data": "2026-12-15",
+   "index": false
+  },
   {
    "id": "9OpZWKe_0bc",
    "titol": "Ple de l'Ajuntament de la Bisbal d'Empordà - 24.11.2026",
@@ -500,5 +511,5 @@
    "index": false
   }
  ],
- "actualitzat": "25.11.2026 16.46"
+ "actualitzat": "15.12.2026 17.01"
 }

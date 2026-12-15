@@ -53,6 +53,8 @@ button:disabled{opacity:.5;cursor:default}
 .arxiu .ico{font-size:1.4rem;text-align:center}
 .arxiu button{padding:6px;background:var(--targeta);color:var(--text);border-color:var(--linia)}
 @media (max-width:600px){.fitxa-arxiu{margin-left:0}}
+.fitxa-arxiu label.fono{display:flex;gap:8px;align-items:center;margin:6px 0 2px;font-size:.92rem;cursor:pointer}
+.fitxa-arxiu label.fono input{width:18px;height:18px;accent-color:var(--accent)}
 .accions{display:flex;gap:10px;flex-wrap:wrap}
 .accions button{flex:1 1 160px;padding:12px;font-size:1rem;font-weight:700}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--fons);border:1px solid var(--linia);border-radius:8px;padding:12px;margin:8px 0 0;font-size:.82rem;max-height:480px;overflow:auto}
@@ -321,7 +323,14 @@ function afegeixArxiu(nom = "") {
     caixa.hidden = !audio;
     if (!audio || !window.FitxaAudio) return;
     if (!EDITORS.has(caixa)) {
-      caixa.innerHTML = `<p>🔊 Fitxa de l'àudio</p><div></div>`;
+      // 15.12.2026: es pot triar si l'àudio va a La TdG fonoteca (per defecte, sí).
+      caixa.innerHTML = `<p>🔊 Fitxa de l'àudio</p>
+        <label class="fono"><input type="checkbox" class="aFonoteca" checked> 🗂️ Desa'l a La TdG fonoteca <span class="font avisFono"></span></label><div></div>`;
+      const marca = caixa.querySelector(".aFonoteca");
+      marca.onchange = () => {
+        caixa.querySelector(".avisFono").textContent = !marca.checked && fitxaExistent(inp.value.trim())
+          ? "(ja hi és: si el deixes desmarcat, se'n traurà; l'original del disc es manté)" : "";
+      };
       EDITORS.set(caixa, FitxaAudio.editor(caixa.lastElementChild, { categoria: "declaracions" }));
     }
     // Quan canvia el nom: si l'àudio ja té fitxa, es carrega; si no, la data del nom (o la d'avui).
@@ -509,8 +518,34 @@ function fitxesDelFormulari() {
   return Array.from(document.querySelectorAll("#arxius .arxiu")).map(f => {
     const nom = f.querySelector(".nom").value.trim(), caixa = f.nextElementSibling;
     if (!nom || !window.FitxaAudio || !FitxaAudio.esAudio(nom) || !EDITORS.has(caixa)) return null;
+    if (!aLaFonoteca(caixa)) return null;
     return { fitxer: FitxaAudio.nomComprimit(nom), ...EDITORS.get(caixa).valors() };
   }).filter(Boolean);
+}
+
+// 15.12.2026: àudios que NO han d'anar a la fonoteca. Es marquen com a
+// eliminats al catàleg (el mateix que fa «Elimina» a la fonoteca): així
+// GitHub no els hi arxiva, i si ja hi eren se'n treuen. El disc no es toca.
+function aLaFonoteca(caixa) {
+  const m = caixa && caixa.querySelector(".aFonoteca");
+  return !m || m.checked;
+}
+function foraDeLaFonoteca() {
+  return Array.from(document.querySelectorAll("#arxius .arxiu")).map(f => {
+    const nom = f.querySelector(".nom").value.trim(), caixa = f.nextElementSibling;
+    if (!nom || !window.FitxaAudio || !FitxaAudio.esAudio(nom) || !EDITORS.has(caixa) || aLaFonoteca(caixa)) return null;
+    return FitxaAudio.nomComprimit(nom);
+  }).filter(Boolean);
+}
+async function treuDeLaFonoteca(noms) {
+  for (let intent = 0; intent < 3; intent++) {
+    const d = await FitxaAudio.llegeix(PIN);
+    const audios = ((d.fonoteca || {}).audios || []).filter(x => !noms.includes(x.fitxer));
+    noms.forEach(n => audios.push({ fitxer: n, eliminat: true, titol: "", qui: [], data: "", categoria: "altres",
+      municipi: "", lloc: "", descripcio: "", destacat: false, amagat: true, revisar: false }));
+    try { return await FitxaAudio.crida(PIN, { accio: "fonoteca-desa", fonoteca: { audios }, sha: d.sha }); }
+    catch (e) { if (!e.conflicte || intent === 2) throw e; }
+  }
 }
 
 function peticio() {
@@ -607,12 +642,12 @@ async function publica() {
   $("sortida").innerHTML = "";
   // 07.11.2026: primer es desen les fitxes dels àudios a la fonoteca (la pàgina
   // de l'àudio les llegeix d'allà). Si falla, es pregunta si es publica igualment.
-  const fitxes = fitxesDelFormulari();
-  if (fitxes.length) {
-    $("estat").textContent = "🗂️ Desant la fitxa" + (fitxes.length > 1 ? " dels àudios" : " de l'àudio") + "…";
+  const fitxes = fitxesDelFormulari(), fora = foraDeLaFonoteca();
+  if (fitxes.length || fora.length) {
+    $("estat").textContent = "🗂️ Desant " + (fitxes.length ? "la fitxa" + (fitxes.length > 1 ? " dels àudios" : " de l'àudio") : "que no va a la fonoteca") + "…";
     try {
-      const d = await FitxaAudio.desaFitxes(PIN, fitxes);
-      FONOTECA = d.fonoteca || FONOTECA;
+      if (fitxes.length) { const d = await FitxaAudio.desaFitxes(PIN, fitxes); FONOTECA = d.fonoteca || FONOTECA; }
+      if (fora.length) { const d = await treuDeLaFonoteca(fora); FONOTECA = (d && d.fonoteca) || FONOTECA; }
     } catch (e) {
       if (!confirm("No s'ha pogut desar la fitxa de l'àudio (" + (e instanceof TypeError ? "sense connexió" : e.message) +
         ").\n\nVols publicar igualment? La fitxa la podràs omplir després a la pàgina de l'àudio o a la fonoteca.")) {

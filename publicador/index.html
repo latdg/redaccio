@@ -152,8 +152,8 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
       <h2>📎 Arxius (opcional)</h2>
       <div id="arxius"></div>
       <div class="fila">
-        <button type="button" class="suau" id="afegeixArxiu">➕ Afegeix un arxiu</button>
-        <button type="button" class="suau" id="pujaArxiu" title="Puja àudios, vídeos o fotos del teu ordinador o mòbil al disc dur">⬆️ Puja des de l'ordinador</button>
+        <button type="button" class="suau" id="pujaArxiu" title="Puja àudios, vídeos o fotos del teu ordinador o mòbil al disc dur">⬆️ FTP</button>
+        <button type="button" class="suau" id="afegeixArxiu">➕ Afegeix un arxiu del servidor</button>
         <input type="file" id="triaPujada" multiple accept="audio/*,video/*,image/*" hidden>
       </div>
       <p class="font" id="estatPujada"></p>
@@ -161,7 +161,7 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
         per l'extensió: 🔊 àudio (declaracions), 🎥 vídeo (videos), 📷 foto (fotos). L'àudio i el vídeo es comprimeixen
         com sempre si passen de la mida. Cada àudio porta la seva fitxa (títol de l'acte, qui parla, descripció…):
         és la que surt a la pàgina de l'àudio i a La TdG fonoteca, i s'hi pot tornar a editar des de totes dues.
-        «⬆️ Puja des de l'ordinador» (o arrossegar-hi arxius) només els desa tal qual al disc, a la seva carpeta:
+        «⬆️ FTP» (o arrossegar-hi arxius) només els desa tal qual al disc, a la seva carpeta:
         no els comprimeix ni els posa a la publicació ni a la fonoteca. Els de més de 30 MB (fins a 500 MB) passen
         per GitHub i triguen uns minuts.</p>
     </section>
@@ -324,9 +324,10 @@ function afegeixArxiu(nom = "") {
     caixa.hidden = !audio;
     if (!audio || !window.FitxaAudio) return;
     if (!EDITORS.has(caixa)) {
-      // 15.12.2026: es pot triar si l'àudio va a La TdG fonoteca (per defecte, sí).
+      // 15.12.2026: es pot triar si l'àudio va a La TdG fonoteca. Per defecte,
+      // no; si l'àudio ja hi és, la casella surt marcada.
       caixa.innerHTML = `<p>🔊 Fitxa de l'àudio</p>
-        <label class="fono"><input type="checkbox" class="aFonoteca" checked> 🗂️ Desa'l a La TdG fonoteca <span class="font avisFono"></span></label><div></div>`;
+        <label class="fono"><input type="checkbox" class="aFonoteca"> 🗂️ Desa'l a La TdG fonoteca <span class="font avisFono"></span></label><div></div>`;
       const marca = caixa.querySelector(".aFonoteca");
       marca.onchange = () => {
         caixa.querySelector(".avisFono").textContent = !marca.checked && fitxaExistent(inp.value.trim())
@@ -339,6 +340,8 @@ function afegeixArxiu(nom = "") {
     if (n === perNom) return;
     perNom = n;
     const ed = EDITORS.get(caixa), f = fitxaExistent(n), v = ed.valors();
+    const marcaFono = caixa.querySelector(".aFonoteca");
+    if (marcaFono) { marcaFono.checked = !!f; marcaFono.onchange(); }
     if (f) { ed.omple(f); caixa.firstElementChild.textContent = "🔊 Fitxa de l'àudio (ja en tenia: la pots corregir)"; }
     else {
       caixa.firstElementChild.textContent = "🔊 Fitxa de l'àudio";
@@ -709,7 +712,10 @@ function pintaFinal(estat) {
   }
   const files = (estat.resum || []).map(x =>
     `<tr><td class="${x.estat === "✓" ? "ok" : x.estat === "✗" ? "ko" : "no"}">${esc(x.estat)}</td><td>${esc(x.xarxa)}</td><td class="no">${esc(x.detall)}</td></tr>`).join("");
-  $("sortida").innerHTML = (files ? `<table class="resum">${files}</table>` : "") +
+  // 15.12.2026: l'enllaç de la pàgina dels àudios, a la vista.
+  const pagina = (String(estat.registre || "").match(/🔗 Pàgina de l'àudio: (https?:\/\/\S+)/) || [])[1];
+  $("sortida").innerHTML = (pagina ? `<p style="margin:8px 0">🔗 <a href="${esc(pagina)}" target="_blank" rel="noopener"><b>Obre la pàgina de l'àudio</b></a> · <span class="font">${esc(pagina)}</span></p>` : "") +
+    (files ? `<table class="resum">${files}</table>` : "") +
     (estat.registre ? `<details open style="margin-top:10px"><summary class="font">Registre complet</summary><pre>${esc(netejaRegistre(estat.registre))}</pre></details>` : "");
 }
 

@@ -1,57 +1,55 @@
-=== teu (14.12.2026 21.46) ===
+=== teu (15.12.2026 06.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
+            I. Disposiciones generales [1]
+              TRIBUNAL CONSTITUCIONAL [1410]
+                Conflicto entre órganos constitucionales
+              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
+                Moneda metálica. Acuñación
+                Medidas financieras
+              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
+                Planes de estudios
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Destinos
+                Escalafones
+                Situaciones
+              MINISTERIO DE DEFENSA [6110]
+                Destinos
+              MINISTERIO DEL INTERIOR [7320]
+                Destinos
+              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
+                Destinos
+              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
+                Ceses y nombramientos
+              MINISTERIO DE SANIDAD [4335]
+                Nombramientos
+                Destinos
+              MINISTERIO DE DERECHOS SOCIALES, CONSUMO Y AGENDA 2030 [9588]
+                Destinos
+              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
+                Nombramientos
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Destinos
+              COMUNIDAD AUTÓNOMA DE CATALUÑA [8070]
                 Destinos
               UNIVERSIDADES [310]
                 Nombramientos
+                Integraciones
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE HACIENDA [5140]
-                Personal funcionario. Concursos
-              MINISTERIO DEL INTERIOR [7320]
-                Cuerpo de Enfermeros de Instituciones Penitenciarias
-              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
-                Personal funcionario. Concursos
-              ADMINISTRACIÓN LOCAL [9525]
-                Personal funcionario
-                Personal funcionario y laboral
-              UNIVERSIDADES [310]
-                Personal técnico, de gestión y de administración y servicios
-            III. Otras disposiciones [3]
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Recursos
-              MINISTERIO DE HACIENDA [5140]
-                Aduanas
-              MINISTERIO DEL INTERIOR [7320]
-                Convenios
-              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
-                Delegación de competencias
-              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Convenios colectivos de trabajo
-                Formación para el empleo
-              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
-                Convenios
-              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
-                Comunidad de Madrid. Convenio
-              MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA [9593]
-                Comunidad Autónoma de Canarias. Convenio
-                Comunidad Autónoma de Cataluña. Convenio
-                Comunidad Autónoma de Galicia. Convenio
-                Comunidad de Castila y León. Traspaso de funciones y servicios
-                Convenios
-              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
+                Personal funcionario. Concursos
+              MINISTERIO DE DEFENSA [6110]
+                Procedimientos de libre designación
   MOSTRA del TEU:
-    BOE-N-2026-935232 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 25 de noviembre de 2026 en procedimiento de solicitud estimada de cambio extraordinario de en
-    BOE-N-2026-935233 | MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBSECRETARÍA DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. › E LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SUBDIRECCIÓN GENERAL DE RECURSOS Y RELACIONES CON LOS TRIBUNALES. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento administrativo de recurso.
-    BOE-N-2026-935234 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. › UBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. | Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de valoracion colectiva.
-    BOE-N-2026-935235 | DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN ARAGÓN-ZARAGOZA - GERENCIA REGIONAL DEL CATASTRO. | Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de valoracion colectiva.
-    BOE-N-2026-936983 | AYUNTAMIENTO DE ROZAS DE MADRID, LAS | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Embargo (Exp. 39170/2026).
-    BOE-N-2026-936984 | AYUNTAMIENTO DE ROZAS DE MADRID, LAS | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Embargo (Exp. 39170/2026).
-    BOE-N-2026-936985 | AYUNTAMIENTO DE ROZAS DE MADRID, LAS | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento Embargo (Exp. 39170/2026).
-  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE ALGECIRAS (136); JEFATURA CENTRAL DE TRÁFICO (89); TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (65); REGISTRO DE LA PROPIEDAD DE QUINTANAR DE LA ORDEN. (61); AYUNTAMIENTO DE TORREVIEJA (60); AYUNTAMIENTO DE TOTANA (54); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (49); REGISTRO DE LA PROPIEDAD DE MOTILLA DEL PALANCAR. (47); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (33); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (32); AYUNTAMIENTO DE SANTA POLA (30); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (28); SECRETARÍA GENERAL DE INFRAESTRUCTURAS Y DESARROLLO TERRITORIAL.. (27); AYUNTAMIENTO DE SORIA (27); AYUNTAMIENTO DE BORRIANA/BURRIANA (26); REGISTRO DE LA PROPIEDAD DE PURCHENA. (23); AYUNTAMIENTO DE TORRE-PACHECO (22); AYUNTAMIENTO DE SAN ESTEBAN DE GORMAZ (22); AYUNTAMIENTO DE LAGUNA DE DUERO (22); REGISTRO DE LA PROPIEDAD DE BELMONTE. (21); REGISTRO DE LA PROPIEDAD DE VILAGARCÍA DE AROUSA. (21); S.G. DE GESTIÓN DE PLAZAS E ITINERARIOS DE ATENCIÓN HUMANITARIA Y DEL SISTEMA DE ACOGIDA DE PROTECCIÓN INTERNACIONAL. (19); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 1. (18); AYUNTAMIENTO DE CHIVA (17); REGISTRO DE LA PROPIEDAD DE FELANITX 1. (17)
-  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE BEGUR; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE CULTURA; GIRONA REGISTRO DE LA PROPIEDAD DE BLANES.; REGISTRO DE LA PROPIEDAD DE GIRONA 3.; REGISTRO DE LA PROPIEDAD DE LA BISBAL D'EMPORDÀ.
-  TROBAT BOE-N-2026-938062: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
-  TROBAT BOE-N-2026-938063: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 3 de diciembre de 2026 en procedimiento EJECUCION HIPOTECARIA.
+    BOE-N-2026-938734 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 2 de diciembre de 2026 en procedimientos de trámite de audiencia relativos a la baja de perso
+    BOE-N-2026-938735 | MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. › ACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-938736 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 9 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-938737 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-942458 | AYUNTAMIENTO DE BORRIOL | Anuncio de notificación de 5 de diciembre de 2026 en procedimiento Convenios Urbanísticos (Exp. 3219/2025).
+    BOE-N-2026-942459 | AYUNTAMIENTO DE BORRIOL | Anuncio de notificación de 5 de diciembre de 2026 en procedimiento Convenios Urbanísticos (Exp. 3219/2025).
+    BOE-N-2026-942460 | AYUNTAMIENTO DE BORRIOL | Anuncio de notificación de 5 de diciembre de 2026 en procedimiento Convenios Urbanísticos (Exp. 3219/2025).
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (299); AYUNTAMIENTO DE TORREVIEJA (229); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (185); COMISIÓN DE ASISTENCIA JURÍDICA GRATUITA - SUBDELEGACIÓN DEL GOBIERNO EN CIUDAD REAL. (161); AYUNTAMIENTO DE ALGECIRAS (153); SUBDELEGACIÓN DEL GOBIERNO EN ALMERIA - SUBDELEGACIÓN. (144); COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. (99); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (99); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (98); REGISTRO DE LA PROPIEDAD DE PASTRANA-SACEDÓN. (95); AYUNTAMIENTO DE ADEJE (81); JEFATURA PROVINCIAL DE TRÁFICO DE ALICANTE. (69); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (66); AYUNTAMIENTO DE VÍCAR (63); S.G. DE GESTIÓN. (59); REGISTRO DE LA PROPIEDAD DE HERRERA DEL DUQUE-PUEBLA DE ALCOCER. (56); AYUNTAMIENTO DE BORRIANA/BURRIANA (48); DELEGACIÓN DEL GOBIERNO EN LA COMUNIDAD VALENCIANA. (46); AYUNTAMIENTO DE TEULADA (45); AYUNTAMIENTO DE SORIA (43); AYUNTAMIENTO DE VALDEPEÑAS (42); PUERTOS CANARIOS. (40); SUBDELEGACIÓN DEL GOBIERNO EN TOLEDO - SUBDELEGACIÓN. (36); AGENCIA TRIBUTARIA VALENCIANA (ATV). (36); AYUNTAMIENTO DE GIRONA (36)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENT DE SALUT AGÈNCIA DE SALUT PÚBLICA DE BARCELONA.; CONSELL COMARCAL DEL BAIX EMPORDÀ; DIPUTACIÓ DE GIRONA (XALOC); DIPUTACIÓN PROVINCIAL DE GIRONA XARXA LOCAL DE MUNICIPIS DE LA DIPUTACIÓ DE GIRONA (XALOC); DIRECCIÓN PROVINCIAL DEL SEPE DE GIRONA.; GIRONA NOTARÍA DE VICENTE DAUDÍ ARNAL DE FIGUERES.; GIRONA REGISTRO DE LA PROPIEDAD DE FIGUERES.; REGISTRO DE LA PROPIEDAD DE GIRONA 4.; REGISTRO DE LA PROPIEDAD DE LA BISBAL D'EMPORDÀ.
   TROBAT BOE-N-2026-944659: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 7 de diciembre de 2026 en procedimiento Sancionador (Exp. 2745/
   TROBAT BOE-N-2026-944660: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 9 de diciembre de 2026 en procedimiento Sancionador (Exp. 4215/
   TROBAT BOE-N-2026-944661: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 9 de diciembre de 2026 en procedimiento Sancionador (Exp. 484/2
@@ -59,5 +57,7 @@
   TROBAT BOE-N-2026-945276: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-945277: ['17022'] · Registro de la Propiedad de la Bisbal d'Empordà — Anuncio de notificación de 5 de diciembre de 2026 en procedimiento artículo 201 3 b Ley Hi
   TROBAT BOE-N-2026-947906: ['17057'] · Ayuntamiento de Corçà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de vehiculo abandonado.
-TEU: 4 dies, 14716 anuncis revisats, 9 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 33 elements (9 trobats ara). Avisos: cap
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261215
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/15/index.php?l=N
+TEU: 3 dies, 11214 anuncis revisats, 7 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 33 elements (7 trobats ara). Avisos: cap

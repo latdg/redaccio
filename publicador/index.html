@@ -288,7 +288,8 @@ function notaCanal() {
 }
 
 function tipusArxiu(nom) {
-  const ext = (String(nom).split(".").pop() || "").toLowerCase();
+  // 15.12.2026: sense espais ni caràcters invisibles al final (en enganxar el nom).
+  const ext = (String(nom).replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim().split(".").pop() || "").toLowerCase();
   if (EXT.AUDIO.includes(ext)) return "🔊";
   if (EXT.VIDEO.includes(ext)) return "🎥";
   if (EXT.IMAGE.includes(ext)) return "📷";

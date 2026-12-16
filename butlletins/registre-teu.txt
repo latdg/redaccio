@@ -1,57 +1,59 @@
-=== teu (16.12.2026 21.45) ===
+=== teu (17.12.2026 00.35) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Registradores de la Propiedad. Arancel
-                Energía eléctrica. Contaminación atmosférica
-              MINISTERIO DE HACIENDA [5140]
-                Tabaco. Precios
-              MINISTERIO DE CULTURA [4110]
-                Subvenciones
-              MINISTERIO DE SANIDAD [4335]
-                Organización
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Seguridad Social
-              COMUNIDAD AUTÓNOMA DE CASTILLA-LA MANCHA [8060]
-                Personas en situación de dependencia
+              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
+                Productos petrolíferos. Precios
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Seguridad Social. Régimen Especial de los Funcionarios Civiles del Estado
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Situaciones
+                Destinos
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Nombramientos
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Destinos
               UNIVERSIDADES [310]
                 Nombramientos
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DEL INTERIOR [7320]
-                Cuerpo Superior de Técnicos de Instituciones Penitenciarias
+              CONSEJO DE SEGURIDAD NUCLEAR [1840]
                 Personal funcionario. Concursos
-                Personal laboral
-              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Personal funcionario. Concursos
-              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
-                Cuerpo Superior de Técnicos Comerciales y Economistas del Estado
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Procedimientos de libre designación
-              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
-                Funcionarios de administración local con habilitación de carácter nacional
+              COMUNIDAD AUTÓNOMA DE GALICIA [8090]
+                Cuerpo de Médicos Forenses
               ADMINISTRACIÓN LOCAL [9525]
                 Personal funcionario y laboral
               UNIVERSIDADES [310]
-                Personal técnico, de gestión y de administración y servicios
+                Cuerpos docentes universitarios
             III. Otras disposiciones [3]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Recursos
               MINISTERIO DE DEFENSA [6110]
+                Comunidad de Madrid. Convenio
+              MINISTERIO DEL INTERIOR [7320]
+                Cartas de servicios
+                Convenios
+              MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]
+                Puertos
+              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
+                Comunidad de Madrid. Convenio
+                Convenios
+              MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA [9593]
+                Procedimientos de declaración de inconstitucionalidad
+              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
+                Instalaciones eléctricas
+              MINISTERIO DE VIVIENDA Y AGENDA URBANA [9587]
+                Ciudad de Ceuta. Convenio
   MOSTRA del TEU:
-    BOE-N-2026-946182 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento de reintegro de gastos de farmacia.
-    BOE-N-2026-946183 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. › ISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento Investigación Patrimonial.
-    BOE-N-2026-946184 | DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento Investigación Patrimonial.
-    BOE-N-2026-946185 | DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. | Anuncio de notificación de 4 de diciembre de 2026 en procedimiento Investigación Patrimonial.
-    BOE-N-2026-946289 | ALMERÍA AYUNTAMIENTO DE ALMERÍA GERENCIA MUNICIPAL DE URBANISMO. › AYUNTAMIENTO DE ALMERÍA GERENCIA MUNICIPAL DE URBANISMO | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento de declaración de caducidad del proyecto de Estatutos
-    BOE-N-2026-946290 | ASTURIAS AYUNTAMIENTO DE NOREÑA › AYUNTAMIENTO DE NOREÑA | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento de baja por inscripción indebida en el padrón municip
-    BOE-N-2026-946291 | BADAJOZ DIPUTACIÓN PROVINCIAL DE BADAJOZ ORGANISMO AUTÓNOMO DE RECAUDACIÓN Y GESTIÓN TRIBUTARIA (OAR) - DIP. BADAJOZ. › DIPUTACIÓN PROVINCIAL DE BADAJOZ ORGANISMO AUTÓNOMO DE RECAUDACIÓN Y GESTIÓN TRIBUTARIA (OAR) - DIP | Anuncio de notificación de 3 de diciembre de 2026 en procedimiento de notificación de Acuerdos de Inicio de expedientes 
-  ENS MÉS FREQÜENTS: SERVICIO PROVINCIAL DE MUFACE DE MURCIA. (11); SERVICIO DE RENTA EXTREMEÑA GARANTIZADA. (8); DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN MADRID - SECRETARIA GENERAL. (5); SECRETARÍA GENERAL PROVINCIAL DE SOSTENIBILIDAD Y MEDIO AMBIENTE EN GRANADA. (5); AYUNTAMIENTO DE MONTORNÈS DEL VALLÈS (5); AYUNTAMIENTO DE QUINTANAR DE LA ORDEN (5); AGUAS DE GALICIA. (4); DIRECCIÓN PROVINCIAL AGENCIA DE VIVIENDA Y REHABILITACIÓN DE ANDALUCÍA SEVILLA. (4); VICECONSEJERÍA DE EDUCACIÓN, UNIVERSIDADES Y FORMACIÓN PROFESIONAL. (4); AYUNTAMIENTO DE BONILLO, EL (4); AYUNTAMIENTO DE CALAHORRA (4); AYUNTAMIENTO DE CARAVACA DE LA CRUZ (4); AYUNTAMIENTO DE SANTA CRUZ DE TENERIFE (4); ARQUITECTURA Y URBANISMO. (4); AYUNTAMIENTO DE BECEITE (4); DELEGACIÓN TERRITORIAL DE SERVICIOS SOCIALES, FAMILIAS E IGUALDAD EN HUELVA. (3); AYUNTAMIENTO DE CASTALLA (3); AYUNTAMIENTO DE CASTELLÓ DE LA PLANA (3); DIPUTACIÓN PROVINCIAL DE MÁLAGA) (3); SERVICIO DE RESPONSABILIDAD PATRIMONIAL. (3); GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS COMANDANCIA MÁLAGA. (2); DELEGACIÓN TERRITORIAL DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL EN MÁLAGA. (2); SERVICIO DE PRODUCCIÓN AGRÍCOLA Y GANADERA. (2); DIRECCIÓN GENERAL DE TRIBUTOS. (2); SERV. TERRIT. C. DESREGULACIÓN, SERVICIOS SOCIALES Y FAMILIA DE CÁCERES. ASUNTOS GENERALES Y FAMILIA. (2)
-  ENS DE GIRONA/CATALUNYA: 
+    BOE-N-2026-946396 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. › ACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-946397 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 9 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-946398 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 9 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-946399 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 9 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-948172 | AYUNTAMIENTO DE ARRECIFE | Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Servicios Sociales (Exp. 34847/2026).
+    BOE-N-2026-948173 | AYUNTAMIENTO DE ARRECIFE | Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Servicios Sociales (Exp. 36539/2024).
+    BOE-N-2026-948174 | AYUNTAMIENTO DE ARRECIFE | Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Servicios Sociales (Exp. 4276/2026).
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (187); AYUNTAMIENTO DE ALGECIRAS (53); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (51); SUBDELEGACIÓN DEL GOBIERNO EN ALMERIA - SUBDELEGACIÓN. (51); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (44); AYUNTAMIENTO DE LEPE (42); REGISTRO DE LA PROPIEDAD DE PEGO. (39); JEFATURA PROVINCIAL DE TRÁFICO DE VALENCIA. (36); AYUNTAMIENTO DE LUCENA DEL PUERTO (32); COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. (28); REGISTRO DE LA PROPIEDAD DE ARENAS DE SAN PEDRO. (27); AYUNTAMIENTO DE TORREVIEJA (26); AYUNTAMIENTO DE SANTANDER (26); SUBDELEGACIÓN DEL GOBIERNO EN CASTELLÓN - SUBDELEGACIÓN. (24); AYUNTAMIENTO DE MOGUER (24); REGISTRO DE LA PROPIEDAD DE TORTOSA 2. (22); DEMARCACIÓN DE CARRETERAS DEL ESTADO EN MADRID. (21); MANCOMUNIDAD RIBERA IZQUIERDA DEL EBRO (21); AYUNTAMIENTO DE HUMANES DE MADRID (20); DELEGACIÓN DEL GOBIERNO EN LA COMUNIDAD VALENCIANA. (19); COMUNIDAD AUTÓNOMA DEL PRINCIPADO DE ASTURIAS CONSEJERÍA DE DERECHOS SOCIALES Y BIENESTAR (19); REGISTRO DE LA PROPIEDAD DE VILLENA. (19); REGISTRO DE LA PROPIEDAD DE ALMERÍA 3. (19); SERVICIO CENTRAL DEL PROCEDIMIENTO SANCIONADOR. (18); AYUNTAMIENTO DE ZAMORA (18)
+  ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; AYUNTAMIENTO DE GIRONA; DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; DIPUTACIÓN PROVINCIAL DE GIRONA XARXA LOCAL DE MUNICIPIS DE LA DIPUTACIÓ DE GIRONA (XALOC); GIRONA REGISTRO DE LA PROPIEDAD DE BLANES.; MUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA DIRECCIÓ GENERAL D'ADMINISTRACIÓ DE SEGURETAT.; REGISTRO DE LA PROPIEDAD DE GIRONA 2.
   TROBAT BOE-N-2026-947906: ['17057'] · Ayuntamiento de Corçà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de vehiculo abandonado.
   TROBAT BOE-N-2026-952370: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Sancionador (Exp. 958/
   TROBAT BOE-N-2026-958265: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Sancionador (Exp. 493/
-TEU: 4 dies, 13182 anuncis revisats, 3 dels nostres
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261217
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/17/index.php?l=N
+TEU: 3 dies, 12968 anuncis revisats, 3 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 35 elements (3 trobats ara). Avisos: cap

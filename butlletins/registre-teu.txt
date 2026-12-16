@@ -1,4 +1,4 @@
-=== teu (16.12.2026 06.46) ===
+=== teu (16.12.2026 09.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
@@ -52,7 +52,6 @@
   ENS DE GIRONA/CATALUNYA: 
   TROBAT BOE-N-2026-947906: ['17057'] · Ayuntamiento de Corçà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de vehiculo abandonado.
   TROBAT BOE-N-2026-952370: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Sancionador (Exp. 958/
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261216
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/16/index.php?l=N
-TEU: 3 dies, 7516 anuncis revisats, 2 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 34 elements (2 trobats ara). Avisos: cap
+  TROBAT BOE-N-2026-958265: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Sancionador (Exp. 493/
+TEU: 4 dies, 13182 anuncis revisats, 3 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 35 elements (3 trobats ara). Avisos: cap

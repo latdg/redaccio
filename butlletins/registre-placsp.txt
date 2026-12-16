@@ -1,4 +1,4 @@
-=== placsp (15.12.2026 21.46) ===
+=== placsp (16.12.2026 06.14) ===
   https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-14T20:18:15.580+01:00
   https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-14T20:18:15.580+01:00
   Capçalera: actualitzada 2026-12-14T20:18:15.580+01:00, 294 entrades

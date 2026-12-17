@@ -1,3 +1,5 @@
-=== premsa-diputacio (17.12.2026 12.55) ===
-  Diputació de Girona: 15 notícies a la llista
-Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 0 elements (0 trobats ara). Avisos: cap
+=== premsa-diputacio (17.12.2026 15.46) ===
+  error ConnectTimeout: HTTPSConnectionPool(host='www.ddgi.cat', port=443): Max retries exceeded with url: /web/noticies (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ddgi.cat', port=443) at 0x73ab66542b40>, 'Connection to www.ddgi.cat timed out. (connect timeout=90)')) · https://www.ddgi.cat/web/noticies
+  error ConnectTimeout: HTTPSConnectionPool(host='www.ddgi.cat', port=443): Max retries exceeded with url: /web/noticies (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ddgi.cat', port=443) at 0x73ab66543410>, 'Connection to www.ddgi.cat timed out. (connect timeout=90)')) · https://www.ddgi.cat/web/noticies
+  error ConnectTimeout: HTTPSConnectionPool(host='www.ddgi.cat', port=443): Max retries exceeded with url: /web/noticies (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ddgi.cat', port=443) at 0x73ab66542a50>, 'Connection to www.ddgi.cat timed out. (connect timeout=90)')) · https://www.ddgi.cat/web/noticies
+Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 0 elements (0 trobats ara). Avisos: ['La pàgina de notícies de Diputació de Girona no ha respost.']

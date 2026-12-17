@@ -1,4 +1,4 @@
-=== teu (17.12.2026 21.46) ===
+=== teu (18.12.2026 00.54) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
@@ -53,5 +53,7 @@
   TROBAT BOE-N-2026-947906: ['17057'] · Ayuntamiento de Corçà — Anuncio de notificación de 2 de diciembre de 2026 en procedimiento de vehiculo abandonado.
   TROBAT BOE-N-2026-952370: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Sancionador (Exp. 958/
   TROBAT BOE-N-2026-958265: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Sancionador (Exp. 493/
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261218
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/18/index.php?l=N
 TEU: 4 dies, 15895 anuncis revisats, 3 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 35 elements (3 trobats ara). Avisos: cap

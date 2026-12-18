@@ -1,4 +1,4 @@
-=== teu (18.12.2026 21.46) ===
+=== teu (18.12.2026 22.19) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]

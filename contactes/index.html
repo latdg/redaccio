@@ -53,7 +53,10 @@ button:disabled{opacity:.45;cursor:default}
 .etiq.G{background:#fdf0ea;color:#8a3a22}.etiq.I{background:#eef3fb;color:#2c4f86}.etiq.T{background:#e9eefa;color:#3b5998}.etiq.O{background:#e8f4e9;color:#2e7d32}.etiq.M{background:#efefed;color:#555}
 .mateix{font-size:.85rem;margin-top:6px}
 .mateix button,.fitxa .cap button{background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;font-size:inherit}
-.fitxa .cap button.edita,.fitxa .cap a.edita{font-size:1.1rem;text-decoration:none}
+.fitxa .cap button.edita,.fitxa .cap a.edita,.fitxa .cap button.esborra{font-size:1.1rem;text-decoration:none}
+/* 19.12.2026: esborrar fitxes, amb «Desfés» */
+#avis{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:12px;align-items:center;background:#1d1d1b;color:#fff;border-radius:10px;padding:10px 14px;max-width:calc(100% - 24px);box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:.95rem}
+#avis button{background:none;border:1px solid #fff;color:#fff;padding:4px 10px;white-space:nowrap}
 .nota{margin-top:6px;font-size:.88rem;background:#fbf8ee;border-radius:6px;padding:4px 8px}
 #mes{justify-self:center}
 dialog{max-width:560px;width:calc(100% - 24px);border:1px solid var(--linia);border-radius:12px;padding:18px}
@@ -143,7 +146,7 @@ details summary{cursor:pointer;font-weight:600}
           <button type="button" class="suau" id="importa">🔄 Importa contactes (CSV de Google o .vcf)</button>
           <input type="file" id="fitxer" accept=".csv,.vcf,text/csv,text/vcard,text/x-vcard" hidden>
         </div>
-        <p class="font llarg">🔄 Els contactes del compte de Google ignasicorney@gmail.com es sincronitzen sols: un Apps Script en deixa la llista cada hora a latdg/noticies i aquí es fusiona en entrar. Els que esborris del mòbil també en marxen, menys els que hagis corregit amb ✏️.</p>
+        <p class="font llarg">🔄 Els contactes del compte de Google ignasicorney@gmail.com es sincronitzen sols: un Apps Script en deixa la llista cada hora a latdg/noticies i aquí es fusiona en entrar. Els que esborris del mòbil també en marxen, menys els que hagis corregit amb ✏️. Amb 🗑️ s'esborra una fitxa d'aquí (al mòbil no es toca i no hi torna a entrar).</p>
         <p class="font curt">🔄 Els del mòbil entren sols cada hora; els esborrats en marxen, menys els corregits amb ✏️.</p>
         <p class="font llarg">Si cal fer-ho a mà (o portar contactes d'un altre compte):
           a <a href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a> → <b>Exporta</b> → <b>CSV de Google</b>, i després tria el fitxer amb el botó d'importar.
@@ -154,6 +157,8 @@ details summary{cursor:pointer;font-weight:600}
     </section>
   </div>
 </main>
+
+<div id="avis" role="status" hidden><span id="avisText"></span><button type="button" id="avisDesfes">↩ Desfés</button></div>
 
 <dialog id="dlg">
   <h3 style="margin:0 0 6px" id="dlgTitol">Contacte</h3>
@@ -361,11 +366,13 @@ function aplica(f, a) {
 function munta() {
   const perBase = new Map();
   const noves = [];
+  const AMAGATS = new Set(AFEGITS.amagats || []);   // 19.12.2026: fitxes esborrades amb 🗑️
   for (const a of AFEGITS.contactes) {
-    if (a.vincle) { if (!perBase.has(a.vincle)) perBase.set(a.vincle, []); perBase.get(a.vincle).push(a); }
+    if (a.vincle && AMAGATS.has(a.vincle) && a.s === "M") continue;
+    if (a.vincle && !AMAGATS.has(a.vincle)) { if (!perBase.has(a.vincle)) perBase.set(a.vincle, []); perBase.get(a.vincle).push(a); }
     else noves.push(Object.assign(fitxaDeAfegit(a), { afegits: [a.id] }));
   }
-  TOTES = BASE.map(f => { const ll = perBase.get(f.id); if (!ll) return f; let g = f; ll.forEach(a => g = aplica(g, a)); return g; }).concat(noves, TELEFONS_TDG);
+  TOTES = BASE.filter(f => !AMAGATS.has(f.id)).map(f => { const ll = perBase.get(f.id); if (!ll) return f; let g = f; ll.forEach(a => g = aplica(g, a)); return g; }).concat(noves, TELEFONS_TDG.filter(f => !AMAGATS.has(f.id)));
   PERTEL = new Map();
   for (const f of TOTES) {
     f.txt = sa([f.nom, f.altresNoms, f.telefons, f.fax, f.adreca, f.altresAdreces, f.cp, f.poble, f.nuclis, f.activitat, f.correus, f.webs, f.facebook, f.twitter, f.googleplus, f.notes,
@@ -410,7 +417,8 @@ function fitxaHtml(f) {
   return `<article class="fitxa ${esc(f.fonts.slice(-1))}">
     <div class="cap"><h3>${esc(f.nom)}</h3>${f.fonts.split("").map(c => `<span class="etiq ${c}">${FONTS[c]}</span>`).join("")}
       ${MARGE ? `<button type="button" class="insereix" data-insereix="${esc(f.id)}" title="Insereix el nom i les dades al text on escrivies">⤵ Insereix</button>` : ""}
-      ${f.tdg ? `<a class="edita" href="${TELS_EDITA}" target="_blank" rel="noopener" title="Es corregeix a Telèfons d'interès de La TdG">✏️</a>` : `<button type="button" class="edita" data-edita="${esc(f.id)}" title="Completa o corregeix la fitxa">✏️</button>`}</div>
+      ${f.tdg ? `<a class="edita" href="${TELS_EDITA}" target="_blank" rel="noopener" title="Es corregeix a Telèfons d'interès de La TdG">✏️</a>` : `<button type="button" class="edita" data-edita="${esc(f.id)}" title="Completa o corregeix la fitxa">✏️</button>`}
+      <button type="button" class="esborra" data-esborra="${esc(f.id)}" title="${f.tdg ? "Treu-la d'aquí (a Telèfons d'interès de La TdG es manté)" : "Esborra la fitxa"}">🗑️</button></div>
     ${f.altresNoms ? `<div class="alt">També: ${esc(parts(f.altresNoms).join(" · "))}</div>` : ""}
     ${tels || fax ? `<div class="linia">📞 ${tels}${fax}</div>` : ""}
     ${correus ? `<div class="linia">✉️ ${correus}</div>` : ""}
@@ -438,6 +446,7 @@ let espera = null;
 $("mes").onclick = () => pinta(false);
 $("llista").addEventListener("click", e => {
   const t = e.target.closest("[data-tel]"); if (t) { $("cerca").value = t.dataset.tel; cerca(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const eb = e.target.closest("[data-esborra]"); if (eb) { const f = TOTES.find(x => x.id === eb.dataset.esborra); if (f) esborraFitxa(f, eb.closest(".fitxa")); return; }
   const ed = e.target.closest("[data-edita]"); if (ed) obreEditor(TOTES.find(f => f.id === ed.dataset.edita));
   const ins = e.target.closest("[data-insereix]"); if (ins) { const f = TOTES.find(x => x.id === ins.dataset.insereix); if (f) window.parent.postMessage({ tipus: "latdg-contacte", text: textPerInserir(f) }, location.origin); }
 });
@@ -492,11 +501,69 @@ $("dlgSi").onclick = async () => {
 };
 $("dlgEsborra").onclick = async () => {
   const f = EDITANT, id = meuDe(f); if (!id) return;
+  if (!BASE_IDS.has(f.id)) { $("dlg").close(); esborraFitxa(f, null); return; }
   if (!confirm(BASE_IDS.has(f.id) ? "Esborro els canvis fets a mà en aquesta fitxa?" : "Esborro aquest contacte?")) return;
   try { await desaAfegits(A => { A.contactes = A.contactes.filter(x => x.id !== id); }, "Contactes: esborra " + f.nom); munta(); cerca(); $("dlg").close(); }
   catch (e) { $("dlgEstat").textContent = "❌ " + e.message; }
 };
 $("nou").onclick = () => obreEditor(null);
+
+// ---------- Esborrar fitxes (19.12.2026) ----------
+// · Fitxa pròpia (a mà o del mòbil): surt d'afegits.json; si és del mòbil, se'n guarda l'identificador
+//   de Google (esborratsGoogle) perquè la sincronització no la torni a portar. Al mòbil no s'esborra.
+// · Fitxa de la base (Guia, Infobel, totbisbal) o de Telèfons d'interès: la base no es toca; l'id va a «amagats».
+let AVIS_T = null, DESFES = null;
+function avisa(text, desfes) {
+  $("avisText").textContent = text; DESFES = desfes; $("avisDesfes").hidden = !desfes; $("avis").hidden = false;
+  clearTimeout(AVIS_T); AVIS_T = setTimeout(() => { $("avis").hidden = true; DESFES = null; }, 10000);
+}
+$("avisDesfes").onclick = async () => {
+  const d = DESFES; if (!d) return;
+  DESFES = null; clearTimeout(AVIS_T); $("avisDesfes").hidden = true; $("avisText").textContent = "Recuperant…";
+  try { await d(); avisa("↩ Recuperada.", null); } catch (e) { avisa("❌ " + e.message, null); }
+};
+async function esborraFitxa(f, el) {
+  const deLaBase = BASE_IDS.has(f.id) || !!f.tdg;
+  const propi = deLaBase ? null : afegit(f.id);
+  const lligats = BASE_IDS.has(f.id) ? AFEGITS.contactes.filter(x => x.vincle === f.id && x.s === "O").length : 0;
+  let pregunta = "Esborro «" + f.nom + "» dels contactes?";
+  if (f.tdg) pregunta += "\n\nNomés deixarà de sortir aquí; a Telèfons d'interès de La TdG es manté.";
+  else if (propi && propi.s === "O") pregunta += "\n\nAl mòbil no s'esborra, però aquí ja no hi tornarà a entrar.";
+  if (lligats) pregunta += "\n\nEl contacte del mòbil que s'hi havia unit quedarà en una fitxa a part.";
+  if (!confirm(pregunta)) return;
+  let trets = [];
+  try {
+    await desaAfegits(A => {
+      if (deLaBase) {
+        A.amagats = uneix(A.amagats || [], [f.id]);
+        trets = A.contactes.filter(x => x.vincle === f.id && x.s === "M");
+        A.contactes = A.contactes.filter(x => !(x.vincle === f.id && x.s === "M"));
+      } else {
+        trets = A.contactes.filter(x => x.id === f.id);
+        A.contactes = A.contactes.filter(x => x.id !== f.id);
+        const rns = trets.map(x => x.rn).filter(Boolean);
+        if (rns.length) A.esborratsGoogle = uneix(A.esborratsGoogle || [], rns);
+      }
+    }, "Contactes: esborra " + f.nom);
+  } catch (e) { avisa("❌ " + e.message, null); return; }
+  munta();
+  if (el && !lligats) {
+    // Sense tornar a cercar, perquè no salti la pàgina
+    el.remove();
+    const i = RESULTATS.findIndex(x => x.id === f.id);
+    if (i >= 0) { RESULTATS.splice(i, 1); if (i < MOSTRATS) MOSTRATS--; }
+    pinta(false);
+  } else cerca();
+  avisa("🗑️ «" + f.nom + "» esborrat.", async () => {
+    await desaAfegits(A => {
+      A.amagats = (A.amagats || []).filter(x => x !== f.id);
+      trets.forEach(r => { if (!A.contactes.some(x => x.id === r.id)) A.contactes.push(r); });
+      const rns = trets.map(x => x.rn).filter(Boolean);
+      if (A.esborratsGoogle) A.esborratsGoogle = A.esborratsGoogle.filter(x => !rns.includes(x));
+    }, "Contactes: recupera " + f.nom);
+    munta(); cerca();
+  });
+}
 
 // ---------- Importació de Google (CSV) i del mòbil (vCard) ----------
 function llegeixCsv(text) {
@@ -571,7 +638,9 @@ function fusionaGoogle(A, llista, ara, treu) {
   const perTel = new Map(), perCorreu = new Map();
   BASE.forEach(f => { parts(f.telefons).concat(parts(f.fax)).forEach(t => { if (!perTel.has(t)) perTel.set(t, []); perTel.get(t).push(f); }); parts(f.correus).forEach(e => { if (!perCorreu.has(e)) perCorreu.set(e, []); perCorreu.get(e).push(f); }); });
   const existents = A.contactes.filter(x => x.s === "O");
+  const esborrats = new Set(A.esborratsGoogle || []);   // 19.12.2026: esborrats aquí amb 🗑️
   for (const c of llista) {
+    if (c.rn && esborrats.has(c.rn)) continue;
     // 1) Ja importat abans? (el mateix contacte de Google; o el mateix nom, o un telèfon o un correu en comú)
     let vell = (c.rn && existents.find(x => x.rn === c.rn)) ||
       existents.find(x => (!c.rn || !x.rn) && ((c.n && sa(x.n) === sa(c.n)) || c.t.some(t => (x.t || []).includes(t)) || c.e.some(e => (x.e || []).includes(e))));

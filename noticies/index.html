@@ -54,6 +54,19 @@ button:disabled{opacity:.45;cursor:default}
 .peu #estat{flex:1 1 200px;font-size:.9rem;color:var(--suau)}
 .peu button{padding:10px 18px;font-weight:700}
 .compta{font-size:.8rem;color:var(--suau)}
+/* 19.12.2026: calendari plegat (festes locals i INS la Bisbal) */
+details.cal{background:var(--targeta);border:1px solid var(--linia);border-radius:12px;padding:16px;min-width:0}
+details.cal>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.cal>summary::-webkit-details-marker{display:none}
+details.cal>summary::after{content:"▸";color:var(--accent);font-size:1.1rem;margin-left:auto;transition:transform .2s}
+details.cal[open]>summary::after{transform:rotate(90deg)}
+.cal h3{margin:16px 0 4px;font-size:1rem}
+.cal h4{margin:12px 0 2px;font-size:.92rem;color:var(--accent)}
+.cal ul{list-style:none;margin:0;padding:0}
+.cal li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--linia);line-height:1.35}
+.cal li.passat{opacity:.5}
+.cal .cal-dia{flex:0 0 12em;color:var(--suau);font-size:.9rem;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.cal li{flex-direction:column;gap:0}.cal .cal-dia{flex:none;font-size:.85rem}}
 /* EDITOR AMB FORMAT (24.10.2026) */
 .eines{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
 .eines button{background:var(--targeta);color:var(--text);border-color:var(--linia);padding:3px 10px;min-width:34px}
@@ -142,6 +155,12 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--linia);border-radius
       </div>
     </section>
 
+    <!-- 19.12.2026: el mateix calendari de la Bitàcola (festes locals i INS la Bisbal), plegat -->
+    <details class="cal" id="calendari">
+      <summary><h2>📅 CALENDARI</h2><span class="font" style="margin:0">Festes locals 2027 i INS la Bisbal (gener-juny)</span></summary>
+      <div id="calendariCos"></div>
+    </details>
+
     <div id="noticies" style="display:grid;gap:16px"></div>
 
     <!-- 31.10.2026: NOTES sense data, per anar desenvolupant temes. Es desen soles. -->
@@ -193,6 +212,116 @@ const escriu = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.r
 const dos = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
 const dataCa = s => s.split("-").reverse().join(".");
+// ================= Calendari (19.12.2026) =================
+// El mateix de la Bitàcola: festes locals de 2027 i calendari de l'INS la Bisbal de gener a juny
+// (CALENDARI_GENER-JUNY.pdf). [inici, fi, títol, no lectiu]; en negreta, els dies no lectius.
+const CAL_FESTES = [
+  ["2027-05-17", "Tots els municipis (la Bisbal d'Empordà, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura, Forallac i Ullastret)"],
+  ["2027-07-10", "Fonteta (Forallac)"],
+  ["2027-08-06", "Peratallada (Forallac)"],
+  ["2027-08-10", "Ullastret"],
+  ["2027-08-16", "La Bisbal d'Empordà"],
+  ["2027-08-19", "Vulpellac (Forallac)"],
+  ["2027-09-04", "Canapost i Sant Climent de Peralta (Forallac)"],
+  ["2027-09-27", "Corçà"],
+  ["2027-10-29", "Cruïlles, Monells i Sant Sadurní de l'Heura"]
+];
+const CAL_INS = [
+  ["2026-12-22", "2027-01-07", "Vacances de Nadal", 1],
+  ["2027-01-08", "", "Inici de classes", 0],
+  ["2027-01-12", "", "ED de batxillerat", 0],
+  ["2027-01-14", "", "Entrega dels treballs de recerca", 0],
+  ["2027-01-19", "", "Reunió de caps de departament", 0],
+  ["2027-01-26", "", "ED de 2n d'ESO", 0],
+  ["2027-02-01", "", "Avaluació de cicles de grau superior", 0],
+  ["2027-02-02", "", "ED de 3r d'ESO", 0],
+  ["2027-02-05", "", "Lliure disposició", 1],
+  ["2027-02-09", "2027-02-11", "Recuperacions d'ESO", 0],
+  ["2027-02-09", "", "ED de 1r d'ESO", 0],
+  ["2027-02-16", "2027-02-17", "Exposició del treball de recerca de 2n de batxillerat", 0],
+  ["2027-02-23", "", "ED de 4t d'ESO", 0],
+  ["2027-02-25", "", "2a avaluació de 2n de batxillerat", 0],
+  ["2027-03-02", "", "Reunió de departament", 0],
+  ["2027-03-09", "", "Reunió de caps de departament", 0],
+  ["2027-03-12", "", "Fi de classes del 2n trimestre", 0],
+  ["2027-03-15", "", "Avaluació de cicles de grau mitjà", 0],
+  ["2027-03-15", "2027-03-18", "2a avaluació d'ESO i 1r de batxillerat", 0],
+  ["2027-03-17", "2027-03-19", "Projecte de recerca / Crèdit de síntesi", 0],
+  ["2027-03-18", "", "Proves Cangur", 0],
+  ["2027-03-19", "", "Entrega de notes de cicles", 0],
+  ["2027-03-20", "2027-03-29", "Vacances de Setmana Santa", 1],
+  ["2027-03-30", "", "Claustre", 0],
+  ["2027-04-06", "", "Servei comunitari de 4t", 0],
+  ["2027-04-06", "2027-04-07", "Saló dels Oficis", 0],
+  ["2027-04-08", "2027-04-09", "Servei comunitari de 4t", 0],
+  ["2027-04-13", "", "ED de 3r d'ESO", 0],
+  ["2027-04-15", "2027-04-16", "Avaluació final d'etapa de 4t d'ESO", 0],
+  ["2027-04-15", "", "Dia Internacional de l'Art", 0],
+  ["2027-04-20", "", "ED de 1r d'ESO", 0],
+  ["2027-04-22", "", "Celebració de Sant Jordi", 0],
+  ["2027-04-26", "2027-04-28", "Avaluació diagnòstica de 2n d'ESO", 0],
+  ["2027-04-27", "", "ED de 2n de batxillerat", 0],
+  ["2027-04-29", "", "Obra d'arts escèniques de 2n de batxillerat", 0],
+  ["2027-04-30", "", "Lliure disposició", 1],
+  ["2027-05-01", "", "Festa del Treball", 1],
+  ["2027-05-04", "", "ED de 2n d'ESO", 0],
+  ["2027-05-07", "", "2n de batxillerat finalitza les classes", 0],
+  ["2027-05-10", "2027-05-12", "Recuperació de 2n de batxillerat", 0],
+  ["2027-05-11", "", "ED de 4t d'ESO", 0],
+  ["2027-05-13", "", "Avaluació final ordinària de 2n de batxillerat", 0],
+  ["2027-05-14", "", "Entrega de notes de 2n de batxillerat", 0],
+  ["2027-05-17", "", "Festa local a tots els municipis (la Bisbal d'Empordà, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura, Forallac i Ullastret)", 1],
+  ["2027-05-18", "", "ED de 1r de batxillerat", 0],
+  ["2027-05-18", "", "Inici del repàs de selectivitat", 0],
+  ["2027-05-20", "", "Obra d'arts escèniques de 1r de batxillerat", 0],
+  ["2027-05-21", "", "Acte de final d'etapa de 2n de batxillerat", 0],
+  ["2027-05-25", "", "Reunió de departament", 0],
+  ["2027-05-28", "", "Fi de classes de cicles", 0],
+  ["2027-05-31", "2027-06-01", "Avaluació de cicles", 0],
+  ["2027-05-31", "", "Fi del repàs de selectivitat", 0],
+  ["2027-06-01", "2027-06-03", "Proves PAU", 0],
+  ["2027-06-01", "2027-06-03", "Recuperació de 2n de batxillerat", 0],
+  ["2027-06-02", "2027-06-04", "Classes de repàs de cicles", 0],
+  ["2027-06-04", "", "Entrega de notes de cicles", 0],
+  ["2027-06-04", "", "Acte de final d'etapa de cicles", 0],
+  ["2027-06-07", "2027-06-11", "Recuperacions de cicles", 0],
+  ["2027-06-07", "", "Avaluació extraordinària de 2n de batxillerat", 0],
+  ["2027-06-08", "", "Avaluació final de 4t d'ESO", 0],
+  ["2027-06-09", "", "Fi de 1r de batxillerat", 0],
+  ["2027-06-09", "", "Avaluació final de 1r de batxillerat", 0],
+  ["2027-06-10", "", "Entrega de notes de 1r de batxillerat", 0],
+  ["2027-06-10", "", "Avaluació final de 4t d'ESO", 0],
+  ["2027-06-11", "", "Repàs de 1r de batxillerat", 0],
+  ["2027-06-14", "2027-06-15", "Avaluació extraordinària de cicles", 0],
+  ["2027-06-14", "2027-06-15", "Avaluació final d'ESO", 0],
+  ["2027-06-14", "", "Repàs de 1r de batxillerat", 0],
+  ["2027-06-15", "2027-06-18", "Recuperació de 1r de batxillerat", 0],
+  ["2027-06-18", "", "Entrega de notes de cicles", 0],
+  ["2027-06-21", "2027-06-22", "Avaluació final d'ESO", 0],
+  ["2027-06-21", "", "Acte de final d'etapa de 4t", 0],
+  ["2027-06-21", "", "Final de curs", 0],
+  ["2027-06-22", "", "Avaluació extraordinària de 1r de batxillerat", 0],
+  ["2027-06-23", "", "Entrega de notes", 0],
+  ["2027-06-24", "", "Sant Joan", 1],
+  ["2027-06-30", "", "Claustre de final de curs", 0]
+];
+(function pintaCalendari() { try {
+  const cos = $("calendariCos");
+  if (!cos) return;
+  const MESOS = ["Gener", "Febrer", "Març", "Abril", "Maig", "Juny", "Juliol", "Agost", "Setembre", "Octubre", "Novembre", "Desembre"];
+  const DS = ["dg.", "dl.", "dt.", "dc.", "dj.", "dv.", "ds."];
+  const dsem = iso => DS[new Date(iso + "T12:00:00").getDay()];
+  const avui = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  const quan = (d, f) => dsem(d) + " " + dataCa(d) + (f ? " – " + dsem(f) + " " + dataCa(f) : "");
+  const fila = (d, f, t, nl) => `<li${(f || d) < avui ? ' class="passat"' : ""}><span class="cal-dia">${quan(d, f)}</span><span>${nl ? "<b>" + esc(t) + "</b>" : esc(t)}</span></li>`;
+  const perMes = {};
+  CAL_INS.forEach(x => { const m = Number((x[0] < "2027-01-01" ? "2027-01-01" : x[0]).slice(5, 7)) - 1; (perMes[m] = perMes[m] || []).push(x); });
+  cos.innerHTML = "<h3>🎉 Festes locals 2027</h3><ul>" + CAL_FESTES.map(([d, t]) => fila(d, "", t, true)).join("") + "</ul>" +
+    '<h3>🏫 INS la Bisbal · gener-juny 2027</h3><p class="font">En negreta, els dies no lectius.</p>' +
+    Object.keys(perMes).map(Number).sort((a, b) => a - b).map(m =>
+      `<h4>${MESOS[m]}</h4><ul>` + perMes[m].map(([d, f, t, nl]) => fila(d, f, t, nl)).join("") + "</ul>").join("");
+  } catch (e) { console.error(e); }
+})();
 // 13.11.2026: a partir de les 8 del matí, per defecte s'obre el guió de l'endemà.
 const diaPerDefecte = () => { const d = new Date(); if (d.getHours() >= 8) d.setDate(d.getDate() + 1); return iso(d); };
 const nouId = () => Math.random().toString(36).slice(2, 12);

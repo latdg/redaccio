@@ -1,0 +1,19 @@
+{
+  "name": "La TdG Channels",
+  "short_name": "TdG Channels",
+  "description": "La TdG sala de control audiovisual: televisió i ràdio en directe, programació i gravacions.",
+  "id": "./",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "ca",
+  "background_color": "#1d1d1b",
+  "theme_color": "#1d1d1b",
+  "categories": ["entertainment", "news"],
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icona-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -6,7 +6,15 @@
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
 <title>La TdG sala de control audiovisual</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d1d1b">
+<meta name="application-name" content="La TdG Channels">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
 <!--
+  19.12.2026: aplicació «La TdG Channels» (PWA): manifest.webmanifest, sw.js i icones icona-*.png.
+  S'instal·la des de Chrome al mòbil («Instal·la l'aplicació») o amb el botó 📲 de la capçalera.
   LA TdG SALA DE CONTROL AUDIOVISUAL (TDT i ràdio) — La TdG · 05.11.2026
   Pàgina sense clau (05.11.2026).
   - Llistes: tdt/tv.json i tdt/radio.json, que el workflow «TDT i ràdio» (tdt.yml) baixa
@@ -240,6 +248,7 @@ button.power-gran:hover{background:#333}
     </a>
     <h1>La TdG sala de control audiovisual</h1>
     <div class="tornada">
+      <a class="acces" id="instalaApp" href="#" title="Instal·la l'aplicació La TdG Channels" aria-label="Instal·la l'aplicació La TdG Channels" hidden>📲</a>
       <a class="acces" target="_blank" rel="noopener" href="../" title="La TdG redacció" aria-label="La TdG redacció">✍️</a>
       <a class="acces" target="_blank" rel="noopener" href="https://latdg.github.io/tauler/" title="La TdG ampliada" aria-label="La TdG ampliada">➕</a>
       <a class="acces" target="_blank" rel="noopener" href="../dades/" title="La TdG dades: blocs de menys actualització, per analitzar" aria-label="La TdG dades">📊</a>
@@ -3652,6 +3661,26 @@ async function mesuraQualitatRadio(o, perPassarella) {
     if (q) posaQualitat(o, q.curt, q.llarg);
   } catch (e) {}
 }
+</script>
+<script>
+/* La TdG Channels (19.12.2026): l'app instal·lable. El botó 📲 surt quan Chrome permet instal·lar-la
+   i s'amaga quan ja està instal·lada o s'obre com a app. */
+(() => {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const boto = document.getElementById("instalaApp");
+  if (!boto) return;
+  let avis = null;
+  const comApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); avis = e; if (!comApp()) boto.hidden = false; });
+  boto.addEventListener("click", async e => {
+    e.preventDefault();
+    if (!avis) return;
+    avis.prompt();
+    try { await avis.userChoice; } catch (_) {}
+    avis = null; boto.hidden = true;
+  });
+  addEventListener("appinstalled", () => { boto.hidden = true; });
+})();
 </script>
 </body>
 </html>

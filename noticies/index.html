@@ -54,31 +54,14 @@ button:disabled{opacity:.45;cursor:default}
 .peu #estat{flex:1 1 200px;font-size:.9rem;color:var(--suau)}
 .peu button{padding:10px 18px;font-weight:700}
 .compta{font-size:.8rem;color:var(--suau)}
-/* 19.12.2026: calendari i agenda de la Bitàcola (només lectura), plegat */
+/* 19.12.2026: calendari i agenda de la Bitàcola (la mateixa Bitàcola, en un marc), plegat */
 details.cal{background:var(--targeta);border:1px solid var(--linia);border-radius:12px;padding:16px;min-width:0}
 details.cal>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 details.cal>summary::-webkit-details-marker{display:none}
 details.cal>summary::after{content:"▸";color:var(--accent);font-size:1.1rem;margin-left:auto;transition:transform .2s}
 details.cal[open]>summary::after{transform:rotate(90deg)}
-.cal-barra{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
-.cal-barra #calTitol{margin:0 8px;font-size:1.05rem}
-.cal-vistes{margin-left:auto;display:flex;gap:4px}
-.cal-vistes button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.cal-xip{display:block;color:#fff;border-radius:5px;padding:1px 5px;margin-top:3px;font-size:.78rem;line-height:1.3;overflow-wrap:anywhere}
-.cal-marca{display:block;color:var(--suau);font-size:.72rem;line-height:1.25}
-.cal-nota{display:block;font-size:.78rem;white-space:pre-wrap;margin-top:3px;overflow-wrap:anywhere}
-.cal-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
-.cal-mes .cap{font-size:.75rem;text-align:center;background:#f3ead7;padding:3px 0}
-.cal-mes .cel{border:1px solid var(--linia);min-height:76px;padding:3px;min-width:0;cursor:pointer}
-.cal-mes .cel.fora{opacity:.35}
-.cal-nl{background:#efeeea}
-.cal-avui{outline:2px solid var(--accent);outline-offset:-2px}
-.cal-mes .num{font-weight:700;font-size:.85rem}
-.cal-dia{border-top:1px solid var(--linia);padding:8px 0}
-.cal-dia h4{margin:0 0 4px;font-size:.95rem}
-.cal-dia.cal-nl{padding:8px 6px}
-.cal-dia .cal-xip{display:inline-block;margin:3px 4px 0 0;font-size:.85rem}
-@media (max-width:600px){.cal-mes .cel{min-height:58px}.cal-mes .cal-xip{font-size:0;height:6px;padding:0;margin-top:2px}.cal-mes .cal-marca,.cal-mes .cal-nota{display:none}.cal-vistes{margin-left:0}}
+#calendariFrame{display:block;width:100%;height:85vh;min-height:520px;border:0;margin-top:12px;border-radius:8px;background:var(--fons)}
+@media (max-width:600px){details.cal{padding:12px 8px}#calendariFrame{height:80vh}}
 /* EDITOR AMB FORMAT (24.10.2026) */
 .eines{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
 .eines button{background:var(--targeta);color:var(--text);border-color:var(--linia);padding:3px 10px;min-width:34px}
@@ -167,18 +150,11 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--linia);border-radius
       </div>
     </section>
 
-    <!-- 19.12.2026: el calendari i agenda de la Bitàcola (el mateix, de només lectura), plegat. S'edita a la Bitàcola. -->
+    <!-- 19.12.2026: el calendari i agenda de la Bitàcola, plegat. És la mateixa Bitàcola (?nomes=calendari):
+         totes les vistes, s'hi pot editar i queda sincronitzat. -->
     <details class="cal" id="calendari">
       <summary><h2>📅 CALENDARI I AGENDA</h2><span class="font" style="margin:0">El de la Bitàcola (feina de l'institut)</span></summary>
-      <div class="cal-barra">
-        <button type="button" class="icona" data-cal="-1" aria-label="Anterior">‹</button>
-        <button type="button" class="icona" data-cal="0">Avui</button>
-        <button type="button" class="icona" data-cal="1" aria-label="Següent">›</button>
-        <b id="calTitol"></b>
-        <span class="cal-vistes"><button type="button" class="icona" data-vista="setmana">Setmana</button><button type="button" class="icona" data-vista="mes">Mes</button></span>
-      </div>
-      <div id="calendariCos"><p class="font">Carregant…</p></div>
-      <p class="font">Només per consultar: les activitats s'afegeixen i s'editen a la <a href="https://ignasicorney.github.io/tauler/" target="_blank" rel="noopener">Bitàcola</a>.</p>
+      <iframe id="calendariFrame" title="Calendari i agenda de la Bitàcola"></iframe>
     </details>
 
     <div id="noticies" style="display:grid;gap:16px"></div>
@@ -233,154 +209,22 @@ const dos = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
 const dataCa = s => s.split("-").reverse().join(".");
 // ================= Calendari i agenda de la Bitàcola (19.12.2026) =================
-// El mateix calendari de la Bitàcola (ignasicorney.github.io/tauler), de només lectura: es llegeix del
-// mateix Worker i amb la mateixa clau («institut-llegeix»), quan s'obre el bloc. El calendari fix del curs
-// (festius, vacances i festes locals) i els colors són els de la Bitàcola: si s'hi canvien, cal copiar-los aquí.
-const CAL_CURS = [
-  { d: "2026-09-08", t: "Inici de curs d'ESO i batxillerat" },
-  { d: "2026-09-11", t: "Diada Nacional de Catalunya", nl: true },
-  { d: "2026-10-12", t: "Festa nacional d'Espanya", nl: true },
-  { d: "2026-12-06", t: "Dia de la Constitució", nl: true },
-  { d: "2026-12-08", t: "La Immaculada", nl: true },
-  { d: "2026-12-22", f: "2027-01-07", t: "Vacances de Nadal", nl: true, vac: true },
-  { d: "2027-03-20", f: "2027-03-29", t: "Vacances de Setmana Santa", nl: true, vac: true },
-  { d: "2027-05-01", t: "Festa del Treball", nl: true },
-  // Festes locals 2027 (19.12.2026): el 17.05 és comú a tots els municipis de l'àrea
-  { d: "2027-05-17", t: "Festa local a tots els municipis (la Bisbal d'Empordà, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura, Forallac i Ullastret)", nl: true },
-  { d: "2027-06-21", t: "Final de curs" },
-  { d: "2027-06-24", t: "Sant Joan", nl: true },
-  { d: "2027-07-10", t: "Festa local de Fonteta (Forallac)" },
-  { d: "2027-08-06", t: "Festa local de Peratallada (Forallac)" },
-  { d: "2027-08-10", t: "Festa local d'Ullastret" },
-  { d: "2027-08-16", t: "Festa local de la Bisbal d'Empordà" },
-  { d: "2027-08-19", t: "Festa local de Vulpellac (Forallac)" },
-  { d: "2027-09-04", t: "Festa local de Canapost i de Sant Climent de Peralta (Forallac)" },
-  { d: "2027-09-27", t: "Festa local de Corçà" },
-  { d: "2027-10-29", t: "Festa local de Cruïlles, Monells i Sant Sadurní de l'Heura" }
-];
-const CAL_TIPUS = {
-  classe: { n: "Classe", c: "#2f6db5" },
-  examen: { n: "Examen o entrega", c: "#b4462c" },
-  claustre: { n: "Claustre o comissió", c: "#7b3fa0" },
-  tutoria: { n: "Tutoria o famílies", c: "#c27c0e" },
-  sortida: { n: "Sortida o activitat", c: "#2e8b57" },
-  nolectiu: { n: "No lectiu", c: "#8a8780" },
-  altres: { n: "Altres", c: "#4f4e4a" },
-  reunio: { n: "Reunió", c: "#1d1d1b" }
-};
-const CAL = { dades: null, focus: null, vista: "setmana", carregant: false };
-const calZ = n => String(n).padStart(2, "0");
-const calUTC = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
-const calDe = t => { const x = new Date(t); return x.getUTCFullYear() + "-" + calZ(x.getUTCMonth() + 1) + "-" + calZ(x.getUTCDate()); };
-const calSuma = (iso, n) => calDe(calUTC(iso) + n * 86400000);
-const calDsem = iso => (new Date(calUTC(iso)).getUTCDay() + 6) % 7;   // 0 = dilluns
-const calAvui = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-const CAL_MESOS = ["Gener", "Febrer", "Març", "Abril", "Maig", "Juny", "Juliol", "Agost", "Setembre", "Octubre", "Novembre", "Desembre"];
-const CAL_DIES = ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"];
-const calEsISO = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
-function calMarques(iso) { return CAL_CURS.filter(e => iso >= e.d && iso <= (e.f || e.d)).map(e => e.t); }
-function calNoLectiu(iso) {
-  if (calDsem(iso) >= 5 || CAL_CURS.some(e => e.nl && iso >= e.d && iso <= (e.f || e.d))) return true;
-  return (CAL.dades.activitats || []).some(a => a && a.tipus === "nolectiu" && iso >= a.data && iso <= (a.fins || a.data));
+// És la mateixa Bitàcola (ignasicorney.github.io/tauler/?nomes=calendari) en un marc: les mateixes vistes
+// (Any, Mes, Setmana, Dia, Repassos), s'hi pot afegir i editar, i es desa al mateix lloc, sincronitzat.
+// Es carrega el primer cop que s'obre el bloc, i se li passa la clau de La TdG (és la mateixa).
+const BITACOLA = "https://ignasicorney.github.io";
+function passaClauCalendari() {
+  const f = $("calendariFrame");
+  if (f && f.contentWindow && PIN) f.contentWindow.postMessage({ tipus: "latdg-clau", clau: PIN }, BITACOLA);
 }
-// Igual que a la Bitàcola: les activitats setmanals se salten els dies no lectius
-function calEsdeveniments(de, fins) {
-  const mapa = {}, posa = (iso, e) => { (mapa[iso] = mapa[iso] || []).push(e); };
-  (CAL.dades.activitats || []).forEach(a => {
-    if (!a || !calEsISO(a.data)) return;
-    if (a.repeteix && calEsISO(a.repFins)) {
-      const salta = new Set(a.excepcions || []);
-      for (let iso = a.data; iso <= a.repFins && iso <= fins; iso = calSuma(iso, 7)) {
-        if (iso < de || salta.has(iso)) continue;
-        if (a.tipus !== "nolectiu" && calNoLectiu(iso)) continue;
-        posa(iso, a);
-      }
-    } else {
-      const fi = calEsISO(a.fins) && a.fins > a.data ? a.fins : a.data;
-      if (fi < de || a.data > fins) return;
-      for (let iso = a.data < de ? de : a.data; iso <= fi && iso <= fins; iso = calSuma(iso, 1)) posa(iso, a);
-    }
-  });
-  (CAL.dades.reunions || []).forEach(r => { if (r && r.data >= de && r.data <= fins) posa(r.data, { tipus: "reunio", titol: r.titol, hora: r.hora }); });
-  Object.values(mapa).forEach(l => l.sort((x, y) => (x.hora || "99").localeCompare(y.hora || "99")));
-  return mapa;
-}
-const calXip = e => {
-  const t = (e.hora ? e.hora + (e.horaFi ? "–" + e.horaFi : "") + " " : "") + (e.titol || "") + (e.lloc ? " · " + e.lloc : "");
-  return `<span class="cal-xip" style="background:${(CAL_TIPUS[e.tipus] || CAL_TIPUS.altres).c}" title="${esc(t)}">${esc(t)}</span>`;
-};
-const calNota = iso => { const n = ((CAL.dades.agenda || {}).mensual || {})[iso]; return n ? `<span class="cal-nota">${esc(n)}</span>` : ""; };
-function pintaCalendari() {
-  const cos = $("calendariCos");
-  if (!CAL.dades) return;
-  const avui = calAvui(), f = CAL.focus;
-  document.querySelectorAll(".cal-vistes button").forEach(b => b.classList.toggle("on", b.dataset.vista === CAL.vista));
-  if (CAL.vista === "mes") {
-    const [y, m] = f.split("-").map(Number);
-    const pr = y + "-" + calZ(m) + "-01", ini = calSuma(pr, -calDsem(pr));
-    const ul = calDe(Date.UTC(y, m, 0)), fi = calSuma(ul, 6 - calDsem(ul));
-    const mapa = calEsdeveniments(ini, fi);
-    $("calTitol").textContent = CAL_MESOS[m - 1] + " " + y;
-    let h = '<div class="cal-mes">' + ["dl", "dt", "dc", "dj", "dv", "ds", "dg"].map(d => `<div class="cap">${d}</div>`).join("");
-    for (let iso = ini; iso <= fi; iso = calSuma(iso, 1)) {
-      const cls = ["cel"];
-      if (iso.slice(5, 7) !== calZ(m)) cls.push("fora"); else if (calNoLectiu(iso)) cls.push("cal-nl");
-      if (iso === avui) cls.push("cal-avui");
-      const mq = calMarques(iso)[0];
-      h += `<div class="${cls.join(" ")}" data-dia="${iso}"><span class="num">${Number(iso.slice(8))}</span>` +
-        (mq ? `<span class="cal-marca">${esc(mq)}</span>` : "") + (mapa[iso] || []).map(calXip).join("") + calNota(iso) + "</div>";
-    }
-    cos.innerHTML = h + "</div>";
-  } else {
-    const ini = calSuma(f, -calDsem(f)), fi = calSuma(ini, 6);
-    const mapa = calEsdeveniments(ini, fi);
-    $("calTitol").textContent = "Setmana del " + dataCa(ini).slice(0, 5) + " al " + dataCa(fi).slice(0, 5);
-    let h = "";
-    for (let iso = ini; iso <= fi; iso = calSuma(iso, 1)) {
-      const mq = calMarques(iso), l = mapa[iso] || [], nota = calNota(iso);
-      const cls = ["cal-dia"]; if (calNoLectiu(iso)) cls.push("cal-nl"); if (iso === avui) cls.push("cal-avui");
-      h += `<div class="${cls.join(" ")}"><h4>${CAL_DIES[calDsem(iso)]} ${dataCa(iso)}</h4>` +
-        (mq.length ? `<span class="cal-marca">${esc(mq.join(" · "))}</span>` : "") +
-        (l.map(calXip).join("") || (mq.length || nota ? "" : '<span class="font" style="margin:0">—</span>')) + nota + "</div>";
-    }
-    cos.innerHTML = h;
-  }
-}
-async function carregaCalendari() {
-  if (CAL.carregant) return;
-  CAL.carregant = true;
-  try {
-    const d = await crida({ accio: "institut-llegeix" });
-    const x = d && d.dades;
-    if (!x || typeof x !== "object") throw new Error("la Bitàcola no ha tornat dades");
-    CAL.dades = { activitats: Array.isArray(x.activitats) ? x.activitats : [], reunions: Array.isArray(x.reunions) ? x.reunions : [], agenda: x.agenda && typeof x.agenda === "object" ? x.agenda : {} };
-    pintaCalendari();
-  } catch (e) {
-    $("calendariCos").innerHTML = `<p class="font">❌ No s'ha pogut llegir el calendari de la Bitàcola: ${esc(e.message)}</p>`;
-  } finally { CAL.carregant = false; }
-}
-(function () {
-  CAL.focus = calAvui();
-  try { const v = localStorage.getItem("latdgCalVista"); if (v === "mes" || v === "setmana") CAL.vista = v; } catch (e) {}
-  // Es llegeix cada cop que s'obre el bloc (així surt el que s'hagi canviat a la Bitàcola)
-  $("calendari").addEventListener("toggle", e => { if (e.target.open) carregaCalendari(); });
-  document.querySelector("#calendari .cal-barra").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b || !CAL.dades) return;
-    if (b.dataset.vista) { CAL.vista = b.dataset.vista; try { localStorage.setItem("latdgCalVista", CAL.vista); } catch (x) {} }
-    else if (b.dataset.cal === "0") CAL.focus = calAvui();
-    else if (b.dataset.cal) {
-      const n = Number(b.dataset.cal);
-      if (CAL.vista === "mes") { const [y, m] = CAL.focus.split("-").map(Number); CAL.focus = calDe(Date.UTC(y, m - 1 + n, 1)); }
-      else CAL.focus = calSuma(CAL.focus, 7 * n);
-    }
-    pintaCalendari();
-  });
-  // Al mes, tocar un dia en mostra la setmana
-  $("calendariCos").addEventListener("click", e => {
-    const c = e.target.closest(".cel[data-dia]"); if (!c) return;
-    CAL.focus = c.dataset.dia; CAL.vista = "setmana"; pintaCalendari();
-  });
-})();
+$("calendari").addEventListener("toggle", e => {
+  const f = $("calendariFrame");
+  if (e.target.open && !f.src) f.src = BITACOLA + "/tauler/?nomes=calendari";
+});
+$("calendariFrame").addEventListener("load", passaClauCalendari);
+window.addEventListener("message", ev => {
+  if (ev.origin === BITACOLA && ev.data && ev.data.tipus === "bitacola-preparada") passaClauCalendari();
+});
 // 13.11.2026: a partir de les 8 del matí, per defecte s'obre el guió de l'endemà.
 const diaPerDefecte = () => { const d = new Date(); if (d.getHours() >= 8) d.setDate(d.getDate() + 1); return iso(d); };
 const nouId = () => Math.random().toString(36).slice(2, 12);

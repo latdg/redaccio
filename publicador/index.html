@@ -60,6 +60,15 @@ button:disabled{opacity:.5;cursor:default}
 #triaDesti::backdrop{background:rgba(0,0,0,.35)}
 #triaDesti .llistaDisc{max-height:45vh}
 #triaDesti .accions{margin-top:12px}
+.elDisc .n button.arx{color:var(--text);font-weight:400;text-decoration:underline dotted;text-underline-offset:3px}
+#visor{border:1px solid var(--linia);border-radius:12px;padding:16px;width:min(900px,96vw);max-height:94vh;background:var(--targeta);color:var(--text)}
+#visor::backdrop{background:rgba(0,0,0,.55)}
+#visor h2{overflow-wrap:anywhere;padding-right:40px}
+#visor .tanca{position:absolute;top:10px;right:10px;padding:4px 10px;background:var(--targeta);color:var(--text);border-color:var(--linia)}
+#visorCos audio{width:100%}
+#visorCos video,#visorCos img{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:8px;background:#000}
+#visorCos iframe{width:100%;height:70vh;border:1px solid var(--linia);border-radius:8px}
+#visorCos pre{max-height:65vh}
 .modes button{background:var(--targeta);color:var(--text);border:2px solid var(--linia);border-radius:12px;padding:14px 8px;font-weight:700;font-size:1rem}
 .modes button span{display:block;font-size:1.6rem;line-height:1.2}
 .modes button.actiu{border-color:var(--accent);color:var(--accent);background:#fbf1ee}
@@ -213,6 +222,13 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
         la carpeta es tria per l'extensió (🔊 declaracions, 🎥 videos, 📷 fotos). No els comprimeix ni els posa a cap
         publicació ni a la fonoteca. Els de més de 30 MB (fins a 500 MB) passen per GitHub i triguen uns minuts.</p>
     </section>
+
+    <dialog id="visor">
+      <button type="button" class="tanca" id="visorTanca" aria-label="Tanca">✕</button>
+      <h2 id="visorTitol"></h2>
+      <div id="visorCos"></div>
+      <p class="font" id="visorEstat"></p>
+    </dialog>
 
     <dialog id="triaDesti">
       <h2 id="triaTitol">Tria la carpeta de destinació</h2>
@@ -596,9 +612,9 @@ async function pujaArxius(llista) {
 // =============================================================================
 const DISC = { carpetes: null, actualitzat: 0, ruta: "", sel: new Set(), vell: false, treballant: false, carregat: false };
 
-async function ghRaw(cami) {
+async function ghRaw(cami, ref) {
   const t = await tokenGitHub();
-  const r = await fetch(GH + "contents/" + cami + "?ref=main", {
+  const r = await fetch(GH + "contents/" + cami + "?ref=" + encodeURIComponent(ref || "main"), {
     cache: "no-store", headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github.raw" }
   });
   if (r.status === 401) { TOKEN_GH = ""; throw new Error("El token de GitHub ja no és vàlid (potser ha caducat): renova'l a Notícies del guió."); }
@@ -662,10 +678,12 @@ function pintaDisc() {
       : midaDisc(e.m || 0) + (e.t ? " · " + dataDisc(e.t * 1000) : "");
     fila.innerHTML = `<input type="checkbox" aria-label="Selecciona ${esc(e.n)}"${DISC.sel.has(e.n) ? " checked" : ""}>
       <span>${tipus === "❔" || tipus === "📄" ? "📄" : tipus}</span>
-      <span class="n">${e.d ? `<button type="button">${esc(e.n)}</button>` : esc(e.n)}</span>
+      <span class="n"><button type="button"${e.d ? "" : ` class="arx" title="Obre l'arxiu"`}>${esc(e.n)}</button></span>
       <span class="info">${esc(info)}</span>`;
     fila.querySelector("input").onchange = ev => { ev.target.checked ? DISC.sel.add(e.n) : DISC.sel.delete(e.n); botonsDisc(); };
-    if (e.d) fila.querySelector(".n button").onclick = () => { DISC.ruta = unir(DISC.ruta, e.n); DISC.sel.clear(); pintaDisc(); };
+    fila.querySelector(".n button").onclick = e.d
+      ? () => { DISC.ruta = unir(DISC.ruta, e.n); DISC.sel.clear(); pintaDisc(); }
+      : () => obreArxiuDisc(e);
     llista.appendChild(fila);
   });
   botonsDisc();
@@ -834,7 +852,108 @@ async function eliminaDisc() {
   } catch (e) { estatDisc(`<span class="ko">❌ ${esc(e instanceof TypeError ? "No s'ha pogut connectar amb GitHub." : e.message)}</span>`); }
 }
 
+// 19.12.2026: OBRIR UN ARXIU del disc. GitHub el baixa del disc i el deixa a
+// trossos a la branca temporal obre-<id> de latdg/noticies; la pàgina el baixa
+// d'allà, el mostra (àudio, vídeo, foto, PDF o text) i esborra la branca.
+const MIME_DISC = {
+  mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg", m4a: "audio/mp4",
+  aac: "audio/aac", flac: "audio/flac", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime",
+  webm: "video/webm", mkv: "video/x-matroska", avi: "video/x-msvideo", "3gp": "video/3gpp",
+  jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif",
+  heic: "image/heic", pdf: "application/pdf"
+};
+const TEXT_DISC = ["txt", "csv", "json", "sql", "md", "log", "srt", "vtt", "xml", "html", "htm", "js", "css", "ini", "yml", "yaml"];
+let VISOR_URL = "";
+
+function tancaVisor() {
+  const d = $("visor");
+  d.querySelectorAll("audio,video").forEach(m => m.pause());
+  $("visorCos").innerHTML = "";
+  if (VISOR_URL) { URL.revokeObjectURL(VISOR_URL); VISOR_URL = ""; }
+  if (d.open) d.close();
+}
+
+function botoDesa(nom) {
+  return `<p><a href="${VISOR_URL}" download="${esc(nom)}"><button type="button" class="suau">⬇️ Desa'l a l'ordinador</button></a></p>`;
+}
+
+async function obreArxiuDisc(e) {
+  if (DISC.treballant) return;
+  const cami = unir(DISC.ruta, e.n), ext = (e.n.split(".").pop() || "").toLowerCase();
+  const d = $("visor");
+  tancaVisor();
+  $("visorTitol").textContent = "📄 " + e.n;
+  $("visorEstat").textContent = "";
+  $("visorCos").innerHTML = `<p id="visorProgres">⏳ Demanant l'arxiu a GitHub…</p>`;
+  d.showModal();
+  const t0 = Date.now();
+  let res;
+  try {
+    const compta = setInterval(() => {
+      const p = $("visorProgres");
+      if (p) p.textContent = "⏳ GitHub baixa l'arxiu del disc (" + midaDisc(e.m || 0) + ")… " + Math.round((Date.now() - t0) / 1000) + " s";
+    }, 1000);
+    try { res = await ordreDisc({ accio: "obre", cami }, "Obrint «" + e.n + "»…"); }
+    finally { clearInterval(compta); }
+    estatDisc(notaActualitzat());
+    if (!res.ok) throw new Error(res.error || "Error desconegut.");
+    const t1 = Date.now(), parts = [];
+    let rebuts = 0;
+    try {
+      for (let i = 1; i <= res.parts; i++) {
+        const r = await ghRaw("part-" + String(i).padStart(4, "0"), res.branca);
+        if (!r.ok) throw new Error("No s'ha pogut baixar el tros " + i + " de GitHub (" + r.status + ").");
+        const lector = r.body.getReader();
+        for (;;) {
+          const { done, value } = await lector.read();
+          if (done) break;
+          parts.push(value);
+          rebuts += value.length;
+          if (d.open && $("visorProgres")) $("visorProgres").textContent = "⬇️ Baixant: " + midaDisc(rebuts) + " de " + midaDisc(res.mida) + "…";
+        }
+      }
+    } finally {
+      gh("DELETE", "git/refs/heads/" + encodeURIComponent(res.branca)).catch(() => {});
+    }
+    if (!d.open) return;
+    if (rebuts !== res.mida) throw new Error("L'arxiu no ha arribat sencer (" + rebuts + " de " + res.mida + " bytes).");
+    const mime = MIME_DISC[ext] || (TEXT_DISC.includes(ext) ? "text/plain;charset=utf-8" : "application/octet-stream");
+    const blob = new Blob(parts, { type: mime });
+    VISOR_URL = URL.createObjectURL(blob);
+    const cos = $("visorCos");
+    const noEs = `<p class="ko">El navegador no pot obrir aquest format.</p>` + botoDesa(e.n);
+    if (mime.startsWith("audio/")) {
+      $("visorTitol").textContent = "🔊 " + e.n;
+      cos.innerHTML = `<audio controls autoplay controlslist="nodownload" src="${VISOR_URL}"></audio>`;
+    } else if (mime.startsWith("video/")) {
+      $("visorTitol").textContent = "🎥 " + e.n;
+      cos.innerHTML = `<video controls autoplay playsinline controlslist="nodownload" src="${VISOR_URL}"></video>`;
+    } else if (mime.startsWith("image/")) {
+      $("visorTitol").textContent = "📷 " + e.n;
+      cos.innerHTML = `<img alt="${esc(e.n)}" src="${VISOR_URL}">`;
+    } else if (mime === "application/pdf") {
+      cos.innerHTML = `<iframe src="${VISOR_URL}" title="${esc(e.n)}"></iframe>` +
+        `<p class="font">Si no es veu (al mòbil passa sovint): <a href="${VISOR_URL}" target="_blank" rel="noopener">obre'l en una pestanya nova</a>.</p>`;
+    } else if (mime.startsWith("text/")) {
+      const text = await blob.slice(0, 2 * 1024 * 1024).text();
+      cos.innerHTML = `<pre>${esc(text)}${blob.size > 2 * 1024 * 1024 ? "\n\n[… només se'n mostren els 2 primers MB]" : ""}</pre>`;
+    } else {
+      cos.innerHTML = noEs;
+    }
+    const m = cos.querySelector("audio,video,img");
+    if (m) m.onerror = () => { cos.innerHTML = noEs; };
+    const segons = ms => Math.round(ms / 1000);
+    $("visorEstat").textContent = "⏱️ Ha trigat " + segons(Date.now() - t0) + " s en total: " +
+      segons(t1 - t0) + " s perquè GitHub el baixés del disc (" + (res.segons_disc || 0) + " s llegint el disc) i " +
+      segons(Date.now() - t1) + " s per baixar-lo de GitHub (" + midaDisc(res.mida) + ").";
+  } catch (err) {
+    if (d.open) $("visorCos").innerHTML = `<p class="ko">❌ ${esc(err instanceof TypeError ? "No s'ha pogut connectar amb GitHub." : err.message)}</p>`;
+  }
+}
+
 function iniciaDisc() {
+  $("visorTanca").onclick = tancaVisor;
+  $("visor").addEventListener("cancel", e => { e.preventDefault(); tancaVisor(); });
   $("obreDisc").onclick = obreDisc;
   $("discActualitza").onclick = actualitzaDisc;
   $("discCopia").onclick = () => copiaOMou("copia");

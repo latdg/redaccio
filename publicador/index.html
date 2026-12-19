@@ -36,7 +36,30 @@ button:disabled{opacity:.5;cursor:default}
 .fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .font{color:var(--suau);font-size:.85rem;margin:6px 0 0}
 [hidden]{display:none !important}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:440px){.modes{gap:6px}.modes button{font-size:.82rem !important;padding:12px 2px !important}}
+/* 19.12.2026: SERVIDOR — explorador del disc dur remot */
+.botonsServ{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.botonsServ button{padding:12px 8px;font-weight:700}
+.botonsServ button.actiu{background:#fbf1ee;border-color:var(--accent)}
+.ruta{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;margin:10px 0 8px;font-size:.92rem}
+.ruta button{background:none;border:0;color:var(--accent);padding:2px 4px;text-decoration:underline}
+.ruta button:last-child{color:var(--text);text-decoration:none;font-weight:700}
+.einesDisc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.einesDisc button{padding:6px 10px;font-size:.9rem}
+.llistaDisc{border:1px solid var(--linia);border-radius:10px;overflow:hidden;max-height:60vh;overflow-y:auto}
+.elDisc{display:grid;grid-template-columns:28px 26px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--linia);background:var(--targeta)}
+.elDisc:last-child{border-bottom:0}
+.elDisc:has(input:checked){background:#fbf1ee}
+.elDisc input{width:18px;height:18px;accent-color:var(--accent)}
+.elDisc .n{overflow-wrap:anywhere;min-width:0}
+.elDisc .n button{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-align:left;overflow-wrap:anywhere}
+.elDisc .info{color:var(--suau);font-size:.8rem;text-align:right;white-space:nowrap}
+@media (max-width:600px){.elDisc{grid-template-columns:28px 24px 1fr}.elDisc .info{grid-column:3;text-align:left}}
+#triaDesti{border:1px solid var(--linia);border-radius:12px;padding:16px;width:min(560px,94vw);background:var(--targeta);color:var(--text)}
+#triaDesti::backdrop{background:rgba(0,0,0,.35)}
+#triaDesti .llistaDisc{max-height:45vh}
+#triaDesti .accions{margin-top:12px}
 .modes button{background:var(--targeta);color:var(--text);border:2px solid var(--linia);border-radius:12px;padding:14px 8px;font-weight:700;font-size:1rem}
 .modes button span{display:block;font-size:1.6rem;line-height:1.2}
 .modes button.actiu{border-color:var(--accent);color:var(--accent);background:#fbf1ee}
@@ -120,6 +143,7 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
       <div class="modes">
         <button type="button" data-mode="EPISODI" class="actiu"><span>🎙️</span>EPISODI</button>
         <button type="button" data-mode="ACTUALITAT"><span>🟠</span>ACTUALITAT</button>
+        <button type="button" data-mode="SERVIDOR"><span>🗄️</span>SERVIDOR</button>
       </div>
     </section>
 
@@ -148,31 +172,65 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
       <label class="camp"><span>Enllaç (opcional)</span><input type="url" id="url" placeholder="https://…"></label>
     </section>
 
-    <section>
+    <section id="secArxius" hidden>
       <h2>📎 Arxius (opcional)</h2>
       <div id="arxius"></div>
       <div class="fila">
-        <button type="button" class="suau" id="pujaArxiu" title="Puja àudios, vídeos o fotos del teu ordinador o mòbil al disc dur">⬆️ FTP</button>
         <button type="button" class="suau" id="afegeixArxiu">➕ Afegeix un arxiu del servidor</button>
-        <input type="file" id="triaPujada" multiple accept="audio/*,video/*,image/*" hidden>
       </div>
-      <p class="font" id="estatPujada"></p>
       <p class="font">El nom de l'arxiu tal com és al disc, dins de /xarxes/. La carpeta i el tipus es trien sols
         per l'extensió: 🔊 àudio (declaracions), 🎥 vídeo (videos), 📷 foto (fotos). L'àudio i el vídeo es comprimeixen
         com sempre si passen de la mida. Cada àudio porta la seva fitxa (títol de l'acte, qui parla, descripció…):
-        és la que surt a la pàgina de l'àudio i a La TdG fonoteca, i s'hi pot tornar a editar des de totes dues.
-        «⬆️ FTP» (o arrossegar-hi arxius) només els desa tal qual al disc, a la seva carpeta:
-        no els comprimeix ni els posa a la publicació ni a la fonoteca. Els de més de 30 MB (fins a 500 MB) passen
-        per GitHub i triguen uns minuts.</p>
+        és la que surt a la pàgina de l'àudio i a La TdG fonoteca, i s'hi pot tornar a editar des de totes dues.</p>
     </section>
 
-    <section>
+    <section id="secServidor" hidden>
+      <h2>📎 Arxius</h2>
+      <div class="botonsServ">
+        <button type="button" class="suau" id="obreDisc" title="Explora el disc dur remot: copia, mou i elimina arxius i carpetes">📂 Disc dur remot</button>
+        <button type="button" class="suau" id="pujaArxiu" title="Puja àudios, vídeos o fotos del teu ordinador o mòbil al disc dur">⬆️ FTP</button>
+      </div>
+      <input type="file" id="triaPujada" multiple accept="audio/*,video/*,image/*" hidden>
+      <p class="font" id="estatPujada"></p>
+
+      <div id="explorador" hidden>
+        <div class="ruta" id="rutaDisc"></div>
+        <div class="einesDisc">
+          <button type="button" class="suau" id="discTot">☑️ Tot</button>
+          <button type="button" class="suau" id="discCopia" disabled>⧉ Copia a…</button>
+          <button type="button" class="suau" id="discMou" disabled>➜ Mou a…</button>
+          <button type="button" class="suau" id="discElimina" disabled>🗑️ Elimina</button>
+          <button type="button" class="suau" id="discActualitza" title="Torna a llegir el disc dur">🔄 Actualitza</button>
+        </div>
+        <div class="llistaDisc" id="llistaDisc"></div>
+        <p class="font" id="estatDisc"></p>
+        <p class="font">Tot el disc dur, des de disk1_part1/. Les ordres (copiar, moure, eliminar) les fa GitHub
+          al disc i triguen uns segons. Mai se sobreescriu res: si a la carpeta de destinació ja hi ha un element
+          amb el mateix nom, aquell no es toca.</p>
+      </div>
+
+      <p class="font" id="notaFtp">«⬆️ FTP» (o arrossegar-hi arxius) desa els arxius tal qual al disc, dins de /xarxes/:
+        la carpeta es tria per l'extensió (🔊 declaracions, 🎥 videos, 📷 fotos). No els comprimeix ni els posa a cap
+        publicació ni a la fonoteca. Els de més de 30 MB (fins a 500 MB) passen per GitHub i triguen uns minuts.</p>
+    </section>
+
+    <dialog id="triaDesti">
+      <h2 id="triaTitol">Tria la carpeta de destinació</h2>
+      <div class="ruta" id="rutaDesti"></div>
+      <div class="llistaDisc" id="llistaDesti"></div>
+      <div class="accions">
+        <button type="button" class="suau" id="destiCancel">Cancel·la</button>
+        <button type="button" id="destiOk">Aquí</button>
+      </div>
+    </dialog>
+
+    <section id="secXarxes">
       <h2>📡 On es publica</h2>
       <div class="xarxes" id="xarxes"></div>
       <p class="font" id="notaCanal"></p>
     </section>
 
-    <section>
+    <section id="secAccions">
       <div class="accions">
         <button type="button" class="suau" id="simula">👁 Previsualitza</button>
         <button type="button" id="publica">🚀 Publica</button>
@@ -268,6 +326,11 @@ function posaMode(mode) {
   document.querySelectorAll(".modes button").forEach(b => b.classList.toggle("actiu", b.dataset.mode === mode));
   $("secEpisodi").hidden = mode !== "EPISODI";
   $("secActualitat").hidden = mode !== "ACTUALITAT";
+  // 19.12.2026: els arxius del servidor només a ACTUALITAT; SERVIDOR no publica.
+  $("secArxius").hidden = mode !== "ACTUALITAT";
+  $("secServidor").hidden = mode !== "SERVIDOR";
+  $("secXarxes").hidden = $("secAccions").hidden = mode === "SERVIDOR";
+  if (mode === "SERVIDOR") return;
   const desades = (prefs()[mode] || PER_DEFECTE[mode]);
   $("xarxes").innerHTML = XARXES.map(([k, nom]) =>
     `<label><input type="checkbox" value="${k}"${desades.includes(k) ? " checked" : ""}> ${nom}</label>`).join("");
@@ -518,6 +581,270 @@ async function pujaArxius(llista) {
   }
   mostra("");
   boto.disabled = false;
+  DISC.vell = true;
+  if (!$("explorador").hidden) actualitzaDisc();
+}
+
+// =============================================================================
+// 19.12.2026: DISC DUR REMOT (pestanya SERVIDOR). Explora tot el disc dur, des
+// de disk1_part1/, i hi copia, mou i elimina arxius i carpetes. La pàgina no
+// pot parlar amb el disc (http, sense CORS), i Apps Script no fa servir els
+// mètodes de WebDAV que calen (PROPFIND, COPY, MOVE). Per això les ordres van
+// al repo privat latdg/noticies (disc/ordres/) i el procés «Disc dur remot»
+// de GitHub les fa al disc, torna a llegir el que ha canviat (disc/index.json)
+// i deixa el resultat a disc/resultats/<id>.json. Mai sobreescriu res.
+// =============================================================================
+const DISC = { carpetes: null, actualitzat: 0, ruta: "", sel: new Set(), vell: false, treballant: false, carregat: false };
+
+async function ghRaw(cami) {
+  const t = await tokenGitHub();
+  const r = await fetch(GH + "contents/" + cami + "?ref=main", {
+    cache: "no-store", headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github.raw" }
+  });
+  if (r.status === 401) { TOKEN_GH = ""; throw new Error("El token de GitHub ja no és vàlid (potser ha caducat): renova'l a Notícies del guió."); }
+  return r;
+}
+
+async function llegeixIndex() {
+  const r = await ghRaw("disc/index.json");
+  if (r.status === 404) return false;
+  if (!r.ok) throw new Error("No s'ha pogut llegir la llista del disc (" + r.status + ").");
+  const d = await r.json();
+  DISC.carpetes = d.carpetes || {};
+  DISC.actualitzat = (d.actualitzat || 0) * 1000;
+  return true;
+}
+
+const dataDisc = ms => { const d = new Date(ms); return dos(d.getDate()) + "." + dos(d.getMonth() + 1) + "." + d.getFullYear(); };
+const horaDisc = ms => { const d = new Date(ms); return dos(d.getHours()) + "." + dos(d.getMinutes()) + " h"; };
+const midaDisc = b => b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + " kB" : mb(b);
+const unir = (a, b) => a ? a + "/" + b : b;
+
+function estatDisc(html) { $("estatDisc").innerHTML = html; }
+
+function notaActualitzat() {
+  return DISC.actualitzat ? "Llista llegida el " + dataDisc(DISC.actualitzat) + " a les " + horaDisc(DISC.actualitzat) + "." : "";
+}
+
+function contingut(ruta) {
+  let arxius = 0, carpetes = 0;
+  Object.keys(DISC.carpetes || {}).forEach(k => {
+    if (k === ruta || k.startsWith(ruta + "/")) DISC.carpetes[k].forEach(e => e.d ? carpetes++ : arxius++);
+  });
+  return { arxius, carpetes };
+}
+
+function pintaRuta(cont, ruta, ves) {
+  const parts = ruta ? ruta.split("/") : [];
+  cont.innerHTML = "";
+  const boto = (text, desti) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = text; b.onclick = () => ves(desti);
+    cont.appendChild(b);
+  };
+  boto("💽 disk1_part1", "");
+  parts.forEach((p, i) => { cont.appendChild(document.createTextNode("/")); boto(p, parts.slice(0, i + 1).join("/")); });
+}
+
+function pintaDisc() {
+  const c = DISC.carpetes || {};
+  while (DISC.ruta && !c[DISC.ruta]) DISC.ruta = DISC.ruta.includes("/") ? DISC.ruta.replace(/\/[^/]*$/, "") : "";
+  const elements = c[DISC.ruta] || [];
+  DISC.sel = new Set(Array.from(DISC.sel).filter(n => elements.some(e => e.n === n)));
+  pintaRuta($("rutaDisc"), DISC.ruta, r => { DISC.ruta = r; DISC.sel.clear(); pintaDisc(); });
+  const llista = $("llistaDisc");
+  llista.innerHTML = elements.length ? "" : `<p class="font" style="padding:10px;margin:0">${DISC.carpetes ? "La carpeta és buida." : "Carregant…"}</p>`;
+  elements.forEach(e => {
+    const fila = document.createElement("div");
+    fila.className = "elDisc";
+    const tipus = e.d ? "📁" : tipusArxiu(e.n);
+    const info = e.d ? (e.t ? dataDisc(e.t * 1000) : "")
+      : midaDisc(e.m || 0) + (e.t ? " · " + dataDisc(e.t * 1000) : "");
+    fila.innerHTML = `<input type="checkbox" aria-label="Selecciona ${esc(e.n)}"${DISC.sel.has(e.n) ? " checked" : ""}>
+      <span>${tipus === "❔" || tipus === "📄" ? "📄" : tipus}</span>
+      <span class="n">${e.d ? `<button type="button">${esc(e.n)}</button>` : esc(e.n)}</span>
+      <span class="info">${esc(info)}</span>`;
+    fila.querySelector("input").onchange = ev => { ev.target.checked ? DISC.sel.add(e.n) : DISC.sel.delete(e.n); botonsDisc(); };
+    if (e.d) fila.querySelector(".n button").onclick = () => { DISC.ruta = unir(DISC.ruta, e.n); DISC.sel.clear(); pintaDisc(); };
+    llista.appendChild(fila);
+  });
+  botonsDisc();
+}
+
+function botonsDisc() {
+  const res = !DISC.sel.size || DISC.treballant;
+  $("discCopia").disabled = $("discMou").disabled = $("discElimina").disabled = res;
+  $("discActualitza").disabled = $("discTot").disabled = DISC.treballant;
+  const n = ((DISC.carpetes || {})[DISC.ruta] || []).length;
+  $("discTot").textContent = n && DISC.sel.size === n ? "☐ Cap" : "☑️ Tot";
+}
+
+// Deixa una ordre a latdg/noticies i n'espera el resultat.
+async function ordreDisc(ordre, missatge) {
+  DISC.treballant = true; botonsDisc();
+  const t0 = Date.now(), rellotge = () => estatDisc("⏳ " + missatge + " (" + Math.round((Date.now() - t0) / 1000) + " s)");
+  rellotge();
+  const compta = setInterval(rellotge, 1000);
+  try {
+    const id = new Date().toISOString().replace(/\D/g, "").slice(0, 14) + "-" + Math.random().toString(36).slice(2, 7);
+    const r = await gh("PUT", "contents/disc/ordres/" + id + ".json",
+      { message: "Disc dur remot: ordre", content: b64Text(JSON.stringify(Object.assign({ id }, ordre))) });
+    if (!r.ok) throw new Error("GitHub no ha rebut l'ordre (" + r.status + ").");
+    const fi = Date.now() + 30 * 60000;
+    await espera(8000);
+    while (Date.now() < fi) {
+      const rr = await ghRaw("disc/resultats/" + id + ".json");
+      if (rr.ok) {
+        const res = await rr.json();
+        await llegeixIndex().catch(() => {});
+        DISC.vell = false;
+        return res;
+      }
+      await espera(4000);
+    }
+    throw new Error("Fa massa estona que GitHub hi treballa: mira-ho a la pestanya Actions de latdg/noticies.");
+  } finally {
+    clearInterval(compta);
+    DISC.treballant = false;
+    pintaDisc();
+  }
+}
+
+function explicaResultat(res, que) {
+  if (res.error) return `<span class="ko">❌ ${esc(res.error)}</span>`;
+  const mal = (res.resultats || []).filter(x => !x.ok);
+  const be = (res.resultats || []).length - mal.length;
+  let h = mal.length
+    ? `<span class="ko">⚠️ ${be} fet(s), ${mal.length} no:</span><br>` +
+      mal.map(x => "❌ " + esc(x.de.split("/").pop()) + ": " + esc(x.error)).join("<br>")
+    : `<span class="ok">✅ ${esc(que)}</span>`;
+  if (res.avis) h += "<br>⚠️ " + esc(res.avis);
+  return h + "<br>" + notaActualitzat();
+}
+
+async function actualitzaDisc() {
+  if (DISC.treballant) return;
+  try {
+    const res = await ordreDisc({ accio: "actualitza" }, "GitHub torna a llegir tot el disc dur…");
+    estatDisc(res.ok ? `<span class="ok">✅ Llista al dia.</span> ` + notaActualitzat() : explicaResultat(res));
+  } catch (e) { estatDisc(`<span class="ko">❌ ${esc(e instanceof TypeError ? "No s'ha pogut connectar amb GitHub." : e.message)}</span>`); }
+}
+
+async function obreDisc() {
+  const ex = $("explorador");
+  ex.hidden = !ex.hidden;
+  $("obreDisc").classList.toggle("actiu", !ex.hidden);
+  if (ex.hidden) return;
+  if (DISC.carregat) {
+    pintaDisc();
+    if (DISC.vell || Date.now() - DISC.actualitzat > 10 * 60000) actualitzaDisc();
+    return;
+  }
+  pintaDisc();
+  estatDisc("⏳ Carregant la llista del disc dur…");
+  try {
+    const hi = await llegeixIndex();
+    DISC.carregat = true;
+    if (!hi) {
+      estatDisc("⏳ Primer cop: GitHub ha de llegir tot el disc dur.");
+      const res = await ordreDisc({ accio: "actualitza" }, "GitHub llegeix tot el disc dur per primer cop. Pot trigar una estona…");
+      estatDisc(res.ok ? `<span class="ok">✅ Llista al dia.</span> ` + notaActualitzat() : explicaResultat(res));
+      return;
+    }
+    pintaDisc();
+    estatDisc(notaActualitzat());
+    if (DISC.vell || Date.now() - DISC.actualitzat > 10 * 60000) actualitzaDisc();
+  } catch (e) {
+    estatDisc(`<span class="ko">❌ ${esc(e instanceof TypeError ? "No s'ha pogut connectar amb GitHub." : e.message)}</span>`);
+  }
+}
+
+// Tria de la carpeta de destinació (per copiar o moure).
+function triaCarpeta(titol, inici) {
+  const d = $("triaDesti");
+  let ruta = (DISC.carpetes || {})[inici] ? inici : "";
+  $("triaTitol").textContent = titol;
+  const pinta = () => {
+    pintaRuta($("rutaDesti"), ruta, r => { ruta = r; pinta(); });
+    const subs = ((DISC.carpetes || {})[ruta] || []).filter(e => e.d);
+    const l = $("llistaDesti");
+    l.innerHTML = subs.length ? "" : `<p class="font" style="padding:10px;margin:0">No hi ha subcarpetes.</p>`;
+    subs.forEach(e => {
+      const f = document.createElement("div");
+      f.className = "elDisc";
+      f.style.gridTemplateColumns = "26px 1fr";
+      f.innerHTML = `<span>📁</span><span class="n"><button type="button">${esc(e.n)}</button></span>`;
+      f.querySelector("button").onclick = () => { ruta = unir(ruta, e.n); pinta(); };
+      l.appendChild(f);
+    });
+    $("destiOk").textContent = "Aquí: /" + (ruta || "disk1_part1");
+  };
+  return new Promise(resol => {
+    const acaba = v => { $("destiOk").onclick = $("destiCancel").onclick = null; d.oncancel = null; if (d.open) d.close(); resol(v); };
+    $("destiOk").onclick = () => acaba(ruta);
+    $("destiCancel").onclick = () => acaba(null);
+    d.oncancel = e => { e.preventDefault(); acaba(null); };
+    pinta();
+    d.showModal();
+  });
+}
+
+function seleccionats() {
+  const elements = (DISC.carpetes || {})[DISC.ruta] || [];
+  return elements.filter(e => DISC.sel.has(e.n)).map(e => ({ n: e.n, d: !!e.d, cami: unir(DISC.ruta, e.n) }));
+}
+
+function descriu(llista) {
+  const noms = llista.slice(0, 10).map(e => {
+    if (!e.d) return "📄 " + e.n;
+    const c = contingut(e.cami);
+    return "📁 " + e.n + " (i tot el que conté: " + c.arxius + " arxiu(s)" + (c.carpetes ? ", " + c.carpetes + " carpeta(es)" : "") + ")";
+  });
+  if (llista.length > 10) noms.push("… i " + (llista.length - 10) + " més");
+  return noms.join("\n");
+}
+
+async function copiaOMou(op) {
+  const llista = seleccionats();
+  if (!llista.length) return;
+  const verb = op === "copia" ? "Copia" : "Mou";
+  const desti = await triaCarpeta(verb + " " + llista.length + " element(s) a…", DISC.ruta);
+  if (desti === null) return;
+  if (op === "mou" && desti === DISC.ruta) { estatDisc("⚠️ Ja són en aquesta carpeta."); return; }
+  const dins = llista.find(e => e.d && (desti === e.cami || desti.startsWith(e.cami + "/")));
+  if (dins) { estatDisc("⚠️ La carpeta «" + esc(dins.n) + "» no es pot posar dins d'ella mateixa."); return; }
+  if (!confirm(verb + " a /" + (desti || "disk1_part1") + ":\n\n" + descriu(llista) + "\n\nD'acord?")) return;
+  try {
+    const res = await ordreDisc({ accio: "operacions", ops: llista.map(e => ({ op, de: e.cami, a: desti, carpeta: e.d })) },
+      (op === "copia" ? "Copiant" : "Movent") + " " + llista.length + " element(s)…");
+    DISC.sel.clear(); pintaDisc();
+    estatDisc(explicaResultat(res, (op === "copia" ? "Copiat" : "Mogut") + " a /" + (desti || "disk1_part1") + "."));
+  } catch (e) { estatDisc(`<span class="ko">❌ ${esc(e instanceof TypeError ? "No s'ha pogut connectar amb GitHub." : e.message)}</span>`); }
+}
+
+async function eliminaDisc() {
+  const llista = seleccionats();
+  if (!llista.length) return;
+  if (!confirm("🗑️ Vols ELIMINAR del disc dur:\n\n" + descriu(llista) + "\n\nNo es pot desfer.")) return;
+  try {
+    const res = await ordreDisc({ accio: "operacions", ops: llista.map(e => ({ op: "elimina", de: e.cami, carpeta: e.d })) },
+      "Eliminant " + llista.length + " element(s)…");
+    DISC.sel.clear(); pintaDisc();
+    estatDisc(explicaResultat(res, "Eliminat."));
+  } catch (e) { estatDisc(`<span class="ko">❌ ${esc(e instanceof TypeError ? "No s'ha pogut connectar amb GitHub." : e.message)}</span>`); }
+}
+
+function iniciaDisc() {
+  $("obreDisc").onclick = obreDisc;
+  $("discActualitza").onclick = actualitzaDisc;
+  $("discCopia").onclick = () => copiaOMou("copia");
+  $("discMou").onclick = () => copiaOMou("mou");
+  $("discElimina").onclick = eliminaDisc;
+  $("discTot").onclick = () => {
+    const els = (DISC.carpetes || {})[DISC.ruta] || [];
+    DISC.sel = DISC.sel.size === els.length ? new Set() : new Set(els.map(e => e.n));
+    pintaDisc();
+  };
 }
 
 // Fitxes dels àudios del formulari, per desar-les a la fonoteca.
@@ -559,7 +886,7 @@ async function treuDeLaFonoteca(fitxes) {
 }
 
 function peticio() {
-  const files = Array.from(document.querySelectorAll("#arxius .arxiu"))
+  const files = (MODE === "ACTUALITAT" ? Array.from(document.querySelectorAll("#arxius .arxiu")) : [])
     .map(f => {
       const caixa = f.nextElementSibling, ed = caixa && EDITORS.get(caixa);
       const nom = f.querySelector(".nom").value.trim();
@@ -652,7 +979,7 @@ async function publica() {
   $("sortida").innerHTML = "";
   // 07.11.2026: primer es desen les fitxes dels àudios a la fonoteca (la pàgina
   // de l'àudio les llegeix d'allà). Si falla, es pregunta si es publica igualment.
-  const fitxes = fitxesDelFormulari(), fora = foraDeLaFonoteca();
+  const fitxes = MODE === "ACTUALITAT" ? fitxesDelFormulari() : [], fora = MODE === "ACTUALITAT" ? foraDeLaFonoteca() : [];
   if (fitxes.length || fora.length) {
     $("estat").textContent = "🗂️ Desant " + (fitxes.length ? "la fitxa" + (fitxes.length > 1 ? " dels àudios" : " de l'àudio") : "que no va a la fonoteca") + "…";
     try {
@@ -755,10 +1082,11 @@ async function reprenEstat() {
   $("afegeixArxiu").onclick = () => afegeixArxiu();
   $("pujaArxiu").onclick = () => $("triaPujada").click();
   $("triaPujada").onchange = e => { pujaArxius(e.target.files); e.target.value = ""; };
-  const zona = $("arxius").closest("section");
+  const zona = $("secServidor");
   zona.addEventListener("dragover", e => { if (e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files")) { e.preventDefault(); zona.style.outline = "2px dashed var(--accent)"; } });
   zona.addEventListener("dragleave", e => { if (!zona.contains(e.relatedTarget)) zona.style.outline = ""; });
   zona.addEventListener("drop", e => { if (!e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); zona.style.outline = ""; pujaArxius(e.dataTransfer.files); });
+  iniciaDisc();
   $("simula").onclick = simula;
   $("publica").onclick = publica;
   $("entra").onclick = entra;

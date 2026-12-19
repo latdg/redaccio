@@ -1,4 +1,4 @@
-=== teu (19.12.2026 18.46) ===
+=== teu (19.12.2026 21.32) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE DEFENSA [6110]

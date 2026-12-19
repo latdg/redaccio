@@ -200,6 +200,10 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
         <button type="button" class="suau" id="pujaArxiu" title="Puja àudios, vídeos o fotos del teu ordinador o mòbil al disc dur">⬆️ FTP</button>
       </div>
       <input type="file" id="triaPujada" multiple accept="audio/*,video/*,image/*" hidden>
+      <div class="xarxes" id="destiFtp" style="margin-top:10px">
+        <label><input type="radio" name="destiFtp" value="xarxes" checked> 📁 /laTdG/xarxes/ (declaracions, videos o fotos, segons el tipus)</label>
+        <label><input type="radio" name="destiFtp" value="arrel"> 💽 Arrel del disc (disk1_part1/)</label>
+      </div>
       <p class="font" id="estatPujada"></p>
 
       <div id="explorador" hidden>
@@ -218,9 +222,10 @@ emoji-picker{width:100%;--background:var(--targeta);--border-color:var(--linia);
           amb el mateix nom, aquell no es toca.</p>
       </div>
 
-      <p class="font" id="notaFtp">«⬆️ FTP» (o arrossegar-hi arxius) desa els arxius tal qual al disc, dins de /xarxes/:
-        la carpeta es tria per l'extensió (🔊 declaracions, 🎥 videos, 📷 fotos). No els comprimeix ni els posa a cap
-        publicació ni a la fonoteca. Els de més de 30 MB (fins a 500 MB) passen per GitHub i triguen uns minuts.</p>
+      <p class="font" id="notaFtp">«⬆️ FTP» (o arrossegar-hi arxius) desa els arxius tal qual al disc, on hagis triat:
+        a /laTdG/xarxes/, la carpeta es tria per l'extensió (🔊 declaracions, 🎥 videos, 📷 fotos) i només s'hi poden posar
+        àudios, vídeos i fotos; a l'arrel del disc, qualsevol arxiu. No els comprimeix ni els posa a cap publicació ni a
+        la fonoteca. Els de més de 30 MB (fins a 500 MB) passen per GitHub i triguen uns minuts.</p>
     </section>
 
     <dialog id="visor">
@@ -498,7 +503,7 @@ async function esperaResultat(branca, dir) {
   throw new Error("Fa massa estona que GitHub hi treballa: mira-ho a la pestanya Actions de latdg/noticies.");
 }
 
-async function pujaGran(f, nom, carpeta, mostra) {
+async function pujaGran(f, nom, carpeta, mostra, arrel) {
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const branca = "pujada-" + id, dir = "pujada/" + id + "/";
   let r = await gh("GET", "");
@@ -518,7 +523,7 @@ async function pujaGran(f, nom, carpeta, mostra) {
     }
     let sobreescriu = false;
     for (;;) {
-      const info = { nom, carpeta, parts, mida: f.size, sobreescriu };
+      const info = Object.assign({ nom, carpeta, parts, mida: f.size, sobreescriu }, arrel ? { arrel: true } : {});
       const ara = await gh("GET", "contents/" + dir + "info.json?ref=" + encodeURIComponent(branca));
       const shaInfo = ara.ok ? (await ara.json()).sha : undefined;
       r = await gh("PUT", "contents/" + dir + "info.json", Object.assign(
@@ -526,7 +531,7 @@ async function pujaGran(f, nom, carpeta, mostra) {
       if (!r.ok) throw new Error("GitHub no ha rebut l'ordre de desar l'arxiu (" + r.status + ").");
       mostra("⏳ " + esc(nom) + ": ja és a GitHub, que ara el desa al disc dur. Pot trigar uns minuts…");
       const res = await esperaResultat(branca, dir);
-      if (res.ok) return { carpeta, mida: f.size };
+      if (res.ok) return { carpeta, mida: f.size, arrel: !!arrel };
       if (res.existeix && !sobreescriu) {
         if (!confirm(res.error + "\n\nVols substituir-lo pel que puges ara?")) return { noTocat: true };
         sobreescriu = true;
@@ -539,6 +544,11 @@ async function pujaGran(f, nom, carpeta, mostra) {
   } finally {
     await gh("DELETE", "git/refs/heads/" + encodeURIComponent(branca)).catch(() => {});
   }
+}
+
+function destiFtp() {
+  const m = document.querySelector('#destiFtp input:checked');
+  return m ? m.value : "xarxes";
 }
 
 function nomPerAlDisc(nom) {
@@ -561,16 +571,20 @@ async function pujaArxius(llista) {
   boto.disabled = true;
   const linies = [];
   const mostra = actual => { estat.innerHTML = linies.concat(actual ? [actual] : []).join("<br>"); };
+  // 19.12.2026: on es desa (a /xarxes/ segons el tipus, o a l'arrel del disc).
+  const arrel = destiFtp() === "arrel";
+  const on = d => d.arrel ? "a l'arrel del disc (disk1_part1/)" : "a /xarxes/" + esc(d.carpeta) + "/";
   for (const f of fitxers) {
     const nom = nomPerAlDisc(f.name);
     const tipus = tipusArxiu(nom);
-    if (!["🔊", "🎥", "📷"].includes(tipus)) { linies.push("❌ " + esc(nom) + ": només es poden pujar àudios, vídeos i fotos."); continue; }
+    if (!nom) { linies.push("❌ L'arxiu no té nom."); continue; }
+    if (!arrel && !["🔊", "🎥", "📷"].includes(tipus)) { linies.push("❌ " + esc(nom) + ": a /xarxes/ només s'hi poden pujar àudios, vídeos i fotos (a l'arrel, qualsevol arxiu)."); continue; }
     if (f.size > PUJA_GRAN_MAX) { linies.push("❌ " + esc(nom) + " fa " + mb(f.size) + ": passa de 500 MB."); continue; }
     if (f.size > PUJA_MAX) {
       try {
-        const d = await pujaGran(f, nom, tipus === "🔊" ? "declaracions" : tipus === "🎥" ? "videos" : "fotos", mostra);
+        const d = await pujaGran(f, nom, arrel ? "" : tipus === "🔊" ? "declaracions" : tipus === "🎥" ? "videos" : "fotos", mostra, arrel);
         linies.push(d.noTocat ? "↩️ " + esc(nom) + ": ja hi era; no s'ha tocat."
-          : "✅ " + esc(nom) + " desat a /xarxes/" + esc(d.carpeta) + "/ (" + mb(d.mida) + ").");
+          : "✅ " + esc(nom) + " desat " + on(d) + " (" + mb(d.mida) + ").");
       } catch (e) {
         linies.push("❌ " + esc(nom) + ": " + esc(e instanceof TypeError ? "no s'ha pogut connectar amb GitHub." : e.message));
       }
@@ -580,7 +594,8 @@ async function pujaArxius(llista) {
     try {
       const dades = await enBase64(f);
       let d;
-      try { d = await crida({ accio: "puja", nom, dades }); }
+      const desti = arrel ? { desti: "arrel" } : {};
+      try { d = await crida(Object.assign({ accio: "puja", nom, dades }, desti)); }
       catch (e) {
         if (!/^Ja hi ha un arxiu/.test(e.message)) throw e;
         if (!confirm(e.message + "\n\nVols substituir-lo pel que puges ara?")) {
@@ -588,9 +603,10 @@ async function pujaArxius(llista) {
           continue;
         }
         mostra("⏳ Substituint " + esc(nom) + " (" + mb(f.size) + ")…");
-        d = await crida({ accio: "puja", nom, dades, sobreescriu: true });
+        d = await crida(Object.assign({ accio: "puja", nom, dades, sobreescriu: true }, desti));
       }
-      linies.push("✅ " + esc(nom) + " desat a /xarxes/" + esc(d.carpeta) + "/ (" + mb(d.mida) + ").");
+      d.arrel = arrel;
+      linies.push("✅ " + esc(nom) + " desat " + on(d) + " (" + mb(d.mida) + ").");
     } catch (e) {
       linies.push("❌ " + esc(nom) + ": " + esc(e instanceof TypeError ? "no s'ha pogut connectar amb el publicador." : e.message));
     }
@@ -877,6 +893,34 @@ function botoDesa(nom) {
   return `<p><a href="${VISOR_URL}" download="${esc(nom)}"><button type="button" class="suau">⬇️ Desa'l a l'ordinador</button></a></p>`;
 }
 
+async function mostraArxiuDisc(e, parts, ext) {
+    const mime = MIME_DISC[ext] || (TEXT_DISC.includes(ext) ? "text/plain;charset=utf-8" : "application/octet-stream");
+    const blob = new Blob(parts, { type: mime });
+    VISOR_URL = URL.createObjectURL(blob);
+    const cos = $("visorCos");
+    const noEs = `<p class="ko">El navegador no pot obrir aquest format.</p>` + botoDesa(e.n);
+    if (mime.startsWith("audio/")) {
+      $("visorTitol").textContent = "🔊 " + e.n;
+      cos.innerHTML = `<audio controls autoplay controlslist="nodownload" src="${VISOR_URL}"></audio>`;
+    } else if (mime.startsWith("video/")) {
+      $("visorTitol").textContent = "🎥 " + e.n;
+      cos.innerHTML = `<video controls autoplay playsinline controlslist="nodownload" src="${VISOR_URL}"></video>`;
+    } else if (mime.startsWith("image/")) {
+      $("visorTitol").textContent = "📷 " + e.n;
+      cos.innerHTML = `<img alt="${esc(e.n)}" src="${VISOR_URL}">`;
+    } else if (mime === "application/pdf") {
+      cos.innerHTML = `<iframe src="${VISOR_URL}" title="${esc(e.n)}"></iframe>` +
+        `<p class="font">Si no es veu (al mòbil passa sovint): <a href="${VISOR_URL}" target="_blank" rel="noopener">obre'l en una pestanya nova</a>.</p>`;
+    } else if (mime.startsWith("text/")) {
+      const text = await blob.slice(0, 2 * 1024 * 1024).text();
+      cos.innerHTML = `<pre>${esc(text)}${blob.size > 2 * 1024 * 1024 ? "\n\n[… només se'n mostren els 2 primers MB]" : ""}</pre>`;
+    } else {
+      cos.innerHTML = noEs;
+    }
+    const m = cos.querySelector("audio,video,img");
+    if (m) m.onerror = () => { cos.innerHTML = noEs; };
+}
+
 async function obreArxiuDisc(e) {
   if (DISC.treballant) return;
   const cami = unir(DISC.ruta, e.n), ext = (e.n.split(".").pop() || "").toLowerCase();
@@ -889,6 +933,24 @@ async function obreArxiuDisc(e) {
   const t0 = Date.now();
   let res;
   try {
+    // 19.12.2026: fins a 30 MB, primer pel publicador d'Apps Script (al moment).
+    // Si no pot, es fa per GitHub com sempre.
+    if ((e.m || 0) <= 30 * 1024 * 1024) {
+      $("visorProgres").textContent = "⏳ Obrint l'arxiu (" + midaDisc(e.m || 0) + ")…";
+      try {
+        const r = await crida({ accio: "obre", cami });
+        if (!d.open) return;
+        const bin = atob(r.dades || ""), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (bytes.length !== r.mida) throw new Error("incomplet");
+        await mostraArxiuDisc(e, [bytes], ext);
+        $("visorEstat").textContent = "⏱️ Ha trigat " + Math.round((Date.now() - t0) / 1000) + " s (directe del disc, " + midaDisc(r.mida) + ").";
+        return;
+      } catch (err) {
+        if (!d.open) return;
+        if (/Ja no hi és|no accepta l'usuari/.test(err.message || "")) throw err;
+      }
+    }
     const compta = setInterval(() => {
       const p = $("visorProgres");
       if (p) p.textContent = "⏳ GitHub baixa l'arxiu del disc (" + midaDisc(e.m || 0) + ")… " + Math.round((Date.now() - t0) / 1000) + " s";
@@ -917,31 +979,7 @@ async function obreArxiuDisc(e) {
     }
     if (!d.open) return;
     if (rebuts !== res.mida) throw new Error("L'arxiu no ha arribat sencer (" + rebuts + " de " + res.mida + " bytes).");
-    const mime = MIME_DISC[ext] || (TEXT_DISC.includes(ext) ? "text/plain;charset=utf-8" : "application/octet-stream");
-    const blob = new Blob(parts, { type: mime });
-    VISOR_URL = URL.createObjectURL(blob);
-    const cos = $("visorCos");
-    const noEs = `<p class="ko">El navegador no pot obrir aquest format.</p>` + botoDesa(e.n);
-    if (mime.startsWith("audio/")) {
-      $("visorTitol").textContent = "🔊 " + e.n;
-      cos.innerHTML = `<audio controls autoplay controlslist="nodownload" src="${VISOR_URL}"></audio>`;
-    } else if (mime.startsWith("video/")) {
-      $("visorTitol").textContent = "🎥 " + e.n;
-      cos.innerHTML = `<video controls autoplay playsinline controlslist="nodownload" src="${VISOR_URL}"></video>`;
-    } else if (mime.startsWith("image/")) {
-      $("visorTitol").textContent = "📷 " + e.n;
-      cos.innerHTML = `<img alt="${esc(e.n)}" src="${VISOR_URL}">`;
-    } else if (mime === "application/pdf") {
-      cos.innerHTML = `<iframe src="${VISOR_URL}" title="${esc(e.n)}"></iframe>` +
-        `<p class="font">Si no es veu (al mòbil passa sovint): <a href="${VISOR_URL}" target="_blank" rel="noopener">obre'l en una pestanya nova</a>.</p>`;
-    } else if (mime.startsWith("text/")) {
-      const text = await blob.slice(0, 2 * 1024 * 1024).text();
-      cos.innerHTML = `<pre>${esc(text)}${blob.size > 2 * 1024 * 1024 ? "\n\n[… només se'n mostren els 2 primers MB]" : ""}</pre>`;
-    } else {
-      cos.innerHTML = noEs;
-    }
-    const m = cos.querySelector("audio,video,img");
-    if (m) m.onerror = () => { cos.innerHTML = noEs; };
+    await mostraArxiuDisc(e, parts, ext);
     const segons = ms => Math.round(ms / 1000);
     $("visorEstat").textContent = "⏱️ Ha trigat " + segons(Date.now() - t0) + " s en total: " +
       segons(t1 - t0) + " s perquè GitHub el baixés del disc (" + (res.segons_disc || 0) + " s llegint el disc) i " +
@@ -952,6 +990,11 @@ async function obreArxiuDisc(e) {
 }
 
 function iniciaDisc() {
+  const desat = llegeix("publicadorDestiFtp") === "arrel" ? "arrel" : "xarxes";
+  document.querySelector(`#destiFtp input[value="${desat}"]`).checked = true;
+  const accept = () => { $("triaPujada").accept = destiFtp() === "arrel" ? "" : "audio/*,video/*,image/*"; };
+  accept();
+  $("destiFtp").onchange = () => { escriu("publicadorDestiFtp", destiFtp() === "arrel" ? "arrel" : ""); accept(); };
   $("visorTanca").onclick = tancaVisor;
   $("visor").addEventListener("cancel", e => { e.preventDefault(); tancaVisor(); });
   $("obreDisc").onclick = obreDisc;

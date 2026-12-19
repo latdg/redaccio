@@ -775,20 +775,24 @@ const RX_URL = /https?:\/\/[^\s"'<>]+/g;
 const desTradueix = u => u.replace(/^(https?:\/\/)([^\/?#]+)\.translate\.goog(?=[\/?#]|$)/i,
     (_, p, h) => p + h.replace(/--/g, "\u0000").replace(/-/g, ".").replace(/\u0000/g, "-"))
   .replace(/([?&])_x_tr_[^=&#]*=[^&#]*/g, "$1").replace(/[?&]+(?=#|$)/, "").replace(/\?&+/, "?");
-const netejaUrl = u => desTradueix(u.replace(/&amp;/g, "&").replace(/[).,;]+$/, ""));
+// 19.12.2026: també es treu el «www.» i es passa a https, perquè forallac.cat i www.forallac.cat siguin la mateixa notícia.
+const netejaUrl = u => desTradueix(u.replace(/&amp;/g, "&").replace(/[).,;]+$/, ""))
+  .replace(/^http:\/\//i, "https://").replace(/^(https:\/\/)www\./i, "$1");
 const clauItem = h => {
   const m = String(h).match(RX_URL);
   return m ? netejaUrl(m[0]) : String(h).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
 };
+// 19.12.2026: es miren els resums dels darrers dies (fins a 6), no només el del dia abans: si un dia
+// la lectura d'una web fallava, l'endemà tot el que ja hi era tornava a sortir com a novetat.
 async function clausDiaAnterior(dia) {
   try {
     const dies = await obtenir("dades/dies.json");
-    const ant = dies.filter(x => x < dia).sort().pop();
-    if (!ant) return null;
-    const t = await obtenir(`dades/${ant}/resum.html`, "text");
+    const ants = dies.filter(x => x < dia).sort().slice(-6);
+    if (!ants.length) return null;
+    const textos = await Promise.all(ants.map(a => obtenir(`dades/${a}/resum.html`, "text").catch(() => "")));
     const claus = new Set();
-    (t.match(RX_URL) || []).forEach(u => claus.add(netejaUrl(u)));
-    return claus;
+    textos.forEach(t => (t.match(RX_URL) || []).forEach(u => claus.add(netejaUrl(u))));
+    return claus.size ? claus : null;
   } catch (e) { return null; }
 }
 function esNou(element) {

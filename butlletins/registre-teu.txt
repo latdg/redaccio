@@ -1,4 +1,4 @@
-=== teu (19.12.2026 06.46) ===
+=== teu (19.12.2026 09.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE DEFENSA [6110]
@@ -54,7 +54,5 @@
   TROBAT BOE-N-2026-958265: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Sancionador (Exp. 493/
   TROBAT BOE-N-2026-965915: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 15 de diciembre de 2026 en procedimiento Recaudación en Vía de 
   TROBAT BOE-N-2026-965916: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 6218
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261219
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/19/index.php?l=N
-TEU: 4 dies, 17162 anuncis revisats, 4 dels nostres
+TEU: 5 dies, 17341 anuncis revisats, 4 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 37 elements (4 trobats ara). Avisos: cap

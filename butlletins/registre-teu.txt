@@ -1,15 +1,57 @@
-=== teu (20.12.2026 18.46) ===
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261216 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15c7c680>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261216
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261216 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15cbbc50>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261216
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261216 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15cbbe90>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261216
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/16/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0c0e0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/16/index.php?l=N
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261217 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0c380>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261217
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261217 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0c6b0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261217
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261217 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0c8f0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261217
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/17/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0cb00>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/17/index.php?l=N
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261218 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0ce60>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261218
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261218 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0d0a0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261218
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261218 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0d370>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261218
-  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/18/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f4f15d0d8b0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/18/index.php?l=N
-TEU: 0 dies, 0 anuncis revisats, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 37 elements (0 trobats ara). Avisos: ['El BOE no ha respost (16.12.2026).', 'El BOE no ha respost (17.12.2026).', 'El BOE no ha respost (18.12.2026).', "TEU: s'ha aturat per temps; la resta, a la propera revisió."]
+=== teu (20.12.2026 21.45) ===
+  DIAGNOSI API: seccions i departaments (primers 40):
+            I. Disposiciones generales [1]
+              JEFATURA DEL ESTADO [7723]
+                Medidas urgentes
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Acuerdos internacionales administrativos
+            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Nombramientos
+                Situaciones
+              MINISTERIO DE DEFENSA [6110]
+                Destinos
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Nombramientos
+              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
+                Destinos
+              COMUNIDAD AUTÓNOMA DE ANDALUCÍA [8010]
+                Destinos
+              UNIVERSIDADES [310]
+                Nombramientos
+            II. Autoridades y personal. - B. Oposiciones y concursos [2B]
+              MINISTERIO DE DEFENSA [6110]
+                Jurisdicción militar
+              MINISTERIO DEL INTERIOR [7320]
+                Cuerpo Facultativo de Sanidad Penitenciaria
+              ADMINISTRACIÓN LOCAL [9525]
+                Personal funcionario y laboral
+              UNIVERSIDADES [310]
+                Cuerpos docentes universitarios
+            III. Otras disposiciones [3]
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Convenios
+              MINISTERIO DEL INTERIOR [7320]
+                Convenios
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Convenios
+              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
+                Comunidad de Castilla y León. Convenio
+              MINISTERIO DE CULTURA [4110]
+                Consorcio Centro Federico García Lorca. Estatutos
+                Convenios
+  MOSTRA del TEU:
+    BOE-N-2026-953698 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. › LACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-953699 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-953700 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-953701 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-956531 | HUELVA AYUNTAMIENTO DE ALMONTE › AYUNTAMIENTO DE ALMONTE | Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Liquidación (Exp. 18450/2026).
+    BOE-N-2026-956532 | HUELVA AYUNTAMIENTO DE ALMONTE › AYUNTAMIENTO DE ALMONTE | Anuncio de notificación de 10 de diciembre de 2026 en procedimiento Liquidación (Exp. 18450/2026).
+    BOE-N-2026-956533 | HUELVA AYUNTAMIENTO DE ALMONTE › AYUNTAMIENTO DE ALMONTE | Anuncio de notificación de 11 de diciembre de 2026 en procedimiento Liquidación (Exp. 19586/2026).
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (168); AYUNTAMIENTO DE ALGECIRAS (167); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (127); JEFATURA CENTRAL DE TRÁFICO (120); AYUNTAMIENTO DE TORREVIEJA (106); AYUNTAMIENTO DE ADEJE (97); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (94); COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. (77); AYUNTAMIENTO DE ALAIOR (70); SUBDELEGACIÓN DEL GOBIERNO EN ALMERIA - SUBDELEGACIÓN. (67); COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE VALLADOLID. (61); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (56); SUBDELEGACIÓN DEL GOBIERNO EN ZARAGOZA - SUBDELEGACIÓN. (55); REGISTRO DE LA PROPIEDAD DE BURGO DE OSMA-CIUDAD DE OSMA. (47); JEFATURA PROVINCIAL DE TRÁFICO DE VALENCIA. (45); OFICINA DE EXTRANJERIA EN ZARAGOZA. (43); AYUNTAMIENTO DE SAN ESTEBAN DE GORMAZ (42); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (41); AYUNTAMIENTO DE ESCORIAL, EL (39); AYUNTAMIENTO DE TEULADA (38); AYUNTAMIENTO DE ARROYOMOLINOS (37); COMISIÓN DE ASISTENCIA JURÍDICA GRATUITA - SUBDELEGACIÓN DEL GOBIERNO EN CIUDAD REAL. (35); JEFATURA PROVINCIAL DE TRÁFICO DE MADRID. (34); AYUNTAMIENTO DE CARCAIXENT (34); MANCOMUNIDAD RIBERA IZQUIERDA DEL EBRO (33)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE ECONOMÍA Y FINANZAS AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; CONSELL COMARCAL DEL BAIX EMPORDÀ; DELEGACIÓN DEL GOBIERNO EN CATALUÑA - JURADO PROVINCIAL EXPROPIACIÓN.; DIPUTACIÓ DE GIRONA (XALOC); DIPUTACIÓN PROVINCIAL DE GIRONA XARXA LOCAL DE MUNICIPIS DE LA DIPUTACIÓ DE GIRONA (XALOC); GIRONA REGISTRO DE LA PROPIEDAD DE PALAMÓS.
+  TROBAT BOE-N-2026-958265: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Sancionador (Exp. 493/
+  TROBAT BOE-N-2026-965915: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 15 de diciembre de 2026 en procedimiento Recaudación en Vía de 
+  TROBAT BOE-N-2026-965916: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 6218
+TEU: 4 dies, 13591 anuncis revisats, 3 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 37 elements (3 trobats ara). Avisos: cap

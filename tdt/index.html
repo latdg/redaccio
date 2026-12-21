@@ -1944,12 +1944,12 @@ async function obrePip() {
   try {
     // 30.11.2026: la tele (senyals de vídeo propis) va sempre amb el PiP del navegador: el vídeo no es mou de
     // lloc, no es talla i no s'atura. La finestra flotant de Chrome queda per a YouTube i la ràdio.
-    if (actual.tipus === "tv" && actual.op.f !== "youtube" && docPip()) {
+    if (actual.tipus === "tv" && actual.op.f !== "youtube" && docPip() && !(MOBIL && videoPipNatiu())) {
       try { await obreCapturaPip(); } catch (e) { if (PIPW && !PIPW.closed) throw e; await obreVideoPip(); }
     }
     else if (actual.op.f === "youtube" && docPip()) await obreYTPip();
     else if (actual.tipus !== "tv" && docPip()) await obreRadioFinestra();
-    else if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();
+    else if (actual.tipus === "tv" && actual.op.f !== "youtube" && videoPipNatiu()) await obreVideoPip();   // 22.12.2026: al mòbil, sempre el del sistema
     else if (docPip()) await obreDocPip();
     else if (actual.tipus === "tv") await obreVideoPip();
     else await obreRadioPip();
@@ -1986,7 +1986,7 @@ document.getElementById("pip").onclick = () => {
   // 05.12.2026: el play i la pausa de la finestra flotant passen per aquí: així se sap quan la pausa és teva.
   if ("mediaSession" in navigator) {
     const ordreYT = o => { try { const c = new BroadcastChannel("latdg-yt"); c.postMessage({ ordre: o }); c.close(); } catch (e) {} };
-    try { navigator.mediaSession.setActionHandler("pause", () => { PAUSA_USUARI = true; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("pausa"); return; } if (SEGON.el) { SEGON.el.pause(); return; } const m = actual && media(); if (m) m.pause(); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler("pause", () => { PAUSA_USUARI = true; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("pausa"); return; } if (SEGON.el) { SEGON.el.pause(); SEGON.sil.pause(); return; } const m = actual && media(); if (m) m.pause(); }); } catch (e) {}
     try { navigator.mediaSession.setActionHandler("play", () => { PAUSA_USUARI = false; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("play"); return; } if (SEGON.el) { reprenSegonPla(); return; } const m = actual && media(); if (m) m.play().catch(() => {}); }); } catch (e) {}
   }
   for (const id of ["video", "audio"]) {
@@ -2041,7 +2041,43 @@ setInterval(vigilaPip, 2000);
 // Chrome d'Android atura tot vídeo quan la pàgina deixa de veure's (minimitzada o amb el mòbil bloquejat), però no
 // el so sol. Per això, en minimitzar la sala, el canal continua en un reproductor només d'àudio (la imatge que
 // arriba es descarta i es demana la qualitat més baixa, per gastar menys dades); en tornar, la tele segueix en directe.
-var SEGON = { el: null, hls: null, reintents: 0, timer: null };
+// 22.12.2026: Brave no deixa engegar cap reproductor que no s'hagi tocat abans. Per això el d'àudio es prepara amb
+// el primer toc a la sala, i mentre es mira la tele n'hi ha un altre que sona en silenci: així, en minimitzar, el
+// mòbil no dona el so per acabat durant el segon que triga a arribar el directe.
+var MOBIL = /Android/i.test(navigator.userAgent) || matchMedia("(pointer: coarse)").matches;
+var SEGON = { el: null, hls: null, reintents: 0, timer: null, so: null, sil: null, llest: false, error: "" };
+function silenciWav() {   // 20 segons de silenci
+  const n = 160000, b = new ArrayBuffer(44 + n), d = new DataView(b), t = (o, x) => { for (let i = 0; i < x.length; i++) d.setUint8(o + i, x.charCodeAt(i)); };
+  t(0, "RIFF"); d.setUint32(4, 36 + n, true); t(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); t(36, "data"); d.setUint32(40, n, true);
+  new Uint8Array(b, 44).fill(128);
+  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+}
+function preparaSegonPla() {
+  if (SEGON.llest || SEGON.el) return;
+  if (!SEGON.so) {
+    const u = silenciWav();
+    for (const k of ["so", "sil"]) { const a = SEGON[k] = document.createElement("audio"); a.src = u; a.loop = true; document.body.append(a); }
+    SEGON.so.addEventListener("playing", segonSona);
+  }
+  Promise.all([SEGON.so.play(), SEGON.sil.play()]).then(() => {
+    SEGON.llest = true;
+    if (!SEGON.el) SEGON.so.pause();
+    if (!SEGON.el && (!actual || actual.tipus !== "tv" || $("video").paused)) SEGON.sil.pause();
+  }).catch(() => {});
+}
+if (MOBIL) {
+  for (const ev of ["pointerup", "click"]) document.addEventListener(ev, preparaSegonPla, true);
+  const v = document.getElementById("video");
+  v.addEventListener("playing", () => { if (SEGON.llest) SEGON.sil.play().catch(() => {}); });
+  v.addEventListener("pause", () => { if (SEGON.sil && (!document.hidden || pipActiu())) SEGON.sil.pause(); });
+}
+// La tele s'atura quan el so ja ha arrencat, perquè no se sentin tots dos alhora.
+function segonSona() {
+  if (!SEGON.el) return;
+  SEGON.reintents = 0; SEGON.error = "";
+  const v = $("video"); v.pause(); if (HLS && HLS.media === v) HLS.stopLoad();
+}
 var VIDEO_VIU = 0;   // l'últim moment que el vídeo avançava: el navegador el pot aturar un instant abans d'avisar que s'amaga
 document.getElementById("video").addEventListener("timeupdate", () => { VIDEO_VIU = Date.now(); });
 
@@ -2062,14 +2098,12 @@ function nomesSo(ms) {
 }
 function engegaSegonPla() {
   if (SEGON.el || !actual || actual.tipus !== "tv" || !actual.op || actual.op.f !== "m3u8" || !HLS || !actual.urlHls) return;
-  if (!(/Android/i.test(navigator.userAgent) || matchMedia("(pointer: coarse)").matches) || pipActiu()) return;
+  if (!MOBIL || !SEGON.so || pipActiu()) return;
   const v = $("video");
   if (PAUSA_USUARI || v.muted || (v.paused && Date.now() - VIDEO_VIU > 2000)) return;
-  const el = SEGON.el = document.createElement("audio");
-  el.volume = v.volume;
-  document.body.append(el);
-  // La tele s'atura quan el so ja ha arrencat, perquè no se sentin tots dos alhora.
-  el.addEventListener("playing", () => { SEGON.reintents = 0; if (SEGON.el !== el) return; v.pause(); if (HLS && HLS.media === v) HLS.stopLoad(); });
+  SEGON.sil.play().catch(() => {});
+  const el = SEGON.el = SEGON.so;
+  el.pause(); el.loop = false; el.volume = v.volume; SEGON.error = "";
   obreSegonPla();
 }
 function obreSegonPla() {
@@ -2084,12 +2118,14 @@ function obreSegonPla() {
   h.on(Hls.Events.ERROR, (ev, d) => {
     if (!d.fatal || SEGON.hls !== h) return;
     if (d.type === Hls.ErrorTypes.MEDIA_ERROR && !recuperat) { recuperat = true; h.recoverMediaError(); return; }
+    SEGON.error = d.details;
     if (SEGON.reintents++ < 10) { clearTimeout(SEGON.timer); SEGON.timer = setTimeout(obreSegonPla, 2000); }
   });
   h.loadSource(actual.urlHls); h.attachMedia(el);
-  if (!PAUSA_USUARI) el.play().catch(() => {});
+  if (!PAUSA_USUARI) el.play().catch(e => { if (e && e.name !== "AbortError") SEGON.error = e.name; });
 }
 function reprenSegonPla() {
+  SEGON.sil.play().catch(() => {});
   const p = SEGON.hls && SEGON.hls.liveSyncPosition;
   if (typeof p === "number" && isFinite(p)) { try { SEGON.el.currentTime = p; } catch (e) {} }
   SEGON.el.play().catch(() => {});
@@ -2099,8 +2135,9 @@ function aturaSegonPla(tornaTele) {
   clearTimeout(SEGON.timer);
   SEGON.el = SEGON.hls = null; SEGON.reintents = 0;
   if (hls) hls.destroy();
-  el.pause(); el.remove();
+  el.pause();
   if (!tornaTele || !HLS) return;
+  if (SEGON.error) avis("El so no ha pogut continuar amb la sala minimitzada (" + SEGON.error + ").");
   const h = HLS, v = $("video");
   h.once(Hls.Events.LEVEL_UPDATED, () => setTimeout(() => {
     const p = h.liveSyncPosition;

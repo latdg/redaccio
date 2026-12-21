@@ -1,17 +1,17 @@
 {
- "generat": "2026-12-14T23:20:50+00:00",
- "actualitzatFont": "2026-12-14T19:06:24+00:00",
+ "generat": "2026-12-21T13:29:31+00:00",
+ "actualitzatFont": "2026-12-20T19:05:58+00:00",
  "font": "Registre d'entitats de Catalunya (Departament de Justícia), dades obertes de la Generalitat",
  "primeraRevisio": false,
  "municipis": {
   "17022": {
    "nom": "la Bisbal d'Empordà",
-   "total": 162,
+   "total": 161,
    "inactives": 0,
    "tipus": [
     [
      "Associació",
-     158
+     157
     ],
     [
      "Fundació",
@@ -29,7 +29,7 @@
     ],
     [
      "Foment i defensa dels drets cívics, socials i de la persona",
-     19
+     18
     ],
     [
      "Ensenyament, formació i investigació",
@@ -123,7 +123,7 @@
     ],
     [
      "2026",
-     6
+     5
     ]
    ],
    "recents": [
@@ -153,35 +153,6 @@
       {
        "carrec": "Tresorera",
        "persona": "Maria Teresa Merayo Viñas"
-      }
-     ]
-    },
-    {
-     "id": "125428",
-     "nom": "Associació Nafadji Mali",
-     "tipus": "Associació",
-     "data": "2026-09-18",
-     "nucli": "Bisbal d'Empordà, la",
-     "adreca": "Carrer SANT Francesc, 8, 04, B",
-     "cp": "17100",
-     "telefon": "",
-     "ambit": "Foment i defensa dels drets cívics, socials i de la persona",
-     "detall": "Cooperació, desenvolupament · culturals diverses · estrangers",
-     "finalitats": "Fins: Facilitar la inserció social, econòmica i cultural de les persones immigrades, especialment les originàries de Mali; promoure la col·laboració entre associacions malianes; afavorir la promoció individual i col·lectiva dels membres; contribuir al desenvolupament de Mali mitjançant programes i projectes de cooperació; promoure el coneixement de la cultura de Mali i facilitar la cooperació cult…",
-     "utilitatPublica": false,
-     "fundadors": "",
-     "junta": [
-      {
-       "carrec": "President",
-       "persona": "Yahaya Tambadou"
-      },
-      {
-       "carrec": "Secretari",
-       "persona": "Hamady Traore"
-      },
-      {
-       "carrec": "Tresorer",
-       "persona": "Yatourou Traore"
       }
      ]
     },
@@ -3861,35 +3832,6 @@
      ]
     },
     {
-     "id": "125428",
-     "nom": "Associació Nafadji Mali",
-     "tipus": "Associació",
-     "data": "2026-09-18",
-     "nucli": "Bisbal d'Empordà, la",
-     "adreca": "Carrer SANT Francesc, 8, 04, B",
-     "cp": "17100",
-     "telefon": "",
-     "ambit": "Foment i defensa dels drets cívics, socials i de la persona",
-     "detall": "Cooperació, desenvolupament · culturals diverses · estrangers",
-     "finalitats": "Fins: Facilitar la inserció social, econòmica i cultural de les persones immigrades, especialment les originàries de Mali; promoure la col·laboració entre associacions malianes; afavorir la promoció individual i col·lectiva dels membres; contribuir al desenvolupament de Mali mitjançant programes i projectes de cooperació; promoure el coneixement de la cultura de Mali i facilitar la cooperació cult…",
-     "utilitatPublica": false,
-     "fundadors": "",
-     "junta": [
-      {
-       "carrec": "President",
-       "persona": "Yahaya Tambadou"
-      },
-      {
-       "carrec": "Secretari",
-       "persona": "Hamady Traore"
-      },
-      {
-       "carrec": "Tresorer",
-       "persona": "Yatourou Traore"
-      }
-     ]
-    },
-    {
      "id": "59726",
      "nom": "Associació pel Foment de la Solidaritat Internacional \"Projecte Xevi\"",
      "tipus": "Associació",
@@ -5216,12 +5158,12 @@
   },
   "17057": {
    "nom": "Corçà",
-   "total": 25,
-   "inactives": 0,
+   "total": 24,
+   "inactives": 1,
    "tipus": [
     [
      "Associació",
-     24
+     23
     ],
     [
      "Fundació",
@@ -5231,7 +5173,7 @@
    "ambits": [
     [
      "Cultura",
-     13
+     12
     ],
     [
      "Foment i defensa dels drets cívics, socials i de la persona",
@@ -5891,35 +5833,6 @@
       {
        "carrec": "Tresorera",
        "persona": "Imma Jou Soles"
-      }
-     ]
-    },
-    {
-     "id": "101731",
-     "nom": "Associació Musical SimfoniCAT de Corçà",
-     "tipus": "Associació",
-     "data": "2018-07-31",
-     "nucli": "Corçà",
-     "adreca": "Avinguda Santa Cristina, 3",
-     "cp": "17121",
-     "telefon": "",
-     "ambit": "Cultura",
-     "detall": "Música",
-     "finalitats": "- Fomentar la cultura musical dins el municipi de Corçà. - Organitzar actes relacionats amb la música dins el municipi de Corçà - Donar possibilitat de mostrar els treballs realitzats per músics amateurs en la comarca. - Organitzar actes benèfics. Per aconseguir les seves finalitats, l'associació realitza les activitats següents: Concerts, mostres de música, quines, fires. En queda exclòs tot ànim…",
-     "utilitatPublica": false,
-     "fundadors": "",
-     "junta": [
-      {
-       "carrec": "President",
-       "persona": "Josep Poch Romero"
-      },
-      {
-       "carrec": "Secretària",
-       "persona": "Maria Mercedes Macias Hebles"
-      },
-      {
-       "carrec": "Tresorera",
-       "persona": "Laia Collell Bombi"
       }
      ]
     },

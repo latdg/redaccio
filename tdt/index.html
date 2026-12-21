@@ -1399,6 +1399,7 @@ $("senyal").onchange = () => {
 function avis(t) { $("avis").textContent = t || ""; $("avis").hidden = !t; }
 
 function aturaReproduccio() {
+  aturaSegonPla(false);
   if (typeof aturaSincro === "function") aturaSincro(false);
   try { for (const dl of SUB.retards.values()) dl.delayTime.value = 0; } catch (e) {}
   if (HLS) { HLS.destroy(); HLS = null; }
@@ -1985,12 +1986,12 @@ document.getElementById("pip").onclick = () => {
   // 05.12.2026: el play i la pausa de la finestra flotant passen per aquí: així se sap quan la pausa és teva.
   if ("mediaSession" in navigator) {
     const ordreYT = o => { try { const c = new BroadcastChannel("latdg-yt"); c.postMessage({ ordre: o }); c.close(); } catch (e) {} };
-    try { navigator.mediaSession.setActionHandler("pause", () => { PAUSA_USUARI = true; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("pausa"); return; } const m = actual && media(); if (m) m.pause(); }); } catch (e) {}
-    try { navigator.mediaSession.setActionHandler("play", () => { PAUSA_USUARI = false; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("play"); return; } const m = actual && media(); if (m) m.play().catch(() => {}); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler("pause", () => { PAUSA_USUARI = true; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("pausa"); return; } if (SEGON.el) { SEGON.el.pause(); return; } const m = actual && media(); if (m) m.pause(); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler("play", () => { PAUSA_USUARI = false; if (actual && actual.op && actual.op.f === "youtube") { ordreYT("play"); return; } if (SEGON.el) { reprenSegonPla(); return; } const m = actual && media(); if (m) m.play().catch(() => {}); }); } catch (e) {}
   }
   for (const id of ["video", "audio"]) {
     const m = document.getElementById(id);
-    m.addEventListener("pause", () => { if (navigator.userActivation && navigator.userActivation.isActive) PAUSA_USUARI = true; });
+    m.addEventListener("pause", () => { if (!document.hidden && navigator.userActivation && navigator.userActivation.isActive) PAUSA_USUARI = true; });
     m.addEventListener("play", () => { PAUSA_USUARI = false; });
   }
 }
@@ -2035,6 +2036,81 @@ function vigilaPip() {
   m.play().catch(() => {});
 }
 setInterval(vigilaPip, 2000);
+
+// ---------- Tele en segon pla al mòbil · 21.12.2026 ----------
+// Chrome d'Android atura tot vídeo quan la pàgina deixa de veure's (minimitzada o amb el mòbil bloquejat), però no
+// el so sol. Per això, en minimitzar la sala, el canal continua en un reproductor només d'àudio (la imatge que
+// arriba es descarta i es demana la qualitat més baixa, per gastar menys dades); en tornar, la tele segueix en directe.
+var SEGON = { el: null, hls: null, reintents: 0, timer: null };
+var VIDEO_VIU = 0;   // l'últim moment que el vídeo avançava: el navegador el pot aturar un instant abans d'avisar que s'amaga
+document.getElementById("video").addEventListener("timeupdate", () => { VIDEO_VIU = Date.now(); });
+
+// Fa que hls.js no arribi a crear la pista de vídeo: rep els trossos d'imatge i els llença.
+function nomesSo(ms) {
+  const afegeix = ms.addSourceBuffer.bind(ms), treu = ms.removeSourceBuffer.bind(ms), falsos = new Set();
+  let so = null;
+  ms.addSourceBuffer = tipus => {
+    if (!/^video\//i.test(tipus) || /mp4a|ac-3|ec-3|opus/i.test(tipus)) return (so = afegeix(tipus));
+    const f = new EventTarget();
+    const fet = () => { f.updating = true; queueMicrotask(() => { f.dispatchEvent(new Event("updatestart")); f.updating = false; f.dispatchEvent(new Event("update")); f.dispatchEvent(new Event("updateend")); }); };
+    Object.assign(f, { updating: false, mode: "segments", timestampOffset: 0, appendWindowStart: 0, appendWindowEnd: Infinity, appendBuffer: fet, remove: fet, abort() {}, changeType() {} });
+    Object.defineProperty(f, "buffered", { get: () => { try { if (so) return so.buffered; } catch (e) {} return { length: 0, start() { return 0; }, end() { return 0; } }; } });
+    falsos.add(f);
+    return f;
+  };
+  ms.removeSourceBuffer = b => { if (!falsos.delete(b)) treu(b); };
+}
+function engegaSegonPla() {
+  if (SEGON.el || !actual || actual.tipus !== "tv" || !actual.op || actual.op.f !== "m3u8" || !HLS || !actual.urlHls) return;
+  if (!(/Android/i.test(navigator.userAgent) || matchMedia("(pointer: coarse)").matches) || pipActiu()) return;
+  const v = $("video");
+  if (PAUSA_USUARI || v.muted || (v.paused && Date.now() - VIDEO_VIU > 2000)) return;
+  const el = SEGON.el = document.createElement("audio");
+  el.volume = v.volume;
+  document.body.append(el);
+  // La tele s'atura quan el so ja ha arrencat, perquè no se sentin tots dos alhora.
+  el.addEventListener("playing", () => { SEGON.reintents = 0; if (SEGON.el !== el) return; v.pause(); if (HLS && HLS.media === v) HLS.stopLoad(); });
+  obreSegonPla();
+}
+function obreSegonPla() {
+  const el = SEGON.el; if (!el || !actual) return;
+  if (SEGON.hls) SEGON.hls.destroy();
+  const pista = HLS && HLS.audioTracks && HLS.audioTracks.length > 1 ? HLS.audioTrack : -1;
+  const h = SEGON.hls = new Hls({ maxBufferLength: 30, backBufferLength: 10, startLevel: 0 });
+  let recuperat = false;
+  h.on(Hls.Events.MEDIA_ATTACHED, (ev, d) => { if (d.mediaSource) nomesSo(d.mediaSource); });
+  h.on(Hls.Events.MANIFEST_PARSED, () => { h.autoLevelCapping = 0; });
+  h.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => { if (pista >= 0 && pista < h.audioTracks.length && h.audioTrack !== pista) h.audioTrack = pista; });
+  h.on(Hls.Events.ERROR, (ev, d) => {
+    if (!d.fatal || SEGON.hls !== h) return;
+    if (d.type === Hls.ErrorTypes.MEDIA_ERROR && !recuperat) { recuperat = true; h.recoverMediaError(); return; }
+    if (SEGON.reintents++ < 10) { clearTimeout(SEGON.timer); SEGON.timer = setTimeout(obreSegonPla, 2000); }
+  });
+  h.loadSource(actual.urlHls); h.attachMedia(el);
+  if (!PAUSA_USUARI) el.play().catch(() => {});
+}
+function reprenSegonPla() {
+  const p = SEGON.hls && SEGON.hls.liveSyncPosition;
+  if (typeof p === "number" && isFinite(p)) { try { SEGON.el.currentTime = p; } catch (e) {} }
+  SEGON.el.play().catch(() => {});
+}
+function aturaSegonPla(tornaTele) {
+  const { el, hls } = SEGON; if (!el) return;
+  clearTimeout(SEGON.timer);
+  SEGON.el = SEGON.hls = null; SEGON.reintents = 0;
+  if (hls) hls.destroy();
+  el.pause(); el.remove();
+  if (!tornaTele || !HLS) return;
+  const h = HLS, v = $("video");
+  h.once(Hls.Events.LEVEL_UPDATED, () => setTimeout(() => {
+    const p = h.liveSyncPosition;
+    if (HLS === h && typeof p === "number" && isFinite(p) && p - v.currentTime > 3) { try { v.currentTime = p; } catch (e) {} }
+  }, 0));
+  h.startLoad();
+  if (!PAUSA_USUARI) v.play().catch(() => {});
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) engegaSegonPla(); else aturaSegonPla(true); });
+document.getElementById("video").addEventListener("enterpictureinpicture", () => aturaSegonPla(true));
 
 // ---------- Preferits ----------
 function marcaPreferit() {

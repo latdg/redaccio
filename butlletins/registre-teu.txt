@@ -1,4 +1,4 @@
-=== teu (21.12.2026 14.34) ===
+=== teu (21.12.2026 15.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE [9586]

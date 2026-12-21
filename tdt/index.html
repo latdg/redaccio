@@ -197,6 +197,7 @@ button.power-gran:hover{background:#333}
 @media (max-width:460px){.tele{padding:8px 6px 4px}.tele-barra{gap:0;padding:6px 0 2px}.tele-barra .ic{padding:5px}.tele-barra .ic svg{width:22px;height:22px}.tele-barra .canals{padding:2px 4px;min-width:0}.tele-barra .num{font-size:1.2rem}}
 .fitxa-canal{color:var(--suau);font-size:.85rem;margin-top:4px}
 .osd{position:absolute;bottom:16px;right:16px;z-index:5;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem;font-weight:700;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.osd.guia{top:8px;bottom:auto;left:8px;right:8px;max-width:none;white-space:normal;font-size:.9rem;font-weight:600;line-height:1.35;background:#111;z-index:9}
 .osd b{font-size:1.6rem;margin-right:8px;font-variant-numeric:tabular-nums}
 .canal .num{flex-shrink:0;min-width:28px;text-align:center;font-weight:700;font-size:.8rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .xips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
@@ -1926,13 +1927,11 @@ function pipYTMobilPossible() {
   const f = document.getElementById("yt");
   return !!(f && (f.requestFullscreen || f.webkitRequestFullscreen) && matchMedia("(pointer: coarse)").matches);
 }
+// 22.12.2026: però la pantalla completa l'ha de demanar el mateix reproductor de YouTube. Si l'amplia la sala, en anar a
+// l'inici no surt cap finestra. Com que des d'aquí no es pot prémer el botó de YouTube, s'indica com fer-ho.
 function obreYTMobil() {
-  const f = document.getElementById("yt");
-  if (!f || f.hidden) throw new Error("YouTube encara no ha començat");
-  const p = f.requestFullscreen ? f.requestFullscreen({ navigationUI: "hide" }) : f.webkitRequestFullscreen();
-  const gira = () => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} };
-  if (p && p.then) p.then(gira).catch(() => {}); else gira();
-  avis("🗗 Finestra flotant de YouTube: amb el vídeo a pantalla completa, ves a l'inici del mòbil (botó o gest de casa) i continuarà en una finestra flotant, amb so. Si no hi passa, al navegador cal tenir permesa la «Imatge sobre imatge» (Picture-in-picture).");
+  osd("🗗 Toca la imatge, prem ⛶ de YouTube (a baix a la dreta) i ves a l'inici del mòbil", true);
+  avis("🗗 Finestra flotant de YouTube: toca la imatge, prem la pantalla completa del mateix YouTube (a baix a la dreta de la imatge, no la de la barra negra) i ves a l'inici del mòbil. Continuarà en una finestra flotant, amb so. Si no hi passa, al mòbil cal tenir permesa la «Imatge sobre imatge» per al navegador.");
 }
 async function obrePip() {
   if (!actual || !actual.op) return;
@@ -3425,10 +3424,11 @@ function pintaFitxa(c) {
 
 // Rètol del canal sobre la imatge (com el número que surt a la tele en canviar de canal).
 let OSD_T = null;
-function osd(html) {
+function osd(html, guia) {
   const o = $("osd"); if (!o) return;
+  o.classList.toggle("guia", !!guia);   // indicacions llargues: a dalt, en més d'una línia i més estona
   o.innerHTML = html; o.hidden = false;
-  clearTimeout(OSD_T); OSD_T = setTimeout(() => { o.hidden = true; }, 2500);
+  clearTimeout(OSD_T); OSD_T = setTimeout(() => { o.hidden = true; }, guia ? 9000 : 2500);
 }
 // El canal amb aquest número o, si no n'hi ha (o no es pot mirar), el següent (amunt) o l'anterior (avall).
 function obreNumero(n, pas = 1, t = actual ? actual.tipus : "tv") {

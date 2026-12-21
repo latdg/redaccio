@@ -2146,7 +2146,27 @@ function aturaSegonPla(tornaTele) {
   h.startLoad();
   if (!PAUSA_USUARI) v.play().catch(() => {});
 }
-document.addEventListener("visibilitychange", () => { if (document.hidden) engegaSegonPla(); else aturaSegonPla(true); });
+// 22.12.2026: des de la pantalla completa, en anar a l'inici del mòbil, Chrome i Brave fan ells mateixos la finestra
+// flotant (PiP). Si la sala aturava la imatge en aquell moment, no sortia cap finestra i només quedava el so. Ara, si
+// s'hi estava, es deixa la tele tal com està i només es passa al so sol si el navegador atura la imatge.
+var ESPERA_PIP = null;
+function esperaPip() {
+  const v = $("video");
+  if (!MOBIL || PAUSA_USUARI || (v.paused && Date.now() - VIDEO_VIU > 2000)) return;
+  if (SEGON.sil) SEGON.sil.play().catch(() => {});
+  const des = Date.now();
+  ESPERA_PIP = setInterval(() => {
+    if (!document.hidden || PAUSA_USUARI || SEGON.el) { clearInterval(ESPERA_PIP); return; }
+    if (Date.now() - des < 2000 || !v.paused || pipActiu()) return;
+    clearInterval(ESPERA_PIP); VIDEO_VIU = Date.now(); engegaSegonPla();
+  }, 500);
+}
+document.addEventListener("visibilitychange", () => {
+  clearInterval(ESPERA_PIP);
+  if (!document.hidden) { aturaSegonPla(true); if (MOBIL && $("video").paused && !PAUSA_USUARI && actual && actual.tipus === "tv" && actual.sonaOp) $("video").play().catch(() => {}); }
+  else if (document.fullscreenElement) esperaPip();
+  else engegaSegonPla();
+});
 document.getElementById("video").addEventListener("enterpictureinpicture", () => aturaSegonPla(true));
 
 // ---------- Preferits ----------

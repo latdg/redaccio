@@ -1,15 +1,15 @@
 {
- "generat": "2026-12-14T21:41:54+00:00",
- "actualitzatFont": "2026-12-01T07:23:38+00:00",
+ "generat": "2026-12-21T12:22:12+00:00",
+ "actualitzatFont": "2026-12-15T07:54:33+00:00",
  "comparatAmb": "2026-12-01T07:23:38+00:00",
  "font": "Registre de Turisme de Catalunya (Departament d'Empresa i Treball), dades obertes de la Generalitat",
  "comarca": {
-  "hut": 17668,
+  "hut": 17670,
   "municipis": 36,
   "primers": [
    [
     "Castell d'Aro, Platja d'Aro i s'Agaró",
-    2834
+    2836
    ],
    [
     "Palafrugell",
@@ -1018,6 +1018,14 @@
   },
   {
    "data": "2026-12-01",
+   "17022": 49,
+   "17057": 46,
+   "17902": 112,
+   "17901": 57,
+   "17205": 18
+  },
+  {
+   "data": "2026-12-15",
    "17022": 49,
    "17057": 46,
    "17902": 112,

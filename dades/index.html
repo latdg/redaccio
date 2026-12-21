@@ -346,6 +346,15 @@ img.escut-mun.escut-ajunt,section.resum .cos img.escut-mun.escut-ajunt,section.r
     <section id="aeronaus" class="amp" data-clau="aeronaus" data-nom="Aviació"><h2>✈️ Aviació no comercial</h2><p class="buit">Carregant…</p></section>
     <section id="piezometres" class="amp" data-clau="piezometres" data-nom="Piezòmetres"><h2>💧 Aigües subterrànies (piezòmetres)</h2><p class="buit">Carregant…</p></section>
     <section id="energia" class="amp" data-clau="energia" data-nom="Plaques solars i consum elèctric"><h2>☀️ Plaques solars i consum elèctric</h2><div id="energiaCos"><p class="buit">Carregant…</p></div></section>
+    <section id="contractes"><h2>📝 CONTRACTES LABORALS (SEPE)</h2><p class="buit">Carregant…</p></section>
+    <section id="cobertura"><h2>📶 COBERTURA DE BANDA AMPLA (100 MBPS)</h2><p class="buit">Carregant…</p></section>
+    <section id="parc-vehicles"><h2>🚙 PARC DE VEHICLES I CONDUCTORS (DGT)</h2><p class="buit">Carregant…</p></section>
+    <section id="transit-imd"><h2>🛣️ INTENSITAT DE TRÀNSIT A LES CARRETERES</h2><p class="buit">Carregant…</p></section>
+    <section id="nitrats-pous"><h2>⚗️ NITRATS ALS POUS (AIGÜES SUBTERRÀNIES)</h2><p class="buit">Carregant…</p></section>
+    <section id="depuracio"><h2>🚿 DEPURACIÓ I ABOCAMENTS D'AIGÜES RESIDUALS</h2><p class="buit">Carregant…</p></section>
+    <section id="inundacio"><h2>🌊 RISC D'INUNDACIÓ</h2><p class="buit">Carregant…</p></section>
+    <section id="emissions"><h2>🌫️ EMISSIONS DE CO₂ I GENERACIÓ DE LA INDÚSTRIA</h2><p class="buit">Carregant…</p></section>
+    <section id="incendis"><h2>🔥 INCENDIS FORESTALS (EFFIS)</h2><p class="buit">Carregant…</p></section>
     <section id="eleccions"><h2>🗳️ Resultats electorals</h2><p class="buit">Carregant…</p></section>
   </div>
 </main>
@@ -1500,6 +1509,15 @@ const BLOCS_PROPIS = [
   { id: "entitats", nom: "Entitats", titol: "ENTITATS I ASSOCIACIONS (REGISTRE D'ENTITATS)" },
   { id: "escoles", nom: "Escoles", titol: "ESCOLES I ALUMNES (MATRÍCULA I PREINSCRIPCIÓ)" },
   { id: "cpnl", nom: "Cursos de català", titol: "CURSOS DE CATALÀ PER A ADULTS (CPNL)" },
+  { id: "contractes", nom: "Contractes", titol: "CONTRACTES LABORALS (SEPE)" },
+  { id: "cobertura", nom: "Banda ampla", titol: "COBERTURA DE BANDA AMPLA (100 MBPS)" },
+  { id: "parc-vehicles", nom: "Parc de vehicles", titol: "PARC DE VEHICLES I CONDUCTORS (DGT)" },
+  { id: "transit-imd", nom: "Trànsit", titol: "INTENSITAT DE TRÀNSIT A LES CARRETERES" },
+  { id: "nitrats-pous", nom: "Nitrats als pous", titol: "NITRATS ALS POUS (AIGÜES SUBTERRÀNIES)" },
+  { id: "depuracio", nom: "Depuració", titol: "DEPURACIÓ I ABOCAMENTS D'AIGÜES RESIDUALS" },
+  { id: "inundacio", nom: "Inundacions", titol: "RISC D'INUNDACIÓ" },
+  { id: "emissions", nom: "Emissions", titol: "EMISSIONS DE CO₂ I GENERACIÓ DE LA INDÚSTRIA" },
+  { id: "incendis", nom: "Incendis", titol: "INCENDIS FORESTALS (EFFIS)" },
   { id: "eleccions", nom: "Eleccions", titol: "RESULTATS ELECTORALS (MESA A MESA)" },
 ];
 
@@ -1513,13 +1531,15 @@ const ORDRE = [
   // Diners públics: dades municipals, contractació, subvencions, obres (PUOSC); rendes.
   "dades-municipals", "contractacio", "subvencions", "puosc", "renda", "renda-ine",
   // Treball; habitatge (edat dels edificis).
-  "atur", "edificis",
+  // 21.12.2026: contractes (SEPE) després de l'atur; banda ampla després dels edificis.
+  "atur", "contractes", "edificis", "cobertura",
   // 09.11.2026: empreses i facturació (Registre Mercantil), just després del treball.
-  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "accidents", "aeronaus", "aigua",
+  "empreses", "empreses-ine", "habitatge", "habitatges-ine", "hut", "turisme", "vehicles", "parc-vehicles", "accidents", "transit-imd", "aeronaus", "aigua",
   // Aigua (preu, subterrània) i energia.
-  "preu-aigua", "piezometres", "energia",
+  // 21.12.2026: nitrats als pous, depuració i inundacions amb l'aigua; emissions amb l'energia.
+  "preu-aigua", "piezometres", "nitrats-pous", "depuracio", "inundacio", "energia", "emissions",
   // Residus, ramaderia, seguretat, escoles, entitats i, per acabar, les eleccions.
-  "residus", "ramaderia", "seguretat", "estudis-ine", "escoles", "cpnl", "entitats", "eleccions",
+  "residus", "ramaderia", "seguretat", "incendis", "estudis-ine", "escoles", "cpnl", "entitats", "eleccions",
 ];
 
 function clauDelBloc(titol) {
@@ -3064,6 +3084,194 @@ function pintaAigua(generat) {
   el.innerHTML = h;
 }
 
+// -----------------------------------------------------------------------------
+// DADES D'OPENINFRAES (21.12.2026): nitrats als pous, depuració i abocaments,
+// risc d'inundació, emissions de la indústria, cobertura de 100 Mbps, trànsit,
+// parc de vehicles, contractes laborals i incendis. dades/openinfra.json, que
+// desa el workflow «Dades d'OpenInfraES» (openinfra/openinfra.py) cada dilluns.
+// A cada bloc, l'organisme que produeix la dada (OpenInfraES només l'agrupa).
+// -----------------------------------------------------------------------------
+let OI = null;
+const BLOCS_OI = {
+  "nitrats-pous": ["⚗️", "NITRATS ALS POUS (AIGÜES SUBTERRÀNIES)"],
+  "depuracio": ["🚿", "DEPURACIÓ I ABOCAMENTS D'AIGÜES RESIDUALS"],
+  "inundacio": ["🌊", "RISC D'INUNDACIÓ"],
+  "emissions": ["🌫️", "EMISSIONS DE CO₂ I GENERACIÓ DE LA INDÚSTRIA"],
+  "cobertura": ["📶", "COBERTURA DE BANDA AMPLA (100 MBPS)"],
+  "transit-imd": ["🛣️", "INTENSITAT DE TRÀNSIT A LES CARRETERES"],
+  "parc-vehicles": ["🚙", "PARC DE VEHICLES I CONDUCTORS (DGT)"],
+  "contractes": ["📝", "CONTRACTES LABORALS (SEPE)"],
+  "incendis": ["🔥", "INCENDIS FORESTALS (EFFIS)"],
+};
+const titolOi = (el, id) => `<h2>${(el.dataset.numero ? el.dataset.numero + " " : BLOCS_OI[id][0] + " ") + BLOCS_OI[id][1]}</h2>`;
+// «2026-07-03» -> «03.07.2026»; un any sol es deixa com està.
+const dataOi = s => { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}.${m[2]}.${m[1]}` : String(s || ""); };
+const elDataOi = s => { const t = dataOi(s); return (/^(01|11)\./.test(t) ? "l'" : "el ") + t; };
+const fontOi = f => f ? esc(f.organisme) + (f.data ? (/^\d{4}-\d{2}-\d{2}/.test(f.data) ? `, consultat ${elDataOi(f.data)}` : `, ${esc(f.data)}`) : "") : "";
+const peuOi = fonts => `<p class="font">Revisat ${elDataOi(OI.generat)} · Font: ${fonts.filter(Boolean).join(" · ")} · Recollit per <a href="https://ntizar.github.io/OpenInfraES/" target="_blank" rel="noopener">OpenInfraES</a></p>`;
+const decOi = (n, d = 1) => n == null ? "—" : Number(n).toLocaleString("ca-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pctOi = (n, d = 1) => n == null ? "—" : decOi(n, d) + " %";
+const buitOi = t => `<p class="buit">${t}</p>`;
+
+// --- Nitrats als pous ---
+function cosNitrats(c) {
+  const ll = ((OI.nitrats || {}).municipis || {})[c] || [];
+  if (!ll.length) return buitOi("No hi ha cap punt de control de nitrats en aquest municipi.");
+  return ll.map(p => `<article class="fitxa"><h3>${esc(p.nom)}</h3>` +
+    `<p class="pob">${esc(p.masa || "")}${p.profunditat != null ? " · " + decOi(p.profunditat, 0) + " m de fondària" : ""}${p.abastament ? " · <b>pou d'abastament</b>" : ""}</p><div class="xifres">` +
+    `<div class="xifra"><div class="etq">Nitrats (mitjana)</div><div class="val">${decOi(p.mitjana, 1)} mg/L</div><div class="det">${p.mitjana >= 50 ? '<span class="avall">per sobre de 50 mg/L</span>' : "per sota de 50 mg/L"}</div></div>` +
+    `<div class="xifra"><div class="etq">Màxim mesurat</div><div class="val">${decOi(p.maxim, 1)} mg/L</div><div class="det">${p.maxim >= 50 ? '<span class="avall">per sobre de 50 mg/L</span>' : ""}</div></div>` +
+    `<div class="xifra"><div class="etq">Tendència</div><div class="val">${p.tendencia > 0 ? '<span class="avall">a l\'alça</span>' : p.tendencia < 0 ? '<span class="amunt">a la baixa</span>' : "estable"}</div><div class="det">${p.vulnerable ? "en zona vulnerable als nitrats" : ""}</div></div>` +
+    `</div></article>`).join("") +
+    notaOb("Aigua subterrània de la xarxa de control, no aigua de l'aixeta: la de l'aixeta és al bloc «Aigua potable». El límit de 50 mg/L és el de l'aigua de consum i aquí només serveix de referència. Mitjanes del 2023.");
+}
+
+// --- Depuració i abocaments ---
+function cosDepuracio(c) {
+  const D = OI.depuracio || {}, e = D.edar, punts = (D.punts || {})[c] || [], aut = (D.autoritzacions || {})[c] || [];
+  let h = "";
+  if (c === "17022" && e) {
+    h += `<article class="fitxa"><h3>Depuradora de la Bisbal d'Empordà</h3><div class="xifres">` +
+      `<div class="xifra"><div class="etq">Capacitat</div><div class="val">${nCa(e.capacitat)}</div><div class="det">habitants equivalents</div></div>` +
+      `<div class="xifra"><div class="etq">Càrrega que hi entra</div><div class="val">${nCa(e.carrega)}</div><div class="det">habitants equivalents (${pctOi(e.carrega / e.capacitat * 100, 0)} de la capacitat)</div></div>` +
+      `<div class="xifra"><div class="etq">Impacte sobre el riu</div><div class="val">${esc(majuscula(e.impacte || "—"))}</div><div class="det">índex d'impacte hidrològic</div></div>` +
+      `<div class="xifra"><div class="etq">Aigua reutilitzable</div><div class="val">${nCa(e.volumReutilitzable)} m³</div><div class="det">a l'any; podria regar ${decOi(e.superficieAbastible, 0)} ha</div></div></div></article>`;
+  }
+  if (punts.length) h += `<p class="pob">Punts d'abocament de depuradora al municipi: ${punts.map(p => `depuradora de ${esc(p.edar)} (a ${esc(p.medi)})`).join("; ")}.</p>`;
+  if (aut.length) {
+    h += `<article class="fitxa"><h3>Autoritzacions d'abocament</h3><div class="taula"><table><thead><tr><th>Titular</th><th>Tipus</th><th>On aboca</th><th class="n">m³/any</th></tr></thead><tbody>` +
+      aut.slice().sort((a, b) => (b.volum || 0) - (a.volum || 0)).map(a => `<tr><td style="white-space:normal;min-width:150px"><b>${esc(a.titular)}</b>${a.activitat ? `<br><span class="det">${esc(a.activitat)}</span>` : ""}</td>` +
+        `<td style="white-space:normal">${esc(a.tipus)}<br><span class="det">${esc(a.caracteristiques || "")}</span></td>` +
+        `<td style="white-space:normal">${a.llera ? esc(majuscula(a.llera)) : "—"}<br><span class="det">medi ${esc(a.medi)}</span></td>` +
+        `<td class="n">${a.volum ? nCa(Math.round(a.volum)) : "—"}</td></tr>`).join("") + `</tbody></table></div></article>`;
+  }
+  if (!h) return buitOi("No consta cap depuradora ni cap autorització d'abocament en aquest municipi.");
+  return h + notaOb("Depuradora: dades del projecte I-ReWater; un habitant equivalent és la càrrega contaminant que genera una persona en un dia. «Aigua reutilitzable» és el potencial de reutilitzar l'aigua depurada, no el que es reutilitza. Autoritzacions: Cens Nacional d'Abocaments; no s'hi posa el nom de les persones particulars. Quan hi surt una oficina o una direcció de la Generalitat, és l'organisme que va tramitar l'autorització ambiental, no l'empresa.");
+}
+
+// --- Risc d'inundació ---
+function cosInundacio(c) {
+  const I = OI.inundacio || {}, trams = (I.trams || []).filter(t => (t.municipis || []).includes(c));
+  if (!trams.length) return buitOi("Aquest municipi no té cap tram fluvial declarat de risc potencial significatiu d'inundació.");
+  return trams.map(t => `<article class="fitxa"><h3>${esc(t.nom)}</h3><div class="xifres">` +
+      `<div class="xifra"><div class="etq">Inundacions registrades</div><div class="val">${nCa(t.inundacions)}</div><div class="det">al catàleg històric del tram</div></div>` +
+      `<div class="xifra"><div class="etq">Longitud del tram</div><div class="val">${decOi(t.km, 1)} km</div><div class="det">origen ${esc(t.origen || "")}</div></div></div>` +
+      `<p class="pob">Municipis del tram: ${esc(t.extensio)}.</p>` +
+      (t.consequencies && t.consequencies.length ? `<p class="pob">Conseqüències possibles: ${esc(t.consequencies.join(", "))}.</p>` : "") + `</article>`).join("") +
+    ((I.sensibles || []).length ? `<p class="pob">A més, ${esc(I.sensibles[0].nom)} és zona sensible a la contaminació per aigües residuals des del ${esc(dataOi(I.sensibles[0].desde).slice(-4))}.</p>` : "") +
+    notaOb("Àrees de risc potencial significatiu d'inundació (ARPSI), aprovades per l'Agència Catalana de l'Aigua i el MITECO dins del pla de gestió del risc d'inundació.");
+}
+
+// --- Emissions i generació ---
+function cosEmissions(c) {
+  const E = OI.emissions || {}, ins = (E.installacions || {})[c] || [], pl = (E.plantes || {})[c] || [];
+  if (!ins.length && !pl.length) return buitOi("No hi ha cap instal·lació en el comerç de drets d'emissió ni cap planta de generació registrada en aquest municipi.");
+  return ins.map(i => {
+    const s = i.serie || [], u = s[s.length - 1], p = s[0];
+    return `<article class="fitxa"><h3>${esc(i.nom)}</h3><p class="pob">${esc(i.adreca || "")}${i.fase4 ? " · fora del comerç d'emissions des del 2021" : ""}</p><div class="xifres">` +
+      (u ? `<div class="xifra"><div class="etq">Emissions de CO₂ (${u[0]})</div><div class="val">${nCa(u[1])} t</div><div class="det">${p && p[0] !== u[0] ? `el ${p[0]}, ${nCa(p[1])} t` : ""}</div></div>` : "") +
+      `</div>${s.length > 1 ? `<h4>Tones de CO₂ verificades cada any</h4>${serieAnysOb(s.map(x => [String(x[0]), x[1]]))}` : ""}</article>`;
+  }).join("") +
+  (pl.length ? `<article class="fitxa"><h3>Plantes de generació elèctrica</h3><div class="taula"><table><thead><tr><th>Planta</th><th>Tecnologia</th><th class="n">Potència</th></tr></thead><tbody>` +
+    pl.map(x => `<tr><td style="white-space:normal">${esc(x.nom)}</td><td>${esc(x.tecnologia)}</td><td class="n">${decOi(x.mw, 3)} MW</td></tr>`).join("") + `</tbody></table></div></article>` : "") +
+  notaOb("Emissions: tones de CO₂ verificades de les instal·lacions dins del comerç europeu de drets d'emissió (MITECO); quan una instal·lació en surt, ja no se'n publiquen. Plantes: registre de producció de Red Eléctrica.");
+}
+
+// --- Cobertura de 100 Mbps ---
+function cosCobertura(c) {
+  const m = ((OI.cobertura || {}).municipis || {})[c];
+  if (!m) return buitOi("No hi ha dades d'aquest municipi.");
+  return `<article class="fitxa"><h3>${esc(majuscula(NOMS_MUN[c]))}</h3><div class="xifres">` +
+    `<div class="xifra"><div class="etq">Població amb accés a 100 Mbps</div><div class="val">${pctOi(m.pct, 1)}</div><div class="det">${m.pct === 0 ? "la font no hi dona cap cobertura" : ""}</div></div></div></article>` +
+    notaOb("Percentatge de la població amb cobertura de banda ampla d'almenys 100 Mbps (dades del 2023), del Sistema d'Informació de Repte Demogràfic del MITECO.");
+}
+
+// --- Trànsit ---
+function cosTransit(c) {
+  const ll = ((OI.transit || {}).municipis || {})[c] || [];
+  if (!ll.length) return buitOi("No hi ha cap estació d'aforament del Servei Català de Trànsit en aquest municipi.");
+  return `<article class="fitxa"><h3>${esc(majuscula(NOMS_MUN[c]))} · ${esc(String(ll[0].any || ""))}</h3><div class="taula"><table><thead><tr><th>Carretera</th><th>Estació</th><th class="n">Vehicles/dia</th><th class="n">Pesants</th></tr></thead><tbody>` +
+    ll.map(x => `<tr><td><b>${esc(x.carretera)}</b></td><td style="white-space:normal">${esc(x.referencia)}</td><td class="n">${nCa(x.imd)}</td><td class="n">${pctOi(x.pesants, 0)}</td></tr>`).join("") +
+    `</tbody></table></div></article>` +
+    notaOb("Intensitat mitjana diària (IMD): vehicles que passen per l'estació d'aforament en un dia, de mitjana, en tots dos sentits. La Generalitat la publica en obert per estació i només fins al 2022.");
+}
+
+// --- Parc de vehicles ---
+function cosParc(c) {
+  const v = ((OI.vehicles || {}).municipis || {})[c];
+  if (!v) return buitOi("No hi ha dades d'aquest municipi.");
+  const tipus = [["Turismes", v.turismos], ["Motocicletes", v.motocicletas], ["Furgonetes", v.furgonetas], ["Camions", v.camiones], ["Ciclomotors", v.ciclomotores]];
+  const max = Math.max(1, ...tipus.map(x => x[1] || 0));
+  return `<article class="fitxa"><h3>${esc(majuscula(NOMS_MUN[c]))} · ${esc(String(v.anyo_parque || ""))}</h3><div class="xifres">` +
+    `<div class="xifra"><div class="etq">Vehicles</div><div class="val">${nCa(v.parque_total)}</div><div class="det">${decOi(v.vehiculos_1000_hab, 0)} per cada 1.000 habitants</div></div>` +
+    `<div class="xifra"><div class="etq">Persones amb carnet</div><div class="val">${nCa(v.conductores)}</div><div class="det">${decOi(v.conductores_1000_hab, 0)} per cada 1.000 habitants</div></div>` +
+    `<div class="xifra"><div class="etq">Antiguitat dels turismes</div><div class="val">${decOi(v.antiguedad_turismos, 1)} anys</div><div class="det">de tot el parc, ${decOi(v.antiguedad_parque, 1)} anys</div></div>` +
+    `<div class="xifra"><div class="etq">Combustible</div><div class="val">${pctOi(v.pct_diesel, 1)} dièsel</div><div class="det">${pctOi(v.pct_gasolina, 1)} gasolina · ${pctOi(v.pct_electrificado, 1)} elèctrics i híbrids endollables · ${pctOi(v.pct_eco_cero, 1)} amb etiqueta ECO o 0</div></div></div>` +
+    `<h4>Vehicles per tipus</h4><div class="barres">` + tipus.map(([k, n]) => `<span>${k}</span><span class="barra" style="width:${((n || 0) / max * 100).toFixed(0)}%"></span><span class="num">${nCa(n)}</span>`).join("") + `</div></article>` +
+    notaOb("Parc de vehicles i cens de conductors de la DGT (informació municipal). Els vehicles es compten on estan domiciliats: les empreses de lloguer i de flotes pugen les xifres d'alguns municipis petits. Els vehicles nous de cada mes són al bloc «Vehicles nous matriculats».");
+}
+
+// --- Contractes ---
+function cosContractes(c) {
+  const m = ((OI.contractes || {}).municipis || {})[c];
+  if (!m) return buitOi("No hi ha dades d'aquest municipi.");
+  return `<article class="fitxa"><h3>${esc(majuscula(NOMS_MUN[c]))} · ${esc(String(m.any || ""))}</h3><div class="xifres">` +
+    `<div class="xifra"><div class="etq">Contractes registrats</div><div class="val">${nCa(m.contractes)}</div><div class="det">${m.mesos && m.mesos < 12 ? `<b>només ${m.mesos} mesos amb dada</b>` : "tot l'any"}</div></div>` +
+    `<div class="xifra"><div class="etq">Per cada 1.000 habitants</div><div class="val">${decOi(m.per1000, 0)}</div><div class="det"></div></div></div></article>` +
+    notaOb("Contractes de treball registrats al SEPE, comptats al municipi on és el lloc de feina. Als municipis petits el SEPE no publica els mesos amb molt pocs contractes, i llavors el total de l'any queda curt. L'atur i l'afiliació són al bloc «Atur i afiliació».");
+}
+
+// --- Incendis ---
+function cosIncendis(c) {
+  const ll = ((OI.incendis || {}).municipis || {})[c] || [];
+  if (!ll.length) return buitOi("El satèl·lit no hi ha detectat cap incendi d'1 ha o més des del 2016.");
+  return `<article class="fitxa"><h3>${esc(majuscula(NOMS_MUN[c]))}</h3><div class="taula"><table><thead><tr><th>Data</th><th class="n">Superfície cremada</th></tr></thead><tbody>` +
+    ll.map(x => `<tr><td>${esc(dataOi(x.data))}</td><td class="n">${nCa(Math.round(x.ha))} ha</td></tr>`).join("") + `</tbody></table></div></article>` +
+    notaOb("Perímetres cremats detectats pel satèl·lit MODIS (250 m) del sistema europeu EFFIS, d'1 ha o més, des del 2016. La superfície és la de tot l'incendi, que pot passar a altres municipis, i coincideix amb la que donen les autoritats; EFFIS l'assigna sencera a un sol municipi.");
+}
+
+const DETALL_OI = {
+  "nitrats-pous": c => { const ll = OI.nitrats.municipis[c] || []; return ll.length ? `${decOi(Math.max(...ll.map(x => x.mitjana || 0)), 1)} mg/L de mitjana` : ""; },
+  "depuracio": c => { const n = (OI.depuracio.autoritzacions[c] || []).length; return (c === "17022" && OI.depuracio.edar ? "depuradora · " : "") + (n ? `${n} ${n === 1 ? "autorització" : "autoritzacions"}` : ""); },
+  "inundacio": c => (OI.inundacio.trams || []).some(t => t.municipis.includes(c)) ? "tram del Daró" : "",
+  "emissions": c => { const i = OI.emissions.installacions[c] || [], p = OI.emissions.plantes[c] || []; return [i.length ? `${i.length} ${i.length === 1 ? "indústria" : "indústries"}` : "", p.length ? `${p.length} ${p.length === 1 ? "planta" : "plantes"}` : ""].filter(Boolean).join(" · "); },
+  "cobertura": c => { const m = OI.cobertura.municipis[c]; return m ? pctOi(m.pct, 1) : ""; },
+  "transit-imd": c => { const ll = OI.transit.municipis[c] || []; return ll.length ? `${ll[0].carretera}: ${nCa(ll[0].imd)} vehicles/dia` : ""; },
+  "parc-vehicles": c => { const v = OI.vehicles.municipis[c]; return v ? `${nCa(v.parque_total)} vehicles` : ""; },
+  "contractes": c => { const m = OI.contractes.municipis[c]; return m ? `${nCa(m.contractes)} contractes (${m.any})` : ""; },
+  "incendis": c => { const ll = OI.incendis.municipis[c] || []; return ll.length ? `${ll.length} ${ll.length === 1 ? "incendi" : "incendis"} · ${dataOi(ll[0].data)}` : ""; },
+};
+const COS_OI = { "nitrats-pous": cosNitrats, "depuracio": cosDepuracio, "inundacio": cosInundacio, "emissions": cosEmissions, "cobertura": cosCobertura,
+  "transit-imd": cosTransit, "parc-vehicles": cosParc, "contractes": cosContractes, "incendis": cosIncendis };
+const CLAU_OI = { "nitrats-pous": "nitrats", "depuracio": "depuracio", "inundacio": "inundacio", "emissions": "emissions", "cobertura": "cobertura",
+  "transit-imd": "transit", "parc-vehicles": "vehicles", "contractes": "contractes", "incendis": "incendis" };
+const FONTS_OI = {
+  "nitrats-pous": D => [fontOi(D.nitrats.font)],
+  "depuracio": D => [fontOi(D.depuracio.font.edar), fontOi(D.depuracio.font.autoritzacions)],
+  "inundacio": D => [fontOi(D.inundacio.font.trams)],
+  "emissions": D => [fontOi(D.emissions.font.emissions), fontOi(D.emissions.font.plantes)],
+  "cobertura": D => [fontOi(D.cobertura.font)],
+  "transit-imd": D => [fontOi(D.transit.font)],
+  "parc-vehicles": D => [fontOi(D.vehicles.font)],
+  "contractes": D => [fontOi(D.contractes.font)],
+  "incendis": D => [fontOi(D.incendis.font)],
+};
+
+async function carregaOpenInfra(ids) {
+  try { OI = await obtenir("dades/openinfra.json"); } catch (e) { OI = null; }
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (!OI || !OI[CLAU_OI[id]]) { el.innerHTML = titolOi(el, id) + `<p class="buit">Encara no s'han baixat les dades.</p>`; continue; }
+    try {
+      const nota = separaNota(COS_OI[id](MUNS4.find(c => !/class="buit"/.test(COS_OI[id](c))) || MUNS4[0]))[1];
+      el.innerHTML = titolOi(el, id) + peuOi(FONTS_OI[id](OI)) + plegaMun(MUNS4, DETALL_OI[id]) + nota;
+      activaPlega(el, (c, caixa) => { caixa.innerHTML = separaNota(COS_OI[id](c))[0]; });
+      if (typeof normalitzaDates === "function") normalitzaDates(el);
+    } catch (err) { console.error(id, err); el.innerHTML = titolOi(el, id) + `<p class="buit">No s'han pogut mostrar les dades.</p>`; }
+  }
+}
+
 async function inicia() {
   let dies = [];
   try { dies = await obtenir("dades/dies.json"); } catch (e) {}
@@ -3090,6 +3298,8 @@ async function inicia() {
   if (cal("accidents")) carregaAccidents();
   if (cal("empreses")) carregaEmpreses();
   if (cal(Object.keys(TITOLS_INE))) carregaIne();
+  // 21.12.2026: dades d'OpenInfraES.
+  { const ids = Object.keys(BLOCS_OI).filter(x => cal(x)); if (ids.length) carregaOpenInfra(ids); }
 }
 inicia();
 

@@ -1,0 +1,42 @@
+# Dades d'OpenInfraES per a La TdG dades — La TdG · 21.12.2026
+# Nitrats als pous, depuració i abocaments, risc d'inundació, emissions de la
+# indústria, banda ampla, trànsit, parc de vehicles, contractes i incendis dels
+# cinc municipis (dades/openinfra.json). Cada dilluns; també a mà.
+name: Dades d'OpenInfraES
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openinfra
+  cancel-in-progress: false
+
+jobs:
+  openinfra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Genera i desa
+        run: |
+          python openinfra/openinfra.py
+          git config user.name "La TdG (OpenInfraES)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dades/openinfra.json
+          if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
+          git commit -qm "Dades d'OpenInfraES ($(TZ=Europe/Madrid date '+%d.%m.%Y'))"
+          for intent in 1 2 3 4 5 6; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((intent * 10))
+            git fetch -q origin main && git rebase -q origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1

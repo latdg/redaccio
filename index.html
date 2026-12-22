@@ -875,7 +875,7 @@ async function historicPremsa(dia) {
 // fora de la premsa generalista, també dels dies anteriors.
 const esPrevisioTemps = x => {
   const t = String(x).replace(/<[^>]+>/g, " ").toLowerCase();
-  return /wunderground\.com|lavanguardia\.com\/eltiempo\/|eltiempo\.es\/|tiempo\.com\/|meteored\./.test(t) ||
+  return /wunderground\.com|\/\/(www\.)?weather\.com\/|lavanguardia\.com\/eltiempo\/|eltiempo\.es\/|tiempo\.com\/|meteored\./.test(t) ||
     /—\s*(el tiempo en|el temps a|el temps de)\b|weather forecast/.test(t);
 };
 // 31.10.2026: premsa generalista. Logotip (la icona del web del mitjà) i nom net. Els que

@@ -15,7 +15,7 @@
   "Valor Catalunya",
   "Font"
  ],
- "actualitzat": "2026-12-12T08:00:29.456Z",
+ "actualitzat": "2026-12-22T08:00:42.071Z",
  "origen": "Google Sheet «Dades Idescat (EMEX) — La TdG» (traspassat el 29.11.2026)",
  "files": [
   ["25.09.2026 07:05","170221","La Bisbal d'Empordà","Territori","t176","Indicadors geogràfics","f271","Superfície","2025","km²","20,62","701,68","32107,98",""],
@@ -1289,6 +1289,19 @@
   ["12.12.2026 09:00","172057","Ullastret","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f378","Homes","11/2026","","80","33375","2037490","Idescat."],
   ["12.12.2026 09:00","172057","Ullastret","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f379","Dones","11/2026","","50","27495","1800115","Idescat."],
   ["12.12.2026 09:00","172057","Ullastret","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f377","Total","11/2026","","130","60865","3837605","Idescat."],
-  ["12.12.2026 09:00","172057","Ullastret","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","135","63565","4035175",""]
+  ["12.12.2026 09:00","172057","Ullastret","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","135","63565","4035175",""],
+  ["22.12.2026 09:00","179011","Cruïlles, Monells i Sant Sadurní de l'Heura","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f378","Homes","11/2026","","335","33375","2037490","Idescat."],
+  ["22.12.2026 09:00","179011","Cruïlles, Monells i Sant Sadurní de l'Heura","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f379","Dones","11/2026","","280","27495","1800115","Idescat."],
+  ["22.12.2026 09:00","179011","Cruïlles, Monells i Sant Sadurní de l'Heura","Treball","t210","Afiliats a la Seguretat Social segons residència de l'afiliat","f377","Total","11/2026","","615","60865","3837605","Idescat."],
+  ["22.12.2026 09:00","179011","Cruïlles, Monells i Sant Sadurní de l'Heura","Treball","t203","Afiliacions a la Seguretat Social segons residència de l'afiliat","f363","Total","11/2026","","645","63565","4035175",""],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t1","Producte interior brut","f2","PIB","2024 (p)","milions €","250,0","4191,2","317101,0","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t1","Producte interior brut","f3","PIB per habitant","2024 (p)","€","21387","29074","39303","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t1","Producte interior brut","f4","PIB per habitant","2024 (p)","índex Catalunya=100","54,4","74,0","100,0","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t178","Valor afegit brut. Per sectors","f194","Agricultura","2024 (p)","milions €","0,7","70,4","2648,9","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t178","Valor afegit brut. Per sectors","f195","Indústria","2024 (p)","milions €","12,1","317,4","54618,3","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t178","Valor afegit brut. Per sectors","f196","Construcció","2024 (p)","milions €","28,6","399,4","13703,2","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t178","Valor afegit brut. Per sectors","f197","Serveis","2024 (p)","milions €","187,8","3055,4","219753,0","Idescat."],
+  ["22.12.2026 09:00","170221","La Bisbal d'Empordà","Macromagnituds · Finances públiques","t178","Valor afegit brut. Per sectors","f251","Total","2024 (p)","milions €","229,2","3842,5","290723,4","Idescat."],
+  ["22.12.2026 09:00","179011","Cruïlles, Monells i Sant Sadurní de l'Heura","Qualitat de vida","t213","Índex socioeconòmic territorial (IST). Índex Catalunya=100","f385","Índex socioeconòmic territorial","2024","índex Catalunya=100","105,0","90,6","100,0","Idescat. Índex socioeconòmic territorial."]
  ]
 }

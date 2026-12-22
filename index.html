@@ -1455,14 +1455,17 @@ async function liniaPlens(caixa) {
     const h2 = sec && sec.querySelector("h2");
     if (!h2 || !/espais? web|premsa de les administracions/i.test(sec.dataset.font || h2.textContent)) return;
     const d = await dadesPlens();
-    const p = d && (d.plens || []).find(x => !(d.directe && d.directe.id === x.id));
-    if (!p) return;
-    const grup = [...caixa.querySelectorAll(".grup-nov")].find(g => /bisbal/i.test((g.querySelector(".nom-grup") || {}).textContent || ""));
-    if (!grup || grup.querySelector(".linia-plens")) return;
-    const div = document.createElement("div");
-    div.className = "item linia-plens";
-    div.innerHTML = `🏛️ <b>Plens</b> — <a href="plens/?v=${esc(p.id)}" target="_blank" rel="noopener">Últim ple: ${esc(dataCa(p.data || ""))}${p.index ? " (amb els punts)" : ""}</a> · <a href="plens/" target="_blank" rel="noopener">tots els plens</a>`;
-    grup.querySelector(".cap").after(div);
+    // Canvi 22.12.2026: també a l'Ajuntament de Forallac (els de la Bisbal no porten «municipi»).
+    for (const [nom, municipi] of [[/bisbal/i, ""], [/forallac/i, "Forallac"]]) {
+      const p = d && (d.plens || []).find(x => (x.municipi || "") === municipi && !(d.directe && d.directe.id === x.id));
+      if (!p) continue;
+      const grup = [...caixa.querySelectorAll(".grup-nov")].find(g => nom.test((g.querySelector(".nom-grup") || {}).textContent || ""));
+      if (!grup || grup.querySelector(".linia-plens")) continue;
+      const div = document.createElement("div");
+      div.className = "item linia-plens";
+      div.innerHTML = `🏛️ <b>Plens</b> — <a href="plens/?v=${esc(p.id)}" target="_blank" rel="noopener">Últim ple: ${esc(dataCa(p.data || ""))}${p.index ? " (amb els punts)" : ""}</a> · <a href="plens/${municipi ? "?m=" + municipi : ""}" target="_blank" rel="noopener">tots els plens</a>`;
+      grup.querySelector(".cap").after(div);
+    }
   } catch (e) {}
 }
 async function avisDirectePle() {

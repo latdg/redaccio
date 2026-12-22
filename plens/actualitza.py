@@ -23,6 +23,9 @@ import requests
 CANAL = "https://www.youtube.com/@ajuntamentdelabisbaldempor3226/streams"
 REPO_PLENS = "latdg/plens"
 ES_PLE = re.compile(r"\bple\b", re.I)
+# Canvi 22.12.2026: plens de Forallac (àudio al web de l'Ajuntament). El vigilant els
+# puja a les mateixes releases amb un identificador propi: «f20261120pe».
+ES_FORALLAC = re.compile(r"^[f-k]20\d{6}p[oe]$")
 CARPETA = Path(__file__).resolve().parent
 FITXER = CARPETA / "plens.json"
 INDEXOS = CARPETA / "index"
@@ -87,8 +90,16 @@ def de_les_releases():
         index = [a for a in rel.get("assets", []) if a.get("name") == "index.json"]
         mdata = re.search(r"(\d{4}-\d{2}-\d{2})", tag)
         data = data_del_titol(rel.get("name") or "") or (mdata.group(1) if mdata else "")
-        sortida.append({"id": m.group(1), "titol": rel.get("name") or "", "data": data,
-                        "index_url": index[0]["url"] if index else ""})
+        fitxa = {"id": m.group(1), "titol": rel.get("name") or "", "data": data,
+                 "index_url": index[0]["url"] if index else "", "extra": {}}
+        if ES_FORALLAC.match(m.group(1)):
+            cos = rel.get("body") or ""
+            origen, acta = re.search(r"Origen: (https?://\S+)", cos), re.search(r"Acta: (https?://\S+)", cos)
+            mp3 = [a for a in rel.get("assets", []) if str(a.get("name")).endswith(".mp3")]
+            fitxa["extra"] = {"municipi": "Forallac", "audio": origen.group(1) if origen else "",
+                              "audio_copia": mp3[0]["browser_download_url"] if mp3 else "",
+                              "acta": acta.group(1) if acta else ""}
+        sortida.append(fitxa)
     return sortida
 
 
@@ -134,6 +145,7 @@ def main():
                 p["titol"] = rel["titol"]
             if not p.get("data"):
                 p["data"] = rel["data"]
+            p.update({k: x for k, x in rel["extra"].items() if x})
             if rel["index_url"]:
                 try:
                     copiar_index(rel["id"], rel["index_url"])

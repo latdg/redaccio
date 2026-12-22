@@ -15,6 +15,8 @@
   Dades: plens/plens.json i plens/index/<vídeo>.json (workflow plens.yml).
   El directe es mira a la sala de control (tdt/?canal=ple).
   Enllaç directe a un moment: plens/?v=<vídeo>&t=<segons>
+  Canvi 22.12.2026: també els plens de Forallac (camp «municipi»), amb reproductor
+  d'àudio en lloc de vídeo. Enllaç directe a un municipi: plens/?m=Forallac
 -->
 <style>
 :root{--fons:#f6f5f2;--targeta:#fff;--text:#1d1d1b;--suau:#6b6b66;--linia:#e3e1db;--accent:#b4462c}
@@ -59,6 +61,8 @@ mark{background:#f6e0a8;color:inherit;padding:0 1px;border-radius:2px}
 select{font:inherit;padding:6px 8px;border:1px solid var(--linia);border-radius:8px;background:var(--targeta);color:var(--text);max-width:100%}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
 .video iframe,.video #reproductor{position:absolute;inset:0;width:100%;height:100%;border:0}
+.audio audio{display:block;width:100%}
+.tria select{flex:0 1 auto;min-width:0}
 .dades-ple{color:var(--suau);font-size:.85rem;margin:8px 0 0}
 .pestanyes{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
 .pestanyes button{font:inherit;font-size:.88rem;padding:4px 14px;border:1px solid var(--linia);border-radius:999px;background:var(--targeta);color:var(--text);cursor:pointer}
@@ -102,7 +106,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--linia);border-radius:
       <a class="acces" target="_blank" rel="noopener" href="https://latdg.github.io/tauler/fonoteca/" title="La TdG fonoteca: declaracions, conferències i actes per tornar a escoltar" aria-label="La TdG fonoteca">🎙️</a>
     </div>
   </div>
-  <p class="sub">Plens de l'Ajuntament de la Bisbal d'Empordà: el vídeo, els punts de l'ordre del dia, les declaracions i la transcripció.</p>
+  <p class="sub">Plens dels ajuntaments de la Bisbal d'Empordà (vídeo) i de Forallac (àudio): la gravació, els punts de l'ordre del dia, les declaracions i la transcripció.</p>
   <div class="directe" id="directe" hidden></div>
 </header>
 
@@ -116,8 +120,10 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--linia);border-radius:
 
   <div class="treball">
     <section class="esquerra">
+      <div class="tria"><label for="municipi"><b>Ajuntament:</b></label><select id="municipi"></select></div>
       <div class="tria"><label for="ple"><b>Ple:</b></label><select id="ple"></select></div>
-      <div class="video"><div id="reproductor"></div></div>
+      <div class="video" id="caixaVideo"><div id="reproductor"></div></div>
+      <div class="audio" id="caixaAudio" hidden><audio id="audio" controls preload="metadata"></audio></div>
       <p class="dades-ple" id="dadesPle"></p>
     </section>
     <section>
@@ -127,7 +133,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--linia);border-radius:
       </div>
       <div id="vPunts" class="llista"></div>
       <div id="vTransc" class="llista" hidden>
-        <label class="segueix"><input type="checkbox" id="segueix" checked> Segueix el vídeo</label>
+        <label class="segueix"><input type="checkbox" id="segueix" checked> Segueix la gravació</label>
         <div id="transc"></div>
       </div>
     </section>
@@ -148,6 +154,22 @@ const D = { plens: [], index: {}, actual: null, player: null, llest: false, pend
 
 // ---------- Reproductor (API de YouTube: salta sense recarregar el vídeo) ----------
 function onYouTubeIframeAPIReady() { D.llest = true; if (D.pendent) { const [id, s, auto] = D.pendent; D.pendent = null; carregaVideo(id, s, auto); } }
+const munDe = p => (p && p.municipi) || "La Bisbal d'Empordà";
+const esAudio = p => !!(p && (p.audio || p.audio_copia));
+// Àudio (Forallac): l'original del web de l'Ajuntament i, si no hi és, la còpia de GitHub.
+function carregaAudio(p, s, auto) {
+  const a = $("audio");
+  D.pendent = null;
+  if (D.player && D.player.pauseVideo) D.player.pauseVideo();
+  if (a.dataset.ple !== p.id) {
+    a.dataset.ple = p.id;
+    a.onerror = () => { if (p.audio_copia && a.src !== p.audio_copia) { a.src = p.audio_copia; posa(); } };
+    a.src = p.audio || p.audio_copia;
+  }
+  const posa = () => { a.currentTime = Math.floor(s || 0); if (auto) a.play().catch(() => {}); };
+  posa();
+}
+const tempsAra = () => esAudio(D.actual) ? $("audio").currentTime : (D.player && D.player.getCurrentTime ? D.player.getCurrentTime() : null);
 function carregaVideo(id, s, auto) {
   if (!D.llest || !window.YT || !YT.Player) { D.pendent = [id, s, auto]; return; }
   if (!D.player) {
@@ -159,10 +181,11 @@ function carregaVideo(id, s, auto) {
   else D.player.cueVideoById({ videoId: id, startSeconds: Math.floor(s || 0) });
 }
 function salta(s) {
-  if (D.player && D.player.seekTo) { D.player.seekTo(Math.floor(s), true); D.player.playVideo(); }
+  if (esAudio(D.actual)) carregaAudio(D.actual, s, true);
+  else if (D.player && D.player.seekTo) { D.player.seekTo(Math.floor(s), true); D.player.playVideo(); }
   else carregaVideo(D.actual.id, s, true);
   const u = new URL(location); u.searchParams.set("v", D.actual.id); u.searchParams.set("t", Math.floor(s)); history.replaceState(null, "", u);
-  if (innerWidth <= 900) document.querySelector(".video").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (innerWidth <= 900) document.querySelector(".esquerra").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ---------- Un ple ----------
@@ -170,11 +193,16 @@ function triaPle(id, s, auto) {
   const p = D.plens.find(x => x.id === id) || D.plens[0];
   if (!p) return;
   D.actual = p; D.ara = -1;
+  if ($("municipi").value !== munDe(p) || !$("ple").options.length) { $("municipi").value = munDe(p); pintaTria(); }
   $("ple").value = p.id;
+  $("caixaVideo").hidden = esAudio(p); $("caixaAudio").hidden = !esAudio(p);
   const ix = D.index[p.id];
   $("dadesPle").innerHTML = [dataCa(p.data), durada(p.durada || (ix && ix.durada)),
-    `<a href="https://www.youtube.com/watch?v=${esc(p.id)}" target="_blank" rel="noopener">Obre'l a YouTube</a>`].filter(Boolean).join(" · ");
-  carregaVideo(p.id, s || 0, auto);
+    esAudio(p) ? `<a href="${esc(p.audio || p.audio_copia)}" target="_blank" rel="noopener">Obre l'àudio original</a>`
+      : `<a href="https://www.youtube.com/watch?v=${esc(p.id)}" target="_blank" rel="noopener">Obre'l a YouTube</a>`,
+    p.acta ? `<a href="${esc(p.acta)}" target="_blank" rel="noopener">📄 Acta (PDF)</a>` : ""].filter(Boolean).join(" · ");
+  if (esAudio(p)) carregaAudio(p, s || 0, auto);
+  else { $("audio").pause(); carregaVideo(p.id, s || 0, auto); }
   pintaPunts(p, ix); pintaTransc(p, ix);
 }
 
@@ -196,8 +224,8 @@ function pintaTransc(p, ix) {
 
 // El punt i el paràgraf que sonen ara, ressaltats.
 setInterval(() => {
-  if (!D.player || !D.player.getCurrentTime || !D.actual) return;
-  const ara = D.player.getCurrentTime();
+  const ara = D.actual ? tempsAra() : null;
+  if (ara == null) return;
   const pars = [...document.querySelectorAll("#transc .par")];
   let i = -1;
   for (const el of pars) { if (Number(el.dataset.s) <= ara) i = Number(el.dataset.i); else break; }
@@ -220,6 +248,11 @@ document.addEventListener("click", ev => {
 });
 $("pPunts").onclick = () => { $("pPunts").classList.add("actiu"); $("pTransc").classList.remove("actiu"); $("vPunts").hidden = false; $("vTransc").hidden = true; };
 $("pTransc").onclick = () => { $("pTransc").classList.add("actiu"); $("pPunts").classList.remove("actiu"); $("vTransc").hidden = false; $("vPunts").hidden = true; D.ara = -1; };
+// Els plens de l'ajuntament triat.
+function pintaTria() {
+  $("ple").innerHTML = D.plens.filter(p => munDe(p) === $("municipi").value).map(p => `<option value="${esc(p.id)}">${esc(dataCa(p.data) || p.titol)}${p.index ? " · amb punts" : ""}${D.directe && D.directe.id === p.id ? " · en directe" : ""}</option>`).join("");
+}
+$("municipi").onchange = () => { pintaTria(); $("ple").onchange(); };
 $("ple").onchange = () => { triaPle($("ple").value, 0, false); const u = new URL(location); u.searchParams.set("v", $("ple").value); u.searchParams.delete("t"); history.replaceState(null, "", u); };
 
 // ---------- Cerca a tots els plens ----------
@@ -234,7 +267,7 @@ function cerca(text) {
   if (q.length < 3) { caixa.innerHTML = ""; return; }
   const res = [];
   for (const p of D.plens) {
-    const quin = dataCa(p.data) || esc(p.titol);
+    const quin = esc(munDe(p)) + " · " + (dataCa(p.data) || esc(p.titol));
     const ix = D.index[p.id];
     if (net(p.titol).includes(q)) res.push({ p, s: 0, html: `<span class="on">${esc(p.titol)}</span>` });
     if (!ix) continue;
@@ -259,7 +292,7 @@ async function inicia() {
   let d = { plens: [] };
   try { d = await obtenir("plens.json"); } catch (e) {}
   d.directe = directeVigent(d);
-  D.plens = d.plens || [];
+  D.plens = d.plens || []; D.directe = d.directe;
   if (d.directe) {
     $("directe").innerHTML = `<span class="boleta"></span><b>${d.directe.estat === "previst" ? "Ple previst" : "En directe"}:</b> ${esc(d.directe.titol)}
       <a class="boto" href="../tdt/?canal=ple" target="_blank" rel="noopener">📺 Veure'l a la sala de control</a>`;
@@ -270,14 +303,16 @@ async function inicia() {
     $("vPunts").innerHTML = `<p class="buit">Encara no hi ha la llista dels plens: es genera un cop al dia.</p>`;
     return;
   }
-  $("ple").innerHTML = D.plens.map(p => `<option value="${esc(p.id)}">${esc(dataCa(p.data) || p.titol)}${p.index ? " · amb punts" : ""}${d.directe && d.directe.id === p.id ? " · en directe" : ""}</option>`).join("");
+  $("municipi").innerHTML = [...new Set(["La Bisbal d'Empordà", ...D.plens.map(munDe)])].map(m => `<option>${esc(m)}</option>`).join("");
+  pintaTria();
   await Promise.all(D.plens.filter(p => p.index).map(async p => { try { D.index[p.id] = await obtenir(`index/${p.id}.json`); } catch (e) {} }));
   const amb = Object.keys(D.index).length;
   $("notaCerca").textContent = amb ? `Cerca als punts i a la transcripció de ${amb} ${amb === 1 ? "ple" : "plens"}; als altres, pel títol.`
     : "De moment, només pel títol: els punts i la transcripció hi seran quan el bot de plens en deixi l'índex.";
   const u = new URLSearchParams(location.search);
   // Per defecte, l'últim ple ja acabat (el directe es mira a la sala de control).
-  const perDefecte = (D.plens.find(p => !(d.directe && d.directe.id === p.id)) || D.plens[0]).id;
+  const mun = [...$("municipi").options].some(o => o.value === u.get("m")) ? u.get("m") : "La Bisbal d'Empordà";
+  const perDefecte = (D.plens.find(p => munDe(p) === mun && !(d.directe && d.directe.id === p.id)) || D.plens[0]).id;
   const v = u.get("v") && D.plens.some(p => p.id === u.get("v")) ? u.get("v") : perDefecte;
   triaPle(v, Number(u.get("t")) || 0, !!u.get("t"));
 }

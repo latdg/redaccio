@@ -1014,6 +1014,9 @@ function nomFitxaEns(codi) {
 }
 // A quin ens es refereix un element: la «Cita» del BOE, la capçalera del DOGC o el principi del text.
 function codiElement(text, capcalera) {
+  // 22.12.2026: les notes de la Generalitat porten el municipi o ens del text (data-ens); buit, cap.
+  const marca = String(text || "").match(/\sdata-ens="([^"]*)"/);
+  if (marca) return marca[1] || null;
   const net = String(text || "").replace(/<[^>]+>/g, " ");
   const cita = net.match(/Cita:\s*([^\n]{1,120})/);
   // 04.12.2026: la capçalera «Baix Empordà» (la del DOGC, quan el text esmenta la comarca) és el Consell Comarcal.

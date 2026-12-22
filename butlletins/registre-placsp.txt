@@ -1,6 +1,6 @@
-=== placsp (22.12.2026 18.46) ===
-  https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-14T20:18:15.580+01:00
-  https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-14T20:18:15.580+01:00
-  Capçalera: actualitzada 2026-12-14T20:18:15.580+01:00, 294 entrades
-PLACSP: 1 fitxers, 294 entrades, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: ['La Plataforma de Contractació no actualitza les dades obertes des del 14.12.2026.']
+=== placsp (22.12.2026 21.34) ===
+  https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-22T21:10:33.936+01:00
+  https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom: capçalera 2026-12-22T21:10:33.936+01:00
+  Capçalera: actualitzada 2026-12-22T21:10:33.936+01:00, 265 entrades
+PLACSP: 10 fitxers, 4759 entrades, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/placsp.json: 0 elements (0 trobats ara). Avisos: ["Contractació de l'Estat: s'ha aturat per temps; la resta, a la propera revisió.", "Contractació de l'Estat: no s'ha pogut llegir tot el que s'ha publicat des de la revisió anterior; continua a la propera."]

@@ -1930,8 +1930,10 @@ function pipYTMobilPossible() {
 // 22.12.2026: però la pantalla completa l'ha de demanar el mateix reproductor de YouTube. Si l'amplia la sala, en anar a
 // l'inici no surt cap finestra. Com que des d'aquí no es pot prémer el botó de YouTube, s'indica com fer-ho.
 function obreYTMobil() {
-  osd("🗗 Toca la imatge, prem ⛶ de YouTube (a baix a la dreta) i ves a l'inici del mòbil", true);
-  avis("🗗 Finestra flotant de YouTube: toca la imatge, prem la pantalla completa del mateix YouTube (a baix a la dreta de la imatge, no la de la barra negra) i ves a l'inici del mòbil. Continuarà en una finestra flotant, amb so. Si no hi passa, al mòbil cal tenir permesa la «Imatge sobre imatge» per al navegador.");
+  // La icona va dibuixada: hi ha mòbils que no tenen els símbols 🗗 i ⛶ i hi posen un quadrat buit.
+  const ple = '<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="pantalla completa"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6"/></svg>';
+  osd(`Toca la imatge, prem ${ple} de YouTube (a baix a la dreta) i ves a l'inici del mòbil`, true);
+  avis("Finestra flotant de YouTube: toca la imatge, prem la pantalla completa del mateix YouTube (a baix a la dreta de la imatge, no la de la barra negra) i ves a l'inici del mòbil. Continuarà en una finestra flotant, amb so. Si no hi passa, al mòbil cal tenir permesa la «Imatge sobre imatge» per al navegador.");
 }
 async function obrePip() {
   if (!actual || !actual.op) return;

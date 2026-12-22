@@ -24,7 +24,7 @@
    "municipi": "Forallac",
    "audio": "https://forallac.cat/wp-content/uploads/2026/11/20261120_pe.mp3",
    "audio_copia": "https://github.com/latdg/plens/releases/download/ple-2026-11-20-f20261120pe/Ple_Forallac_2026-11-20.mp3",
-   "index": false
+   "index": true
   },
   {
    "id": "ZX-QRYfHnp0",
@@ -517,5 +517,5 @@
    "index": false
   }
  ],
- "actualitzat": "22.12.2026 08.24"
+ "actualitzat": "22.12.2026 09.14"
 }

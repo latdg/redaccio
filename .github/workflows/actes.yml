@@ -1,0 +1,45 @@
+# Actes dels plens dels ajuntaments (Corçà i Cruïlles, Monells i Sant Sadurní
+# de l'Heura) — La TdG redacció · 23.12.2026
+# Desa plens/actes.json a partir del conjunt obert d'actes de l'AOC. Un cop al
+# dia; també a mà o quan se'n canvia el codi.
+name: Actes dels plens dels ajuntaments
+
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  push:
+    branches: [main]
+    paths: [plens/actes.py, .github/workflows/actes.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actes-plens
+  cancel-in-progress: false
+
+jobs:
+  actes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Genera i desa
+        run: |
+          python plens/actes.py 2>&1 | tee plens/actes-registre.txt
+          git config user.name "La TdG (actes dels plens)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plens/actes-registre.txt; git add plens/actes.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
+          git commit -qm "Actes dels plens ($(TZ=Europe/Madrid date '+%d.%m.%Y'))"
+          for intent in 1 2 3 4 5 6; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((intent * 5))
+            git pull -q --rebase origin main || { git rebase --abort; exit 1; }
+          done
+          echo "No s'han pogut pujar els canvis"; exit 1

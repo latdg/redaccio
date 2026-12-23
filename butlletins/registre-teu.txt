@@ -1,57 +1,57 @@
-=== teu (22.12.2026 21.46) ===
+=== teu (23.12.2026 01.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
-              MINISTERIO DEL INTERIOR [7320]
-                Armas. Reglamento
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Dopaje
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Destinos
-                Situaciones
-              MINISTERIO DE DEFENSA [6110]
-                Ceses
               MINISTERIO DE HACIENDA [5140]
-                Destinos
-              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Destinos
-              MINISTERIO DE CULTURA [4110]
-                Destinos
-              MINISTERIO DE SANIDAD [4335]
-                Nombramientos
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Destinos
+                Tabaco. Precios
+              COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS [8121]
+                Días inhábiles
+              COMUNIDAD DE MADRID [8131]
+                Arrendamientos urbanos. Fianzas
+                Defensa del contribuyente
+            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
+              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Situaciones
               UNIVERSIDADES [310]
                 Nombramientos
-                Integraciones
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Personal al servicio del Consejo General del Poder Judicial
+                Carrera Judicial
               MINISTERIO DE HACIENDA [5140]
-                Personal laboral
-              MINISTERIO DEL INTERIOR [7320]
-                Cuerpo Especial de Instituciones Penitenciarias
-              MINISTERIO DE CULTURA [4110]
-                Escala Auxiliar de Archivos, Bibliotecas y Museos de Organismos Autónomos del Ministerio de Cultura
-              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
-                Escala de Ayudantes de Investigación de los Organismos Públicos de Investigación
-              COMUNIDAD AUTÓNOMA DE CATALUÑA [8070]
-                Cuerpo de Auxilio Judicial de la Administración de Justicia
-              COMUNITAT VALENCIANA [8162]
-                Cuerpos de funcionarios docentes
+                Procedimientos de libre designación
               ADMINISTRACIÓN LOCAL [9525]
+                Personal funcionario
+                Personal funcionario y laboral
+            III. Otras disposiciones [3]
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Convenios
+                Plan de Contratación Pública Ecológica
+                Recursos
+              MINISTERIO DEL INTERIOR [7320]
+                Ciudad de Ceuta. Convenio
+                Convenios
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Centros educativos
+                Convenios
+                Deportistas de alto nivel
+              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
+                Convenios colectivos de trabajo
+              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
+                Convenios
+                Impacto ambiental
+              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
+                Actividad investigadora. Evaluación
   MOSTRA del TEU:
-    BOE-N-2026-962291 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 11 de diciembre de 2026 en procedimientos de baja de personas beneficiarias, tras haberse res
-    BOE-N-2026-962292 | ESTADO MINISTERIO DE JUSTICIA MUTUALIDAD GENERAL JUDICIAL O. A. | Anuncio de notificación de 11 de diciembre de 2026 en procedimientos de trámite de audiencia relativos a la baja de pers
-    BOE-N-2026-962293 | MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE BURGOS. › ELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE BURGOS. | Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-962294 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE BURGOS. | Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-964700 | AYUNTAMIENTO DE GRANADA | Anuncio de notificación de 11 de diciembre de 2026 en procedimientos Sancionadores de la Sección de Disciplina de Salud 
-    BOE-N-2026-964701 | AGENCIA MUNICIPAL TRIBUTARIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento Embargo de Bienes Inmubles.
-    BOE-N-2026-964702 | AYUNTAMIENTO DE HUÉTOR VEGA | Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Baja de Oficio 64.1/26 - exp. 6453/26 Padrón Habitan
-  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (177); AYUNTAMIENTO DE ALGECIRAS (128); AYUNTAMIENTO DE TORREVIEJA (108); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (93); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (91); SUBDELEGACIÓN DEL GOBIERNO EN ZARAGOZA - SUBDELEGACIÓN. (66); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (65); OFICINA DE EXTRANJERIA EN MADRID. (54); AYUNTAMIENTO DE BORRIANA/BURRIANA (40); AYUNTAMIENTO DE TEULADA (37); COMISIÓN DE ASISTENCIA JURÍDICA GRATUITA - SUBDELEGACIÓN DEL GOBIERNO EN CIUDAD REAL. (34); AGENCIA TRIBUTARIA VALENCIANA (ATV). (34); AYUNTAMIENTO DE VINARÒS (32); AYUNTAMIENTO DE GIRONA (29); OFICINA DE EXTRANJERIA EN GRANADA. (26); JEFATURA PROVINCIAL DE TRÁFICO DE BARCELONA. (25); NOTARÍA DE MARÍA DEL CARMEN RODRÍGUEZ PLÁCIDO DE SANTA MARÍA DE GUÍA DE GRAN CANARIA. (25); AYUNTAMIENTO DE GETXO (24); REGISTRO DE LA PROPIEDAD DE LAS PALMAS DE GRAN CANARIA 3. (24); SUBDELEGACIÓN DEL GOBIERNO EN TOLEDO - SUBDELEGACIÓN. (23); REGISTRO DE LA PROPIEDAD DE PRAVIA-BELMONTE DE MIRANDA. (23); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (21); REGISTRO DE LA PROPIEDAD DE LORCA 3. (21); SERVEI CATALÀ DE TRÀNSIT. (20); AYUNTAMIENTO DE ALHAURÍN EL GRANDE (20)
-  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENT DE SALUT AGÈNCIA DE SALUT PÚBLICA DE BARCELONA.; CONSELL COMARCAL DEL BAIX EMPORDÀ; DIPUTACIÓN PROVINCIAL DE GIRONA SECRETARÍA GENERAL; GIRONA NOTARÍA DE MARÍA JOSÉ HURTADO HERNÁNDEZ DE BANYOLES.; GIRONA REGISTRO DE LA PROPIEDAD DE LLORET DE MAR 2.; REGISTRO MERCANTIL Y DE BIENES MUEBLES DE GIRONA.; TEAR DE CATALUÑA - SEDE BARCELONA.
-  TROBAT BOE-N-2026-965915: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 15 de diciembre de 2026 en procedimiento Recaudación en Vía de 
-  TROBAT BOE-N-2026-965916: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 6218
+    BOE-N-2026-967110 | ESTADO MINISTERIO DE DEFENSA INSTITUTO SOCIAL DE LAS FUERZAS ARMADAS, O.A. GERENCIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento baja en el instituto social de las fuerzas armadas p
+    BOE-N-2026-967111 | GERENCIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento baja en el instituto social de las fuerzas armadas p
+    BOE-N-2026-967112 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN ÁVILA - SECRETARIA GENERAL. › STERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN ÁVILA - SECRETARIA GENERAL. | Anuncio de notificación de 11 de diciembre de 2026 en procedimiento Acuerdo de incoación de procedimiento para la declar
+    BOE-N-2026-967113 | MINISTERIO DEL INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS COMANDANCIA VALENCIA. ›  INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS COMANDANCIA VALENCIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento Acuerdo inicio revocación licencias de armas tipos d
+    BOE-N-2026-967199 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento de notificación de resolución de procedimiento sanci
+    BOE-N-2026-967200 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento sancionador de notificación de denuncia en materia d
+    BOE-N-2026-967201 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento sancionador en materia de Ley de Protección de la Se
+  ENS MÉS FREQÜENTS: ESTADÍSTICA. (11); OTROS ENTES (9); SERVICIO DE RENTA EXTREMEÑA GARANTIZADA. (6); AYUNTAMIENTO DE CUEVAS DEL CAMPO (6); SECRETARIA GENERAL. (4); AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN (4); 01.04.03. OFICINA DE SANCIONES. (4); SERVICIO PROVINCIAL DE MUFACE DE MURCIA. (3); DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN JAÉN. (3); DIRECCIÓN GENERAL DE SERVICIOS SOCIALES E INSTITUTO DE IGUALDAD. (3); FONDO DE GARANTÍA AGRARIA Y PESQUERA DE LAS ISLAS BALEARES (FOGAIBA). (3); AYUNTAMIENTO DE MONFORTE DE LEMOS (3); JEFATURA PROVINCIAL DE TRÁFICO DE TOLEDO. (2); DIRECCIÓN GENERAL DE PATRIMONIO NATURAL. (2); INSTITUTO GALLEGO DE LA VIVIENDA Y SUELO (IGVS). (2); DELEGACIÓN TERRITORIAL DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL EN HUELVA. (2); SERVICIO RÉGIMEN JURÍDICO BADAJOZ. PROCEDIMIENTO. (2); AYUNTAMIENTO DE ALBACETE (2); AYUNTAMIENTO DE NOREÑA (2); AYUNTAMIENTO DE PORTUGALETE (2); AYUNTAMIENTO DE CASTELLÓ DE LA PLANA (2); AYUNTAMIENTO DE ANDOAIN (2); AYUNTAMIENTO DE TRIJUEQUE (2); AYUNTAMIENTO DE MONZÓN (2); AYUNTAMIENTO DE NALDA (2)
+  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE CASTELL D'ARO, PLATJA D'ARO I S'AGARÓ
   TROBAT BOE-N-2026-969922: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 3365
-TEU: 4 dies, 12139 anuncis revisats, 3 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 38 elements (3 trobats ara). Avisos: cap
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261223
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/23/index.php?l=N
+TEU: 3 dies, 7320 anuncis revisats, 1 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 38 elements (1 trobats ara). Avisos: cap

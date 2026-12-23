@@ -7,6 +7,9 @@
 # de l'AOC (Dades obertes dels ens locals); aquí es llegeixen directament d'allà,
 # com ja es fa amb les del Consell Comarcal (Apps Script, projecte Correu).
 # Si un ens falla, es manté el que ja hi havia.
+# El Consorci de les Gavarres no publica les actes al conjunt obert (0 registres,
+# 23.12.2026), només a la seva pàgina: a la fitxa hi va l'enllaç a totes les actes.
+# Si algun dia hi entren, l'última acta sortirà sola.
 # =============================================================================
 import json
 import re
@@ -24,7 +27,7 @@ WEB = ("https://seu-e.cat/ca/web/{seu}/govern-obert-i-transparencia/accio-de-gov
 ENS = [("17057", "1705770005", "Ajuntament de Corçà", "corca"),
        ("17901", "1790110007", "Ajuntament de Cruïlles, Monells i Sant Sadurní de l'Heura", "cruillesmonellsisantsadurnidelheura"),
        ("17205", "1720570005", "Ajuntament d'Ullastret", "ullastret"),
-       ("gavarres", "9813510007", "Consorci de les Gavarres", "gavarres")]
+       ("gavarres", "9813510007", "Consorci de les Gavarres", "consorcigavarres")]
 FITXER = Path(__file__).resolve().parent / "actes.json"
 CAPCALERES = {"User-Agent": "Mozilla/5.0 (LaTdG-redaccio; latdg@laguait.cat)", "Accept": "application/json"}
 SESSIONS = 6

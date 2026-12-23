@@ -1473,7 +1473,7 @@ async function liniaPlens(caixa) {
 }
 // -----------------------------------------------------------------------------
 // ACTES DELS PLENS DELS AJUNTAMENTS (23.12.2026): Corçà, Cruïlles, Monells i Sant
-// Sadurní de l'Heura i Ullastret. Una línia dins de la seva fitxa, com la del
+// Sadurní de l'Heura, Ullastret i Consorci de les Gavarres. Una línia dins de la seva fitxa, com la del
 // Consell Comarcal. Dades: plens/actes.json (workflow actes.yml).
 // -----------------------------------------------------------------------------
 let ACTES_AJUNTAMENTS = null;
@@ -1485,12 +1485,14 @@ async function liniaActes(caixa) {
     const d = await (ACTES_AJUNTAMENTS || (ACTES_AJUNTAMENTS = obtenir("plens/actes.json").catch(() => null)));
     for (const [codi, e] of Object.entries((d && d.ens) || {})) {
       const a = (e.actes || [])[0];
-      if (!a) continue;
       const grup = [...caixa.querySelectorAll(".grup-nov")].find(g => codiPerNom((g.querySelector(".nom-grup") || {}).textContent) === codi);
       if (!grup || grup.querySelector(".linia-actes")) continue;
       const div = document.createElement("div");
       div.className = "item linia-plens linia-actes";
-      div.innerHTML = `🏛️ <b>Actes del Ple</b> — <a href="${esc(a.url)}" target="_blank" rel="noopener">Última acta: ${esc(dataCa(a.data))}${a.tipus ? " (sessió " + esc(a.tipus.toLowerCase()) + ")" : ""}</a> · <a href="${esc(e.font)}" target="_blank" rel="noopener">totes les actes</a>`;
+      div.innerHTML = "🏛️ <b>Actes del Ple</b> — " +
+        // Sense actes al conjunt obert (Consorci de les Gavarres), només l'enllaç a la seva pàgina.
+        (a ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">Última acta: ${esc(dataCa(a.data))}${a.tipus ? " (sessió " + esc(a.tipus.toLowerCase()) + ")" : ""}</a> · ` : "") +
+        `<a href="${esc(e.font)}" target="_blank" rel="noopener">totes les actes</a>`;
       grup.querySelector(".cap").after(div);
     }
   } catch (e) {}

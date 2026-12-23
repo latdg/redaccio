@@ -63,10 +63,11 @@ def llegeix(codi, nom):
     for x in registres:
         data = data_iso(x.get(camp_data))
         url = next((str(v).strip() for v in x.values() if re.match(r"https?://", str(v or "").strip())), "")
-        if not data or not url or data in vistes:
+        # Hi pot haver més d'un ple el mateix dia: es distingeixen per l'enllaç de l'acta.
+        if not data or not url or url in vistes:
             continue
-        vistes.add(data)
-        tipus = next((str(v).strip() for v in x.values() if re.match(r"(extra)?ordin[àa]ria\b", str(v or "").strip(), re.I)), "")
+        vistes.add(url)
+        tipus = str(x.get("TIPUS") or "").strip()
         actes.append({"data": data, "tipus": tipus, "url": url})
     return actes[:SESSIONS]
 

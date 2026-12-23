@@ -1,4 +1,4 @@
-=== teu (23.12.2026 13.42) ===
+=== teu (23.12.2026 15.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE HACIENDA [5140]

@@ -1,5 +1,5 @@
 {
- "generat": "2026-12-23T20:42:24+00:00",
+ "generat": "2026-12-23T20:55:35+00:00",
  "ens": {
   "17057": {
    "nom": "Ajuntament de Corçà",
@@ -108,6 +108,11 @@
      "url": "https://media.seu-e.cat/acteca/1720570005/2025/9f2f4125-00b9-4012-b08b-eb865aab2a21/1.%20ACTA_PLE_GENER_2025.pdf"
     }
    ]
+  },
+  "gavarres": {
+   "nom": "Consorci de les Gavarres",
+   "font": "https://seu-e.cat/ca/web/gavarres/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/actes-de-ple",
+   "actes": []
   }
  }
 }

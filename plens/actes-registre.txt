@@ -13,3 +13,6 @@ Ajuntament d'Ullastret (1720570005): 67 registres; camps: ['_id', 'DATA_ACORD', 
   mostra: {"_id": 14309, "DATA_ACORD": "2025-08-13T00:00:00", "TIPUS": "Extraordinària", "ENLLAÇ_ACTA": "https://media.seu-e.cat/acteca/1720570005/2025/58f6c7ee-3993-4074-8948-c4caaf891444/1.%20ACTA%20PLE%20EXTRAORDINARI%2013%20agost.pdf", "CODI_ACTA": "58f6c7ee-3993-4074-8948-c4caaf891444", "CODI_ENS": 1720570005, "NOM_ENS": "Ajuntament d'Ullastret"}
   mostra: {"_id": 14310, "DATA_ACORD": "2025-08-13T00:00:00", "TIPUS": "Extraordinària", "ENLLAÇ_ACTA": "https://media.seu-e.cat/acteca/1720570005/2025/f8c84c5e-6ab5-4b5a-aef5-65e8acb77a75/1.%20ACTA%20PLE%20EXTRAORDINARI%2013%20agost.pdf", "CODI_ACTA": "f8c84c5e-6ab5-4b5a-aef5-65e8acb77a75", "CODI_ENS": 1720570005, "NOM_ENS": "Ajuntament d'Ullastret"}
   actes: [('2025-10-16', 'Ordinària'), ('2025-08-13', 'Extraordinària'), ('2025-08-13', 'Extraordinària'), ('2025-04-22', 'Extraordinària'), ('2025-04-22', 'Extraordinària'), ('2025-01-29', 'Ordinària')]
+Consorci de les Gavarres (9813510007): 0 registres; camps: ['_id', 'DATA_ACORD', 'TIPUS', 'ENLLAÇ_ACTA', 'CODI_ACTA', 'CODI_ENS', 'NOM_ENS']
+  cerca pel nom: []
+  actes: []

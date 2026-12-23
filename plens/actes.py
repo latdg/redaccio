@@ -22,7 +22,8 @@ WEB = ("https://seu-e.cat/ca/web/{seu}/govern-obert-i-transparencia/accio-de-gov
        "accio-de-govern-i-grups-politics/actes-de-ple")
 # (codi INE, codi de l'ens, nom, nom a l'adreça de la seu)
 ENS = [("17057", "1705770005", "Ajuntament de Corçà", "corca"),
-       ("17901", "1790170008", "Ajuntament de Cruïlles, Monells i Sant Sadurní de l'Heura", "cruillesmonellsisantsadurnidelheura")]
+       ("17901", "1790110007", "Ajuntament de Cruïlles, Monells i Sant Sadurní de l'Heura", "cruillesmonellsisantsadurnidelheura"),
+       ("17205", "1720570005", "Ajuntament d'Ullastret", "ullastret")]
 FITXER = Path(__file__).resolve().parent / "actes.json"
 CAPCALERES = {"User-Agent": "Mozilla/5.0 (LaTdG-redaccio; latdg@laguait.cat)", "Accept": "application/json"}
 SESSIONS = 6
@@ -56,7 +57,7 @@ def llegeix(codi, nom):
     for x in registres[:3]:
         print("  mostra:", json.dumps(x, ensure_ascii=False)[:900])
     if not registres:
-        q = consulta(q=nom.split(" de ", 1)[-1].split(",")[0], limit=3)
+        q = consulta(q=re.split(r" d(?:e |.)", nom, maxsplit=1)[-1].split(",")[0], limit=3)
         print("  cerca pel nom:", json.dumps(q.get("records", []), ensure_ascii=False)[:1500])
     actes, vistes = [], set()
     for x in registres:

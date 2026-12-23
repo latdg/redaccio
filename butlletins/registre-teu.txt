@@ -1,4 +1,4 @@
-=== teu (23.12.2026 06.46) ===
+=== teu (23.12.2026 09.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE HACIENDA [5140]
@@ -51,7 +51,6 @@
   ENS MÉS FREQÜENTS: ESTADÍSTICA. (11); OTROS ENTES (9); SERVICIO DE RENTA EXTREMEÑA GARANTIZADA. (6); AYUNTAMIENTO DE CUEVAS DEL CAMPO (6); SECRETARIA GENERAL. (4); AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN (4); 01.04.03. OFICINA DE SANCIONES. (4); SERVICIO PROVINCIAL DE MUFACE DE MURCIA. (3); DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN JAÉN. (3); DIRECCIÓN GENERAL DE SERVICIOS SOCIALES E INSTITUTO DE IGUALDAD. (3); FONDO DE GARANTÍA AGRARIA Y PESQUERA DE LAS ISLAS BALEARES (FOGAIBA). (3); AYUNTAMIENTO DE MONFORTE DE LEMOS (3); JEFATURA PROVINCIAL DE TRÁFICO DE TOLEDO. (2); DIRECCIÓN GENERAL DE PATRIMONIO NATURAL. (2); INSTITUTO GALLEGO DE LA VIVIENDA Y SUELO (IGVS). (2); DELEGACIÓN TERRITORIAL DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL EN HUELVA. (2); SERVICIO RÉGIMEN JURÍDICO BADAJOZ. PROCEDIMIENTO. (2); AYUNTAMIENTO DE ALBACETE (2); AYUNTAMIENTO DE NOREÑA (2); AYUNTAMIENTO DE PORTUGALETE (2); AYUNTAMIENTO DE CASTELLÓ DE LA PLANA (2); AYUNTAMIENTO DE ANDOAIN (2); AYUNTAMIENTO DE TRIJUEQUE (2); AYUNTAMIENTO DE MONZÓN (2); AYUNTAMIENTO DE NALDA (2)
   ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE CASTELL D'ARO, PLATJA D'ARO I S'AGARÓ
   TROBAT BOE-N-2026-969922: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 3365
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261223
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/23/index.php?l=N
-TEU: 3 dies, 7320 anuncis revisats, 1 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 38 elements (1 trobats ara). Avisos: cap
+  TROBAT BOE-N-2026-978584: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 18 de diciembre de 2026 en procedimientos de naturaleza tributa
+TEU: 4 dies, 12484 anuncis revisats, 2 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (2 trobats ara). Avisos: cap

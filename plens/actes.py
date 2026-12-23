@@ -23,7 +23,8 @@ WEB = ("https://seu-e.cat/ca/web/{seu}/govern-obert-i-transparencia/accio-de-gov
 # (codi INE, codi de l'ens, nom, nom a l'adreça de la seu)
 ENS = [("17057", "1705770005", "Ajuntament de Corçà", "corca"),
        ("17901", "1790110007", "Ajuntament de Cruïlles, Monells i Sant Sadurní de l'Heura", "cruillesmonellsisantsadurnidelheura"),
-       ("17205", "1720570005", "Ajuntament d'Ullastret", "ullastret")]
+       ("17205", "1720570005", "Ajuntament d'Ullastret", "ullastret"),
+       ("gavarres", "9813510007", "Consorci de les Gavarres", "gavarres")]
 FITXER = Path(__file__).resolve().parent / "actes.json"
 CAPCALERES = {"User-Agent": "Mozilla/5.0 (LaTdG-redaccio; latdg@laguait.cat)", "Accept": "application/json"}
 SESSIONS = 6

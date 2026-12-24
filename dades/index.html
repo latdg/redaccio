@@ -3150,16 +3150,39 @@ function cosDepuracio(c) {
 }
 
 // --- Risc d'inundació ---
+// 24.12.2026: edificis dins de les zones inundables del Daró (mapes de l'ACA de 3r cicle
+// encreuats amb el Cadastre). dades/inundacio.json del repo del tauler, que es genera a mà
+// amb inundacio/inundacio.py quan l'ACA canvia els mapes.
+let INU = null;
+const PERIODES_INU = ["10", "100", "500"];
+function edificisInundables(c) {
+  const m = INU && INU.municipis[c];
+  if (!m) return "";
+  const P = m.periodes, parcial = m.coberts < m.edificis
+    ? `<p class="pob">El mapa no cobreix tot el terme: hi entren ${nCa(m.coberts)} dels ${nCa(m.edificis)} edificis del municipi.</p>` : "";
+  const titol = `<h3>Edificis en zona inundable del Daró</h3>`;
+  if (!PERIODES_INU.some(t => P[t].edificis))
+    return `<article class="fitxa">${titol}<p class="pob">Cap edifici dins de les zones inundables d'aquest mapa.</p>${parcial}</article>`;
+  const USOS = ["Residencial", "Industrial", "Comercial", "Oficines", "Serveis públics", "Agrari", "Altres"].filter(u => PERIODES_INU.some(t => P[t].usos[u]));
+  const fila = (nom, f, fort) => `<tr><td style="white-space:normal">${fort ? `<b>${nom}</b>` : nom}</td>${PERIODES_INU.map(t => `<td class="n">${fort ? "<b>" : ""}${nCa(f(P[t]))}${fort ? "</b>" : ""}</td>`).join("")}</tr>`;
+  const esc_ = (INU.escoles || []).filter(e => e.mun === c && e.periodes["100"]);
+  return `<article class="fitxa">${titol}<div class="taula"><table><thead><tr><th style="white-space:normal">Període de retorn (anys)</th>${PERIODES_INU.map(t => `<th class="n">${t}</th>`).join("")}</tr></thead><tbody>` +
+    fila("Edificis", q => q.edificis, true) + fila("Habitatges", q => q.habitatges, true) +
+    fila("Edificis amb més d'1 m d'aigua", q => q.mesUnMetre) + USOS.map(u => fila("Ús: " + u.toLowerCase(), q => q.usos[u] || 0)).join("") +
+    `</tbody></table></div>` +
+    (esc_.length ? `<p class="pob">Centres educatius a tocar de la zona inundable de 100 anys: ${esc_.map(e => esc(e.nom)).join(", ")}. Les coordenades del registre tenen un marge d'uns 50 metres: cal comprovar-ho.</p>` : "") +
+    parcial + `<p class="pob"><a href="https://latdg.github.io/tauler/" target="_top">Mapa de les zones inundables, a La TdG ampliada</a> · <a href="${esc(INU.url)}" target="_blank" rel="noopener">Mapes oficials de l'ACA</a></p></article>`;
+}
 function cosInundacio(c) {
-  const I = OI.inundacio || {}, trams = (I.trams || []).filter(t => (t.municipis || []).includes(c));
-  if (!trams.length) return buitOi("Aquest municipi no té cap tram fluvial declarat de risc potencial significatiu d'inundació.");
-  return trams.map(t => `<article class="fitxa"><h3>${esc(t.nom)}</h3><div class="xifres">` +
+  const I = OI.inundacio || {}, trams = (I.trams || []).filter(t => (t.municipis || []).includes(c)), edif = edificisInundables(c);
+  if (!trams.length && !edif) return buitOi("Aquest municipi no té cap tram fluvial declarat de risc potencial significatiu d'inundació.");
+  return edif + trams.map(t => `<article class="fitxa"><h3>${esc(t.nom)}</h3><div class="xifres">` +
       `<div class="xifra"><div class="etq">Inundacions registrades</div><div class="val">${nCa(t.inundacions)}</div><div class="det">al catàleg històric del tram</div></div>` +
       `<div class="xifra"><div class="etq">Longitud del tram</div><div class="val">${decOi(t.km, 1)} km</div><div class="det">origen ${esc(t.origen || "")}</div></div></div>` +
       `<p class="pob">Municipis del tram: ${esc(t.extensio)}.</p>` +
       (t.consequencies && t.consequencies.length ? `<p class="pob">Conseqüències possibles: ${esc(t.consequencies.join(", "))}.</p>` : "") + `</article>`).join("") +
     ((I.sensibles || []).length ? `<p class="pob">A més, ${esc(I.sensibles[0].nom)} és zona sensible a la contaminació per aigües residuals des del ${esc(dataOi(I.sensibles[0].desde).slice(-4))}.</p>` : "") +
-    notaOb("Àrees de risc potencial significatiu d'inundació (ARPSI), aprovades per l'Agència Catalana de l'Aigua i el MITECO dins del pla de gestió del risc d'inundació.");
+    notaOb((INU ? "Edificis: càlcul de La TdG a partir dels mapes d'inundació de l'ACA (" + esc(INU.dataMapes) + (INU.definitiu ? "" : ", pendents d'informació pública") + ") i dels edificis del Cadastre; hi compta un edifici quan la meitat o més de la planta és dins de la zona inundable. Són xifres aproximades, no oficials. " : "") + "Trams de risc: àrees de risc potencial significatiu d'inundació (ARPSI), aprovades per l'Agència Catalana de l'Aigua i el MITECO dins del pla de gestió del risc d'inundació.");
 }
 
 // --- Emissions i generació ---
@@ -3233,7 +3256,7 @@ function cosIncendis(c) {
 const DETALL_OI = {
   "nitrats-pous": c => { const ll = OI.nitrats.municipis[c] || []; return ll.length ? `${decOi(Math.max(...ll.map(x => x.mitjana || 0)), 1)} mg/L de mitjana` : ""; },
   "depuracio": c => { const n = (OI.depuracio.autoritzacions[c] || []).length; return (c === "17022" && OI.depuracio.edar ? "depuradora · " : "") + (n ? `${n} ${n === 1 ? "autorització" : "autoritzacions"}` : ""); },
-  "inundacio": c => (OI.inundacio.trams || []).some(t => t.municipis.includes(c)) ? "tram del Daró" : "",
+  "inundacio": c => { const q = INU && INU.municipis[c] && INU.municipis[c].periodes["100"]; return q ? (q.edificis ? `${nCa(q.edificis)} edificis en zona inundable (100 anys)` : "") : (OI.inundacio.trams || []).some(t => t.municipis.includes(c)) ? "tram del Daró" : ""; },
   "emissions": c => { const i = OI.emissions.installacions[c] || [], p = OI.emissions.plantes[c] || []; return [i.length ? `${i.length} ${i.length === 1 ? "indústria" : "indústries"}` : "", p.length ? `${p.length} ${p.length === 1 ? "planta" : "plantes"}` : ""].filter(Boolean).join(" · "); },
   "cobertura": c => { const m = OI.cobertura.municipis[c]; return m ? pctOi(m.pct, 1) : ""; },
   "transit-imd": c => { const ll = OI.transit.municipis[c] || []; return ll.length ? `${ll[0].carretera}: ${nCa(ll[0].imd)} vehicles/dia` : ""; },
@@ -3248,7 +3271,7 @@ const CLAU_OI = { "nitrats-pous": "nitrats", "depuracio": "depuracio", "inundaci
 const FONTS_OI = {
   "nitrats-pous": D => [fontOi(D.nitrats.font)],
   "depuracio": D => [fontOi(D.depuracio.font.edar), fontOi(D.depuracio.font.autoritzacions)],
-  "inundacio": D => [fontOi(D.inundacio.font.trams)],
+  "inundacio": D => [fontOi(D.inundacio.font.trams), INU ? "Direcció General del Cadastre" : ""],
   "emissions": D => [fontOi(D.emissions.font.emissions), fontOi(D.emissions.font.plantes)],
   "cobertura": D => [fontOi(D.cobertura.font)],
   "transit-imd": D => [fontOi(D.transit.font)],
@@ -3259,6 +3282,7 @@ const FONTS_OI = {
 
 async function carregaOpenInfra(ids) {
   try { OI = await obtenir("dades/openinfra.json"); } catch (e) { OI = null; }
+  if (ids.includes("inundacio")) try { INU = await obtenir("../tauler/dades/inundacio.json"); } catch (e) { INU = null; }
   for (const id of ids) {
     const el = document.getElementById(id);
     if (!el) continue;

@@ -1,56 +1,58 @@
-=== teu (23.12.2026 21.46) ===
+=== teu (24.12.2026 01.51) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
-              MINISTERIO DE HACIENDA [5140]
-                Tabaco. Precios
-              COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS [8121]
-                Días inhábiles
-              COMUNIDAD DE MADRID [8131]
-                Arrendamientos urbanos. Fianzas
-                Defensa del contribuyente
+              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
+                Acuerdos internacionales administrativos
+              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
+                Sanidad animal
+              COMISIÓN NACIONAL DEL MERCADO DE VALORES [1040]
+                Mercado de valores
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Nombramientos
+                Designaciones
+              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+                Destinos
                 Situaciones
+              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
+                Ceses y nombramientos
+                Nombramientos
+              MINISTERIO DE CULTURA [4110]
+                Ceses y nombramientos
+              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
+                Destinos
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Nombramientos
               UNIVERSIDADES [310]
                 Nombramientos
+                Integraciones
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Carrera Judicial
-              MINISTERIO DE HACIENDA [5140]
-                Procedimientos de libre designación
-              ADMINISTRACIÓN LOCAL [9525]
-                Personal funcionario
-                Personal funcionario y laboral
-            III. Otras disposiciones [3]
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Convenios
-                Plan de Contratación Pública Ecológica
-                Recursos
+                Procedimientos de libre designación
+              MINISTERIO DE DEFENSA [6110]
+                Procedimientos de libre designación
               MINISTERIO DEL INTERIOR [7320]
-                Ciudad de Ceuta. Convenio
-                Convenios
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Centros educativos
-                Convenios
-                Deportistas de alto nivel
+                Procedimientos de libre designación
               MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Convenios colectivos de trabajo
-              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
-                Convenios
-                Impacto ambiental
-              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
-                Actividad investigadora. Evaluación
+                Escala de Titulados Superiores del Instituto Nacional de Seguridad e Higiene en el Trabajo
+                Procedimientos de libre designación
+              MINISTERIO DE SANIDAD [4335]
+                Cuerpo de Farmacéuticos Titulares
+                Cuerpo de Médicos Titulares
+                Escala de Gestión de Organismos Autónomos
   MOSTRA del TEU:
-    BOE-N-2026-967110 | ESTADO MINISTERIO DE DEFENSA INSTITUTO SOCIAL DE LAS FUERZAS ARMADAS, O.A. GERENCIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento baja en el instituto social de las fuerzas armadas p
-    BOE-N-2026-967111 | GERENCIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento baja en el instituto social de las fuerzas armadas p
-    BOE-N-2026-967112 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN ÁVILA - SECRETARIA GENERAL. › STERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN ÁVILA - SECRETARIA GENERAL. | Anuncio de notificación de 11 de diciembre de 2026 en procedimiento Acuerdo de incoación de procedimiento para la declar
-    BOE-N-2026-967113 | MINISTERIO DEL INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS COMANDANCIA VALENCIA. ›  INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - INTERVENCIÓN DE ARMAS Y EXPLOSIVOS COMANDANCIA VALENCIA. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento Acuerdo inicio revocación licencias de armas tipos d
-    BOE-N-2026-967199 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento de notificación de resolución de procedimiento sanci
-    BOE-N-2026-967200 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento sancionador de notificación de denuncia en materia d
-    BOE-N-2026-967201 | CIUDAD REAL AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN › AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento sancionador en materia de Ley de Protección de la Se
-  ENS MÉS FREQÜENTS: ESTADÍSTICA. (11); OTROS ENTES (9); SERVICIO DE RENTA EXTREMEÑA GARANTIZADA. (6); AYUNTAMIENTO DE CUEVAS DEL CAMPO (6); SECRETARIA GENERAL. (4); AYUNTAMIENTO DE ALCÁZAR DE SAN JUAN (4); 01.04.03. OFICINA DE SANCIONES. (4); SERVICIO PROVINCIAL DE MUFACE DE MURCIA. (3); DELEGACIÓN TERRITORIAL DE SANIDAD Y CONSUMO EN JAÉN. (3); DIRECCIÓN GENERAL DE SERVICIOS SOCIALES E INSTITUTO DE IGUALDAD. (3); FONDO DE GARANTÍA AGRARIA Y PESQUERA DE LAS ISLAS BALEARES (FOGAIBA). (3); AYUNTAMIENTO DE MONFORTE DE LEMOS (3); JEFATURA PROVINCIAL DE TRÁFICO DE TOLEDO. (2); DIRECCIÓN GENERAL DE PATRIMONIO NATURAL. (2); INSTITUTO GALLEGO DE LA VIVIENDA Y SUELO (IGVS). (2); DELEGACIÓN TERRITORIAL DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL EN HUELVA. (2); SERVICIO RÉGIMEN JURÍDICO BADAJOZ. PROCEDIMIENTO. (2); AYUNTAMIENTO DE ALBACETE (2); AYUNTAMIENTO DE NOREÑA (2); AYUNTAMIENTO DE PORTUGALETE (2); AYUNTAMIENTO DE CASTELLÓ DE LA PLANA (2); AYUNTAMIENTO DE ANDOAIN (2); AYUNTAMIENTO DE TRIJUEQUE (2); AYUNTAMIENTO DE MONZÓN (2); AYUNTAMIENTO DE NALDA (2)
-  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE CASTELL D'ARO, PLATJA D'ARO I S'AGARÓ
+    BOE-N-2026-967289 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. › ACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-967290 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-967291 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-967292 | MINISTERIO DE HACIENDA SECRETARIA DE ESTADO DE HACIENDA AGENCIA ESTATAL DE ADMINISTRACIÓN TRIBUTARIA. | Anuncio de notificación de 18 de diciembre de 2026 en procedimientos tramitados por la Agencia Estatal de Administración
+    BOE-N-2026-969279 | AYUNTAMIENTO DE GÁLDAR | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Padrón Municipal de Habitantes (Extranjeros) (Exp. 8
+    BOE-N-2026-969280 | AYUNTAMIENTO DE LAS PALMAS DE GRAN CANARIA CONCEJALÍA DELEGADA DE SERVICIOS SOCIALES. › AYUNTAMIENTO DE LAS PALMAS DE GRAN CANARIA CONCEJALÍA DELEGADA DE SERVICIOS SOCIALES | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Requerimiento de documentación.
+    BOE-N-2026-969281 | AYUNTAMIENTO DE PÁJARA | Anuncio de notificación de 15 de diciembre de 2026 en procedimientos notificaciones.
+  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (208); REGISTRO DE LA PROPIEDAD DE O CARBALLIÑO-RIBADAVIA. (81); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (78); AYUNTAMIENTO DE RÀFOL D'ALMÚNIA, EL (62); AYUNTAMIENTO DE ALGECIRAS (55); SUBDELEGACIÓN DEL GOBIERNO EN ALICANTE - SUBDELEGACIÓN. (41); COMISIÓN DE ASISTENCIA JURÍDICA GRATUITA - SUBDELEGACIÓN DEL GOBIERNO EN CIUDAD REAL. (37); AYUNTAMIENTO DE SAN FULGENCIO (34); AYUNTAMIENTO DE VIC (33); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (30); REGISTRO DE LA PROPIEDAD DE SANTA MARÍA DE GUÍA DE GRAN CANARIA. (30); AYUNTAMIENTO DE TORREVIEJA (29); AYUNTAMIENTO DE DÚRCAL (28); PUERTOS CANARIOS. (26); REGISTRO DE LA PROPIEDAD DE CANGAS DE ONÍS. (26); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (24); REGISTRO DE LA PROPIEDAD DE SANTA CRUZ DE LA PALMA Y MERCANTIL. (24); REGISTRO DE LA PROPIEDAD DE PEGO. (23); AYUNTAMIENTO DE MARBELLA (22); JEFATURA PROVINCIAL DE TRÁFICO DE PONTEVEDRA. (21); REGISTRO DE LA PROPIEDAD DE CARBALLO. (21); AYUNTAMIENTO DE POZO ALCÓN (20); REGISTRO DE LA PROPIEDAD DE JÁVEA (XÀBIA) 1. (20); REGISTRO DE LA PROPIEDAD DE CALDAS DE REIS. (20); REGISTRO DE LA PROPIEDAD DE ESTELLA (LIZARRA) 1. (19)
+  ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE AGRICULTURA, GANADERÍA, PESCA Y ALIMENTACIÓN; CONSELL COMARCAL DEL BAIX EMPORDÀ; DIPUTACIÓN PROVINCIAL DE GIRONA SECRETARÍA GENERAL; ECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN CATALUÑA-BARCELONA - GERENCIA REGIONAL DEL CATASTRO.; GIRONA REGISTRO DE LA PROPIEDAD DE LLORET DE MAR 2.
   TROBAT BOE-N-2026-969922: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 3365
   TROBAT BOE-N-2026-978584: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 18 de diciembre de 2026 en procedimientos de naturaleza tributa
-TEU: 4 dies, 12484 anuncis revisats, 2 dels nostres
+  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261224
+  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/24/index.php?l=N
+TEU: 3 dies, 12305 anuncis revisats, 2 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (2 trobats ara). Avisos: cap

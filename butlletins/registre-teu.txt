@@ -1,4 +1,4 @@
-=== teu (24.12.2026 06.46) ===
+=== teu (24.12.2026 09.46) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
@@ -52,7 +52,5 @@
   ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE AGRICULTURA, GANADERÍA, PESCA Y ALIMENTACIÓN; CONSELL COMARCAL DEL BAIX EMPORDÀ; DIPUTACIÓN PROVINCIAL DE GIRONA SECRETARÍA GENERAL; ECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN CATALUÑA-BARCELONA - GERENCIA REGIONAL DEL CATASTRO.; GIRONA REGISTRO DE LA PROPIEDAD DE LLORET DE MAR 2.
   TROBAT BOE-N-2026-969922: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 3365
   TROBAT BOE-N-2026-978584: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 18 de diciembre de 2026 en procedimientos de naturaleza tributa
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20261224
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2026/12/24/index.php?l=N
-TEU: 3 dies, 12305 anuncis revisats, 2 dels nostres
+TEU: 4 dies, 12515 anuncis revisats, 2 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (2 trobats ara). Avisos: cap

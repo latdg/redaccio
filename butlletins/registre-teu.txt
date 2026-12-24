@@ -1,56 +1,15 @@
-=== teu (24.12.2026 15.46) ===
-  DIAGNOSI API: seccions i departaments (primers 40):
-            I. Disposiciones generales [1]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Acuerdos internacionales administrativos
-              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
-                Sanidad animal
-              COMISIÓN NACIONAL DEL MERCADO DE VALORES [1040]
-                Mercado de valores
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              CONSEJO GENERAL DEL PODER JUDICIAL [1820]
-                Nombramientos
-                Designaciones
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Destinos
-                Situaciones
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Ceses y nombramientos
-                Nombramientos
-              MINISTERIO DE CULTURA [4110]
-                Ceses y nombramientos
-              MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA [9589]
-                Destinos
-              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
-                Nombramientos
-              UNIVERSIDADES [310]
-                Nombramientos
-                Integraciones
-            II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Procedimientos de libre designación
-              MINISTERIO DE DEFENSA [6110]
-                Procedimientos de libre designación
-              MINISTERIO DEL INTERIOR [7320]
-                Procedimientos de libre designación
-              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Escala de Titulados Superiores del Instituto Nacional de Seguridad e Higiene en el Trabajo
-                Procedimientos de libre designación
-              MINISTERIO DE SANIDAD [4335]
-                Cuerpo de Farmacéuticos Titulares
-                Cuerpo de Médicos Titulares
-                Escala de Gestión de Organismos Autónomos
-  MOSTRA del TEU:
-    BOE-N-2026-967289 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. › ACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-967290 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-967291 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
-    BOE-N-2026-967292 | MINISTERIO DE HACIENDA SECRETARIA DE ESTADO DE HACIENDA AGENCIA ESTATAL DE ADMINISTRACIÓN TRIBUTARIA. | Anuncio de notificación de 18 de diciembre de 2026 en procedimientos tramitados por la Agencia Estatal de Administración
-    BOE-N-2026-969279 | AYUNTAMIENTO DE GÁLDAR | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Padrón Municipal de Habitantes (Extranjeros) (Exp. 8
-    BOE-N-2026-969280 | AYUNTAMIENTO DE LAS PALMAS DE GRAN CANARIA CONCEJALÍA DELEGADA DE SERVICIOS SOCIALES. › AYUNTAMIENTO DE LAS PALMAS DE GRAN CANARIA CONCEJALÍA DELEGADA DE SERVICIOS SOCIALES | Anuncio de notificación de 14 de diciembre de 2026 en procedimiento Requerimiento de documentación.
-    BOE-N-2026-969281 | AYUNTAMIENTO DE PÁJARA | Anuncio de notificación de 15 de diciembre de 2026 en procedimientos notificaciones.
-  ENS MÉS FREQÜENTS: TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (208); REGISTRO DE LA PROPIEDAD DE O CARBALLIÑO-RIBADAVIA. (81); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (78); AYUNTAMIENTO DE RÀFOL D'ALMÚNIA, EL (62); AYUNTAMIENTO DE ALGECIRAS (55); SUBDELEGACIÓN DEL GOBIERNO EN ALICANTE - SUBDELEGACIÓN. (41); COMISIÓN DE ASISTENCIA JURÍDICA GRATUITA - SUBDELEGACIÓN DEL GOBIERNO EN CIUDAD REAL. (37); AYUNTAMIENTO DE SAN FULGENCIO (34); AYUNTAMIENTO DE VIC (33); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (30); REGISTRO DE LA PROPIEDAD DE SANTA MARÍA DE GUÍA DE GRAN CANARIA. (30); AYUNTAMIENTO DE TORREVIEJA (29); AYUNTAMIENTO DE DÚRCAL (28); PUERTOS CANARIOS. (26); REGISTRO DE LA PROPIEDAD DE CANGAS DE ONÍS. (26); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (24); REGISTRO DE LA PROPIEDAD DE SANTA CRUZ DE LA PALMA Y MERCANTIL. (24); REGISTRO DE LA PROPIEDAD DE PEGO. (23); AYUNTAMIENTO DE MARBELLA (22); JEFATURA PROVINCIAL DE TRÁFICO DE PONTEVEDRA. (21); REGISTRO DE LA PROPIEDAD DE CARBALLO. (21); AYUNTAMIENTO DE POZO ALCÓN (20); REGISTRO DE LA PROPIEDAD DE JÁVEA (XÀBIA) 1. (20); REGISTRO DE LA PROPIEDAD DE CALDAS DE REIS. (20); REGISTRO DE LA PROPIEDAD DE ESTELLA (LIZARRA) 1. (19)
-  ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE AGRICULTURA, GANADERÍA, PESCA Y ALIMENTACIÓN; CONSELL COMARCAL DEL BAIX EMPORDÀ; DIPUTACIÓN PROVINCIAL DE GIRONA SECRETARÍA GENERAL; ECRETARIA DE HACIENDA DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN CATALUÑA-BARCELONA - GERENCIA REGIONAL DEL CATASTRO.; GIRONA REGISTRO DE LA PROPIEDAD DE LLORET DE MAR 2.
-  TROBAT BOE-N-2026-969922: [] · Consell Comarcal del Baix Empordà — Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Sancionador (Exp. 3365
-  TROBAT BOE-N-2026-978584: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 18 de diciembre de 2026 en procedimientos de naturaleza tributa
-TEU: 4 dies, 12515 anuncis revisats, 2 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (2 trobats ara). Avisos: cap
+=== teu (24.12.2026 18.46) ===
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261221 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173ba14c0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261221
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261221 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe1730b3b30>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261221
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261221 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe1730b3d70>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261221
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/21/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173108050>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/21/index.php?l=N
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261222 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173108260>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261222
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261222 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173108590>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261222
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261222 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe1731087d0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261222
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/22/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe1731089e0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/22/index.php?l=N
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261223 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173108d70>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261223
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261223 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173108fb0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261223
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261223 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe173109280>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261223
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/23/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7fe1731097c0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/23/index.php?l=N
+TEU: 0 dies, 0 anuncis revisats, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (0 trobats ara). Avisos: ['El BOE no ha respost (21.12.2026).', 'El BOE no ha respost (22.12.2026).', 'El BOE no ha respost (23.12.2026).', "TEU: s'ha aturat per temps; la resta, a la propera revisió."]

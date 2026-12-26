@@ -34,6 +34,8 @@
   - 30.11.2026: botó «🗗 Finestra flotant» (PiP). Chrome/Edge d'ordinador: la pantalla sencera (tele, ràdio,
     YouTube i subtítols) passa a una finestra flotant; mòbil: PiP del sistema per a la tele i, per a la
     ràdio, una finestreta amb el nom i el logo de l'emissora que governa el play/pausa.
+  - 26.12.2026: avís de gravacions que se solapen, gravacions de cada setmana (des de la graella), «Mira una
+    gravació» (continua on es va deixar, −10 s / +30 s) i tornar enrere en una cadena, fins on deixa el seu senyal.
 -->
 <style>
 :root{--fons:#f6f5f2;--targeta:#fff;--text:#1d1d1b;--suau:#6b6b66;--linia:#e3e1db;--accent:#b4462c;--vermell:#e30613}
@@ -195,6 +197,16 @@ button.power-gran:hover{background:#333}
 .fosa{opacity:0}
 @media (max-width:600px){.rotol b,.tele-barra .num{font-size:1.4rem}.rotol #rotolNom{font-size:1.15rem}.tele-barra .ic{padding:6px}}
 @media (max-width:460px){.tele{padding:8px 6px 4px}.tele-barra{gap:0;padding:6px 0 2px}.tele-barra .ic{padding:5px}.tele-barra .ic svg{width:22px;height:22px}.tele-barra .canals{padding:2px 4px;min-width:0}.tele-barra .num{font-size:1.2rem}}
+/* 26.12.2026: tornar enrere en el directe i reproductor de gravacions */
+.enrere{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#c9c9c4;font-size:.85rem;padding:2px 4px 4px}
+.enrere button,.mira-botons button{white-space:nowrap}
+.enrere button{background:#2a2a2a;border-color:#3a3a3a;color:#f2f2f0;padding:6px 10px;font-size:.88rem}
+.enrere input[type=range]{flex:1 1 140px;min-width:0;padding:0;accent-color:#ef5a64}
+.enrere .on-es{flex-basis:100%}
+.directe.enrera{opacity:1}
+.directe.enrera i{background:#c9c9c4}
+.prog-llista .accions{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.mira-botons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .fitxa-canal{color:var(--suau);font-size:.85rem;margin-top:4px}
 .osd{position:absolute;bottom:16px;right:16px;z-index:5;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem;font-weight:700;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .osd.guia{top:8px;bottom:auto;left:8px;right:8px;max-width:none;white-space:normal;font-size:.9rem;font-weight:600;line-height:1.35;background:#111;z-index:9}
@@ -307,8 +319,16 @@ button.power-gran:hover{background:#333}
         <button type="button" class="ic" id="tecPip" title="Finestra flotant" aria-label="Finestra flotant"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="13" width="9" height="7" rx="1.5"/></svg></button>
         <button type="button" class="ic" id="tecPle" title="Pantalla completa (tecla F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
       </div>
+      <div class="enrere" id="enrere" hidden>
+        <button type="button" id="enrHora" title="Una hora enrere">−1 h</button>
+        <button type="button" id="enr10" title="10 segons enrere (tecla ←)">−10 s</button>
+        <input type="range" id="enrBarra" min="0" max="100" step="1" aria-label="Moment de l'emissió">
+        <button type="button" id="enr30" title="30 segons endavant (tecla →)">+30 s</button>
+        <button type="button" id="enrDirecte">● Directe</button>
+        <span class="on-es" id="enrText"></span>
+      </div>
     </section>
-    <p class="font" style="margin:-8px 4px 0">Llisca de costat sobre la pantalla per canviar de canal. Amb el teclat: ↑ ↓ canvien de canal, els números hi van directament, M és el so, F la pantalla completa, S els subtítols i A l'idioma de l'àudio (quan el canal en porta).</p>
+    <p class="font" style="margin:-8px 4px 0">Llisca de costat sobre la pantalla per canviar de canal. Amb el teclat: ↑ ↓ canvien de canal, els números hi van directament, M és el so, F la pantalla completa, S els subtítols i A l'idioma de l'àudio (quan el canal en porta); ← torna 10 segons enrere i → en salta 30 endavant (quan el canal ho deixa).</p>
     <!-- REPRODUCTOR -->
     <section id="reproductor" hidden>
       <div class="fila" style="justify-content:space-between">
@@ -363,6 +383,7 @@ button.power-gran:hover{background:#333}
             <select id="inici"><option value="ara">Ara mateix</option><option value="hora">Programada (dia i hora)</option></select>
           </label>
           <label id="horaBox" hidden>Dia i hora d'inici <input type="datetime-local" id="hora"></label>
+          <label class="check" id="setmanaBox" hidden><input type="checkbox" id="setmana"> 🔁 Cada setmana</label>
           <label>Durada en minuts <input type="number" id="durada" min="0" step="1" placeholder="0 = fins que l'aturis"></label>
           <label id="qualitatGravBox" hidden>Qualitat de la gravació
             <select id="qualitatGrav"><option value="auto">Automàtica (la que permet la connexió)</option><option value="alta">La millor disponible</option></select>
@@ -388,6 +409,13 @@ button.power-gran:hover{background:#333}
       <h2>⏺ Gravacions en curs i programades</h2>
       <ul class="historial feines" id="feines"></ul>
       <p class="font">Es graven en aquest aparell: la pàgina ha de quedar oberta (la pantalla no s'apaga sola mentre n'hi ha).</p>
+    </section>
+
+    <!-- 26.12.2026: gravacions de cada setmana -->
+    <section id="setmanals" hidden>
+      <h2>🔁 Gravacions de cada setmana</h2>
+      <ul class="historial feines" id="llistaSetmanals"></ul>
+      <p class="font">📱 En aquest aparell: la sala ha d'estar oberta a l'hora de la gravació. 🏠 A l'ordinador de casa: la sala encarrega sola la gravació de la setmana següent; cal obrir-la en aquest aparell almenys un cop per setmana.</p>
     </section>
 
     <!-- LLISTA -->
@@ -432,6 +460,22 @@ button.power-gran:hover{background:#333}
       <div class="prog-cerca" id="progCerca" hidden></div>
       <button type="button" class="suau" id="mesCanals" hidden style="margin-top:10px">Mostra'n més</button>
       <p class="font" id="peuLlista"></p>
+    </section>
+
+    <!-- 26.12.2026: mirar una gravació: continua on es va deixar -->
+    <section id="mira">
+      <h2>▶ Mira una gravació</h2>
+      <div class="fila"><button type="button" class="suau" id="miraTria">📂 Tria el fitxer</button><span class="font" id="miraNom" style="margin:0;overflow-wrap:anywhere">Obre una gravació d'aquest aparell o de la carpeta en xarxa. Es recorda on l'has deixat; el fitxer no s'envia enlloc.</span></div>
+      <input type="file" id="miraFitxer" accept="video/*,audio/*,.mp4,.mp3,.m4a,.ts" hidden>
+      <div id="miraBox" hidden style="margin-top:10px">
+        <video id="miraVideo" controls playsinline></video>
+        <div class="mira-botons">
+          <button type="button" class="suau" id="mira10" title="Tecla ←">⏪ 10 s</button>
+          <button type="button" class="suau" id="mira30" title="Tecla →">30 s ⏩</button>
+          <button type="button" class="suau" id="miraInici">⏮ Des del principi</button>
+          <button type="button" class="suau" id="miraTanca">✖ Tanca</button>
+        </div>
+      </div>
     </section>
 
     <!-- HISTORIAL -->
@@ -1347,8 +1391,12 @@ function araFa(c, t) {
 }
 const aLocal = d => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;
 // Omple el formulari de gravació amb l'emissió (1 min abans i 3 després, per marge); no la comença: s'ha de prémer ⏺ Grava.
-function preparaGravacio(l, i) {
-  const ini = l[i][0] * 1000 - 60000, fi = fiDe(l, i) * 1000 + 180000;
+// 26.12.2026: amb «setmanal», queda marcat «Cada setmana» (si ja s'està emetent, a partir de la setmana que ve).
+function preparaGravacio(l, i, setmanal) {
+  let ini = l[i][0] * 1000 - 60000, fi = fiDe(l, i) * 1000 + 180000;
+  const jaEmet = ini <= Date.now();
+  if (setmanal && jaEmet) { ini = mesSetmanes(ini, 1); fi = mesSetmanes(fi, 1); }
+  $("setmana").checked = !!setmanal; TITOL_PREPARAT = { c: actual.c, t: l[i][2] };
   if (ini <= Date.now()) {
     $("inici").value = "ara"; $("inici").onchange();
     $("durada").value = Math.max(1, Math.ceil((fi - Date.now()) / 60000));
@@ -1356,7 +1404,9 @@ function preparaGravacio(l, i) {
     $("inici").value = "hora"; $("hora").value = aLocal(new Date(ini)); $("inici").onchange();
     $("durada").value = Math.ceil((fi - ini) / 60000);
   }
-  $("estatGravacio").textContent = `«${l[i][2]}» preparat: revisa-ho i prem ⏺ Grava.`;
+  $("estatGravacio").textContent = setmanal
+    ? `«${l[i][2]}» preparat per a cada setmana${jaEmet ? ", a partir de la que ve" : ""}: revisa-ho i prem ⏺ Grava.`
+    : `«${l[i][2]}» preparat: revisa-ho i prem ⏺ Grava.`;
   $("gravacio").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function pintaProgramacio() {
@@ -1379,10 +1429,11 @@ function pintaProgramacio() {
     const ul = $("progLlista"); ul.innerHTML = "";
     const avui = data(new Date()), dema = data(new Date(Date.now() + 86400e3));
     const gravable = !$("gravacio").hidden;
+    const fe = finestraDirecte(), enrereMax = fe ? fe.b - fe.a : 0;
     let diaAnterior = "";
     l.forEach((e, i) => {
       const fi = fiDe(l, i);
-      if (fi <= s - 3 * 3600) return;   // de les passades, només les de les darreres 3 hores
+      if (fi <= s - Math.max(3 * 3600, enrereMax)) return;   // de les passades, les de les darreres 3 hores (o més, si s'hi pot tornar)
       const d = new Date(e[0] * 1000), dia = data(d);
       if (dia !== diaAnterior) {
         diaAnterior = dia;
@@ -1395,11 +1446,21 @@ function pintaProgramacio() {
       if (i === idx) li.className = "actiu"; else if (fi <= s) li.className = "passat";
       const g = genere(e[4]);
       li.innerHTML = `<span class="h">${hora(d)}</span><span class="t">${esc(e[2])}${g ? ` <span style="color:var(--suau);font-size:.8rem">· ${esc(g)}</span>` : ""}${e[3] ? `<small>${esc(e[3])}</small>` : ""}</span>`;
+      const accions = document.createElement("div"); accions.className = "accions";
+      // 26.12.2026: si el senyal deixa tornar enrere fins al començament del programa, es pot mirar des del principi.
+      if (enrereMax >= 45 && e[0] < s - 30 && e[0] >= s - enrereMax + 10) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "suau"; b.textContent = "⏮ Mira'l";
+        b.title = "Torna al començament d'aquest programa"; b.onclick = () => vesAlMoment(e[0]); accions.append(b);
+      }
       if (gravable && fi > s) {
         const b = document.createElement("button"); b.type = "button"; b.className = "suau";
         b.textContent = i === idx ? "⏺ Grava'l" : "⏰ Grava'l"; b.title = i === idx ? "Prepara la gravació del que en queda" : "Prepara la gravació programada d'aquesta emissió";
-        b.onclick = () => preparaGravacio(l, i); li.append(b);
+        b.onclick = () => preparaGravacio(l, i); accions.append(b);
+        const bs = document.createElement("button"); bs.type = "button"; bs.className = "suau";
+        bs.textContent = "🔁 Setmanal"; bs.title = "Prepara la gravació d'aquest programa cada setmana, el mateix dia i a la mateixa hora";
+        bs.onclick = () => preparaGravacio(l, i, true); accions.append(bs);
       }
+      if (accions.children.length) li.append(accions);
       ul.append(li);
     });
     const actiu = ul.querySelector("li.actiu");
@@ -1433,6 +1494,7 @@ function obre(c) {
   actual = { c, tipus: c._t || TIPUS, ops, op: null, provats: new Set() };
   afegeixRecent(c);
   $("reproductor").hidden = false;
+  if (MIRA) $("miraVideo").pause();
   const t = $("titolCanal"); t.innerHTML = ""; const b = document.createElement("b"); b.textContent = c.n; t.append(logo(c), b);
   $("webCanal").href = c.w || "#"; $("webCanal").hidden = !c.w;
   pintaFitxa(c);
@@ -2945,10 +3007,10 @@ async function gravaDirecte(job) {
 }
 
 // --- Feines ---
-function novaFeina({ canal, tipus, op, quan, minuts, handle, qualitat }) {
+function novaFeina({ canal, tipus, op, quan, minuts, handle, qualitat, serie }) {
   const job = {
     id: `${Date.now().toString(36)}${++SEQ}`, canal: canal.n, logo: canal.l || "", tipus, u: op.u, f: op.f, ref: canal.ref || "",
-    quan: quan || 0, minuts, handle: handle || null, qualitat, estat: "programada", bytes: 0, perduts: 0, talls: 0,
+    quan: quan || 0, minuts, handle: handle || null, qualitat, serie: serie || "", estat: "programada", bytes: 0, perduts: 0, talls: 0,
   };
   FEINES.push(job);
   if (!job.quan || job.quan <= Date.now()) engega(job);
@@ -3054,7 +3116,7 @@ async function lliura(blob, nom, handle) {
   }
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = nom; document.body.append(a); a.click(); a.remove();
-  SESSIO.push({ nom, url });
+  SESSIO.push({ nom, url, bytes: blob.size });
   return { nom, disc: false };
 }
 
@@ -3114,7 +3176,7 @@ async function finalitza(job) {
 // --- Programades: es guarden per si es recarrega la pàgina ---
 function desaProgramades() {
   escriu("tdtProgramades", JSON.stringify(FEINES.filter(j => j.estat === "programada").map(j =>
-    ({ canal: j.canal, logo: j.logo, tipus: j.tipus, u: j.u, f: j.f, ref: j.ref, quan: j.quan, minuts: j.minuts, qualitat: j.qualitat }))));
+    ({ canal: j.canal, logo: j.logo, tipus: j.tipus, u: j.u, f: j.f, ref: j.ref, quan: j.quan, minuts: j.minuts, qualitat: j.qualitat, serie: j.serie }))));
 }
 async function recuperaProgramades() {
   let llista = [];
@@ -3123,7 +3185,7 @@ async function recuperaProgramades() {
   for (const p of llista) {
     const fiPrevist = p.quan + (p.minuts || 0) * 60000;
     if (p.quan > Date.now() - 120000 || (p.minuts && fiPrevist > Date.now()))
-      novaFeina({ canal: { n: p.canal, l: p.logo, ref: p.ref }, tipus: p.tipus, op: { u: p.u, f: p.f }, quan: p.quan, minuts: p.minuts, qualitat: p.qualitat });
+      novaFeina({ canal: { n: p.canal, l: p.logo, ref: p.ref }, tipus: p.tipus, op: { u: p.u, f: p.f }, quan: p.quan, minuts: p.minuts, qualitat: p.qualitat, serie: p.serie });
     else { const d = new Date(p.quan); h.unshift({ quan: `${data(d)} ${hora(d)}`, canal: p.canal, nom: "", segons: 0, bytes: 0, nota: "❌ no s'ha fet: la pàgina estava tancada" }); }
   }
   escriu("tdtHistorial", JSON.stringify(h.slice(0, 60)));
@@ -3162,7 +3224,7 @@ async function recupera(g, nomes_esborra) {
 
 // --- Llista de gravacions en curs i programades ---
 function textFeina(j) {
-  if (j.estat === "programada") return `⏰ ${elDia(data(new Date(j.quan)))} a les ${hora(new Date(j.quan))} h${j.minuts ? ` · ${fmtMin(j.minuts)} min` : " · fins que l'aturis"}`;
+  if (j.estat === "programada") return `⏰ ${elDia(data(new Date(j.quan)))} a les ${hora(new Date(j.quan))} h${j.minuts ? ` · ${fmtMin(j.minuts)} min` : " · fins que l'aturis"}${j.serie ? " · 🔁 setmanal" : ""}${textSolapa(solapaments({ lloc: "aqui", quan: j.quan, minuts: j.minuts, menys: j }))}`;
   if (j.estat === "grava") return `<span class="rec"><span class="punt"></span>${temps((Date.now() - j.inici) / 1000)}</span> · ${mida(j.bytes)}${j.minuts ? ` · s'atura als ${fmtMin(j.minuts)} min` : ""}${j.passarella ? " · per la passarel·la" : ""}${j.tipus === "tv" && j.bruts && !(j.bruts.main && j.bruts.main.bytes) && Date.now() - j.inici > 15000 ? " · ⚠️ encara no ha arribat la imatge" : ""}${j.lent ? " · ⚠️ la connexió no dona l'abast per a aquesta qualitat: tria'n una de més baixa" : ""}`;
   if (j.estat === "atura") return "acabant de baixar l'últim tros…";
   return esc(j.text || "acabant…");
@@ -3217,7 +3279,7 @@ function controlsGravacio() {
 }
 $("on").onchange = controlsGravacio;
 
-async function encarregaACasa({ quan, minuts, qualitat }) {
+async function encarregaACasa({ quan, minuts, qualitat, canal = actual.c, tipus = actual.tipus, op = actual.op }) {
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   // 21.11.2026: s'envia com a text pla perquè el navegador no faci la consulta prèvia (CORS)
   // que la passarel·la antiga rebutjava («Failed to fetch»). El Worker ho llegeix igual.
@@ -3226,15 +3288,16 @@ async function encarregaACasa({ quan, minuts, qualitat }) {
   try {
     r = await fetch(`${PASSARELLA}/casa`, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify({ id, canal: actual.c.n, url: actual.op.u, format: actual.op.f, tipus: actual.tipus, ref: actual.c.ref || "", inici: quan || 0, minuts, qualitat }),
+      body: JSON.stringify({ id, canal: canal.n, url: op.u, format: op.f, tipus, ref: canal.ref || "", inici: quan || 0, minuts, qualitat }),
     });
   } catch (e) { throw new Error(navigator.onLine === false ? "no hi ha connexió" : VELL); }
   const d = await r.json().catch(() => null);
   if (!d) throw new Error(VELL);
   if (!r.ok || !d.ok) throw new Error(d.error || `error ${r.status}`);
+  return id;
 }
 $("inici").onchange = () => {
-  $("horaBox").hidden = $("inici").value !== "hora";
+  $("horaBox").hidden = $("setmanaBox").hidden = $("inici").value !== "hora";
   if (!$("hora").value) { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); $("hora").value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:00`; }
 };
 function nomBase() { return nomGravacio(actual.c.n, new Date()); }
@@ -3253,6 +3316,19 @@ $("grava").onclick = async () => {
     if (isNaN(quan)) { $("estatGravacio").textContent = "Tria el dia i l'hora d'inici."; return; }
     if (quan <= Date.now()) { $("estatGravacio").textContent = "Aquesta hora ja ha passat."; return; }
   }
+  // 26.12.2026: avís si se solapa amb una altra; tornant a prémer, es programa igualment.
+  const setmanal = !!quan && $("setmana").checked, lloc = $("on").value;
+  if (setmanal && !minuts) { $("estatGravacio").textContent = "Per gravar cada setmana cal dir la durada."; return; }
+  if (quan) {
+    const xoc = solapaments({ lloc, quan, minuts, setmanal }), clau = [lloc, quan, minuts, setmanal, actual.c.n].join("|");
+    if (xoc.length && SOLAPA_VIST !== clau) {
+      SOLAPA_VIST = clau;
+      $("estatGravacio").textContent = `⚠️ Se solapa amb ${llistaSolapa(xoc)}. Si la vols igualment, torna a prémer ⏺ Grava.`;
+      return;
+    }
+  }
+  SOLAPA_VIST = "";
+  if (setmanal) { await novaSetmanal({ lloc, quan, minuts, qualitat: $("qualitatGrav").value }); return; }
   if ($("on").value === "casa") {
     if (!minuts) { $("estatGravacio").textContent = "Per gravar a l'ordinador de casa cal dir la durada."; return; }
     $("grava").disabled = true; $("estatGravacio").textContent = "Enviant l'encàrrec…";
@@ -3290,6 +3366,235 @@ async function bloqueja() { try { if (!BLOQUEIG && navigator.wakeLock && FEINES.
 function allibera() { if (FEINES.length) return; try { BLOQUEIG && BLOQUEIG.release(); } catch (e) {} BLOQUEIG = null; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && FEINES.length) { BLOQUEIG = null; bloqueja(); } });
 
+// ---------- Solapaments i gravacions de cada setmana · 26.12.2026 ----------
+// Dues gravacions se solapen si coincideixen més de 5 minuts al mateix lloc (aquest aparell o l'ordinador de casa):
+// els marges de la graella (1 min abans i 3 després) fan coincidir una mica els programes seguits, i no compta.
+var CASA_PENDENTS = [], SOLAPA_VIST = "", TITOL_PREPARAT = null;
+const mesSetmanes = (ms, n) => { const d = new Date(ms); d.setDate(d.getDate() + 7 * n); return d.getTime(); };   // la mateixa hora, també amb el canvi d'hora
+const DIES = ["diumenge", "dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte"];
+const setmanals = () => { try { const v = JSON.parse(llegeix("tdtSetmanals") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const desaSetmanals = l => escriu("tdtSetmanals", l.length ? JSON.stringify(l) : "");
+function properaSetmanal(s) {
+  let q = s.quan;
+  while (q <= (s.darrer || 0)) q = mesSetmanes(q, 1);
+  return q;
+}
+function solapaments({ lloc, quan, minuts, setmanal, menys }) {
+  const altres = [];
+  if (lloc === "aqui") for (const j of FEINES) {
+    if (j === menys || !["programada", "grava"].includes(j.estat)) continue;
+    const q = j.estat === "grava" ? j.inici : j.quan;
+    altres.push({ canal: j.canal, quan: q, fi: j.minuts ? q + j.minuts * 60000 : Infinity });
+  } else for (const x of CASA_PENDENTS) if (x.id !== menys) altres.push({ canal: x.canal, quan: x.quan, fi: x.quan + x.minuts * 60000 });
+  for (const s of setmanals()) if (s.lloc === lloc)
+    for (let k = 0, q = properaSetmanal(s); k < 5; k++, q = mesSetmanes(q, 1)) altres.push({ canal: s.canal.n, quan: q, fi: q + s.minuts * 60000 });
+  const surt = [];
+  for (let k = 0, q = quan; k < (setmanal ? 5 : 1); k++, q = mesSetmanes(q, 1)) {
+    const fi = minuts ? q + minuts * 60000 : Infinity;
+    for (const a of altres) if (Math.min(fi, a.fi) - Math.max(q, a.quan) > 5 * 60000 && !surt.includes(a)) surt.push(a);
+  }
+  return surt;
+}
+const llistaSolapa = l => l.slice(0, 3).map(a => `${a.canal} (${elDia(data(new Date(a.quan)))}, ${hora(new Date(a.quan))}${isFinite(a.fi) ? "–" + hora(new Date(a.fi)) : ""} h)`).join(", ") + (l.length > 3 ? " i més" : "");
+const textSolapa = l => l.length ? ` · ⚠️ se solapa amb ${esc(llistaSolapa(l))}` : "";
+
+async function novaSetmanal({ lloc, quan, minuts, qualitat }) {
+  const c = actual.c, s = {
+    id: Date.now().toString(36) + (++SEQ), lloc, quan, minuts: lloc === "casa" ? Math.min(360, minuts) : minuts, qualitat, darrer: 0,
+    titol: TITOL_PREPARAT && TITOL_PREPARAT.c === c ? TITOL_PREPARAT.t : "",
+    canal: { n: c.n, l: c.l || "", ref: c.ref || "" }, tipus: actual.tipus, clau: clauCanal(actual.tipus, c), op: { u: actual.op.u, f: actual.op.f },
+  };
+  desaSetmanals([...setmanals(), s]);
+  $("setmana").checked = false;
+  const d = new Date(quan);
+  $("estatGravacio").textContent = `🔁 Programada cada ${DIES[d.getDay()]} a les ${hora(d)} h, a partir ${/^(01|11)\./.test(data(d)) ? "de l'" : "del "}${data(d)}. La tens a «Gravacions de cada setmana».`;
+  pintaSetmanals();
+  await vigilaSetmanals();
+}
+// El senyal es torna a mirar a la llista d'avui: si l'adreça de quan es va programar ja no hi és, s'agafa la d'ara.
+function senyalSetmanal(s) {
+  const c = ((LLISTES[s.tipus] || {}).canals || []).find(x => clauCanal(s.tipus, x) === s.clau);
+  if (!c || c.o.some(o => o.u === s.op.u)) return { canal: s.canal, op: s.op, c };
+  const o = c.o.find(x => x.f === s.op.f) || c.o.find(x => reproduible(x, s.tipus) && (s.lloc === "casa" || x.f !== "youtube"));
+  return o ? { canal: { n: c.n, l: c.l, ref: c.ref }, op: { u: o.u, f: o.f }, c } : { canal: s.canal, op: s.op, c };
+}
+let SETMANALS_OCUPAT = false;
+async function vigilaSetmanals() {
+  if (SETMANALS_OCUPAT) return;
+  SETMANALS_OCUPAT = true;
+  // Cada canvi es desa sobre la llista del moment: mentrestant se'n pot haver tret alguna.
+  const canvia = (id, camps) => desaSetmanals(setmanals().map(x => x.id === id ? { ...x, ...camps } : x));
+  try {
+    for (const s of setmanals()) {
+      let q = properaSetmanal(s);
+      const dura = s.minuts * 60000;
+      // Les que han passat amb la sala tancada s'anoten a l'historial.
+      while (q + dura <= Date.now()) {
+        const d = new Date(q), h = historial();
+        h.unshift({ quan: `${data(d)} ${hora(d)}`, canal: s.canal.n, nom: "", segons: 0, bytes: 0, nota: "🔁 ❌ no s'ha fet: la sala estava tancada" });
+        escriu("tdtHistorial", JSON.stringify(h.slice(0, 60)));
+        s.darrer = q; canvia(s.id, { darrer: q }); pintaHistorial(); q = properaSetmanal(s);
+      }
+      if (s.lloc === "aqui") {
+        if (q - Date.now() > 12 * 3600e3) continue;      // entra a la llista de programades 12 hores abans
+        const { canal, op, c } = senyalSetmanal(s);
+        let quan = q, minuts = s.minuts;
+        // Si la graella diu que avui el mateix programa va fins a 90 min abans o després, s'hi ajusta.
+        const l = s.titol && c ? emissions(c, s.tipus) : [], net1 = t => String(t).toLowerCase().trim();
+        const i = l.reduce((m, e, k) => net1(e[2]) === net1(s.titol) && Math.abs(e[0] * 1000 - q) <= 90 * 60000 && (m < 0 || Math.abs(e[0] * 1000 - q) < Math.abs(l[m][0] * 1000 - q)) ? k : m, -1);
+        if (i >= 0) { quan = l[i][0] * 1000 - 60000; minuts = Math.ceil((fiDe(l, i) * 1000 + 180000 - quan) / 60000); }
+        if (quan < Date.now()) minuts = Math.max(1, Math.ceil((quan + minuts * 60000 - Date.now()) / 60000));
+        canvia(s.id, { darrer: q });
+        novaFeina({ canal, tipus: s.tipus, op, quan, minuts, qualitat: s.qualitat, serie: s.id });
+      } else {
+        // A casa s'encarrega la següent quan falten menys de 7 dies i mig; si no es pot, es torna a provar al cap de 10 minuts.
+        if (q - Date.now() > 7.5 * 86400e3 || (s.provat && Date.now() - s.provat < 600e3)) continue;
+        const { canal, op } = senyalSetmanal(s);
+        const tard = q <= Date.now(), minuts = tard ? Math.max(1, Math.ceil((q + dura - Date.now()) / 60000)) : s.minuts;
+        canvia(s.id, { provat: Date.now() });
+        try {
+          const id = await encarregaACasa({ quan: tard ? 0 : q, minuts, qualitat: s.qualitat, canal, tipus: s.tipus, op });
+          if (setmanals().some(x => x.id === s.id)) canvia(s.id, { darrer: q, provat: 0, error: "", encarrec: { id, quan: q } });
+          else await gestionaACasa({ id, accio: "anulla" });
+          setTimeout(carregaCasa, 4000);
+        } catch (e) { canvia(s.id, { error: e.message }); }
+      }
+    }
+  } finally { SETMANALS_OCUPAT = false; pintaSetmanals(); }
+}
+function pintaSetmanals() {
+  const l = setmanals(), ul = $("llistaSetmanals"); ul.innerHTML = "";
+  $("setmanals").hidden = !l.length;
+  for (const s of l) {
+    const d = new Date(s.quan), p = new Date(properaSetmanal(s)), li = document.createElement("li");
+    const enc = s.encarrec && s.encarrec.quan > Date.now() ? s.encarrec : null;
+    li.innerHTML = `<b>${s.lloc === "casa" ? "🏠" : "📱"} ${esc(s.canal.n)}</b><span class="estat">${s.titol ? `«${esc(s.titol)}» · ` : ""}cada ${DIES[d.getDay()]} a les ${hora(d)} h · ${fmtMin(s.minuts)} min · ${enc ? `encarregada per ${perAl(data(new Date(enc.quan)))}; després, ` : "la propera, "}${elDia(data(p))}${s.error ? ` · ❌ no s'ha pogut encarregar (${esc(s.error)}); es torna a provar sola` : ""}</span>`;
+    const treu = document.createElement("button"); treu.type = "button"; treu.className = "suau"; treu.textContent = "✖ Treu-la";
+    treu.onclick = async () => {
+      if (!confirm(`Vols deixar de gravar ${s.canal.n} cada ${DIES[d.getDay()]}?`)) return;
+      desaSetmanals(setmanals().filter(x => x.id !== s.id));
+      for (const j of FEINES.filter(j => j.serie === s.id && j.estat === "programada")) aturaFeina(j);
+      pintaSetmanals();
+      if (enc) { const r = await gestionaACasa({ id: enc.id, accio: "anulla" }); if (!r.ok) alert(`La gravació ja encarregada a casa no s'ha pogut anul·lar (${r.error}). Anul·la-la a l'historial.`); setTimeout(carregaCasa, 4000); }
+    };
+    li.append(treu); ul.append(li);
+  }
+}
+
+// ---------- Tornar enrere en una cadena · 26.12.2026 ----------
+// Fins on es pot tornar ho decideix cada cadena: és el tros d'emissió que el seu senyal HLS manté disponible.
+function finestraDirecte() {
+  if (!actual || actual.tipus !== "tv" || !actual.op || actual.op.f !== "m3u8") return null;
+  const v = $("video");
+  if (HLS && HLS.media === v) {
+    const l = HLS.levels && HLS.levels[HLS.currentLevel], det = l && l.details;
+    if (!det || !det.live || !det.fragments.length || !isFinite(HLS.liveSyncPosition)) return null;
+    return { a: det.fragments[0].start, b: HLS.liveSyncPosition, t: v.currentTime };
+  }
+  if (!HLS && v.seekable.length && v.duration === Infinity) return { a: v.seekable.start(0), b: v.seekable.end(0), t: v.currentTime };
+  return null;
+}
+const fmtFa = s => s < 60 ? `${Math.round(s)} s` : s < 3570 ? `${Math.round(s / 60)} min` : `${Math.floor(Math.round(s / 60) / 60)} h ${z(Math.round(s / 60) % 60)} min`;
+function vesA(t) {
+  const f = finestraDirecte(); if (!f) return false;
+  const v = $("video");
+  v.currentTime = Math.min(f.b, Math.max(f.a + Math.min(10, (f.b - f.a) / 4), t));
+  v.play().catch(() => {});
+  setTimeout(pintaEnrere, 0);
+  return true;
+}
+function saltaDirecte(s) {
+  const f = finestraDirecte(); if (!f || f.b - f.a < 45) return false;
+  if (s > 0 && f.t + s >= f.b) { if (f.t < f.b - 1) vesA(f.b); osd("● En directe"); return true; }
+  vesA(f.t + s); osd(s < 0 ? `⏪ ${fmtFa(-s)}` : `⏩ ${fmtFa(s)}`);
+  return true;
+}
+function vesAlMoment(ts) {   // ts: segons (hora de rellotge)
+  const f = finestraDirecte(); if (!f) return;
+  const t = f.b - (Date.now() / 1000 - ts);
+  if (t < f.a) { osd("Aquest programa ja no és al senyal del canal"); return; }
+  vesA(t); osd(`⏮ ${hora(new Date(ts * 1000))} h`);
+  $("tele").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+let ARROSSEGA = false;
+function pintaEnrere() {
+  const f = finestraDirecte(), box = $("enrere"), dir = $("directe");
+  if (!f) { box.hidden = true; dir.classList.remove("enrera"); dir.lastChild.textContent = "DIRECTE"; return; }
+  const total = f.b - f.a, pot = total >= 45, fa = Math.max(0, f.b - f.t), enrera = pot && fa > 15;
+  box.hidden = false;
+  for (const id of ["enr10", "enrBarra", "enr30", "enrDirecte"]) $(id).hidden = !pot;
+  $("enrHora").hidden = total < 3700;
+  $("enrDirecte").disabled = !enrera;
+  dir.classList.toggle("enrera", enrera);
+  dir.lastChild.textContent = enrera ? "FA " + fmtFa(fa) : "DIRECTE";
+  if (!pot) $("enrText").textContent = "Aquest senyal no deixa tornar enrere" + (actual.ops.length > 1 ? ": pots provar-ne un altre a «Senyal»." : ".");
+  else if (!ARROSSEGA) {
+    $("enrBarra").max = Math.round(total); $("enrBarra").value = Math.round(total - fa);
+    $("enrText").textContent = (enrera ? `Ara veus el que feien a les ${hora(new Date(Date.now() - fa * 1000))} h. ` : "") + `En aquest canal pots tornar enrere fins a ${fmtFa(total)}.`;
+  }
+  // El primer cop que se sap, la programació es refà perquè hi surti «⏮ Mira'l».
+  if (pot && actual.enrereOp !== actual.op) { actual.enrereOp = actual.op; actual.epgIdx = null; pintaProgramacio(); }
+}
+setInterval(pintaEnrere, 1000);
+$("enr10").onclick = () => saltaDirecte(-10);
+$("enr30").onclick = () => saltaDirecte(30);
+$("enrHora").onclick = () => saltaDirecte(-3600);
+$("enrDirecte").onclick = () => { const f = finestraDirecte(); if (f) { vesA(f.b); osd("● En directe"); } };
+$("enrBarra").oninput = () => { ARROSSEGA = true; const fa = +$("enrBarra").max - +$("enrBarra").value; $("enrText").textContent = fa < 15 ? "En directe" : `Fa ${fmtFa(fa)}: les ${hora(new Date(Date.now() - fa * 1000))} h`; };
+$("enrBarra").onchange = () => { ARROSSEGA = false; const f = finestraDirecte(); if (f) vesA(f.b - (+$("enrBarra").max - +$("enrBarra").value)); };
+
+// ---------- Mira una gravació · 26.12.2026 ----------
+// El punt on s'ha deixat es guarda en aquest aparell (pel nom i la mida del fitxer; les 60 darreres).
+let MIRA = null;   // { clau, url, propi }
+const punts = () => { try { return JSON.parse(llegeix("tdtPunts") || "{}") || {}; } catch (e) { return {}; } };
+function desaPunt() {
+  const v = $("miraVideo"); if (!MIRA || !MIRA.a_punt || !v.duration) return;
+  const p = punts();
+  if (v.currentTime < 5 || v.currentTime > v.duration - 20) delete p[MIRA.clau]; else p[MIRA.clau] = { t: Math.floor(v.currentTime), q: Date.now() };
+  escriu("tdtPunts", JSON.stringify(Object.fromEntries(Object.entries(p).sort((a, b) => b[1].q - a[1].q).slice(0, 60))));
+}
+function tancaMira() {
+  desaPunt(); const v = $("miraVideo");
+  const m = MIRA; MIRA = null;
+  v.pause(); v.removeAttribute("src"); v.load();
+  if (m && m.propi) URL.revokeObjectURL(m.url);
+  $("miraBox").hidden = true; $("miraNom").textContent = "Obre una gravació d'aquest aparell o de la carpeta en xarxa. Es recorda on l'has deixat; el fitxer no s'envia enlloc.";
+}
+async function miraGravacio(url, nom, bytes, propi) {
+  if (MIRA) tancaMira();
+  if (teleEngegada()) await apagaTele();     // que no sonin alhora
+  MIRA = { clau: `${nom}|${bytes}`, url, propi, a_punt: false };
+  const meva = MIRA, v = $("miraVideo");
+  $("miraBox").hidden = false; $("miraNom").textContent = nom;
+  v.onloadedmetadata = () => {
+    if (MIRA !== meva) return;
+    const p = punts()[meva.clau];
+    if (p && p.t < v.duration - 20) { v.currentTime = p.t; $("miraNom").textContent = `${nom} · continua a ${temps(p.t)}`; }
+    meva.a_punt = true;
+  };
+  v.onerror = () => { if (MIRA === meva) $("miraNom").textContent = `❌ Aquest navegador no pot reproduir «${nom}». Els fitxers .ts s'han d'obrir amb VLC.`; };
+  v.src = url; v.play().catch(() => {});
+  $("mira").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const saltaMira = s => { const v = $("miraVideo"); if (v.duration) v.currentTime = Math.min(v.duration, Math.max(0, v.currentTime + s)); };
+$("miraTria").onclick = () => $("miraFitxer").click();
+$("miraFitxer").onchange = () => { const f = $("miraFitxer").files[0]; if (f) miraGravacio(URL.createObjectURL(f), f.name, f.size, true); $("miraFitxer").value = ""; };
+$("mira10").onclick = () => saltaMira(-10);
+$("mira30").onclick = () => saltaMira(30);
+$("miraInici").onclick = () => { $("miraVideo").currentTime = 0; $("miraVideo").play().catch(() => {}); };
+$("miraTanca").onclick = tancaMira;
+$("miraVideo").addEventListener("pause", desaPunt);
+$("miraVideo").addEventListener("play", () => { if (teleEngegada()) apagaTele(); });
+setInterval(() => { if (MIRA && !$("miraVideo").paused) desaPunt(); }, 5000);
+window.addEventListener("pagehide", desaPunt);
+document.addEventListener("keydown", e => {
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target && e.target.tagName) || (e.target && e.target.isContentEditable)) return;
+  const s = e.key === "ArrowLeft" ? -10 : 30;
+  if (MIRA && !teleEngegada()) { e.preventDefault(); saltaMira(s); }
+  else if (teleEngegada() && saltaDirecte(s)) e.preventDefault();
+});
+
 // ---------- Historial ----------
 function historial() { try { return JSON.parse(llegeix("tdtHistorial") || "[]"); } catch (e) { return []; } }
 // 22.11.2026: un sol historial amb les gravacions a casa (🏠, de la passarel·la) i les d'aquest aparell (📱).
@@ -3305,7 +3610,8 @@ function pintaGravacions() {
     const li = document.createElement("li");
     const ses = SESSIO.find(s => s.nom === g.nom);
     li.innerHTML = `<span class="data">${esc(g.quan)}</span><b>📱 ${esc(g.canal)}</b><span>${g.bytes ? `${temps(g.segons)} · ${mida(g.bytes)}` : ""}${g.disc ? " · desada on vas triar" : ""}${g.nota ? ` · ${esc(g.nota)}` : ""}</span>`;
-    if (ses) { const a = document.createElement("a"); a.href = ses.url; a.download = ses.nom; a.textContent = "Torna a baixar"; li.append(a); }
+    if (ses) { const a = document.createElement("a"); a.href = ses.url; a.download = ses.nom; a.textContent = "Torna a baixar"; li.append(a);
+      if (/\.(mp4|mp3|m4a)$/i.test(ses.nom)) { const b = document.createElement("button"); b.type = "button"; b.className = "suau"; b.textContent = "▶ Mira-la"; b.onclick = () => miraGravacio(ses.url, ses.nom, ses.bytes); li.append(b); } }
     items.push({ ts: tsDe(g.quan), li });
   }
   items.sort((a, b) => b.ts - a.ts);
@@ -3329,6 +3635,7 @@ async function carregaCasa() {
     return;
   }
   const g = d.gravacions || [];
+  CASA_PENDENTS = g.filter(x => ["encarregada", "programada", "canviant", "gravant"].includes(x.estat)).map(x => ({ id: x.id, canal: x.canal, quan: x.inici || Date.parse(x.encarregada), minuts: x.minuts }));
   const ara = Date.now();
   let pendents = false, acabades = 0;
   const items = [];
@@ -3351,7 +3658,7 @@ async function carregaCasa() {
     else estat = `❌ ${esc(x.text || "no s'ha pogut gravar")}`;
     const d0 = new Date(inici);
     const li = document.createElement("li");
-    li.innerHTML = `<span class="data">${data(d0)} ${hora(d0)}</span><b>🏠 ${esc(x.canal)}</b><span>${fmtMin(x.minuts)} min · ${estat}</span>`;
+    li.innerHTML = `<span class="data">${data(d0)} ${hora(d0)}</span><b>🏠 ${esc(x.canal)}</b><span>${fmtMin(x.minuts)} min · ${estat}${x.estat === "programada" && ara < inici ? textSolapa(solapaments({ lloc: "casa", quan: inici, minuts: x.minuts, menys: x.id })) : ""}</span>`;
     // 21.11.2026: les programades que encara no han començat es poden canviar o anul·lar.
     if (x.estat === "programada" && ara < inici) afegeixGestio(li, x, inici);
     else if (x.estat === "gravant") afegeixAtura(li, x);
@@ -3723,7 +4030,7 @@ carregaLlistes().then(() => {
   // i aquest toc fa que soni d'entrada (els navegadors del mòbil no deixen sonar res sense un toc).
   textSegueix();
 }).then(carregaEPG);
-recuperaProgramades();
+recuperaProgramades().then(() => { pintaSetmanals(); setInterval(vigilaSetmanals, 30000); setTimeout(vigilaSetmanals, 5000); });
 carregaCasa();
 $("buidaHistorial").onclick = () => { if (confirm("Vols esborrar de l'historial les gravacions d'aquest aparell (📱)? Els fitxers no s'esborren, i les de l'ordinador de casa (🏠) es queden.")) { escriu("tdtHistorial", ""); pintaHistorial(); } };
 pintaHistorial();

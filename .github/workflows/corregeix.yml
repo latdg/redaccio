@@ -3,6 +3,7 @@
 # amagada). El llança la passarel·la latdg-senyal (POST /corregeix) des del botó «✏️ Classifica».
 # La pàgina tdt/ aplica aquestes correccions a sobre de les llistes del dia, i per això no es perden
 # quan TDTChannels i iptv-org s'actualitzen.
+# 26.12.2026: també hi desa els preferits («*preferit|<hora en ms>|<clau>»), compartits entre aparells.
 name: Correccions de la sala de control
 
 on:
@@ -21,7 +22,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: correccions
+  # GitHub només guarda una execució en espera per grup i cancel·la les altres: cada preferit va en un grup propi
+  # perquè no se'n perdi cap quan n'arriben uns quants de cop.
+  group: ${{ startsWith(inputs.clau, '*preferit|') && format('preferit-{0}', github.run_id) || 'correccions' }}
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +42,7 @@ jobs:
           AMAGA: ${{ inputs.amaga }}
           ESBORRA: ${{ inputs.esborra }}
         run: |
-          python3 - <<'PY'
+          cat > "$RUNNER_TEMP/desa.py" <<'PY'
           import json, os, re
           from pathlib import Path
           f = Path("tdt/correccions.json")
@@ -60,6 +63,16 @@ jobs:
                   d.setdefault("tv", {}); d.setdefault("radio", {})
                   f.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
                   print(f"llista {parts[2]}: {ll.get(parts[2], 'treta')}")
+              raise SystemExit(0)
+          # 26.12.2026: preferits compartits. De cada canal mana el canvi més recent (l'hora la posa l'aparell).
+          if clau.startswith("*preferit|"):
+              parts = clau.split("|", 2)
+              if len(parts) == 3 and re.fullmatch(r"\d{13}", parts[1]) and re.match(r"^(tv|radio)\|.*\|.", parts[2]):
+                  pr, t = d.setdefault("preferits", {}), int(parts[1])
+                  if t > pr.get(parts[2], {}).get("t", 0):
+                      pr[parts[2]] = {"on": os.environ.get("ESBORRA") != "1", "t": t}
+                      f.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+                  print(f"preferit {parts[2]}: {pr.get(parts[2])}")
               raise SystemExit(0)
           taula = d.setdefault(tipus, {})
           d.setdefault("tv", {}); d.setdefault("radio", {})
@@ -82,12 +95,14 @@ jobs:
           PY
           git config user.name "La TdG (correccions)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tdt/correccions.json
-          if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
-          git commit -qm "Correcció de la sala de control: ${CLAU}"
-          for intent in 1 2 3 4 5 6; do
+          # Si mentrestant hi ha hagut un altre canvi, es torna a aplicar aquest a sobre de la darrera versió.
+          for intent in 1 2 3 4 5 6 7 8 9 10; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            python3 "$RUNNER_TEMP/desa.py"
+            git add tdt/correccions.json
+            if git diff --cached --quiet; then echo "Sense canvis"; exit 0; fi
+            git commit -qm "Correcció de la sala de control: ${CLAU}"
             git push -q origin HEAD:main && exit 0
-            sleep $((intent * 5))
-            git pull -q --rebase origin main || { git rebase --abort; exit 1; }
+            sleep $((intent * 2 + RANDOM % 6))
           done
           echo "No s'ha pogut pujar"; exit 1

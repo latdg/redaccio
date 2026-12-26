@@ -314,7 +314,7 @@ button.power-gran:hover{background:#333}
       <div class="fila" style="justify-content:space-between">
         <div><div class="titol-canal" id="titolCanal"></div><div class="fitxa-canal" id="fitxaCanal"></div></div>
         <div class="fila">
-          <button type="button" class="suau" id="preferit" title="Afegeix o treu dels preferits">☆ Preferit</button>
+          <button type="button" class="suau" id="preferit" title="Afegeix o treu dels preferits (se sincronitzen amb els altres aparells en un o dos minuts)">☆ Preferit</button>
           <button type="button" class="suau" id="classifica" title="Canvia on surt a la llista (es manté encara que la llista s'actualitzi)">✏️ Classifica</button>
           <button type="button" class="suau al-comandament" id="subtitols" hidden title="Subtítols automàtics traduïts al català (Whisper al navegador i traductor de Softcatalà)">💬 Subtítols</button>
           <button type="button" class="suau" id="alhora" hidden title="Endarrereix uns segons la imatge i el so perquè els subtítols hi vagin exactament a la par">⏱ Subtítols alhora</button>
@@ -522,6 +522,71 @@ const PREF = "tdtPreferits";
 const preferits = () => { try { return new Set(JSON.parse(llegeix(PREF) || "[]")); } catch (e) { return new Set(); } };
 const clauCanal = (t, c) => `${c._t || t}|${c.p}|${c.n}`;
 
+// ---------- Preferits sincronitzats entre aparells · 26.12.2026 ----------
+// Es desen a tdt/correccions.json («preferits»: {"<clau>": {t, on}}) pel mateix camí que les correccions
+// (POST /corregeix amb «*preferit|<hora en ms>|<clau>»). De cada canal mana el canvi més recent. Els canvis
+// d'aquest aparell que encara no han arribat al fitxer es guarden a PREF_PEND i, si cal, es tornen a enviar.
+const PREF_PEND = "tdtPreferitsPendents", PREF_SINC = "tdtPreferitsSinc";
+let PREF_SERVIDOR = null, PREF_ENVIANT = false, PREF_MIRAT = 0;
+const prefPendents = () => { try { return JSON.parse(llegeix(PREF_PEND) || "{}") || {}; } catch (e) { return {}; } };
+const desaPrefPendents = p => escriu(PREF_PEND, Object.keys(p).length ? JSON.stringify(p) : "");
+function anotaPreferit(k, on) {
+  const p = prefPendents();
+  p[k] = { t: Math.max(Date.now(), ((PREF_SERVIDOR || {})[k] || {}).t + 1 || 0), on };
+  desaPrefPendents(p); enviaPreferits();
+}
+// Ajunta el que hi ha al fitxer amb el que aquest aparell té pendent. Torna true si els preferits han canviat.
+function rebPreferits(servidor) {
+  PREF_SERVIDOR = servidor; PREF_MIRAT = Date.now();
+  const p = prefPendents();
+  if (!llegeix(PREF_SINC)) {   // primer cop: els preferits que ja tenia l'aparell s'afegeixen als compartits
+    let t = Date.now();
+    for (const k of preferits()) if (!p[k] && !(servidor[k] && servidor[k].on)) p[k] = { t: t++, on: true };
+    escriu(PREF_SINC, "1");
+  }
+  for (const k of Object.keys(p)) if (servidor[k] && servidor[k].t >= p[k].t) delete p[k];
+  desaPrefPendents(p);
+  const abans = JSON.stringify([...preferits()]);
+  const ara = JSON.stringify(Object.entries({ ...servidor, ...p }).filter(([, v]) => v.on).sort((a, b) => a[1].t - b[1].t).map(([k]) => k));
+  escriu(PREF, ara === "[]" ? "" : ara);
+  return ara !== abans;
+}
+async function enviaPreferits() {
+  if (PREF_ENVIANT) return;
+  PREF_ENVIANT = true;
+  try {
+    for (;;) {
+      const p = prefPendents();
+      // Un canvi ja enviat triga un o dos minuts a sortir al fitxer: només es repeteix si en passen deu.
+      const k = Object.keys(p).find(x => !p[x].enviat || Date.now() - p[x].enviat > 600000);
+      if (!k) break;
+      const { t, on } = p[k], clau = `*preferit|${t}|${k}`;
+      if (clau.length <= 200) {
+        const r = await fetch(`${PASSARELLA}/corregeix`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({ tipus: k.startsWith("radio|") ? "radio" : "tv", clau, ...(on ? {} : { esborra: true }) }) });
+        const d = await r.json().catch(() => null);
+        if (!d || !d.ok) break;   // es tornarà a provar en obrir la sala o en tornar-hi
+      }
+      const q = prefPendents();
+      if (q[k] && q[k].t === t) { q[k].enviat = Date.now(); desaPrefPendents(q); }
+    }
+  } catch (e) {}
+  PREF_ENVIANT = false;
+}
+// En tornar a la sala (app o pestanya), es mira si un altre aparell ha canviat els preferits.
+async function miraPreferits() {
+  if (document.visibilityState !== "visible" || !PREF_SERVIDOR || Date.now() - PREF_MIRAT < 60000) return;
+  PREF_MIRAT = Date.now();
+  try {
+    const r = await fetch(`correccions.json?v=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) return;
+    if (rebPreferits((await r.json()).preferits || {})) { marcaPreferit(); omplAmbits(); pinta(); }
+    enviaPreferits();
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", miraPreferits);
+window.addEventListener("online", () => enviaPreferits());
+
 // ---------- Correccions fetes a mà (tdt/correccions.json) · 22.11.2026 ----------
 // {tv: {"<p>|<nom>": {ambit, k, amaga}}, radio: {…}}. Les desa el workflow «Correccions» (corregeix.yml),
 // que la passarel·la llança; es mantenen encara que les llistes s'actualitzin cada dia.
@@ -538,7 +603,7 @@ function aplicaCorreccions(canals) {
 async function carregaCorreccions() {
   try {
     const r = await fetch(`correccions.json?v=${Date.now()}`, { cache: "no-store" });
-    if (r.ok) { const d = await r.json(); CORRECCIONS = { tv: d.tv || {}, radio: d.radio || {} }; LL_SERVIDOR = d.llistes || {}; }
+    if (r.ok) { const d = await r.json(); CORRECCIONS = { tv: d.tv || {}, radio: d.radio || {} }; LL_SERVIDOR = d.llistes || {}; rebPreferits(d.preferits || {}); enviaPreferits(); }
   } catch (e) {}
   llegeixCatsPropies();
 }
@@ -2179,6 +2244,7 @@ $("preferit").onclick = () => {
   const p = preferits(), k = clauCanal(actual.tipus, actual.c);
   p.has(k) ? p.delete(k) : p.add(k);
   escriu(PREF, JSON.stringify([...p]));
+  anotaPreferit(k, p.has(k));
   marcaPreferit();
   if (actual.tipus === TIPUS) { omplAmbits(); pinta(); }
 };

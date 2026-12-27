@@ -1,55 +1,55 @@
-=== teu (26.12.2026 21.46) ===
+=== teu (27.12.2026 01.06) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
-              JEFATURA DEL ESTADO [7723]
-                Medidas urgentes
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
+              TRIBUNAL CONSTITUCIONAL [1410]
+                Recursos de inconstitucionalidad
+                Cuestiones de inconstitucionalidad
+              MINISTERIO DE DEFENSA [6110]
                 Organización
-              BANCO DE ESPAÑA [1020]
-                Banco de España. Reglamento
-              COMISIÓN NACIONAL DEL MERCADO DE VALORES [1040]
-                Instituciones de inversión colectiva
-              COMUNIDAD FORAL DE NAVARRA [8170]
-                Circulación. Medidas especiales
+              MINISTERIO DE HACIENDA [5140]
+                Comercio intracomunitario. Estadísticas
+                Impuestos
+              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
+                Plan Director de la Red de Parques Nacionales
+              MINISTERIO DE DERECHOS SOCIALES, CONSUMO Y AGENDA 2030 [9588]
+                Seguridad de los productos
+              MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES [9565]
+                Subvenciones
+              COMUNIDAD AUTÓNOMA DE LA REGIÓN DE MURCIA [8100]
+                Asistencia social
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               CONSEJO GENERAL DEL PODER JUDICIAL [1820]
+                Destinos
                 Situaciones
               MINISTERIO DEL INTERIOR [7320]
                 Destinos
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Nombramientos
+              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
+                Destinos
               MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
                 Destinos
               MINISTERIO DE SANIDAD [4335]
                 Nombramientos
-              CONSEJO DE SEGURIDAD NUCLEAR [1840]
+              MINISTERIO DE DERECHOS SOCIALES, CONSUMO Y AGENDA 2030 [9588]
+                Destinos
+              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
+                Destinos
+              TRIBUNAL DE CUENTAS [1420]
                 Destinos
               UNIVERSIDADES [310]
                 Nombramientos
             II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Carrera Diplomática
               MINISTERIO DE DEFENSA [6110]
-                Personal estatutario de los servicios de salud
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Cuerpo de Catedráticos de Enseñanza Secundaria
-              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
-                Cuerpo de Ingenieros Agrónomos del Estado
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Escala de Médicos Inspectores del Cuerpo de Inspección Sanitaria de la Administración de la Seguridad Social
-              TRIBUNAL DE CUENTAS [1420]
-                Cuerpo Superior de Auditores del Tribunal de Cuentas
-                Cuerpo Superior de Letrados del Tribunal de Cuentas
+                Escala de Científicos Superiores de la Defensa
   MOSTRA del TEU:
-    BOE-N-2026-971270 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. › A PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES ABOGACÍA GENERAL DEL ESTADO ABOGACÍA DEL ESTADO - COSTAS PROCESALES. | Anuncio de notificación de 15 de diciembre de 2026 en procedimiento de cobro de honorarios de funcionario público.
-    BOE-N-2026-971271 | MINISTERIO DE DEFENSA INSTITUTO SOCIAL DE LAS FUERZAS ARMADAS, O.A. GERENCIA. | Anuncio de notificación de 16 de diciembre de 2026 en procedimiento baja en el instituto social de las fuerzas armadas.
-    BOE-N-2026-971272 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA SUBDIRECCIÓN GENERAL DE CLASIFICACIÓN DE CONTRATISTAS Y REGISTRO DE CONTRATOS. › RIO DE HACIENDA SUBSECRETARIA DE HACIENDA SUBDIRECCIÓN GENERAL DE CLASIFICACIÓN DE CONTRATISTAS Y REGISTRO DE CONTRATOS. | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Clasificación de Empresas.
-    BOE-N-2026-971273 | MINISTERIO DEL INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - IAE. TRES CANTOS (COMANDANCIA DE MADRID). | Anuncio de notificación de 16 de diciembre de 2026 en procedimiento Obtención licencia tipo d y e.
-    BOE-N-2026-972850 | AYUNTAMIENTO DE MARBELLA | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Sancionador (Exp. 21726/2025).
-    BOE-N-2026-972851 | AYUNTAMIENTO DE MARBELLA | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Sancionador por Infracción de Normativa (Exp. 124135
-    BOE-N-2026-972852 | AYUNTAMIENTO DE MARBELLA | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Sancionador por Infracción de Normativa (Exp. 58809/
-  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE ALGECIRAS (182); TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (74); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (50); REGISTRO DE LA PROPIEDAD DE MOTILLA DEL PALANCAR. (47); REGISTRO DE LA PROPIEDAD DE BELMONTE. (42); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (41); AYUNTAMIENTO DE TOTANA (38); REGISTRO DE LA PROPIEDAD DE PRAVIA-BELMONTE DE MIRANDA. (34); REGISTRO DE LA PROPIEDAD DE LORCA 1. (32); AYUNTAMIENTO DE TORREVIEJA (30); AYUNTAMIENTO DE VILA-SECA (29); AYUNTAMIENTO DE MAÓ-MAHÓN (28); AYUNTAMIENTO DE GIRONA (27); AYUNTAMIENTO DE MARBELLA (25); REGISTRO DE LA PROPIEDAD DE ARENAS DE SAN PEDRO. (25); REGISTRO DE LA PROPIEDAD DE LA VECILLA-CISTIERNA. (24); REGISTRO DE LA PROPIEDAD DE ÁLORA. (21); AYUNTAMIENTO DE BORRIOL (19); ÁREA DE RECAUDACIÓN Y GESTIÓN TRIBUTARIA. (18); AYUNTAMIENTO DE BORRIANA/BURRIANA (18); AYUNTAMIENTO DE MOGUER (18); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (17); OTROS ENTES (17); AYUNTAMIENTO DE VILANOVA I LA GELTRÚ (16); AYUNTAMIENTO DE SANTA EULÀRIA DES RIU (16)
-  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE JUSTICIA Y CALIDAD DEMOCRÁTICA DIRECCIÓ DE SERVEIS.; GIRONA REGISTRO DE LA PROPIEDAD DE BANYOLES.; REGISTRO DE LA PROPIEDAD DE GIRONA 1.; REGISTRO DE LA PROPIEDAD DE GIRONA 4.
+    BOE-N-2026-974430 | ESTADO MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. › ACIONES CON LAS CORTES SECRETARÍA DE ESTADO DE JUSTICIA COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-974431 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 21 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-974432 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE ALBACETE. | Anuncio de notificación de 21 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-974433 | COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Asistencia Jurídica Gratuita.
+    BOE-N-2026-977012 | AYUNTAMIENTO DE BORRIOL | Anuncio de notificación de 19 de diciembre de 2026 en procedimiento Convenios Urbanísticos (Exp. 3219/2025).
+    BOE-N-2026-977013 | AYUNTAMIENTO DE BORRIOL | Anuncio de notificación de 19 de diciembre de 2026 en procedimiento Prestaciones Económicas de Servicios Sociales (Exp. 
+    BOE-N-2026-977014 | AYUNTAMIENTO DE CABANES | Anuncio de notificación de 19 de diciembre de 2026 en procedimiento Actuaciones Judiciales (Exp. 3570/2026).
+  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE ALGECIRAS (202); TESORERIA GENERAL DE LA SEGURIDAD SOCIAL. (137); AYUNTAMIENTO DE TORREVIEJA (135); MINISTERIO DEL INTERIOR JEFATURA CENTRAL DE TRÁFICO (130); INSTITUTO NACIONAL DE LA SEGURIDAD SOCIAL. (106); SUBDELEGACIÓN DEL GOBIERNO EN ALICANTE - SUBDELEGACIÓN. (85); AYUNTAMIENTO DE ROZAS DE MADRID, LAS (85); COMISIÓN PROVINCIAL DE ASISTENCIA JURÍDICA GRATUITA DE CÁCERES. (67); AYUNTAMIENTO DE MOGUER (56); SUBDELEGACIÓN DEL GOBIERNO EN MADRID. (49); AYUNTAMIENTO DE GRIÑÓN (46); SUBDELEGACIÓN DEL GOBIERNO EN TOLEDO - SUBDELEGACIÓN. (45); SUBDELEGACIÓN DEL GOBIERNO EN ZARAGOZA - SUBDELEGACIÓN. (39); AYUNTAMIENTO DE SANTANDER (39); REGISTRO DE LA PROPIEDAD DE LA OROTAVA. (38); REGISTRO DE LA PROPIEDAD DE BETANZOS. (37); JEFATURA PROVINCIAL DE TRÁFICO DE VALENCIA. (35); ORGANISMO ESTATAL INSPECCIÓN DE TRABAJO Y SEGURIDAD SOCIAL. (35); AYUNTAMIENTO DE UGENA (35); AYUNTAMIENTO DE BORRIOL (32); AYUNTAMIENTO DE ESCORIAL, EL (32); AYUNTAMIENTO DE TEULADA (30); AYUNTAMIENTO DE ALMORADÍ (29); AYUNTAMIENTO DE NULES (29); AGENCIA TRIBUTARIA VALENCIANA (ATV). (28)
+  ENS DE GIRONA/CATALUNYA: AGÈNCIA TRIBUTÀRIA DE CATALUNYA.; AYUNTAMIENTO DE GIRONA; CONSELL COMARCAL DEL BAIX EMPORDÀ RECAUDACIÓN; DAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA SECRETARIA GENERAL D'INTERIOR Y SEGURIDAD PÚBLICA.; DELEGACIÓN DEL GOBIERNO EN CATALUÑA - JURADO PROVINCIAL EXPROPIACIÓN.; DELEGACIÓN ESPECIAL DE ECONOMIA Y HACIENDA EN CATALUÑA-BARCELONA - SECRETARIA GENERAL.; DIPUTACIÓ DE GIRONA (XALOC); DIPUTACIÓN PROVINCIAL DE GIRONA XARXA LOCAL DE MUNICIPIS DE LA DIPUTACIÓ DE GIRONA (XALOC); GIRONA NOTARÍA DE ÁNGEL ARREGUI LABORDA DE OLOT.; GIRONA REGISTRO DE LA PROPIEDAD DE BANYOLES.; JEFATURA PROVINCIAL DE TRÁFICO DE GIRONA.; REGISTRO DE LA PROPIEDAD DE GIRONA 4.
   TROBAT BOE-N-2026-978584: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 18 de diciembre de 2026 en procedimientos de naturaleza tributa
-TEU: 5 dies, 8571 anuncis revisats, 1 dels nostres
+TEU: 4 dies, 5411 anuncis revisats, 1 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (1 trobats ara). Avisos: cap

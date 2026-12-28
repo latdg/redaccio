@@ -1,54 +1,15 @@
-=== teu (28.12.2026 15.46) ===
-  DIAGNOSI API: seccions i departaments (primers 40):
-            I. Disposiciones generales [1]
-              CORTES GENERALES [1220]
-                Medidas urgentes
-              TRIBUNAL CONSTITUCIONAL [1410]
-                Recursos de inconstitucionalidad
-                Impugnación de disposiciones autonómicas
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Personas con discapacidad
-                Agencia Estatal Consejo Superior de Investigaciones Científicas. Estatuto
-              MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO [9575]
-                Sector petrolero
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Destinos
-              MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA [9595]
-                Nombramientos
-              UNIVERSIDADES [310]
-                Nombramientos
-            II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Cuerpo de Catedráticos de Enseñanza Secundaria
-              MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES [9579]
-                Cuerpo Administrativo de la Administración de la Seguridad Social
-              ADMINISTRACIÓN LOCAL [9525]
-                Personal funcionario
-                Personal funcionario y laboral
-              UNIVERSIDADES [310]
-                Cuerpos docentes universitarios
-                Personal técnico, de gestión y de administración y servicios
-            III. Otras disposiciones [3]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Convenios
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Patrimonio Nacional. Precios públicos
-                Recursos
-              MINISTERIO DE DEFENSA [6110]
-                Comunidad Autónoma de Andalucía. Convenio
-                Comunidad Autónoma de Galicia. Convenio
-              MINISTERIO DEL INTERIOR [7320]
-                Comunidad Autónoma de Cataluña. Convenio
-  MOSTRA del TEU:
-    BOE-N-2026-979594 | ESTADO MINISTERIO DE DEFENSA EJÉRCITO DE TIERRA DIRECCIÓN DE ASISTENCIA AL PERSONAL. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento de notificación, al personal relacionado, de los req
-    BOE-N-2026-979595 | INSTITUTO SOCIAL DE LAS FUERZAS ARMADAS, O.A. GERENCIA. | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento baja en isfas.
-    BOE-N-2026-979596 | MINISTERIO DE HACIENDA SUBSECRETARIA DE HACIENDA DELEGACIÓN PROVINCIAL DE ECONOMIA Y HACIENDA EN LLEIDA. | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Aplazamiento / fraccionamiento de deuda no tributari
-    BOE-N-2026-979597 | MINISTERIO DEL INTERIOR DIRECCIÓN GENERAL DE LA GUARDIA CIVIL GUARDIA CIVIL - IAE. TRES CANTOS (COMANDANCIA DE MADRID). | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento de revocación de licencia de armas tipo "C".
-    BOE-N-2026-979699 | CIUDAD REAL AYUNTAMIENTO DE VALDEPEÑAS › AYUNTAMIENTO DE VALDEPEÑAS | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento notificaciones no practicadas en expediente 15791/20
-    BOE-N-2026-979700 | CÓRDOBA AYUNTAMIENTO DE AGUILAR DE LA FRONTERA › AYUNTAMIENTO DE AGUILAR DE LA FRONTERA | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento baja por inscripción indebida en el padrón municipal
-    BOE-N-2026-979701 | GIPUZKOA DIPUTACIÓN FORAL DE GIPUZKOA SECRETARÍA TÉCNICA DEPARTAMENTO DE INFRAESTRUCTURAS VIARIAS Y ESTRATEGIA TERRITORIAL. › DIPUTACIÓN FORAL DE GIPUZKOA SECRETARÍA TÉCNICA DEPARTAMENTO DE INFRAESTRUCTURAS VIARIAS Y ESTRATEGIA TERRITORIAL | Anuncio de notificación de 17 de diciembre de 2026 en procedimiento sancionador por impago del canon de utilización de i
-  ENS MÉS FREQÜENTS: AYUNTAMIENTO DE MASSAMAGRELL (11); OTROS ENTES (8); S.G. DE GESTIÓN DE PLAZAS E ITINERARIOS DE ATENCIÓN HUMANITARIA Y DEL SISTEMA DE ACOGIDA DE PROTECCIÓN INTERNACIONAL. (6); SUBDIRECCIÓN JURÍDICO-ADMINISTRATIVA. (5); AYUNTAMIENTO DE CASTELLÓ DE LA PLANA (5); DELEGACIÓN TERRITORIAL DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL EN SEVILLA. (4); AYUNTAMIENTO DE ONDA (4); AYUNTAMIENTO DE ALHAURÍN DE LA TORRE (4); AYUNTAMIENTO DE ALBORAIA/ALBORAYA (4); COMISARÍA LOCAL DE JACA. (3); AYUNTAMIENTO DE BALSARENY (3); AYUNTAMIENTO DE RIVAS-VACIAMADRID (3); 01.04.03. OFICINA DE SANCIONES. (3); AYUNTAMIENTO DE SANTA CRUZ DE TENERIFE (3); SERVICIO DE SEGURIDAD CIUDADANA Y EMERGENCIAS. (3); AYUNTAMIENTO DE SESEÑA (3); SERVICIO DE DISCIPLINA URBANÍSTICA. (3); GUARDIA CIVIL - IAE. TRES CANTOS (COMANDANCIA DE MADRID). (2); SUBDIRECCIÓN GENERAL DE INSTRUCCIÓN DE PROTECCIÓN INTERNACIONAL Y APATRIDIA. (2); SECRETARÍA GENERAL PROVINCIAL DE SANIDAD Y CONSUMO EN CÁDIZ. (2); SERVICIO DE GESTIÓN DE AYUDAS. (2); AYUNTAMIENTO DE ALBACETE (2); DIRECCIÓN DE MOVILIDAD. (2); DIPUTACIÓN PROVINCIAL DE BURGOS (2); AYUNTAMIENTO DE SANTANDER (2)
-  ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE BESALÚ; MUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE INTERIOR Y SEGURIDAD PÚBLICA DIRECCIÓ GENERAL D'ADMINISTRACIÓ DE SEGURETAT.
-TEU: 4 dies, 3617 anuncis revisats, 0 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (0 trobats ara). Avisos: cap
+=== teu (28.12.2026 15.52) ===
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261224 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29baa85520>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261224
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261224 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba13fbf0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261224
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261224 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba13fe30>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261224
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/24/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba194080>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/24/index.php?l=N
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261225 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba194320>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261225
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261225 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba194650>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261225
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261225 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba194890>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261225
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/25/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba194aa0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/25/index.php?l=N
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261226 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba194e30>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261226
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261226 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba195070>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261226
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261226 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba195340>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261226
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/26/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f29ba195880>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/26/index.php?l=N
+TEU: 0 dies, 0 anuncis revisats, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 39 elements (0 trobats ara). Avisos: ['El BOE no ha respost (24.12.2026).', 'El BOE no ha respost (25.12.2026).', 'El BOE no ha respost (26.12.2026).', "TEU: s'ha aturat per temps; la resta, a la propera revisió."]

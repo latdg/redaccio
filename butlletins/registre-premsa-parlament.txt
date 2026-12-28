@@ -1,3 +1,5 @@
-=== premsa-parlament (27.12.2026 21.46) ===
+=== premsa-parlament (28.12.2026 01.18) ===
+  error ConnectTimeout: HTTPSConnectionPool(host='www.parlament.cat', port=443): Max retries exceeded with url: /web/actualitat/noticies/index.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parlament.cat', port=443) at 0x7f4a3003fb00>, 'Connection to www.parlament.cat timed out. (connect timeout=90)')) · https://www.parlament.cat/web/actualitat/noticies/index.html
+  error ConnectTimeout: HTTPSConnectionPool(host='www.parlament.cat', port=443): Max retries exceeded with url: /web/actualitat/noticies/index.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parlament.cat', port=443) at 0x7f4a2f34b2c0>, 'Connection to www.parlament.cat timed out. (connect timeout=90)')) · https://www.parlament.cat/web/actualitat/noticies/index.html
   Parlament de Catalunya: 20 notícies a la llista
 Desat /home/runner/work/redaccio/redaccio/dades/premsa-parlament.json: 0 elements (0 trobats ara). Avisos: cap

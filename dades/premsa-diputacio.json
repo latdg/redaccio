@@ -1,6 +1,21 @@
 {
- "generat": "29.12.2026 09.46",
- "items": [],
+ "generat": "29.12.2026 12.46",
+ "items": [
+  {
+   "id": "premsa-diputacio:15696",
+   "data": "2026-12-29",
+   "titol": "Finalitzen els treballs d'urgència a la carretera de la Ganga per garantir la seguretat viària després de l'incendi forestal de les Gavarres",
+   "ens": "Diputació de Girona",
+   "tipusEns": "diputacio",
+   "municipis": [
+    "17022"
+   ],
+   "url": "https://www.ddgi.cat/web/noticia/15696/finalitzen-els-treballs-d-39-urgencia-a-la-carretera-de-la-ganga-per-garantir-la-seguretat-viaria-despres-de-l-39-incendi-forestal-de-les-gavarres",
+   "tipus": "Notícia",
+   "ref": "",
+   "trobat": "2026-12-29"
+  }
+ ],
  "avisos": [],
  "estat": {
   "vistos": [
@@ -36,7 +51,8 @@
    "15692",
    "15693",
    "15694",
-   "15695"
+   "15695",
+   "15696"
   ]
  }
 }

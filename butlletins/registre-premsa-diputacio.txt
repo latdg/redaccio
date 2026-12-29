@@ -1,3 +1,4 @@
-=== premsa-diputacio (29.12.2026 09.46) ===
+=== premsa-diputacio (29.12.2026 12.46) ===
   Diputació de Girona: 15 notícies a la llista
-Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 0 elements (0 trobats ara). Avisos: cap
+  TROBAT 15696: ['17022'] — Finalitzen els treballs d'urgència a la carretera de la Ganga per garantir la seguretat vi
+Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 1 elements (1 trobats ara). Avisos: cap

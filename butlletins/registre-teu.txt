@@ -1,4 +1,4 @@
-=== teu (29.12.2026 12.46) ===
+=== teu (29.12.2026 14.59) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
               MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]

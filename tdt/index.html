@@ -144,26 +144,35 @@ pre{background:var(--fons);border:1px solid var(--linia);border-radius:8px;paddi
    El número, el nom i «RÀDIO» ja surten al comandament i a la fitxa: a la ràdio no es repeteixen a la pantalla. */
 .tele-pantalla.radio{padding:10px}
 .tele-pantalla.radio .rotol,.tele-pantalla.radio .directe{display:none!important}
-.radio-ui{display:flex;align-items:center;gap:12px;color:#f2f2f0}
+/* 29.12.2026: receptor de ràdio: nom gran, programa, el so en moviment, dial amb les emissores del costat i play/volum. */
+.radio-ui{display:grid;gap:12px;color:#f2f2f0;padding:6px}
+.radio-ui .cap-r{display:flex;align-items:center;gap:12px;min-width:0}
+.radio-ui .text-r{flex:1;min-width:0}
+.radio-ui .prog-r{font-size:.92rem;color:#d8d8d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radio-ui .so-r{display:block;width:100%;height:132px;padding:0;border:0;border-radius:12px;background:#0b0b0b;overflow:hidden}
+.radio-ui .so-r canvas{display:block;width:100%;height:100%}
+.radio-ui .dial-r{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-top:22px}
+.radio-ui .dial-r::before{content:"";position:absolute;left:0;right:0;top:2px;height:12px;background:repeating-linear-gradient(90deg,#5a5a56 0 1px,transparent 1px 2%)}
+.radio-ui .dial-r::after{content:"";position:absolute;left:calc(50% - 1px);top:0;width:2px;height:18px;background:#ef5a64}
+.radio-ui .dial-r button{min-width:0;padding:6px 4px;border:1px solid #333;border-radius:10px;background:#1f1f1f;color:#d8d8d4;font-weight:500;line-height:1.25}
+.radio-ui .dial-r button:hover{border-color:#ef5a64}
+.radio-ui .dial-r button.ara{background:#f2f2f0;border-color:#f2f2f0;color:#1d1d1b}
+.radio-ui .dial-r b{display:block;font:700 .95rem/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.radio-ui .dial-r span{display:block;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radio-ui .peu-r{display:flex;align-items:center;gap:14px}
+@media (max-width:460px){.radio-ui{padding:2px}.radio-ui .so-r{height:112px}.radio-ui .dial-r{grid-template-columns:repeat(3,minmax(0,1fr))}.radio-ui .dial-r .lluny{display:none}}
 .radio-ui[hidden]{display:none}
 .radio-ui .logo-r{width:52px;height:52px;border-radius:10px;overflow:hidden;background:#222;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .radio-ui .logo-r img{width:100%;height:100%;object-fit:contain}
 .radio-ui .logo-r .inicials{width:100%;height:100%;font-size:1rem;background:#222}
-.radio-ui .nom-r{display:none}
+.radio-ui .nom-r{font-size:1.45rem;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .radio-ui .play-r{width:46px;height:46px;border-radius:50%;padding:0;flex-shrink:0;background:var(--accent);border:0;color:#fff;display:flex;align-items:center;justify-content:center}
 .radio-ui .play-r:hover{filter:brightness(1.1)}
-.radio-ui .cos-r{flex:1;min-width:0;display:grid;gap:4px}
 .radio-ui .estat-r{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#b9b9b4;white-space:nowrap;min-width:0}
 .radio-ui #radioEstat{overflow:hidden;text-overflow:ellipsis}
-.radio-ui .ones-r{display:inline-flex;align-items:flex-end;gap:3px;height:14px}
-.radio-ui .ones-r i{width:3px;height:4px;background:var(--accent);border-radius:2px}
-.radio-ui.sona .ones-r i{animation:onaR 1s ease-in-out infinite}
-.radio-ui.sona .ones-r i:nth-child(2){animation-delay:-.6s}
-.radio-ui.sona .ones-r i:nth-child(3){animation-delay:-.3s}
-.radio-ui.sona .ones-r i:nth-child(4){animation-delay:-.8s}
-.radio-ui.sona .ones-r i:nth-child(5){animation-delay:-.45s}
-@keyframes onaR{0%,100%{height:4px}50%{height:14px}}
-.radio-ui input[type=range]{width:100%;min-width:0;margin:0;accent-color:var(--accent)}
+.radio-ui .punt-r{width:9px;height:9px;border-radius:50%;background:#6b6b66;flex-shrink:0}
+.radio-ui.sona .punt-r{background:#ef3b49}
+.radio-ui input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--accent)}
 .tele-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:#0e0e0e}
 .tele-off h3{margin:8px 0 0;font-size:1.5rem;font-weight:600}
 .tele-off p{margin:0;color:#b9b9b4}
@@ -292,11 +301,18 @@ button.power-gran:hover{background:#333}
           <audio id="audio" hidden></audio>
           <!-- 06.12.2026: reproductor propi de la ràdio (el <audio> sona, però ja no es veu) -->
           <div class="radio-ui" id="radioUi" hidden>
-            <div class="logo-r" id="radioLogo"></div>
-            <button type="button" class="play-r" id="radioPlay" aria-label="Escolta o pausa"></button>
-            <div class="cos-r">
-              <div class="nom-r" id="radioNom"></div>
-              <div class="estat-r"><span class="ones-r"><i></i><i></i><i></i><i></i><i></i></span><span id="radioEstat">En directe</span></div>
+            <div class="cap-r">
+              <div class="logo-r" id="radioLogo"></div>
+              <div class="text-r">
+                <div class="estat-r"><i class="punt-r"></i><span id="radioEstat">En directe</span></div>
+                <div class="nom-r" id="radioNom"></div>
+                <div class="prog-r" id="radioProg" hidden></div>
+              </div>
+            </div>
+            <button type="button" class="so-r" id="radioSo" title="Toca-ho per canviar entre punts i ona" aria-label="El so de l'emissora en moviment. Toca-ho per canviar entre punts i ona"><canvas id="radioOna"></canvas></button>
+            <div class="dial-r" id="radioDial"></div>
+            <div class="peu-r">
+              <button type="button" class="play-r" id="radioPlay" aria-label="Escolta o pausa"></button>
               <input type="range" id="radioVol" min="0" max="1" step="0.05" aria-label="Volum" title="Volum">
             </div>
           </div>
@@ -1549,6 +1565,7 @@ function embedYouTube(u) {
 
 function media() { return actual && actual.tipus === "tv" ? $("video") : $("audio"); }
 
+const SENSE_PERMIS = new Set();   // senyals de ràdio que no deixen llegir el so des d'una altra web
 function reprodueix(i, perPassarella) {
   // 30.11.2026: si la tele era al PiP del navegador, el canal nou hi torna sol.
   const eraPip = document.pictureInPictureElement && document.pictureInPictureElement === $("video");
@@ -1620,10 +1637,20 @@ function reprodueix(i, perPassarella) {
   } else {
     // 23.11.2026: si aquest element ja ha passat pels subtítols, el so sense permís (CORS) sortiria mut.
     if (!perPassarella && SUB.fonts.has(m)) perPassarella = true;
-    if (perPassarella) m.crossOrigin = "anonymous";
+    // 29.12.2026: per dibuixar el so de veritat cal el permís (CORS) de l'emissora: es demana primer amb permís i, si
+    // no el dona, es torna a obrir com sempre, directament i sense passar per la passarel·la (el dibuix és orientatiu).
+    let ambPermis = !perPassarella && actual.tipus === "radio" && !!m.captureStream && !SENSE_PERMIS.has(o.u);
+    if (perPassarella || ambPermis) m.crossOrigin = "anonymous";
     m.src = perPassarella ? via(o.u, actual.c.ref) : o.u;
     if (actual.tipus !== "tv") mesuraQualitatRadio(o, perPassarella);
     m.onerror = () => {
+      if (ambPermis) {
+        ambPermis = false;
+        if (actual.sonaOp !== o) SENSE_PERMIS.add(o.u);
+        m.removeAttribute("crossorigin"); m.src = o.u;
+        if (!PAUSA_USUARI) engegaMedia(m);
+        return;
+      }
       if (!perPassarella) { reprodueix(i, true); return; }
       if (provaSeguent(i)) return;
       avis("❌ No es pot reproduir aquest senyal ara mateix." + (actual.ops.length > 1 ? " Prova un altre senyal." : ""));
@@ -4071,6 +4098,23 @@ $("durada").oninput = () => { if (actual) pintaOrdres(); };
   const ICO_PLAY = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
   const ICO_PAUSA = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
   let canalPintat = null;
+  // El dial: l'emissora que sona al mig i les del costat, per número.
+  function pintaDial() {
+    const box = $("radioDial"), l = numeracio("radio"), k = l.indexOf(actual.c);
+    box.replaceChildren(); box.hidden = k < 0 || l.length < 5; if (box.hidden) return;
+    for (let d = -2; d <= 2; d++) {
+      const c = l[(k + d + l.length) % l.length], b = document.createElement("button"), n = document.createElement("b"), t = document.createElement("span");
+      b.type = "button"; b.className = d === 0 ? "ara" : Math.abs(d) === 2 ? "lluny" : ""; b.title = c.n;
+      n.textContent = tres(c.nu); t.textContent = c.n; b.append(n, t);
+      if (d) b.onclick = () => obre(c); else b.setAttribute("aria-current", "true");
+      box.append(b);
+    }
+  }
+  function pintaProg() {
+    const e = actual && araFa(actual.c, "radio");
+    $("radioProg").hidden = !e; $("radioProg").textContent = $("radioProg").title = e ? e.e[2] : "";
+  }
+  setInterval(() => { if (!ui.hidden && actual && !document.hidden) pintaProg(); }, 5000);
   function pintaRadio() {
     ui.hidden = a.hidden;
     if (a.hidden || !actual) return;
@@ -4078,6 +4122,7 @@ $("durada").oninput = () => { if (actual) pintaOrdres(); };
       canalPintat = actual.c;
       $("radioLogo").replaceChildren(logo(actual.c));
       $("radioNom").textContent = actual.c.n;
+      pintaDial(); pintaProg();
     }
     ui.classList.toggle("sona", !a.paused);
     bt.innerHTML = a.paused ? ICO_PLAY : ICO_PAUSA;
@@ -4092,6 +4137,96 @@ $("durada").oninput = () => { if (actual) pintaOrdres(); };
   for (const ev of ["play", "pause", "playing", "volumechange", "emptied", "loadstart"]) a.addEventListener(ev, pintaRadio);
   new MutationObserver(pintaRadio).observe(a, { attributes: true, attributeFilter: ["hidden", "src"] });
   window.pintaRadio = pintaRadio;
+})();
+
+// 29.12.2026: el so de la ràdio en moviment (punts o ona; es canvia tocant-lo i es recorda). Se n'escolta una còpia
+// (captureStream): el que surt pels altaveus no passa per aquí, i per tant ni s'endarrereix ni es talla. Si l'emissora
+// no dona permís per llegir-ne el so, o el navegador no en sap, el moviment és orientatiu (i ho diu en passar-hi per sobre).
+(function () {
+  const a = $("audio"), cv = $("radioOna"), x = cv.getContext("2d"), bt = $("radioSo");
+  const VERMELL = "#ef5a64", CLAR = "#f2f2f0", APAGAT = "#33332f";
+  let mode = llegeix("tdtOnaRadio") === "ona" ? "ona" : "punts";
+  let ctx = null, an = null, flux = null, font = null, pista = null, freq = null, temps = null;
+  let nivells = [], hist = [], pas = 0, ultim = 0, senyal = 0;
+  const llegible = () => (HLS && HLS.media === a) || a.crossOrigin === "anonymous";
+  function connecta() {
+    if (a.hidden || a.paused || document.hidden || !a.captureStream || !llegible()) return;
+    try {
+      if (!ctx) {
+        ctx = new AudioContext(); an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .75;
+        freq = new Uint8Array(an.frequencyBinCount); temps = new Uint8Array(an.fftSize);
+      }
+      if (ctx.state !== "running") ctx.resume().catch(() => {});
+      if (!flux) flux = a.captureStream();
+      const p = flux.getAudioTracks().find(t => t.readyState === "live");
+      if (!p || p === pista) return;
+      if (font) font.disconnect();
+      pista = p; font = ctx.createMediaStreamSource(new MediaStream([p])); font.connect(an);
+    } catch (e) {}
+  }
+  const real = () => !!(font && ctx.state === "running" && pista.readyState === "live" && llegible() && performance.now() - senyal < 4000);
+  function mesura(n, t) {
+    // Retorna n nivells (0-1), de greus a aguts, i el volum del moment.
+    if (font) { an.getByteTimeDomainData(temps); if (temps.some(v => v !== 128)) senyal = performance.now(); }
+    if (a.paused) return { l: new Array(n).fill(0), v: 0 };
+    if (!real()) {
+      const l = Array.from({ length: n }, (_, i) => Math.max(0, .42 + .3 * Math.sin(t / 310 + i * .9) * Math.sin(t / 470 + i * .37) - i / n * .3));
+      return { l, v: .3 + .22 * Math.sin(t / 210) * Math.sin(t / 330) + .12 * Math.sin(t / 90) };
+    }
+    an.getByteFrequencyData(freq);
+    const hz = ctx.sampleRate / an.fftSize, l = [];
+    for (let i = 0; i < n; i++) {
+      const b0 = Math.floor(60 * Math.pow(160, i / n) / hz), b1 = Math.max(b0 + 1, Math.ceil(60 * Math.pow(160, (i + 1) / n) / hz));
+      let m = 0; for (let b = b0; b < b1 && b < freq.length; b++) m = Math.max(m, freq[b]);
+      l.push(Math.max(0, Math.min(1, (m / 255 - .25) / .65)));
+    }
+    let pic = 0; for (const v of temps) pic = Math.max(pic, Math.abs(v - 128));
+    return { l, v: Math.min(1, pic / 128) };
+  }
+  function dibuixa(t) {
+    requestAnimationFrame(dibuixa);
+    if (a.hidden || document.hidden || t - ultim < 32) return;
+    const dt = Math.min(100, t - ultim); ultim = t;
+    const W = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!W) return;
+    if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+    x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
+    if (mode === "punts") {
+      const d = 10, files = Math.floor((H - 12) / d) - (Math.floor((H - 12) / d) % 2 ? 0 : 1), mig = (files - 1) / 2, meitat = Math.floor((W / 2 - 8) / d);
+      const { l } = mesura(meitat + 1, t);
+      for (let i = 0; i <= meitat; i++) {
+        const v = nivells[i] = Math.max(l[i], (nivells[i] || 0) - dt / 500), alt = Math.round(v * mig);
+        for (const s of i ? [-1, 1] : [1]) for (let f = 0; f < files; f++) {
+          const ences = !a.paused && Math.abs(f - mig) <= alt;
+          x.fillStyle = ences ? (i ? CLAR : VERMELL) : APAGAT;
+          x.beginPath(); x.arc(W / 2 + s * i * d, H / 2 + (f - mig) * d, ences ? 3.2 : 1.4, 0, 7); x.fill();
+        }
+      }
+    } else {
+      const d = 5, max = Math.ceil(W / d) + 1, { v } = mesura(1, t);
+      hist.pic = Math.max(hist.pic || 0, v);
+      if (!a.paused) pas += dt;
+      while (pas >= 50) { pas -= 50; hist.push(hist.pic); hist.pic = 0; }
+      if (hist.length > max) hist.splice(0, hist.length - max);
+      const cap = W - 14;
+      x.fillStyle = APAGAT; x.fillRect(0, H / 2 - .5, W, 1);
+      for (let i = 0; i < hist.length; i++) {
+        const px = cap - 4 - (hist.length - 1 - i) * d - pas / 50 * d, h = Math.max(2, hist[i] * (H - 20));
+        x.globalAlpha = Math.min(1, .35 + .65 * Math.max(0, px / cap)); x.fillStyle = CLAR; x.fillRect(px, (H - h) / 2, 2.5, h);
+      }
+      x.globalAlpha = 1; x.fillStyle = VERMELL; x.fillRect(cap, 8, 2, H - 16);
+    }
+  }
+  bt.addEventListener("click", () => { mode = mode === "punts" ? "ona" : "punts"; escriu("tdtOnaRadio", mode); });
+  a.addEventListener("emptied", () => { hist = []; nivells = []; senyal = 0; });
+  a.addEventListener("playing", () => { senyal = performance.now(); connecta(); });
+  document.addEventListener("pointerup", connecta);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (ctx) ctx.suspend().catch(() => {}); } else connecta(); });
+  setInterval(() => {
+    connecta();
+    if (!a.hidden) bt.title = (real() || a.paused ? "" : "Moviment orientatiu: aquesta emissora no en deixa llegir el so. ") + "Toca-ho per canviar entre punts i ona";
+  }, 1000);
+  window.onaRadioReal = real;
+  requestAnimationFrame(dibuixa);
 })();
 
 // 06.12.2026: qualitat de l'emissió de la ràdio. Per als senyals MP3 i AAC directes, la pàgina en llegeix uns

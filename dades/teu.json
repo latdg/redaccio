@@ -1,5 +1,5 @@
 {
- "generat": "29.12.2026 15.46",
+ "generat": "29.12.2026 18.46",
  "items": [
   {
    "id": "teu:BOE-N-2026-978584",
@@ -535,5 +535,10 @@
    "trobat": "2026-12-04"
   }
  ],
- "avisos": []
+ "avisos": [
+  "El BOE no ha respost (25.12.2026).",
+  "El BOE no ha respost (26.12.2026).",
+  "El BOE no ha respost (28.12.2026).",
+  "TEU: s'ha aturat per temps; la resta, a la propera revisió."
+ ]
 }

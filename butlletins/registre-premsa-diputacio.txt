@@ -1,4 +1,3 @@
-=== premsa-diputacio (29.12.2026 12.46) ===
+=== premsa-diputacio (29.12.2026 14.59) ===
   Diputació de Girona: 15 notícies a la llista
-  TROBAT 15696: ['17022'] — Finalitzen els treballs d'urgència a la carretera de la Ganga per garantir la seguretat vi
-Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 1 elements (1 trobats ara). Avisos: cap
+Desat /home/runner/work/redaccio/redaccio/dades/premsa-diputacio.json: 1 elements (0 trobats ara). Avisos: cap

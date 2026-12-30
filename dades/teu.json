@@ -1,6 +1,34 @@
 {
- "generat": "30.12.2026 09.46",
+ "generat": "30.12.2026 12.46",
  "items": [
+  {
+   "id": "teu:BOE-N-2026-990374",
+   "data": "2026-12-30",
+   "titol": "Anuncio de notificación de 23 de diciembre de 2026 en procedimientos de denuncias en materia de tráfico.",
+   "ens": "Consell Comarcal del Baix Empordà Recaudación",
+   "tipusEns": "ccbe",
+   "municipis": [],
+   "url": "https://www.boe.es/boe_n/dias/2026/12/30/not.php?id=BOE-N-2026-990374",
+   "tipus": "Notificació",
+   "ref": "BOE-N-2026-990374",
+   "ambit": "CONSELL COMARCAL DEL BAIX EMPORDÀ RECAUDACIÓN. › CONSELL COMARCAL DEL BAIX EMPORDÀ RECAUDACIÓN",
+   "trobat": "2026-12-30"
+  },
+  {
+   "id": "teu:BOE-N-2026-988707",
+   "data": "2026-12-30",
+   "titol": "Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Edicto Sobre el depósito y declaración de residuo de vehículos abandonados La Bisbal d'Empordà.",
+   "ens": "Ayuntamiento de Bisbal d'Empordà, la",
+   "tipusEns": "ajuntament",
+   "municipis": [
+    "17022"
+   ],
+   "url": "https://www.boe.es/boe_n/dias/2026/12/30/not.php?id=BOE-N-2026-988707",
+   "tipus": "Notificació",
+   "ref": "BOE-N-2026-988707",
+   "ambit": "AYUNTAMIENTO DE BISBAL D'EMPORDÀ, LA",
+   "trobat": "2026-12-30"
+  },
   {
    "id": "teu:BOE-N-2026-978584",
    "data": "2026-12-23",
@@ -535,10 +563,5 @@
    "trobat": "2026-12-04"
   }
  ],
- "avisos": [
-  "El BOE no ha respost (26.12.2026).",
-  "El BOE no ha respost (28.12.2026).",
-  "El BOE no ha respost (29.12.2026).",
-  "TEU: s'ha aturat per temps; la resta, a la propera revisió."
- ]
+ "avisos": []
 }

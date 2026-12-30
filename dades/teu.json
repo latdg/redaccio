@@ -1,5 +1,5 @@
 {
- "generat": "30.12.2026 18.46",
+ "generat": "30.12.2026 21.46",
  "items": [
   {
    "id": "teu:BOE-N-2026-990374",
@@ -563,10 +563,5 @@
    "trobat": "2026-12-04"
   }
  ],
- "avisos": [
-  "El BOE no ha respost (26.12.2026).",
-  "El BOE no ha respost (28.12.2026).",
-  "El BOE no ha respost (29.12.2026).",
-  "TEU: s'ha aturat per temps; la resta, a la propera revisió."
- ]
+ "avisos": []
 }

@@ -1,54 +1,15 @@
-=== teu (30.12.2026 15.46) ===
-  DIAGNOSI API: seccions i departaments (primers 40):
-            I. Disposiciones generales [1]
-              MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN [9562]
-                Acuerdos internacionales administrativos
-              MINISTERIO DE HACIENDA [5140]
-                Tabaco. Precios
-              COMISIÓN NACIONAL DEL MERCADO DE VALORES [1040]
-                Mercado de valores
-            II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias [2A]
-              MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL [9573]
-                Destinos
-              UNIVERSIDADES [310]
-                Nombramientos
-                Integraciones
-            II. Autoridades y personal. - B. Oposiciones y concursos [2B]
-              MINISTERIO DE HACIENDA [5140]
-                Personal laboral
-              ADMINISTRACIÓN LOCAL [9525]
-                Personal funcionario
-                Personal funcionario y laboral
-              UNIVERSIDADES [310]
-                Cuerpos docentes universitarios
-                Personal técnico, de gestión y de administración y servicios
-            III. Otras disposiciones [3]
-              MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES [9585]
-                Recursos
-              MINISTERIO DEL INTERIOR [7320]
-                Convenios
-                Vigilantes de seguridad
-              MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES [9590]
-                Recursos
-              MINISTERIO DE INDUSTRIA Y TURISMO [9591]
-                Convenios
-              MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN [3120]
-                Recursos
-                Sector vitivinícola
-              MINISTERIO DE VIVIENDA Y AGENDA URBANA [9587]
-                Comunidad Autónoma de Aragón. Convenio
-                Comunidad Autónoma de Castilla-La Mancha. Convenio
-                Comunidad Autónoma de La Rioja. Convenio
-                Comunidad de Castilla y León. Convenio
-  MOSTRA del TEU:
-    BOE-N-2026-979838 | BOE.es - Sumario del día 26/12/2026 Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / English fr / Français Buscar Mi BOE Desconectado. Pulse para acceder al servicio 'Mi BOE' Menú Menú Diarios Oficiales BOE BORME Otros diarios oficiales Información Jurídica Todo el Derecho Biblioteca Jurídica Digital Otros servicios Notificaciones Edictos judiciales Portal de subastas Anunciantes Datos abiertos Está Vd. en Inicio BOE Calendario 26/12/2026 - Sumario anterior siguiente Boletín Oficial del Estado: sábado 26 de diciembre de 2026, Núm. 320 Disposiciones y Anuncios Notificaciones Edictos Judiciales Sumario del suplemento de notificaciones BOE-S-2026-N320 : PDF Departamentos Todos COMUNIDADES Y CIUDADES AUTÓNOMAS COMUNIDAD AUTÓNOMA DE ANDALUCÍA ADMINISTRACIÓN LOCAL LUGO VALENCIA Notificaciones COMUNIDADES Y CIUDADES AUTÓNOMAS COMUNIDAD AUTÓNOMA DE ANDALUCÍA CONSEJERÍA DE SOSTENIBILIDAD Y MEDIO AMBIENTE DELEGACIÓN TERRITORIAL DE SOSTENIBILIDAD Y MEDIO AMBIENTE EN HUELVA. › LUCÍA CONSEJERÍA DE SOSTENIBILIDAD Y MEDIO AMBIENTE DELEGACIÓN TERRITORIAL DE SOSTENIBILIDAD Y MEDIO AMBIENTE EN HUELVA. | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento sancionadores de los Trámites de Audiencia de los ex
-    BOE-N-2026-979839 | ADMINISTRACIÓN LOCAL LUGO AYUNTAMIENTO DE POBRA DO BROLLÓN, A › AYUNTAMIENTO DE POBRA DO BROLLÓN, A | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Notificación de gestión de la biomasa.
-    BOE-N-2026-979840 | VALENCIA AYUNTAMIENTO DE MANISES › AYUNTAMIENTO DE MANISES | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento a desconocidos del expt. 139/26 sobre tramitación de
-    BOE-N-2026-979839 | ADMINISTRACIÓN LOCAL LUGO AYUNTAMIENTO DE POBRA DO BROLLÓN, A › AYUNTAMIENTO DE POBRA DO BROLLÓN, A | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento Notificación de gestión de la biomasa.
-    BOE-N-2026-979840 | VALENCIA AYUNTAMIENTO DE MANISES › AYUNTAMIENTO DE MANISES | Anuncio de notificación de 18 de diciembre de 2026 en procedimiento a desconocidos del expt. 139/26 sobre tramitación de
-  ENS MÉS FREQÜENTS: LUCÍA CONSEJERÍA DE SOSTENIBILIDAD Y MEDIO AMBIENTE DELEGACIÓN TERRITORIAL DE SOSTENIBILIDAD Y MEDIO AMBIENTE EN HUELVA. (1); AYUNTAMIENTO DE POBRA DO BROLLÓN, A (1); AYUNTAMIENTO DE MANISES (1)
-  ENS DE GIRONA/CATALUNYA: 
-  TROBAT BOE-N-2026-988707: ['17022'] · Ayuntamiento de Bisbal d'Empordà, la — Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Edicto Sobre el depósi
-  TROBAT BOE-N-2026-990374: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 23 de diciembre de 2026 en procedimientos de denuncias en mater
-TEU: 4 dies, 12045 anuncis revisats, 2 dels nostres
-Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 41 elements (2 trobats ara). Avisos: cap
+=== teu (30.12.2026 18.46) ===
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261226 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d935790>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261226
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261226 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d043e60>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261226
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261226 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d043fe0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261226
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/26/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09c2f0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/26/index.php?l=N
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261228 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09c590>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261228
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261228 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09c8c0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261228
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261228 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09cb00>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261228
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/28/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09cd10>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/28/index.php?l=N
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261229 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09d0a0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261229
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261229 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09d2e0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261229
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261229 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09d5b0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/datosabiertos/api/boe/sumario/20261229
+  error ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: /boe_n/dias/2026/12/29/index.php?l=N (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.boe.es', port=443) at 0x7f5a1d09daf0>, 'Connection to www.boe.es timed out. (connect timeout=90)')) · https://www.boe.es/boe_n/dias/2026/12/29/index.php?l=N
+TEU: 0 dies, 0 anuncis revisats, 0 dels nostres
+Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 41 elements (0 trobats ara). Avisos: ['El BOE no ha respost (26.12.2026).', 'El BOE no ha respost (28.12.2026).', 'El BOE no ha respost (29.12.2026).', "TEU: s'ha aturat per temps; la resta, a la propera revisió."]

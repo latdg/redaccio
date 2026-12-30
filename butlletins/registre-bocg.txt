@@ -1,2 +1,2 @@
-=== bocg (30.12.2026 21.46) ===
+=== bocg (30.12.2026 21.55) ===
 Desat /home/runner/work/redaccio/redaccio/dades/bocg.json: 1 elements (0 trobats ara). Avisos: cap

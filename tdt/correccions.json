@@ -6,6 +6,10 @@
   "https://raw.githubusercontent.com/teleonline/listas/main/tv.m3u8": "Teleonline"
  },
  "preferits": {
+  "radio|Spain|RAB Ràdio": {
+   "on": true,
+   "t": 1798707249014
+  },
   "radio|Spain|Ràdio Capital": {
    "on": true,
    "t": 1798707249013

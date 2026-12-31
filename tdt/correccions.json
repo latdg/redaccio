@@ -6,6 +6,10 @@
   "https://raw.githubusercontent.com/teleonline/listas/main/tv.m3u8": "Teleonline"
  },
  "preferits": {
+  "tv|Spain|Empordà TV": {
+   "on": true,
+   "t": 1798707249007
+  },
   "tv|Spain|La 1": {
    "on": true,
    "t": 1798707249003

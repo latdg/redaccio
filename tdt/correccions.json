@@ -6,6 +6,10 @@
   "https://raw.githubusercontent.com/teleonline/listas/main/tv.m3u8": "Teleonline"
  },
  "preferits": {
+  "radio|Spain|Ràdio Capital": {
+   "on": true,
+   "t": 1798707249013
+  },
   "tv|Spain|Canal 10 Empordà": {
    "on": true,
    "t": 1798707249008

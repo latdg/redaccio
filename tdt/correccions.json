@@ -9,6 +9,10 @@
   "tv|Spain|La 1": {
    "on": true,
    "t": 1798707249003
+  },
+  "tv|Spain|TV3": {
+   "on": true,
+   "t": 1798707249005
   }
  },
  "radio": {},

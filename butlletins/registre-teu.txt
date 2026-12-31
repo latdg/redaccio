@@ -1,4 +1,4 @@
-=== teu (31.12.2026 12.46) ===
+=== teu (31.12.2026 14.29) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               BANCO DE ESPAÑA [1020]

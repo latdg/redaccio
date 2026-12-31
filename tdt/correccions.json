@@ -7,8 +7,8 @@
  },
  "preferits": {
   "tv|Spain|La 1": {
-   "on": false,
-   "t": 1700000000000
+   "on": true,
+   "t": 1798707249003
   }
  },
  "radio": {},

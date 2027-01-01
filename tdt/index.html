@@ -283,6 +283,8 @@ button.power-gran:hover{background:#333}
 </header>
 
 <main>
+    <!-- 01.01.2027: resposta al botó «⏺ Grava'l» de Telegram -->
+    <section id="deTelegram" role="status" hidden></section>
 
   <div id="panell" style="display:grid;gap:16px">
     <!-- 05.12.2026: la tele, amb el disseny de la de SpainOS: pantalla i comandament (encesa/apagada, canal, so, finestra flotant, pantalla completa) -->
@@ -437,17 +439,18 @@ button.power-gran:hover{background:#333}
     <!-- 01.01.2027: gravacions per paraula clau (les busca la Raspberry Pi: latdg/vigilant-plens, paraules.py) -->
     <section id="paraules">
       <h2>🔎 Gravacions per paraula clau</h2>
-      <p class="font">Posa-hi un tema, una persona o un programa: la Raspberry Pi el busca cada hora a la programació i el grava sol, amb la sala tancada i tot.</p>
+      <p class="font">La Raspberry Pi mira la programació cada hora, amb la sala tancada i tot. Si hi surt algun dels nostres pobles (la Bisbal, Forallac, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura, Ullastret i els seus nuclis), les Gavarres, el Daró o el Baix Empordà, et pregunta per Telegram si el vols gravar. Aquí hi pots afegir altres temes, persones o programes.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0">
-        <input type="text" id="parText" maxlength="60" placeholder="Gavarres, sardanes, la Bisbal…" aria-label="Paraula clau" style="flex:1 1 220px;min-width:0">
+        <input type="text" id="parText" maxlength="60" placeholder="sardanes, Josep Pla, El Foraster…" aria-label="Paraula clau" style="flex:1 1 220px;min-width:0">
         <select id="parOn" aria-label="On s'ha de buscar"><option value="a">Tele i ràdio</option><option value="tv">Només tele</option><option value="radio">Només ràdio</option></select>
+        <select id="parMode" aria-label="Què s'ha de fer"><option value="1">Pregunta-m'ho</option><option value="0">Grava-ho sol</option></select>
         <button type="button" id="parAfegeix">➕ Afegeix</button>
       </div>
       <label style="display:block;margin:6px 0"><input type="checkbox" id="parDesc" checked> Busca-la també a la descripció, no només al títol</label>
-      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDiari"> És un programa diari: grava'l cada dia encara que la descripció no canviï</label>
+      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDiari"> És un programa diari: tingues-lo en compte cada dia encara que la descripció no canviï</label>
       <p class="font" id="parEstat" role="status"></p>
       <ul class="historial feines" id="llistaParaules"></ul>
-      <p class="font">Només hi compten els canals que tenen programació de TDTChannels. Les reemissions no es repeteixen, i es graven fins a 6 programes al dia, 2 alhora com a màxim. T'avisa per Telegram quan en programa; si no en vols algun, anul·la'l a l'historial.</p>
+      <p class="font">Només hi compten els canals que tenen programació de TDTChannels. De les reemissions no es torna a avisar. Amb «Grava-ho sol» es graven fins a 6 programes al dia, 2 alhora com a màxim, i t'avisa per Telegram; si no en vols algun, anul·la'l a l'historial.</p>
     </section>
 
     <!-- LLISTA -->
@@ -667,7 +670,7 @@ window.addEventListener("online", () => enviaPreferits());
 // {tv: {"<p>|<nom>": {ambit, k, amaga}}, radio: {…}}. Les desa el workflow «Correccions» (corregeix.yml),
 // que la passarel·la llança; es mantenen encara que les llistes s'actualitzin cada dia.
 let CORRECCIONS = { tv: {}, radio: {} };
-var PARAULES = {};   // 01.01.2027: {"<text>": {on: "a"|"tv"|"radio", desc, diari}}
+var PARAULES = {};   // 01.01.2027: {"<text>": {on: "a"|"tv"|"radio", desc, diari, preg}}
 const clauCor = c => `${c.p}|${c.n}`;
 function aplicaCorreccions(canals) {
   for (const c of canals || []) {
@@ -3324,8 +3327,8 @@ function controlsGravacio() {
 }
 $("on").onchange = controlsGravacio;
 
-async function encarregaACasa({ quan, minuts, qualitat, canal = actual.c, tipus = actual.tipus, op = actual.op }) {
-  const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+async function encarregaACasa({ quan, minuts, qualitat, canal = actual.c, tipus = actual.tipus, op = actual.op, id: idFix }) {
+  const id = idFix || `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   // 21.11.2026: s'envia com a text pla perquè el navegador no faci la consulta prèvia (CORS)
   // que la passarel·la antiga rebutjava («Failed to fetch»). El Worker ho llegeix igual.
   const VELL = "la passarel·la latdg-senyal de Cloudflare no té la funció de gravar a casa: cal enganxar-hi el codi nou de tdt/passarella-worker.js";
@@ -3550,11 +3553,11 @@ function textParaula(l) {
   if (!l.length) return "ara no hi ha res anunciat";
   return "a la graella: " + l.slice(0, 3).map(x => { const d = new Date(x.e[0] * 1000); return `${x.e[2]} (${x.c.n}, ${data(d)} ${hora(d)} h)`; }).join("; ") + (l.length > 3 ? ` i ${l.length - 3} més` : "");
 }
-const regleParaula = () => ({ on: $("parOn").value, desc: $("parDesc").checked, diari: $("parDiari").checked });
+const regleParaula = () => ({ on: $("parOn").value, desc: $("parDesc").checked, diari: $("parDiari").checked, preg: $("parMode").value === "1" });
 async function enviaParaula(text, r, esborra) {
   try {
     const q = await fetch(`${PASSARELLA}/corregeix`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify({ tipus: "tv", clau: `*paraula|${r.on}-${r.desc ? 1 : 0}-${r.diari ? 1 : 0}|${text}`, ...(esborra ? { esborra: true } : {}) }) });
+      body: JSON.stringify({ tipus: "tv", clau: `*paraula|${r.on}-${r.desc ? 1 : 0}-${r.diari ? 1 : 0}-${r.preg ? 1 : 0}|${text}`, ...(esborra ? { esborra: true } : {}) }) });
     const d = await q.json().catch(() => null);
     return d && d.ok ? "" : (d && d.error) || `error ${q.status}`;
   } catch (e) { return "no s'ha pogut connectar amb la passarel·la"; }
@@ -3563,10 +3566,10 @@ function pintaParaules() {
   const ul = $("llistaParaules"); ul.innerHTML = "";
   for (const [text, r] of Object.entries(PARAULES).sort((a, b) => a[0].localeCompare(b[0], "ca"))) {
     const li = document.createElement("li");
-    li.innerHTML = `<b>🔎 ${esc(text)}</b><span class="estat">${{ tv: "només tele", radio: "només ràdio" }[r.on] || "tele i ràdio"}${r.desc ? "" : " · només al títol"}${r.diari ? " · programa diari" : ""} · ${esc(textParaula(emissionsParaula(text, r)))}</span>`;
+    li.innerHTML = `<b>🔎 ${esc(text)}</b><span class="estat">${r.preg ? "💬 pregunta" : "⏺ grava sol"} · ${{ tv: "només tele", radio: "només ràdio" }[r.on] || "tele i ràdio"}${r.desc ? "" : " · només al títol"}${r.diari ? " · programa diari" : ""} · ${esc(textParaula(emissionsParaula(text, r)))}</span>`;
     const b = document.createElement("button"); b.type = "button"; b.className = "suau"; b.textContent = "✖ Treu-la";
     b.onclick = async () => {
-      if (!confirm(`Vols deixar de gravar el que surti amb «${text}»?`)) return;
+      if (!confirm(`Vols deixar de buscar «${text}»?`)) return;
       b.disabled = true;
       const err = await enviaParaula(text, r, true);
       if (err) { b.disabled = false; $("parEstat").textContent = `❌ No s'ha pogut treure: ${err}`; return; }
@@ -3593,6 +3596,42 @@ $("parAfegeix").onclick = async () => {
   PARAULES[text] = r; $("parText").value = ""; $("parDiari").checked = false; pintaParaules();
   $("parEstat").textContent = `✅ «${text}» afegida. La Pi la buscarà abans d'una hora o dues; als altres aparells sortirà d'aquí a un parell de minuts.`;
 };
+
+// 01.01.2027: el botó «⏺ Grava'l» de Telegram obre la sala amb #grava=<id>&t=…&p=…&n=…&i=<inici>&f=<final>&titol=…
+async function gravaDeTelegram() {
+  const q = new URLSearchParams(location.hash.slice(1)), id = (q.get("grava") || "").replace(/[^\w-]/g, "").slice(0, 40);
+  if (!id) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  const box = $("deTelegram"), txt = document.createElement("p"); txt.style.margin = "0";
+  box.innerHTML = ""; box.append(txt); box.hidden = false; box.scrollIntoView({ block: "start" });
+  const t = q.get("t") === "radio" ? "radio" : "tv", nom = q.get("n") || "", titol = (q.get("titol") || "").slice(0, 80);
+  const ini = +q.get("i") * 1000, fi = +q.get("f") * 1000, ara = Date.now(), fets = (llegeix("tdtDeTelegram") || "").split(",");
+  const c = ((LLISTES[t] || {}).canals || []).find(x => x.n === nom && x.p === q.get("p"));
+  const bons = t === "tv" ? ["m3u8"] : ["mp3", "aac", "stream", "m3u8"], op = c && c.o.find(o => bons.includes(o.f) && !o.u.includes("["));
+  if (!ini || !fi || fi - ara < 60000) { txt.textContent = `«${titol}» ja s'ha acabat: no es pot gravar.`; return; }
+  if (fets.includes(id)) { txt.textContent = `«${titol}» ja l'havies encarregat. El tens a l'historial de gravacions.`; return; }
+  if (!op) { txt.textContent = `❌ Ara mateix no hi ha cap senyal de ${nom} per gravar «${titol}».`; return; }
+  const jaEmet = ini <= ara, minuts = Math.min(360, Math.max(1, Math.ceil((fi - Math.max(ini, ara)) / 60000)));
+  txt.textContent = `Encarregant «${titol}»…`;
+  try {
+    await encarregaACasa({ id, quan: jaEmet ? 0 : ini, minuts, qualitat: "auto", tipus: t, op, canal: { n: `${c.n} - ${titol}`.replace(/[[\]%{}|]/g, " ").slice(0, 80).trim(), ref: c.ref } });
+  } catch (e) {
+    txt.textContent = `❌ No s'ha pogut encarregar «${titol}»: ${e.message}. Torna a prémer el botó de Telegram.`; return;
+  }
+  escriu("tdtDeTelegram", [id, ...fets].filter(Boolean).slice(0, 60).join(","));
+  const d = new Date(ini);
+  txt.textContent = `✅ «${titol}» (${c.n}) encarregat a la Raspberry Pi: ${jaEmet ? "comença ara mateix" : `${data(d)}, ${hora(d)} h`}, ${fmtMin(minuts)} min. Ja pots tancar la sala; t'avisarà per Telegram quan estigui.`;
+  const b = document.createElement("button"); b.type = "button"; b.className = "suau"; b.style.marginTop = "10px"; b.textContent = jaEmet ? "⏹ Atura-la" : "✖ Anul·la-la";
+  b.onclick = async () => {
+    b.disabled = true;
+    const r = await gestionaACasa({ id, accio: jaEmet ? "atura" : "anulla" });
+    if (!r.ok) { b.disabled = false; txt.textContent = `❌ No s'ha pogut anul·lar (${r.error}). Prova-ho a l'historial.`; return; }
+    escriu("tdtDeTelegram", (llegeix("tdtDeTelegram") || "").split(",").filter(x => x !== id).join(","));
+    txt.textContent = `«${titol}»: gravació ${jaEmet ? "aturada" : "anul·lada"}.`; b.remove(); setTimeout(carregaCasa, 4000);
+  };
+  box.append(b); setTimeout(carregaCasa, 4000);
+}
+window.addEventListener("hashchange", gravaDeTelegram);
 
 // ---------- Tornar enrere en una cadena · 26.12.2026 ----------
 // Fins on es pot tornar ho decideix cada cadena: és el tros d'emissió que el seu senyal HLS manté disponible.
@@ -4142,7 +4181,7 @@ carregaLlistes().then(() => {
   // 05.12.2026: com abans, la tele no s'engega sola en obrir la pàgina: s'engega amb un toc (botó o canal de la llista),
   // i aquest toc fa que soni d'entrada (els navegadors del mòbil no deixen sonar res sense un toc).
   textSegueix();
-}).then(carregaEPG);
+}).then(() => { gravaDeTelegram(); return carregaEPG(); });
 recuperaProgramades().then(() => { pintaSetmanals(); setInterval(vigilaSetmanals, 30000); setTimeout(vigilaSetmanals, 5000); });
 carregaCasa();
 $("buidaHistorial").onclick = () => { if (confirm("Vols esborrar de l'historial les gravacions d'aquest aparell (📱)? Els fitxers no s'esborren, i les de l'ordinador de casa (🏠) es queden.")) { escriu("tdtHistorial", ""); pintaHistorial(); } };

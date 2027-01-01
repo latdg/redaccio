@@ -3,7 +3,7 @@
 # amagada). El llança la passarel·la latdg-senyal (POST /corregeix) des del botó «✏️ Classifica».
 # La pàgina tdt/ aplica aquestes correccions a sobre de les llistes del dia, i per això no es perden
 # quan TDTChannels i iptv-org s'actualitzen.
-# 01.01.2027: i les paraules clau per gravar («*paraula|<on>-<desc>-<diari>|<text>»), que llegeix la Raspberry Pi.
+# 01.01.2027: i les paraules clau per gravar («*paraula|<on>-<desc>-<diari>-<pregunta>|<text>»), que llegeix la Raspberry Pi.
 # 26.12.2026: també hi desa els preferits («*preferit|<hora en ms>|<clau>»), compartits entre aparells.
 name: Correccions de la sala de control
 
@@ -78,14 +78,14 @@ jobs:
           # 01.01.2027: paraules clau de «Gravacions per paraula clau» (les busca latdg/vigilant-plens, paraules.py).
           if clau.startswith("*paraula|"):
               parts = clau.split("|", 2)
-              m = re.fullmatch(r"(a|tv|radio)-([01])-([01])", parts[1]) if len(parts) == 3 else None
+              m = re.fullmatch(r"(a|tv|radio)-([01])-([01])(?:-([01]))?", parts[1]) if len(parts) == 3 else None
               text = " ".join(parts[2].split())[:60] if m else ""
               if len(text) >= 3:
                   pa = d.setdefault("paraules", {})
                   if os.environ.get("ESBORRA") == "1":
                       pa.pop(text, None)
                   elif text in pa or len(pa) < 40:
-                      pa[text] = {"on": m[1], "desc": m[2] == "1", "diari": m[3] == "1"}
+                      pa[text] = {"on": m[1], "desc": m[2] == "1", "diari": m[3] == "1", "preg": m[4] == "1"}
                   f.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
                   print(f"paraula {text}: {pa.get(text, 'treta')}")
               raise SystemExit(0)

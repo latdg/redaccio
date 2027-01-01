@@ -3,6 +3,7 @@
 # amagada). El llança la passarel·la latdg-senyal (POST /corregeix) des del botó «✏️ Classifica».
 # La pàgina tdt/ aplica aquestes correccions a sobre de les llistes del dia, i per això no es perden
 # quan TDTChannels i iptv-org s'actualitzen.
+# 01.01.2027: i les paraules clau per gravar («*paraula|<on>-<desc>-<diari>|<text>»), que llegeix la Raspberry Pi.
 # 26.12.2026: també hi desa els preferits («*preferit|<hora en ms>|<clau>»), compartits entre aparells.
 name: Correccions de la sala de control
 
@@ -24,7 +25,7 @@ permissions:
 concurrency:
   # GitHub només guarda una execució en espera per grup i cancel·la les altres: cada preferit va en un grup propi
   # perquè no se'n perdi cap quan n'arriben uns quants de cop.
-  group: ${{ startsWith(inputs.clau, '*preferit|') && format('preferit-{0}', github.run_id) || 'correccions' }}
+  group: ${{ (startsWith(inputs.clau, '*preferit|') || startsWith(inputs.clau, '*paraula|')) && format('preferit-{0}', github.run_id) || 'correccions' }}
   cancel-in-progress: false
 
 jobs:
@@ -73,6 +74,20 @@ jobs:
                       pr[parts[2]] = {"on": os.environ.get("ESBORRA") != "1", "t": t}
                       f.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
                   print(f"preferit {parts[2]}: {pr.get(parts[2])}")
+              raise SystemExit(0)
+          # 01.01.2027: paraules clau de «Gravacions per paraula clau» (les busca latdg/vigilant-plens, paraules.py).
+          if clau.startswith("*paraula|"):
+              parts = clau.split("|", 2)
+              m = re.fullmatch(r"(a|tv|radio)-([01])-([01])", parts[1]) if len(parts) == 3 else None
+              text = " ".join(parts[2].split())[:60] if m else ""
+              if len(text) >= 3:
+                  pa = d.setdefault("paraules", {})
+                  if os.environ.get("ESBORRA") == "1":
+                      pa.pop(text, None)
+                  elif text in pa or len(pa) < 40:
+                      pa[text] = {"on": m[1], "desc": m[2] == "1", "diari": m[3] == "1"}
+                  f.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+                  print(f"paraula {text}: {pa.get(text, 'treta')}")
               raise SystemExit(0)
           taula = d.setdefault(tipus, {})
           d.setdefault("tv", {}); d.setdefault("radio", {})

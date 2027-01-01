@@ -434,6 +434,22 @@ button.power-gran:hover{background:#333}
       <p class="font">📱 En aquest aparell: la sala ha d'estar oberta a l'hora de la gravació. 🏠 A l'ordinador de casa: la sala encarrega sola la gravació de la setmana següent; cal obrir-la en aquest aparell almenys un cop per setmana.</p>
     </section>
 
+    <!-- 01.01.2027: gravacions per paraula clau (les busca la Raspberry Pi: latdg/vigilant-plens, paraules.py) -->
+    <section id="paraules">
+      <h2>🔎 Gravacions per paraula clau</h2>
+      <p class="font">Posa-hi un tema, una persona o un programa: la Raspberry Pi el busca cada hora a la programació i el grava sol, amb la sala tancada i tot.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0">
+        <input type="text" id="parText" maxlength="60" placeholder="Gavarres, sardanes, la Bisbal…" aria-label="Paraula clau" style="flex:1 1 220px;min-width:0">
+        <select id="parOn" aria-label="On s'ha de buscar"><option value="a">Tele i ràdio</option><option value="tv">Només tele</option><option value="radio">Només ràdio</option></select>
+        <button type="button" id="parAfegeix">➕ Afegeix</button>
+      </div>
+      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDesc" checked> Busca-la també a la descripció, no només al títol</label>
+      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDiari"> És un programa diari: grava'l cada dia encara que la descripció no canviï</label>
+      <p class="font" id="parEstat" role="status"></p>
+      <ul class="historial feines" id="llistaParaules"></ul>
+      <p class="font">Només hi compten els canals que tenen programació de TDTChannels. Les reemissions no es repeteixen, i es graven fins a 6 programes al dia, 2 alhora com a màxim. T'avisa per Telegram quan en programa; si no en vols algun, anul·la'l a l'historial.</p>
+    </section>
+
     <!-- LLISTA -->
     <section>
       <div class="pestanyes" id="pestanyes">
@@ -651,6 +667,7 @@ window.addEventListener("online", () => enviaPreferits());
 // {tv: {"<p>|<nom>": {ambit, k, amaga}}, radio: {…}}. Les desa el workflow «Correccions» (corregeix.yml),
 // que la passarel·la llança; es mantenen encara que les llistes s'actualitzin cada dia.
 let CORRECCIONS = { tv: {}, radio: {} };
+var PARAULES = {};   // 01.01.2027: {"<text>": {on: "a"|"tv"|"radio", desc, diari}}
 const clauCor = c => `${c.p}|${c.n}`;
 function aplicaCorreccions(canals) {
   for (const c of canals || []) {
@@ -663,7 +680,7 @@ function aplicaCorreccions(canals) {
 async function carregaCorreccions() {
   try {
     const r = await fetch(`correccions.json?v=${Date.now()}`, { cache: "no-store" });
-    if (r.ok) { const d = await r.json(); CORRECCIONS = { tv: d.tv || {}, radio: d.radio || {} }; LL_SERVIDOR = d.llistes || {}; rebPreferits(d.preferits || {}); enviaPreferits(); }
+    if (r.ok) { const d = await r.json(); CORRECCIONS = { tv: d.tv || {}, radio: d.radio || {} }; LL_SERVIDOR = d.llistes || {}; PARAULES = d.paraules || {}; rebPreferits(d.preferits || {}); enviaPreferits(); }
   } catch (e) {}
   llegeixCatsPropies();
 }
@@ -1314,6 +1331,7 @@ const GENERES = { NEWS: "Informatius", ENTERTAINMENT: "Entreteniment", FILM: "Ci
 const genere = g => g ? (GENERES[String(g).toUpperCase()] ?? "") : "";
 async function carregaEPG() {
   try { const r = await fetch(`epg.json?v=${Date.now()}`, { cache: "no-store" }); if (r.ok) EPG = await r.json(); } catch (e) {}
+  pintaParaules();
   pinta(); if (actual) { actual.epgIdx = null; pintaProgramacio(); }
 }
 // 05.12.2026: programació que no és de TDTChannels. Cada canal porta a «ee» les seves claus: «PlutoTV/es#<id>» i
@@ -3507,6 +3525,74 @@ function pintaSetmanals() {
     li.append(treu); ul.append(li);
   }
 }
+
+// ---------- Gravacions per paraula clau · 01.01.2027 ----------
+// Es desen a tdt/correccions.json («paraules»); la cerca i l'encàrrec els fa la Pi (latdg/vigilant-plens, paraules.py).
+// Aquí només es mostra què hi ha a la graella, amb la mateixa regla: paraula sencera, sense mirar accents ni majúscules.
+const netPar = t => netC(String(t || "").replace(/’/g, "'")).split(/\s+/).filter(Boolean).join(" ");
+function emissionsParaula(text, r) {
+  const p = netPar(text), ara = Date.now() / 1000, vistes = new Set(), res = [];
+  if (p.length < 3 || !EPG) return res;
+  const rx = new RegExp("(?<![\\p{L}\\p{N}_])" + p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}_])", "u");
+  for (const t of ["tv", "radio"]) {
+    if (r.on !== "a" && r.on !== t) continue;
+    for (const c of (LLISTES[t] || {}).canals || []) {
+      if (c.mort || !c.e) continue;
+      for (const e of (EPG[t] || {})[c.e] || []) {
+        if (e[0] < ara || !rx.test(netPar(r.desc ? `${e[2]} ${e[3] || ""}` : e[2]))) continue;
+        res.push({ c, e });
+      }
+    }
+  }
+  return res.sort((a, b) => a.e[0] - b.e[0]).filter(x => { const k = netPar(`${x.e[2]}|${x.e[3] || ""}`); return !vistes.has(k) && vistes.add(k); });
+}
+function textParaula(l) {
+  if (!l.length) return "ara no hi ha res anunciat";
+  return "a la graella: " + l.slice(0, 3).map(x => { const d = new Date(x.e[0] * 1000); return `${x.e[2]} (${x.c.n}, ${data(d)} ${hora(d)} h)`; }).join("; ") + (l.length > 3 ? ` i ${l.length - 3} més` : "");
+}
+const regleParaula = () => ({ on: $("parOn").value, desc: $("parDesc").checked, diari: $("parDiari").checked });
+async function enviaParaula(text, r, esborra) {
+  try {
+    const q = await fetch(`${PASSARELLA}/corregeix`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({ tipus: "tv", clau: `*paraula|${r.on}-${r.desc ? 1 : 0}-${r.diari ? 1 : 0}|${text}`, ...(esborra ? { esborra: true } : {}) }) });
+    const d = await q.json().catch(() => null);
+    return d && d.ok ? "" : (d && d.error) || `error ${q.status}`;
+  } catch (e) { return "no s'ha pogut connectar amb la passarel·la"; }
+}
+function pintaParaules() {
+  const ul = $("llistaParaules"); ul.innerHTML = "";
+  for (const [text, r] of Object.entries(PARAULES).sort((a, b) => a[0].localeCompare(b[0], "ca"))) {
+    const li = document.createElement("li");
+    li.innerHTML = `<b>🔎 ${esc(text)}</b><span class="estat">${{ tv: "només tele", radio: "només ràdio" }[r.on] || "tele i ràdio"}${r.desc ? "" : " · només al títol"}${r.diari ? " · programa diari" : ""} · ${esc(textParaula(emissionsParaula(text, r)))}</span>`;
+    const b = document.createElement("button"); b.type = "button"; b.className = "suau"; b.textContent = "✖ Treu-la";
+    b.onclick = async () => {
+      if (!confirm(`Vols deixar de gravar el que surti amb «${text}»?`)) return;
+      b.disabled = true;
+      const err = await enviaParaula(text, r, true);
+      if (err) { b.disabled = false; $("parEstat").textContent = `❌ No s'ha pogut treure: ${err}`; return; }
+      delete PARAULES[text]; pintaParaules();
+      $("parEstat").textContent = `«${text}» treta. Les gravacions que ja estiguin programades s'anul·len a l'historial.`;
+    };
+    li.append(b); ul.append(li);
+  }
+}
+function provaParaula() {
+  const t = $("parText").value.trim();
+  $("parEstat").textContent = netPar(t).length < 3 ? "" : `«${t}»: ${textParaula(emissionsParaula(t, regleParaula()))}.`;
+}
+for (const id of ["parText", "parOn", "parDesc", "parDiari"]) $(id).addEventListener("input", provaParaula);
+$("parText").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("parAfegeix").click(); } });
+$("parAfegeix").onclick = async () => {
+  const text = $("parText").value.replace(/\|/g, " ").split(/\s+/).filter(Boolean).join(" "), r = regleParaula();
+  if (netPar(text).length < 3) { $("parEstat").textContent = "Escriu-hi almenys tres lletres."; return; }
+  if (Object.keys(PARAULES).some(p => netPar(p) === netPar(text))) { $("parEstat").textContent = `«${text}» ja hi és. Per canviar-la, treu-la i torna-la a afegir.`; return; }
+  $("parAfegeix").disabled = true; $("parEstat").textContent = "Desant-la…";
+  const err = await enviaParaula(text, r);
+  $("parAfegeix").disabled = false;
+  if (err) { $("parEstat").textContent = `❌ No s'ha pogut desar: ${err}`; return; }
+  PARAULES[text] = r; $("parText").value = ""; $("parDiari").checked = false; pintaParaules();
+  $("parEstat").textContent = `✅ «${text}» afegida. La Pi la buscarà abans d'una hora o dues; als altres aparells sortirà d'aquí a un parell de minuts.`;
+};
 
 // ---------- Tornar enrere en una cadena · 26.12.2026 ----------
 // Fins on es pot tornar ho decideix cada cadena: és el tros d'emissió que el seu senyal HLS manté disponible.

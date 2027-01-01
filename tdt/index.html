@@ -36,12 +36,14 @@
     ràdio, una finestreta amb el nom i el logo de l'emissora que governa el play/pausa.
   - 26.12.2026: avís de gravacions que se solapen, gravacions de cada setmana (des de la graella), «Mira una
     gravació» (continua on es va deixar, −10 s / +30 s) i tornar enrere en una cadena, fins on deixa el seu senyal.
+  - 01.01.2027: el programa que s'emet, al reproductor (tele i ràdio) i al rètol; la programació per gravar, les llistes
+    de canals (i cada tema, comunitat o país) i els apartats de gravacions, plegats.
 -->
 <style>
 :root{--fons:#f6f5f2;--targeta:#fff;--text:#1d1d1b;--suau:#6b6b66;--linia:#e3e1db;--accent:#b4462c;--vermell:#e30613}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fons);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1100px;margin:0 auto;padding-left:16px;padding-right:16px}
+header,main{max-width:912px;margin:0 auto;padding-left:16px;padding-right:16px}
 header{padding-top:24px}
 main{display:grid;gap:16px;padding-top:16px;padding-bottom:32px}
 h1{margin:0;font-size:1.6rem}
@@ -259,6 +261,50 @@ button.power-gran:hover{background:#333}
 .prog-llista li[data-d]{cursor:pointer}
 .prog-llista li.obert .t small{display:block;-webkit-line-clamp:unset;overflow:visible}
 .prog-llista button{padding:2px 8px;font-size:.8rem;flex-shrink:0}
+/* 01.01.2027: el que s'emet ara, al reproductor; la programació i les llistes, plegades */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.plec>summary{display:flex;align-items:center;gap:8px;min-height:32px}
+.plec>summary h2,.plec>summary h3{margin:0;flex:1;min-width:0;font-size:1.05rem}
+.plec>summary::after,.tele .programa .mes::after,.pestanyes button::after,.graella .grup::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex-shrink:0;transition:transform .15s}
+.plec[open]>summary::after,.tele .programa[open] .mes::after,.pestanyes button.actiu::after,.graella .grup.obert::after{transform:translateY(2px) rotate(-135deg)}
+.plec>summary::after{color:var(--suau);margin-right:4px}
+.plec[open]>summary{margin-bottom:10px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+section:has(>.plec:only-child),section:has(>.plec:not([open])){padding-top:10px;padding-bottom:10px}
+.gravacio>.cos{display:grid;gap:10px}
+.ajuda{margin:-6px 4px 0;color:var(--suau);font-size:.85rem}
+.ajuda p{margin:4px 0 0}
+.tele .programa{display:block;border-top:1px solid #2c2c2c;margin:4px 4px 0;padding:10px 4px 6px}
+.tele .programa>summary{display:grid;gap:5px}
+.tele .prog-ara{gap:5px}
+.tele .prog-ara .titol{display:flex;align-items:baseline;gap:8px;font-size:1.08rem;font-weight:600;line-height:1.3}
+.tele .prog-ara .titol>span{min-width:0;overflow-wrap:anywhere}
+.tele .prog-ara .titol i{font-style:normal;font-size:.72rem;letter-spacing:.05em;color:#ef5a64;flex-shrink:0}
+.tele .prog-ara .hores{color:#b9b9b4}
+.tele .barra{height:4px;background:#333}
+.tele .barra span{background:#ef5a64}
+.tele .programa .mes{display:flex;align-items:center;gap:8px;color:#f2f2f0;font-size:.88rem;font-weight:600;padding:4px 0 2px}
+.tele .prog-cos{display:grid;gap:10px;padding-top:8px}
+.tele .prog-cos .desc{margin:0;font-size:.9rem;color:#c9c9c4}
+.tele .prog-llista{border-color:#333;background:#151515;max-height:min(360px,50vh)}
+.tele .prog-llista li{border-color:#2a2a2a}
+.tele .prog-llista li.dia{background:#222;color:#c9c9c4}
+.tele .prog-llista li.actiu{background:#3a1d1c}
+.tele .prog-llista .h,.tele .prog-llista .t small,.tele .prog-llista .gen,.tele .prog-cos .font{color:#b9b9b4}
+.tele .prog-llista .gen{font-size:.8rem}
+.tele .prog-llista button{background:#2a2a2a;border-color:#444;color:#f2f2f0;padding:4px 10px}
+.rotol small.prog-tv{text-transform:none;letter-spacing:0;color:#fff;font-size:1rem}
+/* Llistes */
+.pestanyes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pestanyes button{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;padding:10px 14px;font-weight:600}
+#cerca{width:100%;margin-top:10px}
+.llista-caixa{max-height:min(70vh,620px);overflow:auto;margin-top:12px;padding:2px;scrollbar-width:thin}
+.llista-caixa .graella{margin-top:0}
+.graella button.grup{grid-column:auto;display:flex;align-items:center;gap:8px;text-align:left;margin:0;padding:10px 12px;border:1px solid var(--linia);border-radius:10px;background:var(--fons);color:var(--text);font-size:.92rem}
+.graella button.grup span{flex:1;min-width:0}
+.graella button.grup small{color:var(--suau);font-weight:400}
+.graella button.grup.obert{grid-column:1/-1;color:var(--accent);border-color:var(--accent)}
 </style>
 <link rel="stylesheet" href="/redaccio/mobil.css?v=1">
 </head>
@@ -291,7 +337,7 @@ button.power-gran:hover{background:#333}
     <section class="tele" id="tele">
         <div class="pantalla tele-pantalla" id="pantalla">
           <div class="osd" id="osd" hidden></div>
-          <div class="rotol" id="rotol" hidden><b id="rotolNum"></b><div><div id="rotolNom"></div><small id="rotolCat"></small><small class="qual-tv" id="rotolQual" hidden></small></div></div>
+          <div class="rotol" id="rotol" hidden><b id="rotolNum"></b><div><div id="rotolNom"></div><small class="prog-tv" id="rotolProg" hidden></small><small id="rotolCat"></small><small class="qual-tv" id="rotolQual" hidden></small></div></div>
           <div class="directe" id="directe" hidden><i></i>DIRECTE</div>
           <!-- tele apagada (05.12.2026, com la de SpainOS) -->
           <div class="tele-off" id="teleApagada">
@@ -345,8 +391,20 @@ button.power-gran:hover{background:#333}
         <button type="button" id="enrDirecte">● Directe</button>
         <span class="on-es" id="enrText"></span>
       </div>
+      <!-- 01.01.2027: què s'emet ara (sempre a la vista) i, desplegant-ho, la programació que ve, per gravar-la -->
+      <details class="programa" id="programa" hidden>
+        <summary>
+          <div class="prog-ara" id="progAra"></div>
+          <div class="mes">📅 Programació i gravació</div>
+        </summary>
+        <div class="prog-cos">
+          <p class="desc" id="progDesc" hidden></p>
+          <ul class="prog-llista" id="progLlista"></ul>
+          <p class="font" id="progPeu" style="margin:0"></p>
+        </div>
+      </details>
     </section>
-    <p class="font" style="margin:-8px 4px 0">Llisca de costat sobre la pantalla per canviar de canal. Amb el teclat: ↑ ↓ canvien de canal, els números hi van directament, M és el so, F la pantalla completa, S els subtítols i A l'idioma de l'àudio (quan el canal en porta); ← torna 10 segons enrere i → en salta 30 endavant (quan el canal ho deixa).</p>
+    <details class="ajuda"><summary>⌨️ Tecles i gestos</summary><p>Llisca de costat sobre la pantalla per canviar de canal. Amb el teclat: ↑ ↓ canvien de canal, els números hi van directament, M és el so, F la pantalla completa, S els subtítols i A l'idioma de l'àudio (quan el canal en porta); ← torna 10 segons enrere i → en salta 30 endavant (quan el canal ho deixa).</p></details>
     <!-- REPRODUCTOR -->
     <section id="reproductor" hidden>
       <div class="fila" style="justify-content:space-between">
@@ -385,14 +443,9 @@ button.power-gran:hover{background:#333}
       <div class="avis" id="avis" hidden></div>
       <div class="estat-sub" id="estatSub" hidden></div>
 
-      <div class="programa" id="programa" hidden>
-        <div class="prog-ara" id="progAra"></div>
-        <ul class="prog-llista" id="progLlista"></ul>
-        <p class="font" id="progPeu" style="margin:0"></p>
-      </div>
-
-      <div class="gravacio" id="gravacio">
-        <h3 style="margin:0">⏺ Grava aquest canal</h3>
+      <details class="gravacio plec" id="gravacio">
+        <summary><h3>⏺ Grava aquest canal</h3></summary>
+        <div class="cos">
         <div class="params">
           <label>On es grava
             <select id="on"><option value="aqui">En aquest aparell</option><option value="casa">A l'ordinador de casa</option></select>
@@ -413,10 +466,11 @@ button.power-gran:hover{background:#333}
           <span id="estatGravacio" class="font" style="margin:0"></span>
         </div>
         <p class="font" id="notaGravacio" style="margin:0"></p>
-      </div>
+        </div>
+      </details>
 
-      <details style="margin-top:12px">
-        <summary>💻 Ordres per gravar fora del navegador (ffmpeg, streamlink)</summary>
+      <details class="plec" style="margin-top:8px">
+        <summary><h3>💻 Ordres per gravar fora del navegador</h3></summary>
         <p class="font">Per a gravacions llargues o sense la pàgina oberta: a l'ordinador de casa, al runner o en qualsevol terminal amb ffmpeg o streamlink.</p>
         <div id="ordres"></div>
       </details>
@@ -429,37 +483,17 @@ button.power-gran:hover{background:#333}
       <p class="font">Es graven en aquest aparell: la pàgina ha de quedar oberta (la pantalla no s'apaga sola mentre n'hi ha).</p>
     </section>
 
-    <!-- 26.12.2026: gravacions de cada setmana -->
-    <section id="setmanals" hidden>
-      <h2>🔁 Gravacions de cada setmana</h2>
-      <ul class="historial feines" id="llistaSetmanals"></ul>
-      <p class="font">📱 En aquest aparell: la sala ha d'estar oberta a l'hora de la gravació. 🏠 A l'ordinador de casa: la sala encarrega sola la gravació de la setmana següent; cal obrir-la en aquest aparell almenys un cop per setmana.</p>
-    </section>
-
-    <!-- 01.01.2027: gravacions per paraula clau (les busca la Raspberry Pi: latdg/vigilant-plens, paraules.py) -->
-    <section id="paraules">
-      <h2>🔎 Gravacions per paraula clau</h2>
-      <p class="font">La Raspberry Pi mira la programació cada hora, amb la sala tancada i tot. Si hi surt algun dels nostres pobles (la Bisbal, Forallac, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura, Ullastret i els seus nuclis), les Gavarres, el Daró o el Baix Empordà, et pregunta per Telegram si el vols gravar. Aquí hi pots afegir altres temes, persones o programes.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0">
-        <input type="text" id="parText" maxlength="60" placeholder="sardanes, Josep Pla, El Foraster…" aria-label="Paraula clau" style="flex:1 1 220px;min-width:0">
-        <select id="parOn" aria-label="On s'ha de buscar"><option value="a">Tele i ràdio</option><option value="tv">Només tele</option><option value="radio">Només ràdio</option></select>
-        <select id="parMode" aria-label="Què s'ha de fer"><option value="1">Pregunta-m'ho</option><option value="0">Grava-ho sol</option></select>
-        <button type="button" id="parAfegeix">➕ Afegeix</button>
-      </div>
-      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDesc" checked> Busca-la també a la descripció, no només al títol</label>
-      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDiari"> És un programa diari: tingues-lo en compte cada dia encara que la descripció no canviï</label>
-      <p class="font" id="parEstat" role="status"></p>
-      <ul class="historial feines" id="llistaParaules"></ul>
-      <p class="font">Només hi compten els canals que tenen programació de TDTChannels. De les reemissions no es torna a avisar. Amb «Grava-ho sol» es graven fins a 6 programes al dia, 2 alhora com a màxim, i t'avisa per Telegram; si no en vols algun, anul·la'l a l'historial.</p>
-    </section>
-
     <!-- LLISTA -->
     <section>
+      <!-- 01.01.2027: les dues llistes, plegades; la cerca i els preferits, sempre a mà -->
       <div class="pestanyes" id="pestanyes">
-        <button type="button" data-t="tv" class="actiu">📺 Televisió</button>
-        <button type="button" data-t="radio">📻 Ràdio</button>
+        <button type="button" data-t="tv" aria-expanded="false" aria-controls="llistaCos">📺 Televisió</button>
+        <button type="button" data-t="radio" aria-expanded="false" aria-controls="llistaCos">📻 Ràdio</button>
       </div>
-      <div class="filtres">
+      <input type="search" id="cerca" placeholder="Cerca un canal, un número o un programa" aria-label="Cerca per nom, número o programa a totes les cadenes i emissores">
+      <div class="rapids" id="rapids" hidden></div>
+      <div id="llistaCos" hidden>
+      <div class="filtres" id="filtres">
         <div class="xips" id="xips">
           <button type="button" data-a="*ES">Espanya</button>
           <button type="button" data-a="Cataluña">Catalunya</button>
@@ -481,7 +515,6 @@ button.power-gran:hover{background:#333}
         </div>
         <select id="ambit"></select>
         <select id="categoria" hidden></select>
-        <input type="search" id="cerca" placeholder="Cerca per nom, número o programa a totes les cadenes i emissores">
       </div>
       <div class="xips xips-cerca" id="filtresCerca" hidden>
         <button type="button" data-f="" class="actiu">Tot</button>
@@ -490,16 +523,18 @@ button.power-gran:hover{background:#333}
         <button type="button" data-f="es">Espanya</button>
         <button type="button" data-f="epg">Amb programació</button>
       </div>
-      <div class="rapids" id="rapids" hidden></div>
+      <div class="llista-caixa" id="llistaCaixa">
       <div class="graella" id="graella"></div>
       <div class="prog-cerca" id="progCerca" hidden></div>
       <button type="button" class="suau" id="mesCanals" hidden style="margin-top:10px">Mostra'n més</button>
+      </div>
       <p class="font" id="peuLlista"></p>
+      </div>
     </section>
 
     <!-- 26.12.2026: mirar una gravació: continua on es va deixar -->
     <section id="mira">
-      <h2>▶ Mira una gravació</h2>
+      <details class="plec"><summary><h2>▶ Mira una gravació</h2></summary>
       <div class="fila"><button type="button" class="suau" id="miraTria">📂 Tria el fitxer</button><span class="font" id="miraNom" style="margin:0;overflow-wrap:anywhere">Obre una gravació d'aquest aparell o de la carpeta en xarxa. Es recorda on l'has deixat; el fitxer no s'envia enlloc.</span></div>
       <input type="file" id="miraFitxer" accept="video/*,audio/*,.mp4,.mp3,.m4a,.ts" hidden>
       <div id="miraBox" hidden style="margin-top:10px">
@@ -511,11 +546,38 @@ button.power-gran:hover{background:#333}
           <button type="button" class="suau" id="miraTanca">✖ Tanca</button>
         </div>
       </div>
+      </details>
+    </section>
+
+    <!-- 26.12.2026: gravacions de cada setmana -->
+    <section id="setmanals" hidden>
+      <details class="plec"><summary><h2>🔁 Gravacions de cada setmana</h2></summary>
+      <ul class="historial feines" id="llistaSetmanals"></ul>
+      <p class="font">📱 En aquest aparell: la sala ha d'estar oberta a l'hora de la gravació. 🏠 A l'ordinador de casa: la sala encarrega sola la gravació de la setmana següent; cal obrir-la en aquest aparell almenys un cop per setmana.</p>
+      </details>
+    </section>
+
+    <!-- 01.01.2027: gravacions per paraula clau (les busca la Raspberry Pi: latdg/vigilant-plens, paraules.py) -->
+    <section id="paraules">
+      <details class="plec"><summary><h2>🔎 Gravacions per paraula clau</h2></summary>
+      <p class="font">La Raspberry Pi mira la programació cada hora, amb la sala tancada i tot. Si hi surt algun dels nostres pobles (la Bisbal, Forallac, Corçà, Cruïlles, Monells i Sant Sadurní de l'Heura, Ullastret i els seus nuclis), les Gavarres, el Daró o el Baix Empordà, et pregunta per Telegram si el vols gravar. Aquí hi pots afegir altres temes, persones o programes.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0">
+        <input type="text" id="parText" maxlength="60" placeholder="sardanes, Josep Pla, El Foraster…" aria-label="Paraula clau" style="flex:1 1 220px;min-width:0">
+        <select id="parOn" aria-label="On s'ha de buscar"><option value="a">Tele i ràdio</option><option value="tv">Només tele</option><option value="radio">Només ràdio</option></select>
+        <select id="parMode" aria-label="Què s'ha de fer"><option value="1">Pregunta-m'ho</option><option value="0">Grava-ho sol</option></select>
+        <button type="button" id="parAfegeix">➕ Afegeix</button>
+      </div>
+      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDesc" checked> Busca-la també a la descripció, no només al títol</label>
+      <label style="display:block;margin:6px 0"><input type="checkbox" id="parDiari"> És un programa diari: tingues-lo en compte cada dia encara que la descripció no canviï</label>
+      <p class="font" id="parEstat" role="status"></p>
+      <ul class="historial feines" id="llistaParaules"></ul>
+      <p class="font">Només hi compten els canals que tenen programació de TDTChannels. De les reemissions no es torna a avisar. Amb «Grava-ho sol» es graven fins a 6 programes al dia, 2 alhora com a màxim, i t'avisa per Telegram; si no en vols algun, anul·la'l a l'historial.</p>
+      </details>
     </section>
 
     <!-- HISTORIAL -->
     <section>
-      <h2>🗂️ Historial de gravacions</h2>
+      <details class="plec"><summary><h2>🗂️ Historial de gravacions</h2></summary>
       <!-- 22.11.2026: hi van juntes les de l'ordinador de casa (🏠) i les d'aquest aparell (📱) -->
       <p class="font" style="margin:0 0 8px">🏠 Ordinador de casa: les encarregades des de qualsevol aparell; quan una s'acaba, arriba un avís per Telegram (bot de plens) i el fitxer va a la carpeta en xarxa del router («La TdG Gravacions»; si no respon, es queda al portàtil, a D:\LaTdG\gravacionstv). 📱 Aquest aparell: les d'aquesta sessió es poden tornar a baixar; la resta queden anotades (el fitxer és a l'aparell on es va gravar).</p>
       <ul class="historial" id="historial"></ul>
@@ -523,6 +585,7 @@ button.power-gran:hover{background:#333}
         <button type="button" class="suau" id="buidaCasa" hidden>🗑 Treu les acabades a casa</button>
         <button type="button" class="suau" id="buidaHistorial">🗑 Esborra les d'aquest aparell</button>
       </div>
+      </details>
     </section>
   </div>
 </main>
@@ -924,7 +987,7 @@ function pintaPropies() {
     if (ll.servidor) est.title = "Desada a la sala: es llegeix cada dia i se'n classifiquen els canals";
     const veure = document.createElement("button"); veure.type = "button"; veure.className = "suau"; veure.textContent = "Mira-la";
     veure.disabled = !e.tv && !e.radio;
-    veure.onclick = () => { const t = e.tv ? "tv" : "radio"; if (TIPUS !== t) document.querySelector(`#pestanyes button[data-t="${t}"]`).click(); $("cerca").value = ""; $("categoria").value = "*totes"; omplAmbits(); $("ambit").value = "📋 " + ll.nom; LIMIT = PAS; omplAmbits(); pinta(); };
+    veure.onclick = () => { const t = e.tv ? "tv" : "radio"; if (TIPUS !== t || !LLISTA_OBERTA) obreLlista(t, true); $("cerca").value = ""; $("categoria").value = "*totes"; omplAmbits(); $("ambit").value = "📋 " + ll.nom; LIMIT = PAS; omplAmbits(); pinta(); };
     const torna = document.createElement("button"); torna.type = "button"; torna.className = "suau"; torna.textContent = "↻"; torna.title = "Torna-la a llegir";
     torna.onclick = () => carregaPropia(ll);
     const treu = document.createElement("button"); treu.type = "button"; treu.className = "suau"; treu.textContent = "✕"; treu.title = "Treu la llista";
@@ -1233,7 +1296,29 @@ function pintaRapids(q) {
   fila("🕘 Últims vistos", vistos);
 }
 
+// 01.01.2027: les llistes s'obren plegades; a dins, cada tema, comunitat o país també es plega i es recorda obert.
+let LLISTA_OBERTA = false, VISTA = "";
+const GRUPS_OBERTS = new Set();
+function obreLlista(t, oberta) {
+  if (t !== TIPUS) { TIPUS = t; LIMIT = PAS; $("ambit").value = ""; $("categoria").value = ""; omplAmbits(); }
+  LLISTA_OBERTA = oberta; $("cerca").value = "";
+  pinta();
+}
 function pinta() {
+  const hiHaCerca = !!$("cerca").value.trim(), caixa = $("llistaCaixa"), onEra = caixa.scrollTop;
+  for (const b of $("pestanyes").children) {
+    const on = LLISTA_OBERTA && b.dataset.t === TIPUS;
+    b.classList.toggle("actiu", on); b.setAttribute("aria-expanded", on);
+  }
+  $("llistaCos").hidden = !LLISTA_OBERTA && !hiHaCerca;
+  $("filtres").hidden = !LLISTA_OBERTA;
+  if ($("llistaCos").hidden) { $("graella").innerHTML = ""; $("mesCanals").hidden = true; VISTA = ""; pintaRapids(""); return; }
+  pintaLlista();
+  // En refrescar-se la mateixa llista, es queda on era; si és una altra, comença de dalt.
+  const vista = [TIPUS, $("ambit").value, $("categoria").value, $("cerca").value, FCERCA].join("|");
+  caixa.scrollTop = vista === VISTA ? onEra : 0; VISTA = vista;
+}
+function pintaLlista() {
   const ll = LLISTES[TIPUS], g = $("graella"); g.innerHTML = "";
   $("mesCanals").hidden = true;
   if (!ll) return;
@@ -1262,15 +1347,23 @@ function pinta() {
   if (ordena) llista = llista.map((c, i) => ({ c, i })).sort((a, b) => (a.c.nu || 1e9) - (b.c.nu || 1e9) || a.i - b.i).map(x => x.c);
   const ambGrup = c => { const k = clauAmbit(c); return esPropia(k) ? k : esDEspanya(c) ? (k === "cc:ES" ? "Espanya" : nomAmbit(k)) : (nomPais(k.slice(3)) || "Internacional"); };
   const titols = ordena && (amb === "*ES" || amb === "*tots" || amb === "*mon");
-  const perGrup = new Map();
-  if (titols) for (const c of llista) perGrup.set(ambGrup(c), (perGrup.get(ambGrup(c)) || 0) + 1);
-  let grupAnt = null;
-  for (const c of llista.slice(0, LIMIT)) {
-    if (titols && ambGrup(c) !== grupAnt) {
-      grupAnt = ambGrup(c);
-      const h = document.createElement("div"); h.className = "grup";
-      h.textContent = `${grupAnt} · ${perGrup.get(grupAnt)}`; g.append(h);
+  // Amb títols, cada grup és un botó que es desplega; només es pinten els canals dels grups oberts.
+  const perGrup = new Map(), fila = [];
+  if (titols) {
+    for (const c of llista) { const k = ambGrup(c); if (!perGrup.has(k)) perGrup.set(k, []); perGrup.get(k).push(c); }
+    for (const [k, l] of perGrup) { fila.push(k); if (GRUPS_OBERTS.has(TIPUS + "|" + k)) fila.push(...l); }
+  } else fila.push(...llista);
+  const visibles = fila.filter(x => typeof x !== "string").length;
+  let pintats = 0;
+  for (const c of fila) {
+    if (typeof c === "string") {
+      const clau = TIPUS + "|" + c, obert = GRUPS_OBERTS.has(clau), h = document.createElement("button");
+      h.type = "button"; h.className = "grup" + (obert ? " obert" : ""); h.setAttribute("aria-expanded", obert);
+      h.innerHTML = `<span>${esc(c)} <small>${perGrup.get(c).length}</small></span>`;
+      h.onclick = () => { if (obert) GRUPS_OBERTS.delete(clau); else GRUPS_OBERTS.add(clau); pinta(); };
+      g.append(h); continue;
     }
+    if (pintats++ >= LIMIT) continue;
     const b = document.createElement("button"); b.type = "button"; b.className = "canal";
     const ops = c.o.filter(o => reproduible(o, c._t));
     let etiqueta = "";
@@ -1294,7 +1387,7 @@ function pinta() {
     b.onclick = () => obre(c);
     g.append(b);
   }
-  if (llista.length > LIMIT) { $("mesCanals").hidden = false; $("mesCanals").textContent = `Mostra'n més (se'n veuen ${LIMIT} de ${llista.length})`; }
+  if (visibles > LIMIT) { $("mesCanals").hidden = false; $("mesCanals").textContent = `Mostra'n més (se'n veuen ${LIMIT} de ${visibles})`; }
   if (q && !llista.length) $("peuLlista").textContent = "";
   const quan = ll.actualitzat ? ll.actualitzat.split(" ") : null, mon = MON_ACTUALITZAT ? MON_ACTUALITZAT.split(" ") : null;
   let peu = q ? `${llista.length} ${llista.length === 1 ? "resultat" : "resultats"}${FCERCA ? "" : " a tot arreu (tele i ràdio)"}` : `${llista.length} ${TIPUS === "tv" ? "cadenes" : "emissores"}`;
@@ -1306,8 +1399,8 @@ function pinta() {
 $("mesCanals").onclick = () => { LIMIT += PAS; pinta(); };
 // 06.12.2026: en arribar al final de la llista se'n carreguen més sols (el botó queda per si de cas)
 if ("IntersectionObserver" in window) new IntersectionObserver(es => {
-  if (es.some(e => e.isIntersecting) && !$("mesCanals").hidden) { const y = window.scrollY; LIMIT += PAS; pinta(); window.scrollTo(0, y); }
-}, { rootMargin: "400px" }).observe($("mesCanals"));
+  if (es.some(e => e.isIntersecting) && !$("mesCanals").hidden) { LIMIT += PAS; pinta(); }
+}, { root: $("llistaCaixa"), rootMargin: "400px" }).observe($("mesCanals"));
 $("filtresCerca").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   FCERCA = b.dataset.f; [...$("filtresCerca").children].forEach(x => x.classList.toggle("actiu", x === b));
@@ -1316,10 +1409,8 @@ $("filtresCerca").onclick = e => {
 
 $("pestanyes").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
-  TIPUS = b.dataset.t;
-  LIMIT = PAS;
-  [...$("pestanyes").children].forEach(x => x.classList.toggle("actiu", x === b));
-  $("cerca").value = ""; $("ambit").value = ""; $("categoria").value = ""; omplAmbits(); pinta();
+  // Tocant la llista que ja és oberta, es plega.
+  obreLlista(b.dataset.t, !(LLISTA_OBERTA && TIPUS === b.dataset.t));
 };
 $("ambit").onchange = () => { LIMIT = PAS; omplAmbits(); pinta(); };
 $("categoria").onchange = () => { LIMIT = PAS; omplAmbits(); pinta(); };
@@ -1444,22 +1535,39 @@ function preparaGravacio(l, i, setmanal) {
   $("estatGravacio").textContent = setmanal
     ? `«${l[i][2]}» preparat per a cada setmana${jaEmet ? ", a partir de la que ve" : ""}: revisa-ho i prem ⏺ Grava.`
     : `«${l[i][2]}» preparat: revisa-ho i prem ⏺ Grava.`;
+  $("gravacio").open = true;
   $("gravacio").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+// 01.01.2027: el que s'està veient o escoltant ara, al peu del reproductor i al rètol de la imatge. Si s'ha tornat
+// enrere en la cadena, és el programa d'aquell moment. Quan canvia el programa, el rètol torna a sortir uns segons.
+function pintaAra(l) {
+  const f = finestraDirecte(), fa = f && f.b - f.a >= 45 && f.b - f.t > 15 ? f.b - f.t : 0;
+  const s = Date.now() / 1000 - fa, i = l.findIndex((e, k) => e[0] <= s && s < fiDe(l, k)), e = l[i];
+  const seg = e ? l[i + 1] : l.find(x => x[0] > s);
+  let html;
+  if (e) {
+    const fi = fiDe(l, i), g = genere(e[4]), min = Math.max(1, Math.ceil((fi - s) / 60));
+    html = `<div class="titol"><i>${fa ? "FA " + fmtFa(fa) : "ARA"}</i><span>${esc(e[2])}</span></div><div class="barra"><span style="width:${((s - e[0]) / (fi - e[0]) * 100).toFixed(1)}%"></span></div><div class="hores">${hora(new Date(e[0] * 1000))}–${hora(new Date(fi * 1000))} h${g ? " · " + esc(g) : ""} · ${min === 1 ? "en queda 1 min" : `en queden ${min} min`}</div>`;
+  } else html = `<div class="hores">Ara no hi ha programació anunciada per a aquesta ${actual.tipus === "tv" ? "cadena" : "emissora"}.</div>`;
+  if (seg) html += `<div class="hores"><b>Després:</b> ${hora(new Date(seg[0] * 1000))} h · ${esc(seg[2])}</div>`;
+  if (actual.araHtml !== html) { actual.araHtml = html; $("progAra").innerHTML = html; }
+  $("progDesc").hidden = !(e && e[3]); $("progDesc").textContent = e ? e[3] : "";
+  $("rotolProg").hidden = !e; $("rotolProg").textContent = e ? e[2] : "";
+  const clau = e ? e[0] + e[2] : "", abans = actual.progVist; actual.progVist = clau;
+  if (abans && clau && abans !== clau && actual.tipus === "tv") mostraRotol();
+}
+function centraProgramacio() {
+  const ul = $("progLlista"), li = ul.querySelector("li.actiu");
+  if (li) requestAnimationFrame(() => { ul.scrollTop = li.offsetTop - ul.querySelector("li.dia").offsetHeight - 4; });
+}
+$("programa").addEventListener("toggle", () => { if ($("programa").open) centraProgramacio(); });
 function pintaProgramacio() {
   const box = $("programa");
-  if (!actual) { box.hidden = true; return; }
-  const l = emissions(actual.c, actual.tipus);
-  if (!l.length) { box.hidden = true; return; }
+  const l = actual ? emissions(actual.c, actual.tipus) : [];
+  if (!l.length) { box.hidden = true; $("rotolProg").hidden = true; return; }
   box.hidden = false;
-  const s = Date.now() / 1000, ara = araFa(actual.c, actual.tipus), pa = $("progAra");
-  pa.innerHTML = "";
-  if (ara) {
-    const e = ara.e, fi = fiDe(l, ara.i), pc = Math.min(100, Math.max(0, (s - e[0]) / (fi - e[0]) * 100));
-    pa.innerHTML = `<div><b>Ara:</b> ${esc(e[2])}</div><div class="hores">${hora(new Date(e[0] * 1000))}–${hora(new Date(fi * 1000))} h${genere(e[4]) ? " · " + esc(genere(e[4])) : ""} · en queden ${Math.max(0, Math.round(fi - s) / 60 | 0)} min</div><div class="barra"><span style="width:${pc.toFixed(1)}%"></span></div>${e[3] ? `<div class="desc">${esc(e[3])}</div>` : ""}`;
-    const seg = l[ara.i + 1];
-    if (seg) { const d = document.createElement("div"); d.className = "hores"; d.innerHTML = `<b>Després:</b> ${hora(new Date(seg[0] * 1000))} h · ${esc(seg[2])}`; pa.append(d); }
-  } else pa.innerHTML = `<div class="hores">Ara no hi ha programació anunciada per a aquesta ${actual.tipus === "tv" ? "cadena" : "emissora"}.</div>`;
+  pintaAra(l);
+  const s = Date.now() / 1000, ara = araFa(actual.c, actual.tipus);
   const idx = ara ? ara.i : -1;
   if (actual.epgIdx !== idx || !$("progLlista").children.length) {
     actual.epgIdx = idx;
@@ -1482,7 +1590,7 @@ function pintaProgramacio() {
       if (e[3]) { li.dataset.d = "1"; li.onclick = ev => { if (!ev.target.closest("button")) li.classList.toggle("obert"); }; }
       if (i === idx) li.className = "actiu"; else if (fi <= s) li.className = "passat";
       const g = genere(e[4]);
-      li.innerHTML = `<span class="h">${hora(d)}</span><span class="t">${esc(e[2])}${g ? ` <span style="color:var(--suau);font-size:.8rem">· ${esc(g)}</span>` : ""}${e[3] ? `<small>${esc(e[3])}</small>` : ""}</span>`;
+      li.innerHTML = `<span class="h">${hora(d)}</span><span class="t">${esc(e[2])}${g ? ` <span class="gen">· ${esc(g)}</span>` : ""}${e[3] ? `<small>${esc(e[3])}</small>` : ""}</span>`;
       const accions = document.createElement("div"); accions.className = "accions";
       // 26.12.2026: si el senyal deixa tornar enrere fins al començament del programa, es pot mirar des del principi.
       if (enrereMax >= 45 && e[0] < s - 30 && e[0] >= s - enrereMax + 10) {
@@ -1500,16 +1608,28 @@ function pintaProgramacio() {
       if (accions.children.length) li.append(accions);
       ul.append(li);
     });
-    const actiu = ul.querySelector("li.actiu");
-    if (actiu) requestAnimationFrame(() => { ul.scrollTop = actiu.offsetTop - ul.querySelector("li.dia").offsetHeight - 4; });
+    if (box.open) centraProgramacio();
   }
   const pd = programaDe(actual.c, actual.tipus);
   const q = pd.actualitzat ? pd.actualitzat.split(" ") : null;
   $("progPeu").textContent = `Programació de ${pd.font || "TDTChannels"}` + (q ? `, actualitzada ${elDia(q[0])} a les ${q[1] || ""} h` : "") + ". Toca un programa per llegir-ne la descripció sencera. Pot no coincidir amb el minut exacte de l'emissió.";
 }
-// Cada minut es refresca el que s'emet; cada 3 hores, el fitxer de programació.
+// El reproductor mira cada 5 segons si ha canviat el programa; la llista es refresca cada minut, i la programació
+// (la de TDTChannels i les altres guies ja baixades) es torna a baixar cada 3 hores.
+setInterval(() => { if (actual && !document.hidden) pintaProgramacio(); }, 5000);
+document.addEventListener("visibilitychange", () => { if (actual && !document.hidden) pintaProgramacio(); });
+async function refrescaGuies() {
+  for (const [f, g] of [...GUIA]) {
+    if (g.estat === "carregant") continue;
+    GUIA.delete(f);
+    const p = carregaGuia(f), nova = GUIA.get(f);   // mentre no arriba la nova (o si falla), es manté la que hi havia
+    Object.assign(nova, { canals: g.canals, font: g.font, actualitzat: g.actualitzat });
+    await p;
+  }
+  if (actual) { actual.epgIdx = null; pintaProgramacio(); }
+}
 setInterval(() => { if (!EPG) return; if (document.activeElement !== $("cerca")) pinta(); pintaProgramacio(); }, 60000);
-setInterval(carregaEPG, 3 * 3600e3);
+setInterval(() => { carregaEPG(); refrescaGuies(); }, 3 * 3600e3);
 
 // ---------- Reproductor ----------
 let actual = null;   // { c, tipus, ops, op }
@@ -3726,6 +3846,7 @@ async function miraGravacio(url, nom, bytes, propi) {
   };
   v.onerror = () => { if (MIRA === meva) $("miraNom").textContent = `❌ Aquest navegador no pot reproduir «${nom}». Els fitxers .ts s'han d'obrir amb VLC.`; };
   v.src = url; v.play().catch(() => {});
+  $("mira").querySelector("details").open = true;
   $("mira").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 const saltaMira = s => { const v = $("miraVideo"); if (v.duration) v.currentTime = Math.min(v.duration, Math.max(0, v.currentTime + s)); };
@@ -4040,7 +4161,7 @@ async function apagaTele() {
   aturaSubtitols(true);
   aturaReproduccio(); avis("");
   actual = null;
-  $("reproductor").hidden = true;
+  $("reproductor").hidden = true; pintaProgramacio();
   $("teleApagada").hidden = false;
   $("tele").classList.remove("encesa");
   $("pantalla").classList.remove("radio");

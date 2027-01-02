@@ -1,4 +1,4 @@
-=== teu (02.01.2027 06.46) ===
+=== teu (02.01.2027 09.45) ===
   DIAGNOSI API: seccions i departaments (primers 40):
             I. Disposiciones generales [1]
               MINISTERIO DE HACIENDA [5140]
@@ -52,7 +52,5 @@
   ENS DE GIRONA/CATALUNYA: AYUNTAMIENTO DE ANGLÈS; AYUNTAMIENTO DE GIRONA; COMUNIDAD AUTÓNOMA DE CATALUÑA DEPARTAMENTO DE DERECHOS SOCIALES E INCLUSIÓN; GIRONA NOTARÍA DE MARÍA JOSÉ HURTADO HERNÁNDEZ DE BANYOLES.; GIRONA REGISTRO DE LA PROPIEDAD DE GIRONA 1.; REGISTRO DE LA PROPIEDAD DE GIRONA 4.
   TROBAT BOE-N-2026-988707: ['17022'] · Ayuntamiento de Bisbal d'Empordà, la — Anuncio de notificación de 17 de diciembre de 2026 en procedimiento Edicto Sobre el depósi
   TROBAT BOE-N-2026-990374: [] · Consell Comarcal del Baix Empordà Recaudación — Anuncio de notificación de 23 de diciembre de 2026 en procedimientos de denuncias en mater
-  HTTP 404 (170 B) https://www.boe.es/datosabiertos/api/boe/sumario/20270102
-  HTTP 404 (12243 B) https://www.boe.es/boe_n/dias/2027/01/02/index.php?l=N
-TEU: 4 dies, 8850 anuncis revisats, 2 dels nostres
+TEU: 5 dies, 8852 anuncis revisats, 2 dels nostres
 Desat /home/runner/work/redaccio/redaccio/dades/teu.json: 41 elements (2 trobats ara). Avisos: cap
